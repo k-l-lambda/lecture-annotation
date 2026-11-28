@@ -1,14 +1,8 @@
+# III.4 θ核的大小（The size of the theta kernels；部分写出）
+
+
+
 <!-- p.66 -->
-
-因为 $u\delta_1$ 介于 $1$ 与 $1.01$ 之间。在 $M_0+1$ 个连续的瓦片中，至多有一个包含 $t$；其余的 $M_0$ 个互不相交，因而相互独立。其中没有任何一个被标记的概率至多为 $(1-10^{-(6r+1)})^{M_0} \le x^{-(5+8\varepsilon)}$。起始瓦片至多有 $n'$ 个。（这里以及在 (G1)、(G3) 中，需要 $L_2 \le n'$ 且 $G' = (M_0+5)\ell \le n'$，使得窗口与瓦片串不会绕回；当 $x$ 足够大时这成立，因为 $n' \ge x^{\varepsilon/4}$、$L_2 \le L_b$ 且 $\ell \le 2(6r+1)x^{\varepsilon/8}$。）
-
-(G3) 仅当某个长度为 $G'$ 的窗口含有除 $t$ 之外的 $N_1$ 个点时才失效；此时它含有 $j = N_1 - 1$ 个这样的点。由于 $j \ge 6eG'\delta_1$，后一情形的概率至多为 $\binom{G'}{j}\delta_1^j \le (eG'\delta_1/j)^j \le 6^{-j}$，而它至多为 $x^{-(5+8\varepsilon)}$。窗口共有 $n'$ 个。
-
-由于 $n' \le n \le 2x^{2+8\varepsilon}$，这三个界相加至多为 $C_b x^{-2}$。于是，对每个 $p$，使得 $W_p(t,T)$ 不好的 $t \in T$ 的期望个数至多为 $C_b x^{-2}\delta_1 n$。
-
-*选取 (Choice)。* 我们可以假设 $\mathcal{P}$ 非空。令 $V = (|T|-\delta_1 n)^2/(2\delta_1 n)$，并令 $\mathcal{B}$ 为定理中不等式的左端除以其期望上界 $C_b x^{-2}\delta_1 n \sum_p \frac{\log p}{p}$ 的四倍。则 $\mathbb{E}(V) \le \frac12$ 且 $\mathbb{E}(\mathcal{B}) \le \frac14$。因此存在某个 $T$ 满足 $V+\mathcal{B} \le 1$。对它而言 $\mathcal{B} \le 1$，这就是第二个断言；同时 $||T|-\delta_1 n| \le \sqrt{2\delta_1 n} \le \frac12\delta_1 n$，这就给出了第一个断言。 $\square$
-
-## III.4 θ核的大小（The size of the theta kernels；部分写出）
 
 本节讨论映射大小的上界：第二部分的不等式 (6.5) 的第一行。本节仅部分写出。以下内容将在下文给出证明：单变量模型；多变量与多分块（带周期）的系数估计；单位球面上多项式的界；单个映射以及映射链的界；θ函数由其均方给出的界；以及钩积。有四段论述是条件性的：参考均方；提升的特征值；核次数与钩积的逐行比较；链末端配对的范数。最后两者是从原文献的输入推出的，这些输入在使用处会指明名称。从这些估计过渡到 (6.5) 的论证尚未写出。它需要本节末尾所列的算术命题，而这些命题在本页中均未获证明。所以 (6.5) 的第一行仍然只是引用。我们从单变量模型开始。它展示了该界两个特征从何而来：大小 $\sqrt{n!}$ 以及含周期项的符号。
 
@@ -25,6 +19,10 @@ $$\log|F^{(n)}(0)|^2 \le 2\log S + n\log n - n + O(\log(n+1)). \tag{III.35}$$
 于是，函数的 Gauss 界为其第 $n$ 阶导数的*平方*给出大小 $n\log n - n$：即 $\log n!$。与一个在有限距离处有极点的函数相比，例如 $1/(1-z)$：它在 $0$ 处的第 $n$ 阶导数为 $n!$，其平方的对数为 $2\log n!$。这正是 §I.3 中双纽线正弦的情形。θ函数满足这样的 Gauss 界。这就是 §I.4.2 的第 (i) 点。
 
 *周期 (The period)。* 如果坐标按一个因子变换，$z = \lambda w$ 且 $|\lambda|^2 = 1/\Omega$，那么关于 $w$ 的第 $n$ 阶导数是关于 $z$ 的第 $n$ 阶导数的 $\lambda^n$ 倍，而关于对数的界
+
+
+
+
 
 <!-- p.67 -->
 
@@ -54,6 +52,10 @@ $$n!(e/n)^n\binom{n+d-1}{d-1} \le e\,n(n+1)^{d-1} \le e^{1/2}(2n+2)^d. \tag{III.
 
 第一个不等式来自把 $\sum_{j<n}\log j$ 与 $\int_1^n \log t\,dt$ 比较，并按前 $d-1$ 个分量对 $n$ 拆成 $d$ 部分的弱复合计数。当 $n = 0$ 时，估计直接由 $|F(0)| \le S$ 与 $\|A_0\| \le 1$ 得出。 $\square$
 
+
+
+
+
 <!-- p.68 -->
 
 **若干分块与周期 (Several blocks, and the period)。** 对若干分块，记 $z = (z_\tau)_\tau$。假设 $|F(z)| \le S e^{\|z\|^2/2}$，其中 $\|z\|^2 = \sum_\tau \|z_\tau\|^2$。取 $P$ 在每个分块中分别为 $n_\tau$ 次齐次，并假设前述各界的乘积在单位球面的乘积上对 $P$ 成立。在该乘积上积分，在每个正次数的分块中取半径 $\sqrt{n_\tau}$，并把 $F$ 的零次分块的变量取零。这给出所显示因子的乘积，其中 $S$ 出现一次。将 $F$ 的第 $\tau$ 块中所有坐标乘以标量 $\lambda_\tau$，会把所提取的和乘以 $\prod_\tau \lambda_\tau^{n_\tau}$。于是若 $|\lambda_\tau|^2 = \Omega_\tau^{-1}$，其平方范数就获得因子 $\prod_\tau \Omega_\tau^{-n_\tau}$。
@@ -80,6 +82,10 @@ $$\sum_{i\le k} d_i \le \sum_{i\le k}\nu_i \quad (1 \le k < r), \qquad \sum_i d_
 
 **范数因子为何抵消 (Why the norm factors cancel)。** 在应用中，输入次数向量是 $\mu$，而多项式在代入前乘以 $\det(X)^e$，其中整数 $e \ge 0$。这恰好给出
 
+
+
+
+
 <!-- p.69 -->
 
 $\nu_i = \mu_i + e$。对次数向量 $\mu$，令 $p_\mu$ 为前 $i$ 阶 $i\times i$ 子式的乘积的 $\mu_i - \mu_{i+1}$ 次幂，其中 $\mu_{r+1} = 0$。$W_\mu$ 上的范数为 $\|f\|_G/\|p_\mu\|_G$。在此范数下，乘以 $\det^e$ 是从 $W_\mu$ 到其在 $W_\nu$ 中的像的等距。
@@ -101,6 +107,10 @@ $$\|g_q\|^2 \le b_j(v)\left(\sum_p w_j(p)\right)\sum_p w_j(p)\|f_p\|^2. \tag{III
 令 $P = K_{m-1}\cdots K_0$。若 $P \ne 0$，用 $h(P) = s^{-1}\sum_v \log\|P\|_v^2$ 定义其阿基米德高度。在每个 $v$ 处，$P$ 的矩阵的非零元素在 $K$ 的嵌入下仍非零。因此每个 $K_j$ 在该处范数为正，$D_j(v)$ 的每个因子也为正。逐次应用算子范数给出
 
 $$\log\|P\|_v^2 \le \sum_{j=0}^{m-1}\log\|K_j\|_v^2 \le \sum_{j=0}^{m-1}\log D_j(v). \tag{III.46}$$
+
+
+
+
 
 <!-- p.70 -->
 
@@ -132,6 +142,10 @@ $$|G(z)|^2 e^{-\pi\|z\|^2} \le 3\,g!\left(\frac{4v}{\pi}\right)^g\int_B N \le 3(
 
 $$S = \beta c^{2[E:\mathbb{Q}]NN'}\sqrt{3(2g\,r\mathrm{d}_E+1)^g}\;\Theta_0^{1/2}, \tag{III.51}$$
 
+
+
+
+
 <!-- p.71 -->
 
 其中 $c$ 是一个模，$\beta$ 界定该组合的系数，$\Theta_0$ 是参考θ函数在给定嵌入处的均方。平方根前的因子界定各系数绝对值之和。对 $\Theta_0$ 连同其算术正规化的界，是下一段的主题。（本节点名的所有 Lean 声明，按依赖计算，都是最终定理所依赖的声明之一：sup_le_mean_square、sup_translate_le、fock_subst_le、blockBound、blockBound_of_fockJet、gaussianCoeffIntegral、chain_coupled_bound、divClausesR_of；在「逐行」一段中：weights_rows、nu_eq_originRow、aPlus_eq_originBig、origin_rewrite、origin_interlace、originRow、originBig、RowsOriginOff、RowsOriginTop、Sw；在「链末的配对」一段中：brStd、brConst、brAt、BranchMap、sum_pair_le。）
@@ -162,6 +176,10 @@ $$\theta(z) = \sum_{m\in\mathbb{Z}+\alpha} e^{\pi i m^2\tau + 2\pi i m(z+\beta)}
 
 $$H_\rho = \int_0^1\!\!\int_0^1 \frac{|\theta(u+v\tau)|^2}{T^2}e^{-2\pi yv^2}\,du\,dv = \frac{1}{\sqrt{2y}\,T^2}. \tag{III.54}$$
 
+
+
+
+
 <!-- p.72 -->
 
 事实上，对 $u$ 的积分消去了混合 Fourier 项。剩下的 $e^{-2\pi y(m+v)^2}$ 的积分铺满实轴。在闭平行四边形上的绝对收敛使逐项积分合法。
@@ -189,6 +207,10 @@ $$\langle\log H_\rho\rangle = \tfrac12\left(\log\sqrt{d} - \gamma + c_d\right) -
 **钩积 (The hook product)。** 钩积作为一个精确的 Gauss 积分出现。给定整数 $\lambda_1 \ge \cdots \ge \lambda_s \ge 0$，作一个图，第 $i$ 行有 $\lambda_i$ 个方格，左对齐。一个方格的钩长等于一加上它同一行右侧的方格数与同一列下方的方格数。令 $H(\lambda)$ 为所有钩长之积，空积取一。对 $s$ 阶复方阵 $X$，令
 
 $$p_\lambda(X) = \prod_{i=1}^s \det(X_{1\le i,1\le \lambda_i})^{\lambda_i-\lambda_{i+1}}, \qquad \lambda_{s+1} = 0. \tag{III.58}$$
+
+
+
+
 
 <!-- p.73 -->
 
@@ -226,6 +248,10 @@ $$\exp\left(\sum_\rho \log H(A_\rho^+) - 8f\varrho^2 L\right). \tag{III.61}$$
 
 这些特征值的下界是本节末尾所列输入之一。固定链中的一步。在 $f = 2n$ 个权位点 $\rho$ 的每一个处，θ提升中的多项式是
 
+
+
+
+
 <!-- p.74 -->
 
 形如 $p_\lambda$ 的两个多项式在互不相交变量集上的乘积（由 (E1)）。记它们的图为 $A_\rho^+$ 与 $A_\rho^-$；其行长为两个子式乘积的列次数，按递减顺序排列。在角子式中反转行或列，在相应的变量变换之后不改变其绝对值。互不相交坐标上的 Gauss 积分可分解，给出平方范数 $\prod_\rho H(A_\rho^+)H(A_\rho^-)$。
@@ -247,6 +273,10 @@ $$\log\lambda \ge \sum_\rho \log H(A_\rho^+) - 8f\varrho^2 L. \tag{III.64}$$
 这一推导使用了所述的检验函数算术与解析估计。
 
 最后，由 (E6)，在指定嵌入处所用的提升为 $S = PT$，其中 $P$ 是目标上的正交投影，且赫克分量张成目标。由于 $TT^*$ 自伴，这些分量上的标量界给出 $TT^* \ge cI$，其中 $c$ 是最后一个下界的指数。在 $P$ 的值域上有 $\langle SS^*x,x\rangle = \|T^*x\|^2 \ge c\|x\|^2$。这界定了 $SS^*$ 的每个正特征值。在其余嵌入处，同样的界取自 Lean 开发；这就是 (E7)。
+
+
+
+
 
 <!-- p.75 -->
 
@@ -280,6 +310,10 @@ $$\nu_i = W + x_i \quad (1 \le i \le k), \qquad R_i = W + y_i + \delta \quad (1 
 
 (d) *端点界 (The endpoint bounds)。* 在寻常位置，$x_1 \le \Delta$ 且 $x_k \ge 0$。在指定位置，$x_1 = a_t$，$x_k = -b_t$，$y_{k-1} \ge 0$ 且 $y_1 \le \Delta$。
 
+
+
+
+
 <!-- p.76 -->
 
 (e) *额外次数与大小 (The extra degrees and the sizes)。* 除前 $k$ 个之外的核次数之和至多为 $B$，且 $B \le a\,r\mathrm{d}_E$；在寻常位置 $w+\Delta \le a\,r\mathrm{d}_E$，在指定位置 $w+a_t \le a\,r\mathrm{d}_E$。原文献的大小假设允许 $B = m(t+1)\eta$，其中 $\eta$ 是那里对额外行所用的界。
@@ -308,6 +342,10 @@ $$\left|\sum_{\text{all kernel rows}} \nu_i - kw - a_*\right| \le k(\varsigma+\D
 
 **链末的配对 (The pairing at the end of the chain)。** 本段是条件性的：最后映射的形式、其水平因子以及最终泛函的形式是取自原文献的输入，下面会标记出来。这里秩从 $\Psi = \psi+1$ 降到 $\psi$，$\psi \ge 1$。链的最后一个映射从 $\Psi\times\Psi$ 矩阵上的权 $\lambda$ 多项式（空间 $W_{\lambda'}$，按上文 $W_\nu$ 的记号）到 $\psi\times\psi$ 矩阵上的权 $\sigma$ 多项式（空间 $W_{\sigma'}$）；$\mathcal{T}$ 是第二部分 §6.7 的水平。我们
 
+
+
+
+
 <!-- p.77 -->
 
 在一个位点处给出计算。设 $\lambda_1 \ge \cdots \ge \lambda_\Psi$ 与 $\sigma_1 \ge \cdots \ge \sigma_\psi$ 为整数权，满足 $\lambda_i \ge \sigma_i \ge \lambda_{i+1}$ 且 $\lambda_\Psi = \sigma_\psi$。减去它们共同的最末项，得到多项式次数 $\lambda'_i$、$\sigma'_i$。在上文所用的多项式空间中，把每个 Gauss 范数除以其相应最高多项式 $p_{\lambda'}$ 或 $p_{\sigma'}$ 的 Gauss 范数。令
@@ -327,6 +365,10 @@ $$\xi = \prod_{i=1}^{\psi} D_i^{a_i}(D_i')^{b_i}, \qquad \kappa = \frac{\|\xi\|_
 *整性正规化是取自原文献的输入 (The integral normalisation is an input from the source)。* 那里映射为 $\vartheta\kappa C$（Lean：brStd，常数为 brConst），其中 $\vartheta$ 是如下非零整数。对每个 $i \le \psi$，取从 $\lambda_{i+1}$ 到 $\min(\lambda_i, \lambda_{i+1}+d_0)$ 的所有整数 $v$，略去 $\sigma_i$。把这些 $i$、$v$ 以及 $1 \le j \le \psi$ 上的 $v - i - (\sigma_j - j)$ 相乘。交错性给出，当 $i < j$ 时 $v - i > \sigma_j - j$，当 $i > j$ 时反向不等式成立。略去 $\sigma_i$ 在 $i = j$ 时排除了零。令 $\Gamma = \lambda_1 - \lambda_\Psi + \Psi$，$d_1 = \sum_{i=1}^{\psi}\min(\lambda_i - \lambda_{i+1}, d_0)$。每个因子的绝对值至多为 $\Gamma$，共有 $\psi d_1$ 个。原文献证明为整的，是转置映射 $\vartheta\kappa C^*$（Lean：BranchMap）；映射 $\vartheta\kappa C$ 本身可以有分母。映射与其伴随范数相同，故这里关于范数的陈述不受影响。由 $CC^* = 1/\kappa$，任一映射的平方范数为 $\vartheta^2\kappa$。
 
 也可以用上面的 Gauss 计算来界定 $\kappa$。其比值中的两个多项式 $\xi$ 与 $p_{\lambda'}$ 具有相同的列次数，且当较早列的倍数加到较晚的列上时都不变。
+
+
+
+
 
 <!-- p.78 -->
 
@@ -349,6 +391,10 @@ $$-\sum_\rho \ell_\rho\log\mathcal{T} + \sum_\rho\left(2\psi d_{1,\rho} + \Psi(\
 **尚待写出者 (What remains to be written)。** 在 Lean 开发中，从这一估计过渡到 (6.5) 第一行的工作，是把下列进一步陈述装配起来（divClausesR_of），其中每一条都在该开发的别处得到证明。装配本身在 §III.7 中完成，那里证明了 (6.5) 的第一行可由一串此类陈述推出，并证明了关于周期的一条陈述。这些陈述本身不在本页中证明。在它们得到证明之前，(6.5) 的第一行仍只是被引用的陈述。
 
 (i) *上文参考均方的输入 (I1)–(I5)：* 奇异模的整性（经典），曲线的共轭等频地遍历理想类，$\log A_\rho$ 在各类上的均值公式
+
+
+
+
 
 <!-- p.79 -->
 

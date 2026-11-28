@@ -1,6 +1,8 @@
-<!-- p.80 -->
+# III.5 惰性素数处的整除性（Divisibility at inert primes）
 
-## III.5 惰性素数处的整除性（Divisibility at inert primes）
+
+
+<!-- p.80 -->
 
 本节关注惰性素数（inert prime）指数的下界：§I.4.3 的不等式 (I.19)。它在单一整性假设下，为幂级数证明了该界背后的局部估计，该假设在下文称为 (B)。在本节中，与 Lean 文件中一样，该素数记为 $\ell$；它是第一部分的惰性素数 $p$。此处使用的若干字母在本文其他位置具有其他含义，其中包括 $\beta$、$\lambda$、$\varepsilon$、$a$、$p$、$d$、$x$、$N$、$D$、$q$、$k$、$m$、$n$、$f$、$c$、$\sigma$、$e$ 与 $\psi$；在本节中，每个字母取其引入处所赋予的含义。
 
@@ -12,7 +14,7 @@
 
 *不加证明地取自源码。* 顶层不等式 `LinkG_at` 的转写（下文 §1）；构造的 theta 核具有 $U\cdot\exp(\pm\beta)$ 的形式并满足 (B)；位点（sites）与位（places）之间的词典；定理 J 所需的标架（frames）与标签；从 Taylor 系数（射流，jets）到格、以及到最终定理所使用的不等式的过渡；以及其余素数。这些列于末尾。
 
-### 1. 源码中的陈述（The statement in the source）
+## 1. 源码中的陈述（The statement in the source）
 
 **顶层不等式。** 最终定理依赖于文件 `GlobalTheoremInputs.lean` 中的 Lean 陈述 `LinkG`。该依赖通过定理 `closed_linkG_of_duty` 与 `linkG_concrete5` 实现。它的第三个子句是第二部分 §6.4 最后一段的不等式。我们将其陈述如下。尺度为 $x > 1$，$0 < \varepsilon < 1/52$，$b = \exp(x^\varepsilon)$，$a = xb$，$X' = \exp(x^{\varepsilon/3})$，$b' = a/X'$，$w'' = b'/(xn)$，$X'' = a/w''$，$p_0 = k^2x^{26}$，$\delta_1 = x^{-\varepsilon/8}$。此处 $m$（提升的个数）、$k$ 与 $t_0$ 是构造的整数参数（`D.R` 的字段 `m`、`k`、`t`）；$n$ 是父结构体（`ord`）的一个字段；而 $f = 2n$ 与 $N_m = k + m(t_0+1)$ 是定义出来的量，不是字段。$\mathcal{T}$ 是一个有限指标集（`D.host.TT`）。以下是*给定数据*（结构体 `SizeData₂` 的字段）：对 $t\in\mathcal{T}$ 的整数 $a_t$，满足 $a \le a_t \le a + a/(kx^{13})$；对 $1\le j\le m$ 与系数域的一个位 $w$ 的实数 $\mathrm{gain}(j,w)$ 与 $\tau(w)$；实数 $\mathrm{wPart}(j,t,p,i)\ge 1$；子集 $\mathcal{T}_w\subset\mathcal{T}$；以及实数 $\mathrm{Sc}$、$\eta$、$\Lambda_G$。令
 
@@ -25,6 +27,10 @@ $$
 $$
 \mathrm{fl}_G(p) = C f N_m^2 \log_p a + C f (\log_p a)^2 , \qquad \mathrm{lo}_G(p) = C(\mathrm{Sc}+k+\eta)\log_p(2a) + \mathrm{pr}(p) + \mathrm{or}(p), \tag{III.77}
 $$
+
+
+
+
 
 <!-- p.81 -->
 
@@ -62,6 +68,10 @@ $$
 
 其中 $U$ 是变量 $Z$ 的幂级数，系数赋值 $\ge 0$；其中 $g$ 是下文对数 (III.84) 之逆，取以下数据（Lean：`entLog`）：(III.84) 的指标集 $\mathcal{Y}$ 是变量 $Z_{s,q,c}$ 的集合，且 $\pi(s,q,c) = (s-2,q,c)$（当 $d=2$ 时此 $\pi$ 是恒等，而对数是各变量中的一元对数）；并且其中 $\beta$ 是幂级数
 
+
+
+
+
 <!-- p.82 -->
 
 在 $d$ 个变量中（每个位点一个），服从 §3 的假设 (B)。一个形状（shape）是：对每个位点 $s$，一个列长列表 $\mathrm{len}(s,1),\dots,\mathrm{len}(s,\nu_1(s))$，取值于 $[1,N_0]$。令 $\nu_2(s) = \#\{c : \mathrm{len}(s,c)\ge 2\}$ 与 $\mathrm{size}(s) = \sum_c \mathrm{len}(s,c)$。设 $TT$ 是位点的一个集合（顶部位点；Lean 中字母 $TT$ 既用于此集合也用于上文的指标集 $\mathcal{T}$）。多项式为 $P = \prod_s \prod_c \det\big(X_{s,i,I_{s,c}(k)}\big)_{i,k<\mathrm{len}(s,c)}$，对选定的列 $I_{s,c}(k) < N_1$。顶部位点处行 $i=0$ 是一顶行（top row）；它在 $P$ 的每个单项式中的次数为 $\nu_1(s)$。令
@@ -91,7 +101,7 @@ $$
 
 这就是 (I.19)：$A$ 是所选位处第一行的长度，而 $w_h$ 是在由 Frobenius 的 $h$ 次幂再复合共轭所到达的位处的子式个数。
 
-### 2. 权，以及对数之逆（Weights, and the inverse of the logarithm）
+## 2. 权，以及对数之逆（Weights, and the inverse of the logarithm）
 
 **权。** 设 $f = \sum_n f_n X^n$ 是有限多个变量 $X_i$ 的幂级数，系数在 $K$ 中。设 $r = (r_i)$ 是实数 $\ge 0$，$w$ 是实数。记 $n\cdot r = \sum_i n_i r_i$ 与 $|n| = \sum_i n_i$。我们说 $f$ 在半径 $r$ 处具有权 $w$，并记 $f\in\mathcal{W}(r,w)$，是指 $v(f_n)\ge w - n\cdot r$ 对一切 $n$ 成立。这表示 $f$ 在多圆盘 $v(X_i)\ge r_i$ 上的 Gauss 范数至多为 $\ell^{-w}$。（Lean：`WtGe`。）以下规则直接由 $v(x+y)\ge \min(v(x),v(y))$ 得到。
 
@@ -102,6 +112,10 @@ $$
 (W3) 若 $Y$ 无常数项且 $Y\in\mathcal{W}\big(r,\,1/(\ell-1)\big)$，则 $\exp(Y)-1$ 与 $\log(1+Y)$ 落在 $\mathcal{W}\big(r,\,1/(\ell-1)\big)$ 中。
 
 (W4) $fh$、$\exp(Y)$ 与 $\log(1+Y)$ 中 $X^\kappa$ 的系数只依赖于 $X^n$（$n\le\kappa$）的系数；故 (W1) 与 (W3) 在把"对一切 $n$"换成"对一切 $n\le\kappa$"后仍成立。
+
+
+
+
 
 <!-- p.83 -->
 
@@ -123,7 +137,7 @@ $$
 
 这就是第二部分 §2 在多变量情形下的版本。（Lean：`GenLogWeight`、`generalized_log_weight`；级数 (III.84) 是 `genLog`。又有 $g(L(X)) = X$：`GenLogInverse`。）在一元情形（$\pi$ 为恒等），一个计算对 $\ell = 3,5,7$ 与直到 $801,1201,1201$ 的一切次数确认了 (III.85)：$v(g_n)+(n-1)\rho$ 的最小值为 $0$，恰在 $n = \ell^{2e}$ 处取得。该界无法改进。
 
-### 3. 从整性到 $\beta$ 的界（From integrality to a bound for $\beta$）
+## 3. 从整性到 $\beta$ 的界（From integrality to a bound for $\beta$）
 
 在 (III.80) 中，因子 $U(g(Z))$ 落在 $\mathcal{W}(\rho,0)$ 中，由引理 1 与 (W2)。乘以 $\kappa!$ 之后，这给出 §I.3 的指数 $|\kappa|\big(1/(\ell-1)-\rho\big) = |\kappa|\gamma$。为使指数因子也能同样好，由 (W3)，级数 $\beta$ 应在半径 $\rho$ 处具有权 $1/(\ell-1)$。整性直接只给出权 $\rho$。从 $\rho$ 到 $1/(\ell-1)$ 的增益正是本段的内容。它用到单项式的次数被 $\ell+1$ 整除。下面给出的证明还用到系数落在一个值群为 $\mathbb{Z}$ 的域中（一个非分歧域）；源码带有此假设（`Unram`，在 `BHyp` 中），此处把它保留为 (B1)。这些陈述并不需要它：见定理 J 之后的附注。
 
@@ -139,6 +153,10 @@ $$
 其中偶数（相应地奇数）位点处的变量被加倍，级数 $\exp(\Delta_i\beta)\circ L$ 的一切系数赋值 $\ge 0$。此处 $L$ 是加倍变量集上的 (III.84)，$\pi$ 为位点的平移 $s\mapsto s-2$。（Lean：`BHyp`；$\Delta_1,\Delta_2$ 是 `de1`、`de2`；$L$ 是 `letterLog`。）假设 (B4) 说，$\exp(\Delta_i\beta)$ 在写成形式群坐标 $T = g(X)$ 后变为整的。此处从源码予以采用。
 
 **引理 2 (Lemma 2)**（量子化）。设 $c\in K_0$，$N$ 是被 $\ell+1$ 整除的整数。若 $v(c)\ge\rho - N\rho$，则 $v(c)\ge 1/(\ell-1)-N\rho$。
+
+
+
+
 
 <!-- p.84 -->
 
@@ -168,11 +186,15 @@ $$
 
 （Lean：该陈述是 `LemmaS`，证明为 `lemmaS`；引理 4 的那一步是 `BinomExtract`。上述引理 4 的证明是我们的；没有阅读 `BinomExtract` 的 Lean 证明。关于二项式系数的事实对 $u_s\le 1500$ 做过检验。）于是 $\beta$ 具有所需的权 $1/(\ell-1)$，除了
 
+
+
+
+
 <!-- p.85 -->
 
 在例外单项式处，那里缺少一个单位。例外单项式把一个位点 $s$ 与位点 $s' = s+(\alpha-\alpha')$ 配对，位于一个奇数距离上。它们正是下一段中各权的来由。
 
-### 4. 一个 Taylor 系数，带变量上的权（One Taylor coefficient, with weights on the variables）
+## 4. 一个 Taylor 系数，带变量上的权（One Taylor coefficient, with weights on the variables）
 
 **命题 5 (Proposition 5)。** 设 (B) 成立。设 $X_i$（$i\in\iota$）是有限多个变量。设 $Z_y = \sum_i M_{y,i}X_i$ 是线性形式，满足 $v(M_{y,i})\ge 0$，对 (III.80) 的每个变量 $Z_y$ 各一个；并设 $\Theta$ 是 (III.80) 按变量 $X$ 写出的形式。令 $\mathcal{B} = \sum_{s,q,c}\beta\big((Z_{s,q,c})_s\big) = \sum_n \mathcal{B}_n X^n$。设 $\kappa$ 是一个多指标，$r_i\ge 0$ 是实数，使
 
@@ -198,11 +220,15 @@ $$
 
 在第一种情形，阶乘贡献 $\kappa/(\ell-1) = \kappa(\gamma+\rho)$，而函数耗费 $\kappa\rho$。在第二种情形，例外项可额外耗费 $\kappa/(\ell+1)$。（Lean，对第二种：`OneLetterRadius`。Lean 陈述 `OneLetterR` 通过一个整矩阵处理多变量，指数为 $(\mathrm{sgn}/2)\sum\beta(Z,ep\cdot Z)$。）一个计算以精确有理算术对 $\ell = 3,5,7$ 与一切 $\kappa\le 240$ 检验 (III.91)，其中 $U$ 是随机级数，其整系数在 $\ell$ 处为单位，且 $\mathcal{B}_n$ 取所允许的最小赋值。左边减右边在 $\kappa$ 上的最小值，在第一种情形为 $1/4$、$1/6$、$1/8$，在
 
+
+
+
+
 <!-- p.86 -->
 
 第二种情形为 $3/4$、$5/6$、$7/8$。在第二种情形第一个界失效：在 $\kappa = 240$ 处，左边比 $\kappa\gamma-\lambda(\kappa)$ 低 $57$、$37$、$28$。所以代价 $\kappa/(\ell+1)$ 在此模型中确实存在（$240/(\ell+1) = 60,40,30$）。
 
-### 5. 权的选择（The choice of the weights）
+## 5. 权的选择（The choice of the weights）
 
 在命题 5 中界为 $\sum_i\kappa_i(\gamma-r_i)$，而半径在 (III.89) 的约束下可自由选取。指数 (III.82) 来自一种半径的选取。其中涉及两个初等的最优化。
 
@@ -238,6 +264,10 @@ $$
 
 于是对每个对偶 $\sigma$ 有 $\sum_s D(s)(\gamma-\sigma(s))\le F(D)$。
 
+
+
+
+
 <!-- p.87 -->
 
 **强对偶性，引用。** 对 $\ell\ge 3$ 与偶 $d$，存在对偶 $\sigma$ 使 $\sum_s D(s)(\gamma-\sigma(s)) = F(D)$，且 $\ell^j\sigma(s)+\sigma(s+j)\ge 1$ 对一切奇 $j\ge 1$ 成立（Lean：`strongDuality`，类型 `LemmaFa`）。对具有最后一条性质的对偶，若 $s+\alpha = s'+\alpha'$ 且 $\alpha+\alpha'$ 为奇，则
@@ -269,6 +299,10 @@ $$
 
 **半径。** 设 $\sigma$ 是 $D$ 的一个最优对偶，如上。对 $s\in TT$，令 $\omega(s)$ 由引理 6 给出，取 $A = \nu_1(s)$、$c_j = \mathrm{cap}(s+j)$、$J = d_{\mathrm{top}}(s)$（若 $d_{\mathrm{top}}(s) = \infty$ 则用其后的附注）。给顶行的变量以半径 $\omega(s)$。给普通行 $(s,i)$ 的变量以半径 $\sigma(s)$
 
+
+
+
+
 <!-- p.88 -->
 
 若该行无标签；若其标签为 $(s_0,j)$ 且 $j>0$，则为 $\max(\sigma(s),\,1-\ell^j\omega(s_0))$；若 $j<0$，则为 $\max(\sigma(s),\,\ell^{-|j|})$。（Lean：`rowRad`。）
@@ -289,17 +323,25 @@ $$
 
 **一个例子。** 本节的测试为长度为二的轨道（$d=2$）构造了一个显式级数 $\beta$。设 $\ell\equiv 3 \bmod 4$。设 $E_c$ 是曲线 $Y^2 = X^3 - cX$，其中 $c\in\mathbb{Z}[i]$ 且 $c^{(\ell^2-1)/4}\equiv -1$ 模 $\ell$（$\ell=3$ 与 $11$ 时 $c=-i$，$\ell=7$ 时 $c=-1-i$）。它是双纽线曲线的扭转，即 §I.3 的双纽线正弦所对应的曲线。设 $\sigma_c$ 是 $E_c$ 的 Weierstrass $\sigma$-函数（$g_2 = 4c$，
 
+
+
+
+
 <!-- p.89 -->
 
 $g_3 = 0$），令 $t = -X/Y$，并置 $m(z) = \log\big(\sigma_c(z)/t(z)\big)$ 与 $\tilde\beta(z,w) = m(z+w)-m(z)-m(w)$。级数 $\beta(X_0,X_1)$ 是 $\tilde\beta$ 在 $(X_0,X_1)\mapsto(\zeta X_0,\,\zeta^{-\ell}X_1)$ 下不变的那一部分；该域为 $K_0 = \mathbb{Q}_\ell(i)$。假设 (B4) 以精确算术检验过：级数 $\exp(\Delta_1\beta)\circ L$ 的系数在 $\ell$ 处为整，直到总次数 $\ell=3$ 时 $84$、$\ell=7$ 时 $72$、$\ell=11$ 时 $144$。(B) 在一切次数成立未被证明；该测试有一个论证的梗概，未写成证明。对此 $\beta$，引理 3 与引理 4 检验到次数 $800$，且在例外单项式处 (III.88) 取等号：那里系数的赋值恰为 $1/(\ell-1)-|n|\rho-1$。故所检验的系数达到一个单位的损失。这表明项 $\mathrm{ex}(n)$ 对已核验的那部分有限级数是尖锐的；若 (B4) 对此例获证，则 (B) 下一切次数的尖锐性将随之成立。定理 J 在此 $\beta$ 上以精确算术对大小为 $1$ 的子式检验，$\ell=3,7,11,19$：该界成立，对 $B$ 与 $B'$ 都成立，在 $1\,041\,934$ 个比较的每一个中都成立，其中 $147\,296$ 个有 $B>0$，$266\,970$ 个有 $B'>0$。在一个位点处大小为 $2$ 的子式所计算的一切情形中也成立。这些检验使用了超出 (B4) 所核验次数的 $\beta$。
 
 **与 §I.4.3 的比较。** 那里的描述是 (III.83)。权 $w_h$ 是 $\mathrm{cap}(s_0+h)$：在由 Frobenius 的 $h$ 次幂复合共轭所到达的位处的子式个数。它以两步进入。第一，$\beta$ 的一个例外单项式由 (III.88) 把 $s_0$ 处的顶行与 $s_0+h$ 处的某一行链接；由 (III.89)，只有这样的链接才强制出一个半径。第二，子式乘积的一个单项式在一行中的次数至多为 $\mathrm{cap}$；这就是 §I.4.3 中"一个子式在一个链接方向上吸收一个导数"的陈述。然后引理 6 把顶行的半径与各链接行的半径相平衡，在每个奇 $h$ 处得到 $(A/\ell^h-w_h)_+$。带 (III.98) 的标签表达出：在每个 $h$ 处，位 $s_0+h$ 上只有一行被链接。第二部分 §6.3 的同余是与 (III.98) 同类的陈述。源码在这一点上未按名称使用它：见 §6 (ii)。
 
-### 6. 此处从源码采用的假设（Assumed here, from the source）
+## 6. 此处从源码采用的假设（Assumed here, from the source）
 
 (i) *theta 核的形式 (III.80)，以及假设 (B)。* 在 Lean 中这是陈述 `Loc.AdmB`，在文件 `ProductZerothFirstParts.lean` 中。它说存在一个单位 $e$ 与一个级数 $\beta$，使该核在坐标 $e\cdot L$ 中等于 $U\cdot\exp(\pm\sum\beta)\circ L$，其中 $U$ 为整的（子句 B0；又有 `OrbitThetaExpansion`），系数在 Witt 环的分式域中 (B1)，环面不变性 (B2)，关于次数的条件 (B3)，以及整性 (B4)。最终定理的假设 `hServ.pdv`（`SelectionServed`）并不字面包含 `Loc.AdmB`：它给出 `BeOK`（对每个轨道代表元的 B1–B4）与 `ThetaExpansionAllPlaces`。这些如何给出 `Loc.AdmB` 未阅读。其中没有任何一部分在此得到证明。从 `Loc.AdmB` 到 `BHyp`（`tieB`）的过渡未阅读。
 
 (ii) *标架。* 定理 J 需要一个标号与 (III.98)。在 Lean 中，一次处理所有标架的定理是 `ThmAGauss`：多项式 `frameJet` 在标架变量中的每个系数赋值 $\ge B$，若 $2\log_\ell\bar a+2\le N_0-1$。它的证明（`thmAGauss_of`）提到 `residuallyGenericExists`：存在各项为剩余独立的单位的标架（`IsGeneric`）。另有三个输入作为假设供给它，在 `thmAGauss` 中：假设在域之间的转移（`admissibleTransfer`，类型 `TransferB`）、标架多项式的求值（`FrameJetEval`、`GaussPow`），以及标签的存在性（`labelsExist_statement`，类型 `LabelsExist`）。陈述 `TransferB` 不含标架：它沿一个保范数的域同态搬运 `Unram`、`BHyp`、对数之逆 $g$ 与 $U$ 的整性。这些输入的证明未阅读。第二部分 §6.3 的同余 `key_minor_dvd` 在这一步中未按名称使用：`Formalism/GaussJetBounds` 下没有任何文件
+
+
+
+
 
 <!-- p.90 -->
 
@@ -316,3 +358,18 @@ $g_3 = 0$），令 $t = -X/Y$，并置 $m(z) = \log\big(\sigma_c(z)/t(z)\big)$ �
 **尚待撰写的内容。** 从本节的估计到格的过渡在 §III.6 中处理；下面条目中的一些在那里处理，正如该节所述。
 
 (i) $d\ge 4$ 的强对偶性证明（在 Lean 中：紧性与一个分离定理）；见定理 J 之后的附注 (2)。
+
+
+
+
+<!-- p.91 -->
+
+(ii) 带一般行上算子的定理 J，以及关于所有标架的该陈述的推导（ThmA Gauss）；第二部分 §6.3 的同余式的作用。
+
+(iii) 构造的中核（theta kernel）所满足的假设 (B)：一个惰性素数 (inert prime) 处的高度二形式群、级数 $\beta$，以及整性 (B4)。这是整节的算术输入。
+
+(iv) 从定理 J 到 (III.79) 的过渡：上面的条目 (iii) 与 (iv)，连同各项损失。
+
+(v) 对定理 J 之后的例子中的级数 $\beta$ 在所有次数下满足 (B) 的证明，以及一个 $d \ge 4$ 带有例外单项式的例子；据我们所知尚无人知晓。对于 $d \ge 4$，引理 3–4 与定理 J 仅在一个无例外单项式的级数上、以及在组合步骤上被检验过。
+
+(vi) 后续，在源中，最终定理路径上关于单个 Taylor 系数的陈述 lemma_R_log_loss 如何被用来代替命题 5。（文章中的陈述 TopRadius、top_radius_holds、LemmaR 与 ThmA bound 未被它使用。）

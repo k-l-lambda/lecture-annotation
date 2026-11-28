@@ -1,6 +1,75 @@
+# 6. 主不等式 (M) 从何而来（Where the main inequality (M) comes from）
+
+
+
+<!-- p.37 -->
+
+6.1–6.2 节由 theta 级数构造那些映射。6.3–6.4 节解释为何它们的导数可被惰性素数的幂整除。6.5–6.7 节界定同样这些导数的大小并识别主项。6.8–6.10 节控制分母并证明足够多独立的像存活下来。我们在每一步证明初等计算，并说明引用了哪些算术陈述。
+
+## 6.1 经典术语下的 theta 提升（A theta lift in classical terms）
+
+theta 级数记录二次型对整数的表示。例如取 $L=\mathbb{Z}[i]$、$Q(a+bi)=a^2+b^2$，并取 $z$ 在复上半平面。以 $s=\exp(2\pi iz)$，其 theta 级数为
+
+$$\Theta_L(z) = \sum_{\lambda\in L}s^{Q(\lambda)} = 1+4s+4s^2+4s^4+8s^5+\cdots. \tag{II.27}$$
+
+$s^5$ 的系数为 $8$，因为解为 $(\pm1,\pm2)$ 与 $(\pm2,\pm1)$。绝对收敛来自 $\sum_{a,b}\exp(-2\pi\Im z\,(a^2+b^2))<\infty$。Fourier 正交性通过配对恢复系数：对每个 $y>0$，
+
+$$e^{10\pi y}\int_0^1\Theta_L(u+iy)e^{-2\pi i5u}\,du = 8. \tag{II.28}$$
+
+确实 $\int_0^1e^{2\pi i(k-5)u}\,du$ 当 $k=5$ 时为 $1$，对其他每个整数 $k$ 为零。
+
+为使此成为提升，允许格在一有限同构类集合 $L_i$ 中变化。给每个类赋予一个值 $f(i)$。以 $h_i=1/|\mathrm{Aut}\,L_i|$ 加权，即所选群中其对称数目的倒数。theta 级数现在是同时依赖于 $i$ 与 $z$ 的核。提升后的函数为
+
+$$\Theta(f)(z) = \sum_i h_i\overline{f(i)}\,\Theta_{L_i}(z). \tag{II.29}$$
+
+在秩一 Hermite 例子中，$\mathbb{Z}[i]$ 的酉对称是乘以 $1,-1,i,-i$。在其单个类上 $f=1$ 时，此归一化给出 $\Theta_L/4$，因此同样的 Fourier 配对给出 $8/4=2$。这个例子说明对 theta 核积分的作用。高秩构造有不同的群与检验函数。
+
+对源令 $E=\mathbb{Q}(\zeta_N+\zeta_N^{-1},\sqrt{-q},\sqrt{-d})$，其中 $\zeta_N=\exp(2\pi i/N)$，并令 $F$ 记其极大实子域。以 $\bar{\phantom{x}}$ 表示 $E$ 上的复共轭。Hermite 矩阵 $J$ 满足 $\bar{J}^{t}=J$。其酉群由满足 $\bar{g}^{t}Jg=J$ 的矩阵 $g$ 组成。如果它在 $F$ 的每个实嵌入处都定号，则称其在 $F$ 上是定的。在固定整格与标量权重下，定群上的形式可视为有限多个格类上的函数。在更高权重处，取值是向量，必须在有限稳定化群之下变换。
+
+对一对酉群，一般的提升有相同的两个操作：
+
+$$\Theta_\varphi(g,h) = \sum_{\lambda\in V(F)}(\omega(g,h)\varphi)(\lambda), \qquad \mathcal{T}_\varphi f(h) = \int_{[U(J)]}\Theta_\varphi(g,h)\overline{f(g)}\,dg. \tag{II.30}$$
+
+这里 $V$ 是 theta 求和的有限维坐标空间；$V(F)$ 记其有理点。记号 $[U(J)]$ 表示在所有位处对群模其有理点的积分，采用其不变测度。检验函数 $\varphi$ 在无穷远处衰减，并在有限素数处局部为紧支集的常数。Weil 表示 $\omega$ 是这两个群在这些检验函数上的作用。有限素数处的格指示子把求和限制在格上。
+
+
+
+
+
+<!-- p.38 -->
+
+在所示范式中，提升对 $\varphi$ 是线性的，对 $f$ 是共轭线性的。[13]（[13] 中的线性性陈述是档案中的一个陈述，最终定理未用到。）
+
+
+
+
+
+<!-- p.39 -->
+
+## 6.2 复合映射并清除其分母（Composing maps and clearing their denominators）
+
+对计算的有限形式，令 $I_j$ 为第 $j$ 阶段的类有限集，$h_j(i)$ 为其权重，$K_j(i,i')$ 为第 $j$ 个映射的矩阵。在线性约定下写
+
+$$(T_jf)(i') = \sum_{i\in I_j}h_j(i)K_j(i,i')f(i). \tag{II.31}$$
+
+来自配对的复共轭通过取共轭源空间被吸收。展开两个这样的和给出复合核 $\sum_{i'}K_j(i,i')h_{j+1}(i')K_{j+1}(i',i'')$。相继的映射确实使用同一中间指标。
+
+在源中确定的秩为 $N_j=k+j(\tau_0+1)$，其中 $\tau_0$ 为奇整数。秩条件 [26] 包含：$m$ 为偶且 $m\ge 2$；$k$ 为偶且 $k\ge m+3$；$\tau_0\ge k+m+4$；以及 $\tau_0>3m$。例如 $m=2$、$k=6$、$\tau_0=13$ 给出秩 $6,20,34$ 并满足这些数值约束。整条链还需要域、层次与格数据。由于 $m$ 为偶且 $m\ge 2$，该链至少有两步。
+
+在链的末端，整条链的复形配对可表示为对某个子群的单个周期积分。源以规定的归一化因子与坐标变换证明此恒等式。它的用途在于，最终周期可在中间特征扭结的不同选择下比较。[7, 14]
+
+**有限链的整性断言 (The integrality assertion for a finite chain)** 设 $S$ 为交换环 $R$ 的子环。假定所有 $K_j(i,i')$ 与起始值都属于 $S$。若标量 $D_j\in R$ 对每个 $i$ 满足 $D_jh_j(i)\in S$，则每个被 $\prod_{1\le j\le m}D_j$ 乘过的最终值都属于 $S$。对一张映射，把 $D_1$ 并入其有限和即可。对已清除的值应用同样论证，通过归纳证明该陈述。对向量值，在每个阶段把 $S$ 换成格，并要求每个 $K_j(i,i')$ 把前面的格带入下一个。这就是 [14] 中陈述为 ChainInt 的断言及其向量版本（档案中的一个陈述，最终定理未用到）。
+
+例如，在某个类上令相继权重为 $1/2,1/3$，核元素为 $5,7$，起始值为 $1$。输出为 $35/6$，清除这两个权重给出 $35$。在素数 $5$ 处，分别被 $5^2$ 与 $5^3$ 整除的两个元素将给出被 $5^5$ 整除的清除输出。求和中的指数可通过抵消而增大。它总是至少为被加项的公共下界。这一初等归纳解释了可除性为何保持。它需要对每个核元素分别做局部估计，以指定其主导素数幂。
+
+**周期在何处出现 (Where a period enters)** 在复坐标中求值的核不必是整的。同一条椭圆曲线上的代数局部坐标与复解析坐标相差一个非零尺度。第 $a$ 阶导数获得第 $a$ 次幂。取对数便给出 $a$ 中的线性项。在整体比较中，局部增益、周期与格指标都必须属于同一批归一化映射。下面我们给出一个局部例子，其中可以追踪每个导数，然后再给出它在链中所占据位置的那些估计。
+
+
+
+
 <!-- p.40 -->
 
-### 6.3 一个真正的局部例子与一个初等的子式计算（A genuine local example and an elementary minor calculation）
+## 6.3 一个真正的局部例子与一个初等的子式计算（A genuine local example and an elementary minor calculation）
 
 设 $s(z)$ 是 $t\mapsto \int_0^t(1-u^4)^{-1/2}\,du$ 在 $0$ 附近的逆函数，并令 $A_j=s^{(j)}(0)$。双纽线曲线 $y^2=1-x^4$ 具有对称 $(x,y)\mapsto(ix,y)$，它固定原点 $(0,1)$。这给出 $\mathbb{Z}[i]$ 的复乘。对逆函数求导给出
 
@@ -24,9 +93,13 @@ $$\pi_0\mid Y_cX_0^P-Y_0X_c^P. \tag{II.35}$$
 
 确实，模 $\pi_0$ 有 $X_c=u_0M_{0c}$ 与 $Y_c=u'_0M_{0c}^P$。代入后两个乘积相等。对 $p=3$，$\pi_0=\sqrt3$，取 $P=3$，$M=N'=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$，$u=(1,\pi_0)$，$u'=(1,0)$。$c=1$ 的子式为 $1-(1+\pi_0)^3=-3\pi_0-3\pi_0^2-\pi_0^3$，它显然可被 $\pi_0$ 整除。对完整提升的估计需要许多这样的同余式以及它们在求导下的行为。
 
+
+
+
+
 <!-- p.41 -->
 
-### 6.4 权如何削减局部指数（How the weight cuts down the local exponent）
+## 6.4 权如何削减局部指数（How the weight cuts down the local exponent）
 
 这里是一个计算，它解释了 (4.1) 中正的那一部分。多项式 $Q$ 的一个方向 Hasse 导数（Hasse derivative）是 $Q(X+\sum_j b_jZ_j)$ 中 $Z^\beta$ 的系数，其中 $b_j$ 是向量，$Z_j$ 是未定元，而 $\beta$ 是一列非负指数。它没有阶乘分母。对乘积 $\prod_cQ_c$，该系数是各分解 $\beta=\sum_c\beta_c$ 上乘积之和。若对某个给定的方向集合 $S$，只要 $\sum_{j\in S}(\beta_c)_j>m_c$，$Q_c$ 的该系数就为零，则只要 $\sum_{j\in S}\beta_j>\sum_cm_c$，整个乘积的系数就为零：每一项都超出某个因子的许可额度。这就是 [21] 中的乘积消没引理（product-vanishing lemma）。
 
@@ -60,6 +133,10 @@ $$V\ \ge\ \gamma_pA+\rho_p(A+\Lambda)+i_2-\Delta,\qquad \Delta=\sum_{s\in S}\lef
 
 *证明.* Legendre 公式为 $v_p(n!)=(n-\sigma_p(n))/(p-1)$，其中 $\sigma_p(n)$ 是 $n$ 在 $p$ 进制下各位数字之和。每位数字至多为 $p-1$，故 $v_p(n!)\ge n/(p-1)-\lambda(n)$。由关于求和的两个假设，这三族整数加起来等于 $A+\Lambda$。因此 $V\ge(A+\Lambda)/(p-1)-\sum\lambda(n)$。
 
+
+
+
+
 <!-- p.42 -->
 
 现在来数位数。每个 $e_{s,j}$ 至多为 $\alpha_s$，而它们有 $r_1$ 个：至多 $r_1\lambda(\alpha_s)$。每个 $a_{s,j}$ 至多为 $\ell_s$，而它们有 $r_0r_1$ 个：至多 $r_0r_1\lambda(\ell_s)$。若 $i_{s,h}\ge 1$，则 $p^{2h+1}\le\alpha_s$，故 $h<\lambda(\alpha_s)$，于是至多有 $\lambda(\alpha_s)$ 个 $h$ 值出现；每个这样的 $i_{s,h}$ 至多为 $\alpha_s$。这些至多贡献 $\lambda(\alpha_s)^2$，且只对 $s\in S_0$ 贡献。于是 $\sum\lambda(n)\le\Delta$。最后 $(A+\Lambda)/(p-1)=\gamma_pA+\gamma_p\Lambda+\rho_p(A+\Lambda)$，且 $\gamma_p\Lambda\ge\Lambda/p\ge i_2$。$\square$
@@ -70,9 +147,13 @@ $$V\ \ge\ \gamma_pA+\rho_p(A+\Lambda)+i_2-\Delta,\qquad \Delta=\sum_{s\in S}\lef
 
 具体的子式、Hasse 乘积法则以及 (6.1) 是局部论证的三个初等成分。把它们应用到所有归一化的 theta 核上、选取可用的位置、并在求和之后估计损失，需要源码的局部整除性定理。在该定理的陈述中，左边是那些奇素数幂表达式之和减去轨道损失与取整损失。右边是 $m$ 个映射上的实际局部增益之和减去局部格修正。[19] 惰性素数处的整除性写在第三部分 §III.5 中，条件是 theta 核在高度为二的对数的坐标下具有整性（假设 (B)），该条件取自 Lean 开发；在该假设下 §III.5 证明了（对长度为二的 Frobenius 轨道；对更长的轨道它还用到一条引自 Lean 的对偶陈述）把（若干）子式的乘积作用于这样一个函数的赋值下界，用的是 (6.1) 的正部，并且它在无假设的情况下证明了第 2 节关于多变量对数之逆的估计；它不证明向格的过渡，第 6.3 节的同余式在那里也没有用到。向格的过渡在第三部分 §III.6 中处理：关于格的引理与素数和的拆分在那里得到证明，关于粘合格的定理则以源码的两条陈述为条件，而损失之和的界是引用的。
 
+
+
+
+
 <!-- p.43 -->
 
-### 6.5 被求导的是哪个 theta 函数？（Which theta function is differentiated?）
+## 6.5 被求导的是哪个 theta 函数？（Which theta function is differentiated?）
 
 在第 $j$ 步，令 $N_j=k+j(\tau_0+1)$ 为定酉群的秩，其中 $\tau_0$ 为奇秩参数。全纯 theta 函数的坐标，对相邻两个阶段的一对格类 $L,L'$ 以及系数域的一个复嵌入而言，是每个权位置处一个长方矩阵的元素：
 
@@ -102,15 +183,23 @@ $$|P(\partial)\Theta(0)|^2\le\|P\|_{\mathrm F}^2\sum_{\nu\in\operatorname{supp}P
 
 **与第 6.3 节的比较（Comparison with section 6.3）。** 在格比较中，阿基米德映射高度是对无穷位置 $v$ 的平均 $\log\|T_v\|_{\mathrm{op}}^2$，其中算子范数使用两个选定的 Hermite
 
+
+
+
+
 <!-- p.44 -->
 
 度量。于是当在所有 $p$ 上方的位置度量时，被 $p^e$ 整除贡献 $2e\log p$，而一个次数为 $a$ 的单项式在平方高斯范数中贡献 $\log(a!)=a\log a-a+O(\log(a+1))$。与第 6.3 节的差别在 $A_a=a![z^a]s(z)$ 中可见，其中 $[z^a]$ 表示 $z^a$ 的系数。$s$ 的最近极点在有限正距离 $R$ 处；半径公式给出 $\limsup_a|[z^a]s|^{1/a}=1/R$。因此沿一个子列有 $\log|A_a|^2=2\log(a!)+O(a)$，而平方高斯范数只贡献一个阶乘。[24, 25]
+
+
+
+
 
 <!-- p.45 -->
 
 **一个自然的问题（A natural question）。** 为什么不直接对一个经典整 theta 函数求导呢？它本身就已具有高斯尺度。对双纽线格，$y^2=4x^3-4x$ 的 Weierstrass 函数 $\sigma$ 具有整数导数 $\sigma^{(n)}(0)$；除非 $n\equiv 1\bmod 4$，它们为零，而非零的那些满足 $\log|\sigma^{(n)}(0)|\le\frac12n\log n+O(n)$，这是由 $\sigma$ 的高斯增长与 Cauchy 公式得到的。对 $n\le 241$ 的精确计算表明，它们在惰性素数处的整除性远达不到模型：$3$ 的指数在 $n=101$ 时为 $13$，在 $n=241$ 时为 $28$，而模型给出 $3n/8=37.9$ 与 $90.4$。所以高斯尺度本身并不能带来整除性。源码的局部定理为它的 theta 核同时建立这两个性质，所用坐标正是为此选定的，这里对此只是引用。该计算见列在 Computations 下的文件 e4_sigma.py。[21, 23]
 
-### 6.6 一个导数的大小、它的周期与形式的数目（Size of a derivative, its period, and the count of forms）
+## 6.6 一个导数的大小、它的周期与形式的数目（Size of a derivative, its period, and the count of forms）
 
 导数大小的模型如下。设 $f$ 为整函数，对所有 $z$ 满足 $|f(z)|\le Se^{|z|^2/2}$，其中 $S>0$。Cauchy 公式在圆 $|z|=\sqrt a$ 上给出 $|f^{(a)}(0)|\le Sa!(e/a)^{a/2}$，对 $a\ge 1$。由 Stirling 公式，若 $f^{(a)}(0)\ne 0$，则 $\log|f^{(a)}(0)|^2\le a\log a-a+2\log S+O(\log(a+1))$：平方带来一个阶乘。以周期对变量作重标度加上 $-a\log\Omega_E$，其中 $\Omega_E$ 如下定义。这就是第三部分开头 §III.4 的模型。它确定了 (6.5) 中的阶乘项与尺度项。对实际复合映射的范数的界还需要额外的估计。
 
@@ -130,6 +219,10 @@ $$D_r(z)=\frac{V_r(z)}{\prod_{j=0}^{r-1}j!},\qquad V_r(z)=\prod_{1\le i<j\le r}(
 
 $$\frac{M_r}{M_{r-1}}=\left((r-1)!(v/\pi)^r\right)^f(2v)^{-f/2}\kappa_r. \tag{II.42}$$
 
+
+
+
+
 <!-- p.46 -->
 
 这里 $v=\mathrm{rd}_E/2$，如 (6.3) 中那样，而 $M_r$ 与被减去的主项 $M_{u,t,j}$ 无关。对两个秩 $r_0<r_1$（例如第 6.2 节链中两个相邻的秩 $N_j,N_{j+1}$），令 $u_\rho,w_\rho$ 为它们在 $f$ 个位置 $\rho$ 各自的递减权列表。把质量比与 $f$ 个维数比相乘，恰好给出
@@ -138,9 +231,13 @@ $$\frac{M_{r_1}\prod_\rho D_{r_1}(w_\rho)}{M_{r_0}\prod_\rho D_{r_0}(u_\rho)}=\p
 
 确实，质量中多出的 $(r-1)!$ 消去了每个维数分母中多出的 $(r-1)!$。取对数就是有序权上的计数恒等式。作数值代数核验时可取一个位置，$r_0=2$，$r_1=3$，以及 $u=(3,1)$，$w=(5,3,0)$。两个维数为 $2$ 与 $15$。维数之比为 $15/2$。来自质量的阶乘为 $2$，剩下 $15=V_3(w)/V_2(u)=30/2$，这是扣掉尺度与局部因子之前的。方程 (6.4) 直接由所显示的 mass 递推推出。提供该递推的自守质量公式是引用的。从计数恒等式 (6.4) 到下面 (6.5) 第二行（水平 $\mathcal T$ 的定义、因子 $\kappa_r$、误差 $E_{\mathrm{cnt}}$）的过渡也是引用的。
 
+
+
+
+
 <!-- p.47 -->
 
-### 6.7 为什么线性项恰好具有所需的符号（Why the linear term has precisely the required sign）
+## 6.7 为什么线性项恰好具有所需的符号（Why the linear term has precisely the required sign）
 
 记 $\mathcal T$ 为附着于格数据某一选法的正辅助水平。它不同于导数标号集合 $T$。令 $\ell_g=\log(g_0g_1)$，对应两个辅助水平素数 $g_0,g_1$。大小与计数的界 [7, 19] 在固定平移处具有如下形式，其中 $\Omega_E$ 与 $v=\mathrm{rd}_E/2$ 如 (6.3)。这里 $h_B$ 表示三个在显示式之后定义的量之组合 $\mu_{\mathrm{CC}}+h-F_0$，而 $E_{\mathrm{size}},E_{\mathrm{cnt}}$ 为各自的误差容许量：
 
@@ -166,9 +263,13 @@ $$\begin{aligned}
 
 **在这个比较中哪些是引用的（What is quoted in this comparison）。** 周期公式 (6.3)、质量公式、辅助水平的构造与计数、以及局部水平修正，是算术输入；它们是引用的。解析范数界在第三部分 §III.4 中被证明。阶乘相消 (6.4) 与 (6.6) 中所有符号都是上面已证明的代数推论。下一次比较解释了为什么这一整除性可以同时应用于足够多的独立向量。
 
+
+
+
+
 <!-- p.48 -->
 
-### 6.8 从一个行列式到格（From one determinant to lattices）
+## 6.8 从一个行列式到格（From one determinant to lattices）
 
 欧氏空间中秩为 $r$ 的格 $L$ 是 $r$ 个无关向量的整线性张成。它的余体积，在其张成空间中度量，是基于一个基的平行体的体积。置 $\mu(L)=-\log(\operatorname{covol}L)/r$。设 $T$ 为一个单射线性映射，满足 $T(L)\subset M$，并令 $\|T\|$ 为其欧氏算子范数。（本节使用朴素的归一化 $\mu$ 与 $\log\|T\|$。在 (6.5)–(6.6) 中，高度 $h$ 是平方范数的对数，而 $\mu_{\mathrm{CC}}$ 被归一化以与之匹配，所以它是本节意义下斜率的两倍，只差一个仅依赖域的加性常数。两种归一化决不可混用。）$T(L)$ 的体积至多为 $L$ 的体积的 $\|T\|^r$ 倍，用张成空间的一个标准正交基与 Hadamard 不等式即可看出。取对数得
 
@@ -194,13 +295,21 @@ $$\mu(L)\le\mu_{\max}(M)+\log\|T\|, \tag{II.45}$$
 
 $$\sum_{\ell\in S}(\log\ell)\sum_{1\le a<\lfloor x^{400}\rfloor}h_{\ell,a}\le\sqrt b \tag{II.46}$$
 
+
+
+
+
 <!-- p.49 -->
 
 对每个有限素数集 $S$ 成立。这就是这里所需的统一断言。（在 [8] 中该界对 $a<x^{401}$ 陈述，尺度略有不同；上面所用的形式才是实际使用的形式。）即便对 $\zeta$，该界也需要在域 $E$ 上而非在 $\mathbb{Q}$ 上。关于这些扩张群的陈述、把它们的长度与实际格指标相联系的局部估计、以及归一化整体周期的无关性，都是引用的。[8, 19] 本节所证明的斜率不等式是初等情形；链中所用的最小斜率形式是引用的（第 6.10 节）。
 
+
+
+
+
 <!-- p.50 -->
 
-### 6.9 为什么许多独立像能改进估计（Why many independent images improve the estimate）
+## 6.9 为什么许多独立像能改进估计（Why many independent images improve the estimate）
 
 一个映射的大范数可能集中在某一个方向上。二阶矩可以区分这种可能性。对大小为 $D$ 的正 Hermite 矩阵 $Q$，在其非零特征值上应用 Cauchy–Schwarz 给出
 
@@ -228,9 +337,13 @@ $$z\le\operatorname{tr}(PQ)/\operatorname{tr}Q+\sqrt{\eta z}\le2\alpha+2\sqrt e+
 
 这甚至证明了 $z\le\eta+4\alpha+4\sqrt e$。向实际映射的特殊化需要其周期配对的（一个）一阶矩下界与二阶矩上界；后者来自一个相对迹公式。迹公式把一个函数基上的和与一个几何积分之和相等，在这里它控制不同映射之像之间的相关。这些自守估计是引用的。[7, 19, 20] 在源码中，指标 $i$ 是一个字：由 $k-2$ 个二值字母组成的串，它在每个权位置处从交错了 $k-1$ 个变量的群中某个固定权的一组权里选出一个；每个字还有自己的水平素数。空间 $V_i$ 附着于该字，而 $H$ 对所有字公共。第 6.8 节的特征扭转是另一种指标（每个位置一个扭转），不属于这一族。第 4 节的每个平移 $u$ 都有这样一个族；权 $w_{u,j}$ 依赖平移而不依赖字。见第三部分 §III.8。
 
+
+
+
+
 <!-- p.51 -->
 
-### 6.10 从秩界到 (M)（From the rank bound to (M)）
+## 6.10 从秩界到 (M)（From the rank bound to (M)）
 
 剩下的问题是看清为什么方向的计数可以控制平均斜率。本节中 $H$ 是高度的界，$u$ 是斜率的散布范围；它们不是第 6.9 节的目标空间 $H$，也不是第 4 节的平移 $u$。设 $d_1,\dots,d_D$ 为实斜率，$a$ 为一个参考值，并假设 $d_j\ge a-H$，$H\ge0$。置 $N(t)=\#\{j:d_j<a-t\}$。对每个亏量的指示函数积分给出
 
@@ -252,6 +365,10 @@ $$\frac1D\sum_jd_j\ge s-h-L-u\left(1+8\log(1+H/u)\right)-(4\eta+8\sqrt e)H. \tag
 
 迹估计使 $\sqrt e$ 在所选的区间上指数地小：$e=2e_0$，且 $\sqrt{e_0}\le\exp(-x^{\varepsilon}/8)$，其中 $e_0$ 是对角 Gram 块的界（第三部分 §III.8）中的常数。对 $\eta$，源码取 $\eta=5x^{-C_H}+3\sqrt{\alpha_{\mathrm{ram}}}$。这里 $\alpha_{\mathrm{ram}}$ 是水平素数处丢失的源方向比例的界（它不是上面的 $\alpha=u/(u+t)$），源码取 $\sqrt{\alpha_{\mathrm{ram}}}=\exp(-x^{\varepsilon}/8)$，而 $C_H$ 是界 $H\le x^{C_H}b$ 中的指数。对所有充分大的 $x$ 有 $(3+4\sqrt2)\exp(-x^{\varepsilon}/8)x^{C_H}\le1$。由于 $\eta=5x^{-C_H}+3\sqrt{\alpha_{\mathrm{ram}}}$ 且 $e=2e_0$，这给出 $(\eta+4\sqrt e)x^{C_H}\le6$，从而 $(\eta+4\sqrt e)H\le6b$。所以 $\eta$ 只被 $x$ 的某个负幂次所界，该幂次被选来与 $H$ 匹配。$x$ 的幂来自映射的数目 $\lceil3\mathsf G^2x^{C_H}\rceil$，其中 $\mathsf G=\exp(C_{\mathsf G}m^5f\,x^{\varepsilon})$ 是 Gram 块的引用界中的常数，$C_{\mathsf G}>0$（第三部分 §III.8）。在链所用的变体中，误差
 
+
+
+
+
 <!-- p.52 -->
 
 项被 $4u\log(1+H/u)+(\eta+4\sqrt e)H$ 取代，其中 $\eta$ 而非 $2\eta$。它再乘以 $1/(1-\delta_\rho)$，其中 $\delta_\rho$ 是目标未被其格张成的比例（指数地小，引用）。较低的界还另带一项 $-\log|\mathsf W|$，这一项不会被该因子乘上。这里 $\mathsf W$ 是字的集合，$\log|\mathsf W|\le(k-3)\log2$，可以忽略；$H$ 与 $E_{\mathrm{cnt}}$ 的大小是所引用陈述的一部分，这里不推导。散布 $u$ 的界与 $L$ 的算术控制也是需要的。这一论证使用目标的平均斜率，而仅靠第 6.8 节的初等不等式只能控制最大斜率。
@@ -263,39 +380,3 @@ $$\frac1D\sum_jd_j\ge s-h-L-u\left(1+8\log(1+H/u)\right)-(4\eta+8\sqrt e)H. \tag
 > **第二部分第 6 节中已证明的（Proved in Part II, section 6）。** 有限链整性、子式同余、Hasse 乘积法则、归约 (6.1)、阶乘计数 (6.1a)、第 6.5 节的高斯范数与 Cauchy–Schwarz 界、计数恒等式 (6.4) 与相消 (6.6)、初等斜率不等式、有理格粘合、秩界及其积分。（在给定 (M) 与估计 B、C 的前提下，第 1–5 节已被完整证明。）
 >
 > **引自 Lean 源码（Quoted from the Lean source）。** 归一化 theta 映射与周期恒等式、它们同时的局部整除性与损失、周期与质量公式、水平界、以及范数界（除第三部分 §III.4 的解析估计之外）；分母估计；以及这一族的两个矩。第三部分 §III.6–III.9 从源码的具名陈述推出其中一部分，那些陈述仍是引用的；见第三部分开头的表格。
-
-<!-- p.53 -->
-
-## 文献来源（Sources）
-
-Alpöge 把 Lean 源码作为一个档案 lean.tar.gz 发布，拆成十四个下载部分放在 alpo.ge（列在他公告的脚注 1 中）。解包后有 175,187 个 Lean 文件。合并后档案的 SHA-256 摘要为 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc。下面编号的参考文献都是该档案中的文件；除 [4] 之外本文都引用了。每条都按其从档案根目录起的路径给出。
-
-[1] lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean
-[2] lean/src/Formalism/ProductFormula/StatementOCCM.lean
-[3] lean/src/Formalism/SizeWindowBrackets/FirstPrimeNeSecondPrime.lean
-[4] lean/src/Formalism/StatementCM.lean（论证较早形式的定义；见第 2 节关于 [2] 的注记）
-[5] lean/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChTop.lean
-[6] lean/src/Formalism/SizeWindowBrackets/GrowthBoundGivesRiemannHypothesis.lean
-[7] lean/src/Formalism/RankGapBounds/MeanBoundSecondForm.lean
-[8] lean/src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean
-[9] lean/src/Development/AutomorphicArithmetic/MeanSquareBounds/pairEx.lean
-[10] lean/src/Development/AutomorphicArithmetic/CharacterBoxes/WinPairs.lean
-[11] lean/src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean
-[12] lean/src/Supplements/Kernels/MainTheorems.lean
-[13] lean/src/Development/AutomorphicArithmetic/AdelicQuotients/ThetaLiftLinear.lean
-[14] lean/src/Formalism/ThetaLiftIndependence/Statement.lean
-[15] lean/src/Formalism/SharpRestriction/GrowthBounds/CoarseMultiplicity/KeyMinorDvd.lean
-[16] lean/src/Development/AutomorphicSpectrum/Proofs/GeometryProofs/ChowlaSelbergPeriodStatement.lean
-[17] lean/src/Formalism/BehrendSets/StatementE.lean
-[18] lean/src/Formalism/ThickAverageLoss/PartnersToFactorsAt.lean
-[19] lean/src/Formalism/SharpRestriction/GlobalTheoremInputs.lean
-[20] lean/src/Formalism/CokernelShare/StatementFR.lean
-[21] lean/src/Formalism/ThetaLogCoordinates/UniformThetaSubstitution/StatementAB.lean
-[22] lean/src/Formalism/LocalRingCardinality/DataParams₂.lean（文件名含有下标字符 U+2082）
-[23] lean/src/Formalism/SharpRestriction/GlobalSchurBounds/FlipTwoThree.lean
-[24] lean/src/Formalism/SharpRestriction/GlobalSchurBounds/IntegrableOfContinuousCircleMeasure.lean
-[25] lean/src/Formalism/HarderNarasimhan/StatementPl.lean
-[26] lean/src/Formalism/LocalRingCardinality/Params.lean
-[27] lean/src/Formalism/FrobeniusOrbits/FrobeniusOrbitsProofs/ThickExists.lean
-[28] lean/src/Formalism/SizeWindowBrackets/ChainSlopeWindows/LevelOfCongruence.lean
-[29] lean/src/Development/AutomorphicArithmetic/CharacterBoxes/PairGood.lean

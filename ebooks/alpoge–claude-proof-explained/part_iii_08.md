@@ -1,24 +1,16 @@
+# III.8 一般位置下的像：迹公式估计（The images in general position: the trace-formula estimates）
+
+
+
 <!-- p.129 -->
-
-### 8. 尚待完成的部分（What remains）
-
-(i) 与第 4 小节的周期 $\Omega_E$ 有关的余体积 (covolume) 界（这是 (S5) 背后定理的第一个假设，其中 $l_{3,j}$ 的取值见 (S6)）：该陈述说的是，第 $j$ 个提升的整形式之格 (lattice) 的规范化余体积至多为 $\sum_z p_j w_j \varsigma \log \Omega_E$，误差如所述。这是最大的缺口：周期的抵消在这里只被证明为两个输入之间的一个恒等式。
-
-(ii) 斜率界 (S5) 及其局部指标界，包括 $\mathfrak{a}$ 的定义。
-
-(iii) 层级之间的过渡 (S7)。
-
-(iv) 针对 (S3) 的内积公式、质量 (mass)、形式次数 (formal degree) 与局部因子。
-
-(v) 关于实际核的周期的陈述 (P1) 与 (P3)，以及 §II.4 清单中的第 (vi) 项。
-
-(vi) 对第二部分中参数在 $x$ 很大时 (G) 与 (S8) 的验证，以及 (S1) 中常数与类数 (class number) 的界。
-
-## III.8 一般位置下的像：迹公式估计（The images in general position: the trace-formula estimates）
 
 本节关注第二部分 §6.9–6.10 的线性代数所消耗的两条“小性”陈述，以及把它们与提升链的配对联系起来的那个恒等式。在 Lean 开发中这是三条陈述：LinkS（一族映射的 Gram 块的界；迹陈述）、LinkIRR（一个计数；秩陈述）以及 BesselId（链末端的配对是与这样一张映射的像的内积；配对陈述）。标题需要一点解释。源文献并不证明这些映射的像是几乎正交的。这些像不可能两两正交：由迹陈述，它们的维数之和超过目标的维数（第 2 小节的注 (1)）。源文献所界定的是这一点：每个 $w \neq w'$ 的块 $B_w^\dagger B_{w'}$，其大小至多为它在一股位置 (general position) 下所具有的平均大小的 $(1+\eta_0)(1+\eta_1)$ 倍，其中 $\eta_0$ 与 $\eta_1$ 是第 1 小节陈述 (S) 中的那些数，至多为 $\exp(-x^{\varepsilon/8})$。于是算子 $Q = \sum_w B_w B_w^\dagger$ 在 Hilbert–Schmidt 范数下接近其平均特征值（第 2 小节的注 (1)）。算子 $Q$ 不是投影之和。*此处证明的 (Proved here)*：引理 T1 与推论 T2。本节由三条迹、秩与配对陈述以及 T2 中的大小与子空间条件推出维数界，并带显式常数。它还证明引理 T3，一条关于有限集与权重的陈述，它是“二阶矩”在最简单情形下的机制（对扭 (twist) 求和的 $B_\chi^\dagger B_\chi$ 是一个表示的配对数，而其主项是一个质量）。*取自源文献的 (Quoted from the source)*：三条陈述本身（转写于第 1 小节），以及源文献据以推出它们的那些定理（列于第 4 小节，附 Lean 名称）。空间与映射的构造、算术输入以及 (M) 的组装都是引用的。这些在此一律不加证明。第二部分 §6.10 从本节取用的误差项在第 2 小节末尾复述。下文中的 §1、§2 等，不带部分编号时，指本节的各小节。
 
 本节引入的字母：$\mathrm{W}$、$\mathrm{w}$（词 (word)）；$\mathcal{H}$、$\mathcal{C}_{\mathrm{w}}$、$\mathcal{M}_{\mathrm{w}}$、$\mathcal{E}_0$、$\mathcal{E}$、$\mathcal{U}_{\mathrm{w}}$（空间），连同 $\mathcal{M}_{\mathrm{w},L}$、$\mathcal{E}_L$（数域 $L$ 上的空间）；$P_{\mathrm{w}}$、$B_{\mathrm{w}}$、$K_{\mathrm{ww}'}$、$\mathrm{s}$、$\mathfrak{B}_{\mathrm{w}}$、$\beta_{\mathrm{w}}$、$\Psi$、$\Psi_{\mathrm{w}}$、$\Lambda$、$\pi_\Sigma$（映射与配对）；$d_{\mathrm{w}}$、$d_{\mathrm{w}}^{\mathrm{ram}}$、$D_*$、$D_r$（维数）；$\eta_0$、$\eta_1$、$\varepsilon_0$、$\delta_p$、$\delta_\varepsilon$、$\varkappa$、$\alpha_{\mathrm{ram}}$、$\alpha'$、$\varepsilon_z$、$\varepsilon_C$（小数）；$G$、$C_G$、$C_0$、$C_H$、$J$、$c_0(\mathrm{w})$、$\lambda_{\mathrm{w}}$（常数）；$\mathrm{Wg}$、$\mathcal{T}(\mathrm{w})$、$\xi_i$、$\psi_i$、$\theta_j$、$e_j'$、$\Delta$（在 §2、§4、§5 中）；以及仅在 §3 中出现的 $\mathcal{I}$、$\mathcal{I}'$、$\omega$、$\omega'$、$G_i$、$\mathrm{Rep}$、$A$、$\mathrm{inv}$、$\Theta_\chi$、$B_\chi$、$\mathcal{N}$、$\mathcal{N}^\circ$、$\mathrm{m}$、$\sigma$、$\ell_0$、$s_i$。字母 $Q$、$D$、$S$、$\varepsilon$、$\eta$、$\alpha$、$u$、$H$ 取第二部分 §6.9–6.10 的含义：$Q$ 是算子 $B_{\mathrm{w}}B_{\mathrm{w}}^\dagger$ 之和，$D$ 是
+
+
+
+
 
 <!-- p.130 -->
 
@@ -28,7 +20,7 @@
 
 *这些字母是局部的 (The letters are local)。* 本节没有任何字母被改动以与第三部分其他节保持一致，而其中若干在其他节另有含义。最可能造成混淆的冲突如下。$C_0$ 在此为 3；在 §III.7 中它是一个满足 $C_0 \ge 28$ 的常数。$\mathcal{H}$ 在此是目标空间；在 §III.7 中它是一个高度。$G$ 在此以及在第二部分 §6.10 中是数 $\exp(C_G m^5 f x^\varepsilon)$；在 §III.7 中它是一个群。$\mathcal{T}(\mathrm{w})$ 在此是一个水平素数，正如 $\mathcal{T}$ 在第二部分 §6.7 中那样；在 §III.6 中 $\mathcal{T}$ 是一个集合。$\varsigma_i$ 在此是子式 (minor)（§3）；在 §III.4 与 §III.7 中 $\varsigma$ 是由秩构成的一个数。$\Lambda$ 在此是一张映射；在 §III.6 中 $\Lambda_w$ 是格，而在别处 $\Lambda$ 是 von Mangoldt 函数。$\Xi$ 在此是一张随机酉映射；在 §III.6 中它是一个素数集合，在 §III.7 中它是一个算子。$\Psi$、$\Psi_{\mathrm{w}}$ 在此是酉映射，$\psi_i$ 是权重；在 §III.4 中 $\Psi = \psi + 1$，而 $\psi$ 是秩；在 §III.9 中 $\Psi$ 是一个特征。$\Delta$ 在此是权重的步长（§5）；在 §III.4 中它是权重区间的宽度。另：$\alpha$ 在此是一个常数，而在 §III.6 中是族的一个成员（本节的“词”；见 §1）；$\mathfrak{B}$ 与 $c_0$ 出现于 §III.9，$\varkappa_v$ 出现于 §III.7，$\mathcal{Y}$ 出现于 §III.5，含义各不相同。
 
-### 1. 源文献中的三条陈述（The three statements in the source）
+## 1. 源文献中的三条陈述（The three statements in the source）
 
 *数据 (The data)。* 在尺度 $x$ 上，源文献处理一个记录（Lean：D7），它在许多其他东西之外还含有以下内容。它们是该记录的字段。它们与自守形式空间的等同是在源文献中由进一步的假设作出的，那些假设未被阅读（见 §6）。
 
@@ -37,6 +29,10 @@
 - 一个维数为 $D$ 的复内积空间 $\mathcal{H}$（HH、Da11），以及一个实数 $D_* > 0$（Dstar）。$D_*$ 的正性不是该记录的一个字段。它由其他记录的两个字段推出：Dstar_eq 与 Dstar_pos。
 
 - 对每个词，一个维数为 $d_{\mathrm{w}}$ 的复内积空间 $\mathcal{C}_{\mathrm{w}}$（Cu、duS），一个子空间
+
+
+
+
 
 <!-- p.131 -->
 
@@ -63,6 +59,10 @@ $$
 *平移 (Translates)。* 第二部分 §4.2 的每个平移对应一个记录，且每个记录有自己的一套词（Lean：QuadraticLogDerivCongr.lean 中的定义 data，其指标集族为 fun u0 => (Fin.D x (M.pt u0)).what2_word；其中 u0 是平移而 u 是词）。第二部分 §4.2 的表格中的权重依赖于平移而不依赖于词（w u0 j）。水平素数、高度与秩同时依赖于平移与词（T u0 u、h u0 u、d u0 u）。
 
 **陈述 (S) (Statement (S))**（Lean：LinkS_at、LinkS，取 $C_0 = 3$）。置 $G = \exp(C_G m^5 f x^\varepsilon)$，其中 $C_G > 0$ 是该族的一个常数。存在 $x_0$，使得对每个 $x \ge x_0$ 以及族在尺度 $x$ 上的每个记录，
+
+
+
+
 
 <!-- p.132 -->
 
@@ -108,9 +108,13 @@ $$
 
 两端对 $\varphi$ 与对 $F$ 都是线性的。对右端与 $F$：把 $F$ 换成 $iF$。则 $\Psi F$ 乘以 $i$，因为 $\Psi$ 是线性的；$\mathrm{s}\Psi F$ 乘以 $-i$，因为 $\mathrm{s}$ 是共轭线性的；而内积乘以 $i$，因为它在其第一变量上共轭线性。映射 $\mathrm{s}$ 不能省去：对 $\mathcal{H}$ 的一个复子空间 $\mathcal{E}$，在 $\mathcal{M}_{\mathrm{w}} \times \mathcal{E}$ 上线性、且等于 $\lambda_{\mathrm{w}}\langle\Psi F, P_{\mathrm{w}}\Psi_{\mathrm{w}}\varphi\rangle$（其中 $\Psi$ 在 $\mathcal{E}$ 上酉）的配对，除非为零，否则不存在：左端会乘以 $i$ 而右端乘以 $-i$。在 Lean 中，sEE 具有从 EE 到目标的共轭线性等距映射的类型，配对 besS 是 inner (sEE F) (Pu . . .)，而 BesselId 断言 Bu u phi F = a * besS u (U phi) (V F)，其中 V 是 EE 的、U 是 $\varphi$ 所在空间的线性等距等价。在源文献中 (P) 是陈述 LinkDIV_at 的一个条款。该名称指的是源文献中 $\langle \mathrm{s}F, P_{\mathrm{w}}\varphi\rangle$ 被实现为 $F$ 的一个 Bessel 周期；在 (III.222) 的形式中不出现任何积分。
 
-### 2. 从三条陈述到第二部分的假设，§6.9（From the three statements to the hypotheses of Part II, §6.9）
+## 2. 从三条陈述到第二部分的假设，§6.9（From the three statements to the hypotheses of Part II, §6.9）
 
 第二部分 §6.9 的引理有三个假设，常数分别为 $\varepsilon$、$\eta$、$\alpha$：对角块的一个界 $\sum_i \|K_i - 1\|_{\mathrm{HS}}^2 \le \varepsilon S$；算子 $Q$ 的一个界 $\operatorname{tr}(Q^2) \le (1+\eta)(\operatorname{tr} Q)^2/D$；以及总余维数至多为 $\alpha S$ 的一些子空间。其结论是：这些像张成整个目标，至多除开一个维数不超过 $(\eta + 4\alpha + 4\sqrt{\varepsilon})D$ 的部分。这就是 §6.9 中证明所给出的形式。§6.9 的式子中以 $2\eta$ 代替 $\eta$，那更弱。本节处处使用带 $\eta$ 的形式，且
+
+
+
+
 
 <!-- p.133 -->
 
@@ -169,6 +173,10 @@ $$
 \varkappa\Big(2 - \tfrac{13}{2}\varkappa + \tfrac12\varkappa^2 - \tfrac18\varkappa^3\Big), \tag{III.230}
 $$
 
+
+
+
+
 <!-- p.134 -->
 
 当 $0 < \varkappa \le \tfrac14$ 时它为正，因为此时括号至少为 $2 - \tfrac{13}{8} - \tfrac{1}{512} > 0$。最后 $\varepsilon_0 \le \varkappa^2/4 \le 1/64$。
@@ -188,6 +196,10 @@ $$
 $$
 
 算子 $Q = \sum_{\mathrm{w}} B_{\mathrm{w}}B_{\mathrm{w}}^\dagger$（其中对源文献的映射 $B_{\mathrm{w}} = c_0(\mathrm{w})^{-1/2}P_{\mathrm{w}}$）不是到各像上的投影之和：$B_{\mathrm{w}}B_{\mathrm{w}}^\dagger$ 是投影仅当 $B_{\mathrm{w}}$ 是部分等距映射。(2) *常数 5 (The constant 5)。* (III.223) 中的项 $(1+\sqrt{\varepsilon_0})^2 S$ 来自对角块。它正是 (III.225) 需要 $D_* \le \varkappa S$ 的原因：各源空间的总维数 $S$ 必须以因子 $1/\varkappa$ 超过目标的维数。对于处于一般位置的映射，这种量级的项平均而言是存在的：对由 $\mathcal{H}$ 的独立随机酉映射复合而成的等距映射 $B_{\mathrm{w}}$，$\operatorname{tr}(Q^2)$ 的均值为 $(S + (S^2 - \sum_{\mathrm{w}} d_{\mathrm{w}}^2)/D)$（由注 (1)），而 $\operatorname{tr} Q = S$；因此 $\operatorname{tr}(Q^2)D/(\operatorname{tr} Q)^2 - 1$ 的均值约为 $D/S$。这是关于均值的陈述。引理 T1(c) 是一个上界，而 (III.218)–(III.220) 并不从下方界定 $\operatorname{tr}(Q^2)D/(\operatorname{tr} Q)^2 - 1$。例如，若每个 $B_{\mathrm{w}}$ 都是 $\mathcal{H}$ 的酉映射，则 (III.218)–(III.220) 以 $D_* = D$ 与 $\eta_0 = \varepsilon_0 = \eta_1 = 0$ 成立，且 $Q = |\mathrm{W}|\cdot 1$，故此和为 $0$，而 $D_*/S = 1/|\mathrm{W}|$。（另一个例子，取 $d_{\mathrm{w}} = 1$：$\mathbb{C}^p$ 的 $p+1$ 个两两无偏基的向量所张成的 $p(p+1)$ 条直线，此处这样的一些基存在。这里 $Q = (p+1)\cdot 1$ 且
+
+
+
+
 
 <!-- p.135 -->
 
@@ -222,6 +234,10 @@ $$
 
 形式 $\Lambda(h)$ 对 $F$ 是 $\mathbb{C}$-线性的，由 (III.222) 之后的计算可知；故它属于 $\mathcal{E}_0^\vee$。映射 $\Lambda$ 对 $h$ 是 $\mathbb{C}$-线性的。其核是与 $\mathrm{s}\Psi(\mathcal{E}_0) = \mathrm{s}(\mathcal{E}_0) = \mathcal{E}$ 正交的 $h$ 的集合，即 $\mathcal{E}^\perp$。故 $\Lambda = \Lambda_0 \circ \pi_{\mathcal{E}}$，$\Lambda$ 在 $\mathcal{E}$ 上的限制是单射，并且由于 $\dim\mathcal{E} = D_t = \dim\mathcal{E}_0^\vee$，它把 $\mathcal{E}$ 同构地映到 $\mathcal{E}_0^\vee$ 上。因此 $\Lambda$ 把 $\mathcal{H}$ 映到 $\mathcal{E}_0^\vee$ 上，而 $\Lambda(\mathcal{Y})$ 在 $\mathcal{E}_0^\vee$ 中的余维数等于 $\mathcal{Y}$ 在 $\mathcal{E}$ 中的余维数。由 (III.222)，
 
+
+
+
+
 <!-- p.136 -->
 
 从 $\mathcal{M}_{\mathrm{w}}$ 到 $\mathcal{E}_0^\vee$ 的映射 $\varphi \mapsto \mathfrak{B}_{\mathrm{w}}(\varphi,\cdot)$ 是 $\lambda_{\mathrm{w}}\Lambda P_{\mathrm{w}}\Psi_{\mathrm{w}}$，一张 $\mathbb{C}$-线性映射。$\mathcal{U}_{\mathrm{w}}$ 在其下的像是 $\Lambda\pi_{\mathcal{E}}P_{\mathrm{w}}\Psi_{\mathrm{w}}\mathcal{U}_{\mathrm{w}}$，因为 $\lambda_{\mathrm{w}} \neq 0$ 且该像是复子空间。于是这些像之和为 $\Lambda(\mathcal{Y})$。
@@ -252,6 +268,10 @@ $$
 (\eta + 4\sqrt{\varepsilon})x^{C_H} \le 6, \qquad \text{于是}\qquad (\eta + 4\sqrt{\varepsilon})H \le 6b \quad \text{当 } H = x^{C_H}b, \tag{III.239}
 $$
 
+
+
+
+
 <!-- p.137 -->
 
 （FrameF、frameF_of）。确实 $(\eta + 4\sqrt\varepsilon)x^{C_H} = 5 + (3\sqrt{\alpha_{\mathrm{ram}}} + 4\sqrt{2\varepsilon_0})x^{C_H}$，而括号至多为 $(3+4\sqrt2)\exp(-x^{\varepsilon/8})$。较弱的界 $\exp(-x^{\varepsilon/8}) \le x^{-C_H}/2$（即 (III.233) 的最后一个条件）将不够：它给超出 5 的各项留下 $(3+4\sqrt2)/2 > 1$。在 Lean 中，frameF_of 的假设是 $(3\sqrt{\mathrm{de}} + 4\sqrt{\mathrm{eB}})x^{C_H} \le 1$，其中 $0 \le \mathrm{de} \le \tfrac14$、$0 \le \mathrm{eB} \le \tfrac14$（FrameReAlF），de 即 $\alpha_{\mathrm{ram}}$，eB 是 $\varepsilon$ 的一个上界；matRealF_of 对 $x \ge 18 + |a_0| + |a_1|$ 证明它。这里 $a_0$ 是其假设中的阈值（MatSF），$a_1$ 是一个数，使得对所有 $x \ge \max(a_1, 1)$ 有 $x^{C_H+1} \le \exp(x^{\varepsilon/8})$。对这样的 $x$，该证明推出 $\exp(-x^{\varepsilon/8})x^{C_H} \le 1/8$，并且它用较粗的常数 11 代替 $3+4\sqrt2$。故阈值不是 18；它依赖于 $\varepsilon$ 与 $C_H$。指数 $C_H$ 就是源文献界 $H \le x^{C_H}b$ 中的那一个（LinkDIV_at 的一个条款）。
@@ -272,6 +292,10 @@ def s (u0 : U0) : ℝ := wmean (D.d u0) (fun u => D.muN u0 u - D.h u0 u).
 
 该文件定义该记录及其假设，其中包含对每个平移的斜率不等式 (III.240)（Data.SlopeIneq；最终定理依赖它）。它还陈述对均值的界，
 
+
+
+
+
 <!-- p.138 -->
 
 该均值是对各平移取的，带一个误差 ErrX，其中含有 $\log|\mathrm{W}|$ 的均值（MeanBoundSecondForm）。最终定理不依赖那条陈述。最终定理的路径保持平移固定：文件 LevelOfCongruence.lean 中的 each_unit_bound_statement（第二部分源文献 [28]）具有结论
@@ -282,7 +306,7 @@ D.ASK u0 ≤ D.Main u0 + ErrX5at D C Xpp u0  for every u0,
 
 而 $\log|\mathrm{W}|$（对该平移 u0 的词集）是 ErrX5at 的一项。最终定理依赖 each_unit_bound_statement；它的两处使用都在档案中，分别在文件 ChTop.lean（源文献 [5]）与 PChain.lean 里，又都是对一个平移。故源文献的界对每个平移成立，而 (M) 中对各平移的均值是一个外均值，事后才取。内均值在 (M) 中不可见。第二部分 §6.9–6.10 的“两个矩”正是那里的引理所需之物。源文献所假定的是 Gram 块的界 (III.218)–(III.220)；两个矩由引理 T1(b)、(c) 从它们推出。
 
-### 3. 有限模型中的机制（The mechanism in a finite model）
+## 3. 有限模型中的机制（The mechanism in a finite model）
 
 陈述 (S) 在源文献中被证明的办法是：把每个块 $K_{\mathrm{ww}'}$ 展开为若干项之和，并把其平方范数计算为对这些项之配对求和（见 §4）。这类计算的最简单实例是下面这个，对应第二部分 §6.1–6.2 中两个定 (definite) 群之间的 theta 提升。它是关于有限集的陈述。
 
@@ -314,6 +338,10 @@ $$
 \Big\|\sum_\chi B_\chi^\dagger B_\chi - |A|\,\mathrm{m}\cdot 1\Big\|_{\mathrm{HS}}^2 = |A|^2\sum_{i_1,i_2 \in \mathcal{I}}\omega(i_1)\omega(i_2)\mathcal{N}^\circ(i_1, i_2)^2. \tag{III.244}
 $$
 
+
+
+
+
 <!-- p.139 -->
 
 (c) 在 (III.243) 与 $\mathrm{m} > 0$ 之下，伴随映射族 $B_\chi^\dagger : L^2(\mathcal{I}', \omega') \to L^2(\mathcal{I}, \omega)$ 满足第二部分 §6.9 的二阶矩假设：记 $Q = \sum_\chi B_\chi^\dagger B_\chi$，
@@ -332,9 +360,13 @@ $$
 
 *一个例子 (An example)。* 设 $L_1$、$L_2$ 是 Gram 矩阵为 $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ 与 $\begin{pmatrix}1&1\\1&6\end{pmatrix}$ 的二元格（即判别式为 $-23$ 的形式 $X_1^2 + X_1X_2 + 6X_2^2$ 与 $2X_1^2 + X_1X_2 + 3X_2^2$ 的两倍，它们构成一个亏格并在 $\mathrm{GL}_2(\mathbb{Z})$ 下代表两个类），自同构群的阶分别为 4 与 2；设 $\mathcal{I}'$ 由格 $\mathbb{Z}^5$ 组成，它在其亏格中孤立，$\omega' = 1/(2^5 5!)$。一个计数给出 $|\mathrm{Rep}(L_1, \mathbb{Z}^5)| = |\mathrm{Rep}(L_2, \mathbb{Z}^5)| = 1920$，故 (III.243) 以 $\mathrm{m} = \tfrac{1}{24}$ 成立；对 $\mathbb{Z}^6$ 两个数都是 19200。（对两个判别式为 60、处于不同亏格的形式 $\begin{pmatrix}2&0\\0&30\end{pmatrix}$ 与 $\begin{pmatrix}6&0\\0&10\end{pmatrix}$，对 $\mathbb{Z}^5$ 的这两个数为 4480 与 13440。）设 $\varsigma_0, \dots, \varsigma_9$ 是按字典序排列的向量对 $\rho$ 的十个 $2\times 2$ 子式。取 $\mathrm{inv}(\rho)$ 为这 55 个乘积 $\varsigma_i\varsigma_j$ 模一个素数 $\ell_0$；它们在 $G_i$ 下不变，且 $A = (\mathbb{Z}/\ell_0)^{55}$。对 $\ell_0 = 3$ 得 $\mathcal{N}^\circ = \begin{pmatrix}2&0\\0&3\end{pmatrix}$。则 $\operatorname{tr}(Q^2)/|\mathcal{I}|/(\operatorname{tr} Q)^2 - 1$ 的真值为 $\tfrac16$，而界 (III.245) 给出 $\eta = 5$。对 $\ell_0 = 5$ 与 $\ell_0 = 11$ 没有巧合，$\mathcal{N}^\circ = 0$，且 $\sum_\chi B_\chi^\dagger B_\chi = |A|\mathrm{m}$ 精确成立。若改用单一不变量 $\mathrm{inv}(\rho) = \varsigma_0^2 + 2\varsigma_0^2 + 3\varsigma_1\varsigma_4$ 模 5（故 $|A| = 5$），则巧合占主导：$\mathcal{N}^\circ \approx \begin{pmatrix}172&193\\193&203\end{pmatrix}$。故扭的族必须相对于表示的个数足够大，$\mathcal{N}^\circ$ 才会小。恒等式 (III.244)、(III.245) 也在随机有限模型上作了数值核对。
 
+
+
+
+
 <!-- p.140 -->
 
-### 4. 源文献中 (S)、(I) 与 (P) 背后的陈述（The statements behind (S), (I) and (P) in the source）
+## 4. 源文献中 (S)、(I) 与 (P) 背后的陈述（The statements behind (S), (I) and (P) in the source）
 
 这些在此被假定。对每一条我们给出所读到的陈述、其 Lean 名称、它所属的定理类型，以及产生节省的那个参数。文献引用皆凭记忆。
 
@@ -349,6 +381,10 @@ $$
 **(R2) 收敛范围内的 Siegel–Weil 公式 (The Siegel–Weil formula in the convergent range)**（SiegelWeilUnitaryConvergent；定理 siegelWeilUnitaryConvergent 在最终定理所依赖的声明之列）。设 $E/E^+$ 是一个 CM 扩张，$J$ 是 $E$ 上一个大小为 $M$ 的非退化 Hermite 矩阵，$\nu$ 是一个满足 $2\nu < M$ 的整数。$J$ 的酉群的阿代尔点按其有理点之商具有有限体积；并且对每个大小为 $\nu$ 的非退化 Hermite 矩阵 $Z$ 与每个可分解的 Schwartz 函数 $\Phi = \Phi_\infty\otimes\bigotimes_v\Phi_v$，$\sum_X\Phi(gX)$ 在此商上的均值（求和遍及 Gram 矩阵为 $Z$ 的 $\nu$ 元有向量组 $X$）等于 $\varrho_\infty(Z)\prod_v\varrho_v(Z)$，其中 $\varrho_v$ 是测度 $\Phi_v\,dX$ 在 Gram 映射下的像在 $Z$ 处的密度。（关于 theta 和的描述是我们对各名称的解读；其定义未被阅读。）这是 Weil 形式的 Siegel 定理，针对酉群，处于绝对收敛的范围内；关于超出该范围的酉群，见 A. Ichino，*A regularized Siegel–Weil formula for unitary groups*，Math. Z. 247 (2004)，以及 S. Yamana，*On the Siegel–Weil formula: the case of singular forms*，Compos. Math. 147 (2011)。它扮演 (III.243) 的角色：它用局部密度计算表示的平均个数，从而计算主配对。它本身不含任何节省。
 
 **(R3) $\mathcal{H}$ 的计数 (The count of $\mathcal{H}$)**（CountAllPointsClass；它给出 (III.220)）。$|D - D_*| \le \exp(-crf\log r)D_*$，其中 $D$ 是一个离散序列表示的（在固定水平上、在 $r$ 个变量的酉群的自守谱中的）重数，而 $D_*$ 是其
+
+
+
+
 
 <!-- p.141 -->
 
@@ -368,6 +404,10 @@ $$
 
 **(R5) Bessel 模型的唯一性，以及衰减 (Uniqueness of Bessel models, and decay)**（besselMapUniqGap、wuDecayOfGap、adm13_of_kernel_join）。对一个 $r$ 个变量的实酉群的离散序列表示，
 
+
+
+
+
 <!-- p.142 -->
 
 当其 Harish-Chandra 参数的所有间隙至少为 $120r^3$ 时，对一个给定类型的 $k$ 个变量的酉群的一个表示与一个一般特征，光滑向量上的任意两张 Bessel 映射成比例。（源文献对 $k+2j+1$ 个变量、任意 $j \ge 0$ 陈述此事；这里 $j = m/2 - 1$，给出 $r$ 个变量。）与 D. Jiang、B. Sun 与 C.-B. Zhu 的定理 A 比较，*Uniqueness of Bessel models: the archimedean case*，Geom. Funct. Anal. 20 (2010)：它给出阿基米德位处 Bessel 模型的重数至多为一。源文献的陈述另外还有关于间隙的假设。定理 A 并不给出此处所用的定量衰减。衰减是源文献的一条进一步陈述：由唯一性，它推出附着于一个词的某个函数的一个可积性陈述（WuDecay；该名称指的就是这个函数），条件为 $r \ge 1801$ 且 §5 的相邻权重 $\theta_j$ 相差至少 $16r^{19}$（GapHyp）；按我们的解读，这服务于 (R1) 中展开的收敛性。陈述 (P2) 由 adm13_of_kernel_join 证明，所用假设未被阅读。
@@ -385,7 +425,7 @@ $$
 
 (III.216) 中的指数 $x^{\varepsilon/8}$ 并不是这些数中任何一个的真实大小。它在源文献中被选得使一个界 $\exp(-y)$（其中 $y = x^{\varepsilon/8}$、$x^\varepsilon = y^8$）同时覆盖 $\eta_0$、$\eta_1$ 与 $\sqrt{\varepsilon_0}$（eF_nonneg_and_le_exp_neg）。(III.221) 中的指数 $\varepsilon_z/7$ 略低于辅助素数的 $\varepsilon_z/6$。最后一行是源文献中所证明的、第二部分 §6.9 的常数 $\eta$ 的界（frame_at_of）；关于它对 $\eta$ 说了什么、没说什么，见 §2 末尾关于误差项的段落。
 
-### 5. 权重的交织（The interlacing of the weights）
+## 5. 权重的交织（The interlacing of the weights）
 
 在每个权重位处，源文献固定一些有理数
 
@@ -401,11 +441,15 @@ $$
 
 并且对字母的两个取值，这个数都介于 $\psi_{l+1}$ 与 $\psi_l$ 之间，因为 (III.249) 是每个词的数据的一部分（cloud_gap、u_letter、hcw_v、hcw_first、hcw_last）。于是两个词在
 
+
+
+
+
 <!-- p.143 -->
 
 其字母不同之处其权重 $\xi$ 也不同。$\mathrm{w} \neq \mathrm{w}'$ 时的界 (III.246) 是否用到这一点（经由各项的阿基米德因子），是我们的解读；其证明未被阅读。(III.249) 的第二条链，间隙至少为 $(t_0+3)/2$（gap_be、gap_eb），涉及沿提升链的权重，属于整除性与大小估计（§III.4、§III.5）。
 
-### 6. 此处从源文献假定的内容（Assumed here, from the source）
+## 6. 此处从源文献假定的内容（Assumed here, from the source）
 
 (i) 陈述 (S)：LinkS，取 $C_0 = 3$，由 link_alt_alt_bis 从 theoremS_transport_link_zero 证明，适用于带 TuSize 的族。其输入，作为 link_alt_alt_bis 的假设：衰减 wuDecayOfGap；一条有限性陈述 RowsFinDim；诸界 TypeP、RowNGP、RowMainEqP、LoopRows；非对角界 TheoremSSelected；计数 CountAllPointsClass；以及一些相容性条件。只读了这些陈述，并对 RowNGP、RowMainEqP 按名称读了其由 (R2) 的推出。
 
@@ -420,3 +464,24 @@ $$
 (vi) §4 的 (R1)–(R5)。
 
 **本节证明了什么，假定什么 (What this section proves, and what it assumes)。** 本节由三条迹、秩与配对陈述 (S)、(I)、(P) 以及 T2 中的大小与子空间条件 (III.233)、(III.234) 推出维数界。*直接证明的 (Proved outright)*：引理 T1，包括那个多项式不等式 (III.230)；推论 T2（对任意子空间，作为上述推导）；引理 T3；以及 §3 例子的算术（用计算核对）。*取自源文献而未经证明的 (Quoted from the source without proof)*：(S)、(I)、(P)，以及 §4 与 §6 中的一切。故空间与映射的构造、算术输入与 (M) 的组装都是引用的。引理 T3 是一个模型。它不是源文献证明的一步：那里族是词的集合，各项附着于一个 Bessel 子群，而按我们的解读，较大的群不是定的（源文献的参数 sigY0 是签名 $(k + m/2 - 1, M/2)$；由字段 baseSpace_signature_eq，它对每个嵌入都是记录中空间 $Y_0$ 的签名）。档案中的陈述 FrameLA、frame_linear_algebra_bound、ThmSFree 与 KernelFree 不被最终定理使用；而声明 LinkS、LinkS_at、BesselId、blockReal_at_of、link_alt_alt_bis、theoremS_transport_link_zero、closed_linkIRR_of_join_count、rowNGP_of_siegelWeil、rowMainEqP_of_siegelWeil、siegelWeilUnitaryConvergent、adm13_of_kernel_join、wuDecayOfGap、besselMapUniqGap 与 siegel_mass_ratio 都被使用。同样被使用的（由同一计算后来的又一次运行）有：LinkIRR、TheoremF、FrameLA1、frame_linear_algebra_first、Frame_at、FrameF、frameF_of、frame_at_of、matRealF_of、matSF_of、ChCode_at、CodeUpF、RamRank_at、ramShare_at_of、delp_of_allRows。
+
+
+
+
+<!-- p.144 -->
+
+Green、matKf_of、unfolding_constant_pos_of_diagonal、TheoremFSharp、RRV_finrank、jEE_basis（D7 的域）以及 CompressTraceSquareBound。最终定理并不依赖 CorBounds、TraceSquareAndDiagBounds 或 MeanBoundSecondForm。档案里有若干声明名为 offDiag。与本节相关的那个是 GlobalTheorem.CarrierGap.offDiag，它从 Siegel–Weil 陈述与 LoopRowS 证明了 (i) 中的非对角界 TheoremSSelected。最终定理依赖它，也依赖 each_unit_bound_statement 以及 Data.SlopeIneq（§2）。
+
+**剩下的工作。** (What remains.)
+
+(i) $\mathcal{H}$、$C_w$ 与 $P_w$ 的经典定义（群、水平、离散级数、Poincaré 级数），以及展开式 (R1) 的各项。
+
+(ii) (III.246) 第一界的证明：带常数 1 的主项（来自 (R2)），以及其他对的界。这是 (S) 的核心。
+
+(iii) (P) 的证明：为什么该链的配对是与 $P_w\varphi$ 的内积。
+
+(iv) 计数 (R3) 及其速率，以及 (R4) 中标签的分布。
+
+(v) 对一批未被查询的名字运行一次依赖关系计算：Win_at、SizeKRel、SizeM、SizeN、SizeK、SizesAt、CompressDiagDefectBound。
+
+(vi) 数 $\operatorname{tr}(Q^2)D/(\operatorname{tr}Q)^2-1$ 对于源族而言是 $x^{-Cn}$ 量级还是更小；目前只知道上界（§2 末尾关于误差项的段落）。
