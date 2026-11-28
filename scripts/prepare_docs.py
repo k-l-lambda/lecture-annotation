@@ -415,6 +415,7 @@ def generate_ebooks_index(ebooks_dir: Path):
 
     lines = [
         "---",
+        "title: 电子书",
         "hide:",
         "  - navigation",
         "---",
@@ -454,7 +455,10 @@ def generate_ebooks_index(ebooks_dir: Path):
         marker = "## 电子书导航"
         if marker in content:
             content = content[:content.index(marker)].rstrip()
-        book_index.write_text(f"---\nhide:\n  - navigation\n---\n\n{navigation_block}\n\n---\n\n{content}\n", encoding="utf-8")
+        # Navigation precedes the book's H1, so MkDocs otherwise uses "Index".
+        # Prefer the full book heading; the catalog may use a shortened label.
+        title = _first_heading(book_index, book["title"]).replace("'", "''")
+        book_index.write_text(f"---\ntitle: '{title}'\nhide:\n  - navigation\n---\n\n{navigation_block}\n\n---\n\n{content}\n", encoding="utf-8")
 
 
 def main():
