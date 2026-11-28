@@ -12,4 +12,5 @@
 - [思考：我的哲学与宗教观](hexin-think/index.md)
 - [信息几何基础](Information_Geometry_Basics/index.md) — Ariel Caticha, *The Basics of Information Geometry*
 - [信息几何：初等引论](Information_Geometry_Elementary_Introduction/index.md) — Frank Nielsen, *An Elementary Introduction to Information Geometry*
+- [黎曼猜想的 Alpöge–Claude 证明](alpoge–claude-proof-explained/index.md) — Claude Fable 5.2 等，*The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function*（工作稿，中文全译）
 - [数学五千年](math5000years/index.md) — 测试电子书资源
