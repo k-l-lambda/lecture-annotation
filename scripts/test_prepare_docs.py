@@ -71,6 +71,23 @@ class EbookTitleTests(unittest.TestCase):
             f"# {self.title}", (self.book / "index.md").read_text(encoding="utf-8")
         )
 
+    def test_book_navigation_only_links_to_ebooks_home(self):
+        other = self.ebooks / "other-book"
+        other.mkdir()
+        (other / "index.md").write_text("# 另一本书\n\n其他正文。\n", encoding="utf-8")
+        original = (self.book / "index.md").read_text(encoding="utf-8")
+        generate_ebooks_index(self.ebooks)
+
+        expected_navigation = "## 电子书导航\n\n- [电子书首页](../index.md)"
+        for book in (self.book, other):
+            content = (book / "index.md").read_text(encoding="utf-8")
+            navigation = content.split("---", 2)[2].split("\n---\n", 1)[0].strip()
+            self.assertEqual(navigation, expected_navigation)
+        self.assertTrue((self.book / "index.md").read_text(encoding="utf-8").endswith(original))
+        catalog = (self.ebooks / "index.md").read_text(encoding="utf-8")
+        self.assertIn(f"]({self.book.name}/index.md)", catalog)
+        self.assertIn("](other-book/index.md)", catalog)
+
     def test_ebooks_landing_page_has_explicit_title(self):
         generate_ebooks_index(self.ebooks)
         self.assertEqual(self.metadata(self.ebooks / "index.md")["title"], "电子书")

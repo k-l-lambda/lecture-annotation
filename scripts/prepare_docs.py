@@ -444,10 +444,8 @@ def generate_ebooks_index(ebooks_dir: Path):
 
     (ebooks_dir / "index.md").write_text("\n".join(lines), encoding="utf-8")
 
-    navigation = ["## 电子书导航", "", "- [电子书首页](../index.md)"]
-    for book in books:
-        navigation.append(f"- [{book['title']}](../{book['path']})")
-    navigation_block = "\n".join(navigation)
+    # Keep the full catalog on the ebooks landing page, not on every book.
+    navigation_block = "## 电子书导航\n\n- [电子书首页](../index.md)"
 
     for book in books:
         book_index = ebooks_dir / book["slug"] / "index.md"
