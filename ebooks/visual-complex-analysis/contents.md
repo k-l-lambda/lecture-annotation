@@ -1,0 +1,382 @@
+# CONTENTS
+
+- **1 Geometry and Complex Arithmetic** — p. 1
+  - **1.1 Introduction** — p. 1
+    - 1.1.1 Historical Sketch — p. 1
+    - 1.1.2 Bombelli’s “Wild Thought” — p. 4
+    - 1.1.3 Some Terminology and Notation — p. 6
+    - 1.1.4 Practice — p. 8
+    - 1.1.5 Equivalence of Symbolic and Geometric Arithmetic — p. 8
+  - **1.2 Euler’s Formula** — p. 11
+    - 1.2.1 Introduction — p. 11
+    - 1.2.2 Moving Particle Argument — p. 12
+    - 1.2.3 Power Series Argument — p. 13
+    - 1.2.4 Sine and Cosine in Terms of Euler’s Formula — p. 15
+  - **1.3 Some Applications** — p. 16
+    - 1.3.1 Introduction — p. 16
+    - 1.3.2 Trigonometry — p. 16
+    - 1.3.3 Geometry — p. 18
+    - 1.3.4 Calculus — p. 22
+    - 1.3.5 Algebra — p. 25
+    - 1.3.6 Vectorial Operations — p. 30
+  - **1.4 Transformations and Euclidean Geometry*** — p. 33
+    - 1.4.1 Geometry Through the Eyes of Felix Klein — p. 33
+    - 1.4.2 Classifying Motions — p. 38
+    - 1.4.3 Three Reflections Theorem — p. 41
+    - 1.4.4 Similarities and Complex Arithmetic — p. 44
+    - 1.4.5 Spatial Complex Numbers? — p. 48
+  - **1.5 Exercises** — p. 51
+- **2 Complex Functions as Transformations** — p. 61
+  - **2.1 Introduction** — p. 61
+  - **2.2 Polynomials** — p. 64
+    - 2.2.1 Positive Integer Powers — p. 64
+    - 2.2.2 Cubics Revisited* — p. 66
+    - 2.2.3 Cassinian Curves* — p. 67
+  - 2.3 Power Series — p. 71
+    - 2.3.1 The Mystery of Real Power Series — p. 71
+    - 2.3.2 The Disc of Convergence — p. 75
+    - 2.3.3 Approximating a Power Series with a Polynomial — p. 78
+    - 2.3.4 Uniqueness — p. 79
+    - 2.3.5 Manipulating Power Series — p. 81
+    - 2.3.6 Finding the Radius of Convergence — p. 83
+    - 2.3.7 Fourier Series* — p. 86
+  - 2.4 The Exponential Function — p. 88
+    - 2.4.1 Power Series Approach — p. 88
+    - 2.4.2 The Geometry of the Mapping — p. 89
+    - 2.4.3 Another Approach — p. 90
+  - 2.5 Cosine and Sine — p. 94
+    - 2.5.1 Definitions and Identities — p. 94
+    - 2.5.2 Relation to Hyperbolic Functions — p. 95
+    - 2.5.3 The Geometry of the Mapping — p. 97
+  - 2.6 Multifunctions — p. 100
+    - 2.6.1 Example: Fractional Powers — p. 100
+    - 2.6.2 Single-Valued Branches of a Multifunction — p. 103
+    - 2.6.3 Relevance to Power Series — p. 106
+    - 2.6.4 An Example with Two Branch Points — p. 108
+  - 2.7 The Logarithm Function — p. 110
+    - 2.7.1 Inverse of the Exponential Function — p. 110
+    - 2.7.2 The Logarithmic Power Series — p. 112
+    - 2.7.3 General Powers — p. 113
+  - 2.8 Averaging over Circles* — p. 115
+    - 2.8.1 The Centroid — p. 115
+    - 2.8.2 Averaging over Regular Polygons — p. 118
+    - 2.8.3 Averaging over Circles — p. 121
+  - 2.9 Exercises — p. 125
+- **3 Möbius Transformations and Inversion** — p. 137
+  - 3.1 Introduction — p. 137
+    - 3.1.1 Definition and Significance of Möbius Transformations — p. 137
+    - 3.1.2 The Connection with Einstein's Theory of Relativity\* — p. 138
+    - 3.1.3 Decomposition into Simple Transformations — p. 139
+  - 3.2 Inversion — p. 139
+    - 3.2.1 Preliminary Definitions and Facts — p. 139
+    - 3.2.2 Preservation of Circles — p. 142
+    - 3.2.3 Constructing Inverse Points Using Orthogonal Circles — p. 144
+    - 3.2.4 Preservation of Angles — p. 147
+    - 3.2.5 Preservation of Symmetry — p. 149
+    - 3.2.6 Inversion in a Sphere — p. 150
+  - 3.3 Three Illustrative Applications of Inversion — p. 153
+    - 3.3.1 A Problem on Touching Circles — p. 153
+    - 3.3.2 A Curious Property of Quadrilaterals with Orthogonal Diagonals — p. 154
+    - 3.3.3 Ptolemy's Theorem — p. 156
+  - 3.4 The Riemann Sphere — p. 157
+    - 3.4.1 The Point at Infinity — p. 157
+    - 3.4.2 Stereographic Projection — p. 158
+    - 3.4.3 Transferring Complex Functions to the Sphere — p. 162
+    - 3.4.4 Behaviour of Functions at Infinity — p. 163
+    - 3.4.5 Stereographic Formulae\* — p. 165
+  - 3.5 Möbius Transformations: Basic Results — p. 168
+    - 3.5.1 Preservation of Circles, Angles, and Symmetry — p. 168
+    - 3.5.2 Non-Uniqueness of the Coefficients — p. 169
+    - 3.5.3 The Group Property — p. 170
+    - 3.5.4 Fixed Points — p. 171
+    - 3.5.5 Fixed Points at Infinity — p. 172
+    - 3.5.6 The Cross-Ratio — p. 174
+  - 3.6 Möbius Transformations as Matrices\* — p. 177
+    - 3.6.1 Empirical Evidence of a Link with Linear Algebra — p. 177
+    - 3.6.2 The Explanation: Homogeneous Coordinates — p. 178
+    - 3.6.3 Eigenvectors and Eigenvalues\* — p. 180
+    - 3.6.4 Rotations of the Sphere as Möbius Transformations\* — p. 182
+  - 3.7 Visualization and Classification\* — p. 184
+    - 3.7.1 The Main Idea — p. 184
+    - 3.7.2 Elliptic, Hyperbolic, and Loxodromic Transformations — p. 186
+    - 3.7.3 Local Geometric Interpretation of the Multiplier — p. 189
+    - 3.7.4 Parabolic Transformations — p. 190
+    - 3.7.5 Computing the Multiplier\* — p. 191
+    - 3.7.6 Eigenvalue Interpretation of the Multiplier\* — p. 192
+  - 3.8 Decomposition into 2 or 4 Reflections\* — p. 194
+    - 3.8.1 Introduction — p. 194
+    - 3.8.2 Elliptic Case — p. 194
+    - 3.8.3 Hyperbolic Case — p. 196
+    - 3.8.4 Parabolic Case — p. 197
+    - 3.8.5 Summary — p. 198
+  - 3.9 Automorphisms of the Unit Disc\* — p. 199
+    - 3.9.1 Counting Degrees of Freedom — p. 199
+    - 3.9.2 Finding the Formula via the Symmetry Principle — p. 200
+    - 3.9.3 Interpreting the Simplest Formula Geometrically\* — p. 201
+    - 3.9.4 Introduction to Riemann's Mapping Theorem — p. 204
+  - 3.10 Exercises — p. 205
+- **4 Differentiation: The Amplitwist Concept** — p. 213
+  - 4.1 Introduction — p. 213
+  - 4.2 A Puzzling Phenomenon — p. 213
+  - 4.3 Local Description of Mappings in the Plane — p. 216
+    - 4.3.1 Introduction — p. 216
+    - 4.3.2 The Jacobian Matrix — p. 217
+    - 4.3.3 The Amplitwist Concept — p. 218
+  - 4.4 The Complex Derivative as Amplitwist — p. 220
+    - 4.4.1 The Real Derivative Re-examined — p. 220
+    - 4.4.2 The Complex Derivative — p. 221
+    - 4.4.3 Analytic Functions — p. 223
+    - 4.4.4 A Brief Summary — p. 224
+  - 4.5 Some Simple Examples — p. 225
+  - 4.6 Conformal = Analytic — p. 227
+    - 4.6.1 Introduction — p. 227
+    - 4.6.2 Conformality Throughout a Region — p. 228
+    - 4.6.3 Conformality and the Riemann Sphere — p. 230
+  - 4.7 Critical Points — p. 231
+    - 4.7.1 Degrees of Crushing — p. 231
+    - 4.7.2 Breakdown of Conformality — p. 232
+    - 4.7.3 Branch Points — p. 233
+  - 4.8 The Cauchy–Riemann Equations — p. 234
+    - 4.8.1 Introduction — p. 234
+    - 4.8.2 The Geometry of Linear Transformations — p. 235
+    - 4.8.3 The Cauchy–Riemann Equations — p. 237
+  - 4.9 Exercises — p. 239
+- **5 Further Geometry of Differentiation** — p. 245
+  - 5.1 Cauchy–Riemann Revealed — p. 245
+    - 5.1.1 Introduction — p. 245
+    - 5.1.2 The Cartesian Form — p. 245
+    - 5.1.3 The Polar Form — p. 247
+  - 5.2 An Intimation of Rigidity — p. 249
+  - 5.3 Visual Differentiation of $\log(z)$ — p. 252
+  - 5.4 Rules of Differentiation — p. 254
+    - 5.4.1 Composition — p. 254
+    - 5.4.2 Inverse Functions — p. 255
+    - 5.4.3 Addition and Multiplication — p. 256
+  - 5.5 Polynomials, Power Series, and Rational Functions — p. 257
+    - 5.5.1 Polynomials — p. 257
+    - 5.5.2 Power Series — p. 257
+    - 5.5.3 Rational Functions — p. 259
+  - 5.6 Visual Differentiation of the Power Function — p. 260
+  - 5.7 Visual Differentiation of $\exp(z)$ — p. 262
+  - 5.8 Geometric Solution of $E' = E$ — p. 264
+  - 5.9 An Application of Higher Derivatives: Curvature* — p. 266
+    - 5.9.1 Introduction — p. 266
+    - 5.9.2 Analytic Transformation of Curvature — p. 267
+    - 5.9.3 Complex Curvature — p. 270
+  - 5.10 Celestial Mechanics* — p. 274
+    - 5.10.1 Central Force Fields — p. 274
+    - 5.10.2 Two Kinds of Elliptical Orbit — p. 274
+    - 5.10.3 Changing the First into the Second — p. 277
+    - 5.10.4 The Geometry of Force — p. 278
+    - 5.10.5 An Explanation — p. 279
+    - 5.10.6 The Kasner–Arnol'd Theorem — p. 280
+  - 5.11 Analytic Continuation\* — p. 281
+--- | ---
+    - 5.11.1 Introduction — p. 281
+    - 5.11.2 Rigidity — p. 283
+    - 5.11.3 Uniqueness — p. 284
+    - 5.11.4 Preservation of Identities — p. 286
+    - 5.11.5 Analytic Continuation via Reflections — p. 286
+  - 5.12 Exercises — p. 293
+- 6 Non-Euclidean Geometry\* — p. 303
+--- | ---
+  - 6.1 Introduction — p. 303
+    - 6.1.1 The Parallel Axiom — p. 303
+    - 6.1.2 Some Facts from Non-Euclidean Geometry — p. 305
+    - 6.1.3 Geometry on a Curved Surface — p. 307
+    - 6.1.4 Intrinsic versus Extrinsic Geometry — p. 309
+    - 6.1.5 Gaussian Curvature — p. 311
+    - 6.1.6 Surfaces of Constant Curvature — p. 313
+    - 6.1.7 The Connection with Möbius Transformations — p. 315
+  - 6.2 Spherical Geometry — p. 316
+    - 6.2.1 The Angular Excess of a Spherical Triangle — p. 316
+    - 6.2.2 Motions of the Sphere: Spatial Rotations and Reflections — p. 317
+    - 6.2.3 A Conformal Map of the Sphere — p. 321
+    - 6.2.4 Spatial Rotations as Möbius Transformations — p. 325
+    - 6.2.5 Spatial Rotations and Quaternions — p. 329
+  - 6.3 Hyperbolic Geometry — p. 333
+    - 6.3.1 The Tractrix and the Pseudosphere — p. 333
+    - 6.3.2 The Constant Negative Curvature of the Pseudosphere\* — p. 335
+    - 6.3.3 A Conformal Map of the Pseudosphere — p. 336
+    - 6.3.4 Beltrami's Hyperbolic Plane — p. 339
+    - 6.3.5 Hyperbolic Lines and Reflections — p. 342
+    - 6.3.6 The Bolyai-Lobachevsky Formula\* — p. 347
+    - 6.3.7 The Three Types of Direct Motion — p. 348
+    - 6.3.8 Decomposing an Arbitrary Direct Motion into Two Reflections — p. 353
+    - 6.3.9 The Angular Excess of a Hyperbolic Triangle — p. 357
+    - 6.3.10 The Beltrami-Poincaré Disc — p. 359
+    - 6.3.11 Motions of the Beltrami-Poincaré Disc — p. 363
+    - 6.3.12 The Hemisphere Model and Hyperbolic Space — p. 367
+  - 6.4 Exercises — p. 374
+- 7 Winding Numbers and Topology — p. 385
+---|---
+  - 7.1 Winding Number — p. 385
+    - 7.1.1 The Definition — p. 385
+    - 7.1.2 What Does "Inside" Mean? — p. 386
+    - 7.1.3 Finding Winding Numbers Quickly — p. 387
+  - 7.2 Hopf's Degree Theorem — p. 388
+    - 7.2.1 The Result — p. 388
+    - 7.2.2 Loops as Mappings of the Circle* — p. 390
+    - 7.2.3 The Explanation* — p. 391
+  - 7.3 Polynomials and the Argument Principle — p. 393
+  - 7.4 A Topological Argument Principle* — p. 394
+    - 7.4.1 Counting Preimages Algebraically — p. 394
+    - 7.4.2 Counting Preimages Geometrically — p. 396
+    - 7.4.3 What's Topologically Special About Analytic Functions? — p. 398
+    - 7.4.4 A Topological Argument Principle — p. 399
+    - 7.4.5 Two Examples — p. 401
+  - 7.5 Rouché's Theorem — p. 403
+    - 7.5.1 The Result — p. 403
+    - 7.5.2 The Fundamental Theorem of Algebra — p. 404
+    - 7.5.3 Brouwer's Fixed Point Theorem* — p. 404
+  - 7.6 Maxima and Minima — p. 405
+    - 7.6.1 Maximum-Modulus Theorem — p. 405
+    - 7.6.2 Related Results — p. 407
+  - 7.7 The Schwarz–Pick Lemma* — p. 407
+    - 7.7.1 Schwarz's Lemma — p. 407
+    - 7.7.2 Liouville's Theorem — p. 409
+    - 7.7.3 Pick's Result — p. 411
+  - 7.8 The Generalized Argument Principle — p. 414
+    - 7.8.1 Rational Functions — p. 414
+    - 7.8.2 Poles and Essential Singularities — p. 416
+    - 7.8.3 The Explanation* — p. 419
+  - 7.9 Exercises — p. 420
+- 8 Complex Integration: Cauchy's Theorem — p. 429
+  - 8.1 Introduction — p. 429
+  - 8.2 The Real Integral — p. 430
+    - 8.2.1 The Riemann Sum — p. 430
+    - 8.2.2 The Trapezoidal Rule — p. 432
+    - 8.2.3 Geometric Estimation of Errors — p. 434
+  - 8.3 The Complex Integral — p. 436
+    - 8.3.1 Complex Riemann Sums — p. 436
+    - 8.3.2 A Visual Technique — p. 439
+    - 8.3.3 A Useful Inequality — p. 440
+    - 8.3.4 Rules of Integration — p. 441
+  - 8.4 Complex Inversion — p. 442
+    - 8.4.1 A Circular Arc — p. 442
+    - 8.4.2 General Loops — p. 444
+    - 8.4.3 Winding Number — p. 446
+  - 8.5 Conjugation — p. 447
+    - 8.5.1 Introduction — p. 447
+    - 8.5.2 Area Interpretation — p. 448
+    - 8.5.3 General Loops — p. 450
+  - 8.6 Power Functions — p. 450
+    - 8.6.1 Integration along a Circular Arc — p. 450
+    - 8.6.2 Complex Inversion as a Limiting Case\* — p. 452
+    - 8.6.3 General Contours and the Deformation Theorem — p. 453
+    - 8.6.4 A Further Extension of the Theorem — p. 454
+    - 8.6.5 Residues — p. 455
+  - 8.7 The Exponential Mapping — p. 457
+  - 8.8 The Fundamental Theorem — p. 458
+    - 8.8.1 Introduction — p. 458
+    - 8.8.2 An Example — p. 459
+    - 8.8.3 The Fundamental Theorem — p. 460
+    - 8.8.4 The Integral as Antiderivative — p. 462
+    - 8.8.5 Logarithm as Integral — p. 465
+  - 8.9 Parametric Evaluation — p. 466
+  - 8.10 Cauchy's Theorem — p. 467
+    - 8.10.1 Some Preliminaries — p. 467
+    - 8.10.2 The Explanation — p. 469
+  - 8.11 The General Cauchy Theorem — p. 472
+    - 8.11.1 The Result — p. 472
+    - 8.11.2 The Explanation — p. 473
+    - 8.11.3 A Simpler Explanation — p. 474
+  - 8.12 The General Formula of Contour Integration — p. 475
+  - 8.13 Exercises — p. 478
+- **9 Cauchy's Formula and Its Applications** — p. 485
+  - 9.1 Cauchy's Formula — p. 485
+  - 9.1.1 Introduction — p. 485
+  - 9.1.2 First Explanation — p. 486
+  - 9.1.3 Gauss's Mean Value Theorem — p. 487
+  - 9.1.4 A Second Explanation and the General Cauchy Formula — p. 488
+  - 9.2 Infinite Differentiability and Taylor Series — p. 489
+  - 9.2.1 Infinite Differentiability — p. 489
+  - 9.2.2 Taylor Series — p. 491
+  - 9.3 Calculus of Residues — p. 493
+  - 9.3.1 Laurent Series Centred at a Pole — p. 493
+  - 9.3.2 A Formula for Calculating Residues — p. 494
+  - 9.3.3 Application to Real Integrals — p. 495
+  - 9.3.4 Calculating Residues using Taylor Series — p. 497
+  - 9.3.5 Application to Summation of Series — p. 498
+  - 9.4 Annular Laurent Series — p. 501
+  - 9.4.1 An Example — p. 501
+  - 9.4.2 Laurent's Theorem — p. 502
+  - 9.5 Exercises — p. 506
+- **10 Vector Fields: Physics and Topology** — p. 511
+  - 10.1 Vector Fields — p. 511
+  - 10.1.1 Complex Functions as Vector Fields — p. 511
+  - 10.1.2 Physical Vector Fields — p. 513
+  - 10.1.3 Flows and Force Fields — p. 515
+  - 10.1.4 Sources and Sinks — p. 516
+  - 10.2 Winding Numbers and Vector Fields\* — p. 518
+  - 10.2.1 The Index of a Singular Point — p. 518
+  - 10.2.2 The Index According to Poincaré — p. 522
+  - 10.2.3 The Index Theorem — p. 523
+  - 10.3 Flows on Closed Surfaces\* — p. 525
+  - 10.3.1 Formulation of the Poincaré–Hopf Theorem — p. 525
+  - 10.3.2 Defining the Index on a Surface — p. 527
+  - 10.3.3 An Explanation of the Poincaré–Hopf Theorem — p. 529
+  - 10.4 Exercises — p. 532
+- 11 Vector Fields and Complex Integration — p. 537
+---|---
+  - 11.1 Flux and Work — p. 537
+    - 11.1.1 Flux — p. 537
+    - 11.1.2 Work — p. 539
+    - 11.1.3 Local Flux and Local Work — p. 542
+    - 11.1.4 Divergence and Curl in Geometric Form* — p. 543
+    - 11.1.5 Divergence-Free and Curl-Free Vector Fields — p. 545
+  - 11.2 Complex Integration in Terms of Vector Fields — p. 547
+    - 11.2.1 The Pólya Vector Field — p. 547
+    - 11.2.2 Cauchy's Theorem — p. 549
+    - 11.2.3 Example: Area as Flux — p. 550
+    - 11.2.4 Example: Winding Number as Flux — p. 551
+    - 11.2.5 Local Behaviour of Vector Fields* — p. 553
+    - 11.2.6 Cauchy's Formula — p. 555
+    - 11.2.7 Positive Powers — p. 556
+    - 11.2.8 Negative Powers and Multipoles — p. 557
+    - 11.2.9 Multipoles at Infinity — p. 560
+    - 11.2.10 Laurent's Series as a Multipole Expansion — p. 561
+  - 11.3 The Complex Potential — p. 562
+    - 11.3.1 Introduction — p. 562
+    - 11.3.2 The Stream Function — p. 563
+    - 11.3.3 The Gradient Field — p. 565
+    - 11.3.4 The Potential Function — p. 567
+    - 11.3.5 The Complex Potential — p. 569
+    - 11.3.6 Examples — p. 572
+  - 11.4 Exercises — p. 574
+- 12 Flows and Harmonic Functions — p. 577
+---|---
+  - 12.1 Harmonic Duals — p. 577
+    - 12.1.1 Dual Flows — p. 577
+    - 12.1.2 Harmonic Duals — p. 580
+  - 12.2 Conformal Invariance — p. 583
+    - 12.2.1 Conformal Invariance of Harmonicity — p. 583
+    - 12.2.2 Conformal Invariance of the Laplacian — p. 584
+    - 12.2.3 The Meaning of the Laplacian — p. 586
+  - 12.3 A Powerful Computational Tool — p. 587
+  - 12.4 The Complex Curvature Revisited* — p. 590
+    - 12.4.1 Some Geometry of Harmonic Equipotentials — p. 590
+    - 12.4.2 The Curvature of Harmonic Equipotentials — p. 590
+    - 12.4.3 Further Complex Curvature Calculations — p. 594
+    - 12.4.4 Further Geometry of the Complex Curvature — p. 595
+  - **12.5 Flow Around an Obstacle** — p. 598
+    - 12.5.1 Introduction — p. 598
+    - 12.5.2 An Example — p. 599
+    - 12.5.3 The Method of Images — p. 604
+    - 12.5.4 Mapping One Flow Onto Another — p. 611
+  - **12.6 The Physics of Riemann's Mapping Theorem** — p. 613
+    - 12.6.1 Introduction — p. 613
+    - 12.6.2 Exterior Mappings and Flows Round Obstacles — p. 615
+    - 12.6.3 Interior Mappings and Dipoles — p. 618
+    - 12.6.4 Interior Mappings, Vortices, and Sources — p. 620
+    - 12.6.5 An Example: Automorphisms of the Disc — p. 624
+    - 12.6.6 Green's Function — p. 626
+  - **12.7 Dirichlet's Problem** — p. 630
+    - 12.7.1 Introduction — p. 630
+    - 12.7.2 Schwarz's Interpretation — p. 631
+    - 12.7.3 Dirichlet's Problem for the Disc — p. 634
+    - 12.7.4 The Interpretations of Neumann and Bôcher — p. 637
+    - 12.7.5 Green's General Formula — p. 643
+  - **12.8 Exercises** — p. 649
+- **Bibliography** — p. 653
+- **Index** — p. 661
