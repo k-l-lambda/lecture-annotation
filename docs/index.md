@@ -4,7 +4,8 @@
 
 ---
 
-## 基于对称性的物理学
+<details markdown="1">
+<summary><strong>基于对称性的物理学</strong>（17 讲）</summary>
 
 | 讲次 | 主题 | 视频 |
 |------|------|------|
@@ -26,7 +27,10 @@
 | 第16课 | [物理学深层逻辑：对称性和守恒律的纽带](lectures/yt-se56XiBhic4/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=se56XiBhic4) |
 | 第17课 | [诺特定理：粒子伽利略Boost和场论平移对称性](lectures/yt-myVqll47vZI/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=myVqll47vZI) |
 
-## 李群李代数-梁灿彬
+</details>
+
+<details markdown="1">
+<summary><strong>李群李代数-梁灿彬</strong>（6 讲）</summary>
 
 | 讲次 | 主题 | 视频 |
 |------|------|------|
@@ -37,7 +41,10 @@
 | 第28讲 | [酉群（续）](lectures/yt-PE5KYG9U4LM/lecture_notes.md) | [🎬](https://youtu.be/PE5KYG9U4LM) |
 | 第29讲 | [酉群（续）](lectures/yt-zYIIy2y-OnQ/lecture_notes.md) | [🎬](https://youtu.be/zYIIy2y-OnQ) |
 
-## 量子场论-贾宇
+</details>
+
+<details markdown="1">
+<summary><strong>量子场论-贾宇</strong>（6 讲）</summary>
 
 | 讲次 | 主题 | 视频 |
 |------|------|------|
@@ -48,7 +55,10 @@
 | 第68讲 | [第68讲](lectures/yt-Yln20-XZcbU/lecture_notes.md) | [🎬](https://youtu.be/Yln20-XZcbU) |
 | 第69讲 | [紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例](lectures/yt-W22-Yy0UFP0/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=W22-Yy0UFP0) |
 
-## 自守形式的解析理论-黄炳荣
+</details>
+
+<details markdown="1">
+<summary><strong>自守形式的解析理论-黄炳荣</strong>（3 讲）</summary>
 
 | 讲次 | 主题 | 视频 |
 |------|------|------|
@@ -56,7 +66,10 @@
 | 第2讲 | [第2讲](lectures/yt-538ao8W4wNo/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=538ao8W4wNo) |
 | 第3讲 | [第3讲](lectures/yt-r4wZlmXq-xQ/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=r4wZlmXq-xQ) |
 
-## 现代经典物理学
+</details>
+
+<details markdown="1">
+<summary><strong>现代经典物理学</strong>（16 讲）</summary>
 
 | 讲次 | 主题 | 视频 |
 |------|------|------|
@@ -76,6 +89,8 @@
 | 第14课 | [相空间中的相对论分布函数](lectures/yt-YsO39CIizQQ/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=YsO39CIizQQ) |
 | 第15课 | [等离子体、光子和量子态三种不同粒子系统的分布函数](lectures/yt-NLFv1ZeAvkg/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=NLFv1ZeAvkg) |
 | 第16课 | [热平衡分布函数：从理论到宇宙观测](lectures/yt-ggNqDCZwJuc/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=ggNqDCZwJuc) |
+
+</details>
 
 ---
 

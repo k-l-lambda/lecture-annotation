@@ -24,8 +24,9 @@ theme:
   features:
     - navigation.instant
     - navigation.tracking
-    - navigation.sections
-    - navigation.expand
+    # No navigation.expand / navigation.sections here on purpose: without them
+    # Material renders each course as a collapsible group that starts closed and
+    # auto-expands only the branch holding the current page.
     - navigation.top
     - search.suggest
     - search.highlight

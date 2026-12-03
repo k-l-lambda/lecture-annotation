@@ -543,7 +543,10 @@ def main():
         index_lines.append("*暂无课程内容。*")
     else:
         for series_name, group in series_groups.items():
-            index_lines.append(f"## {series_name}")
+            # Each course is a collapsible block, closed by default: the index
+            # lists 5+ series and the page was an unscrollable wall otherwise.
+            index_lines.append(f'<details markdown="1">')
+            index_lines.append(f"<summary><strong>{series_name}</strong>（{len(group)} 讲）</summary>")
             index_lines.append("")
             index_lines.append("| 讲次 | 主题 | 视频 |")
             index_lines.append("|------|------|------|")
@@ -563,6 +566,8 @@ def main():
                 video_url = lec["video_url"] or (f"https://www.youtube.com/watch?v={lec['video_id']}" if lec["video_id"] else "")
                 video_link = f"[🎬]({video_url})" if video_url else ""
                 index_lines.append(f"| {num_part} | [{topic or label}]({link}) | {video_link} |")
+            index_lines.append("")
+            index_lines.append("</details>")
             index_lines.append("")
 
     index_lines.extend([
