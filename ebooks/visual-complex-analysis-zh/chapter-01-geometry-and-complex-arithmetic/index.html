@@ -1,0 +1,2853 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/visual-complex-analysis-zh/chapter-01-geometry-and-complex-arithmetic/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chapter 01 geometry and complex arithmetic - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-几何与复数算术" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 01 geometry and complex arithmetic
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-引言" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 引言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 引言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-历史简述" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.1 历史简述
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-邦贝利的狂野想法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.2 邦贝利的“狂野想法”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-一些术语和符号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.3 一些术语和符号
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-练习" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.4 练习
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-符号运算法则与几何运算法则的等价性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.5 符号运算法则与几何运算法则的等价性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-欧拉公式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 欧拉公式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 欧拉公式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-简介" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1 简介
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-运动粒子论证" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.2 运动粒子论证
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-幂级数论证" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.3 幂级数论证
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-用欧拉公式表示正弦和余弦" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.4 用欧拉公式表示正弦和余弦
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-一些应用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 一些应用
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 一些应用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-引言" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 引言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-三角学" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 三角学
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-几何学" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3 几何学
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-微积分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.4 微积分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#135-代数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.5 代数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- page 46 -->
+
+<p><img alt="五个带有经纬度线条的球形图，沿右上角呈对角线排列" src="../assets/page046_fig01.jpg" /></p>
+<p><em>五个带有经纬度线条的球形图，沿右上角呈对角线排列</em></p>
+<h1 id="1-几何与复数算术">1 几何与复数算术<a class="headerlink" href="#1-几何与复数算术" title="Permanent link">&para;</a></h1>
+<h2 id="11-引言">1.1 引言<a class="headerlink" href="#11-引言" title="Permanent link">&para;</a></h2>
+<h3 id="111-历史简述">1.1.1 历史简述<a class="headerlink" href="#111-历史简述" title="Permanent link">&para;</a></h3>
+<p>自复数首次被发现以来，五百年已经过去了。正如读者可能已经知道的那样，这里的术语<em>复数</em>（complex number）指的是形如 <span class="arithmatex">\(a + ib\)</span> 的实体，其中 <span class="arithmatex">\(a\)</span> 和 <span class="arithmatex">\(b\)</span> 是普通的实数，且与任何普通数不同，<span class="arithmatex">\(\mathrm{i}\)</span> 具有 <span class="arithmatex">\(\mathrm{i}^2 = -1\)</span> 的性质。这一发现最终将对整个数学产生深远的影响，将许多此前看似无关的事物统一起来，并解释了许多此前看似无法解释的现象。尽管这是一个皆大欢喜的结局——事实上，这个故事至今仍在继续展开——但在复数最初被发现之后，其进展却异常缓慢。事实上，与19世纪取得的巨大进展相比，<em>在复数诞生后的前250年里，取得的成就寥寥无几</em>。</p>
+<p>为什么复数会在经历了笛卡尔、费马、莱布尼茨，甚至具有远见卓识的天才牛顿等伟大头脑的时代里沉寂多年？答案似乎在于，复数非但没有受到拥抱，反而最初遭到怀疑、困惑甚至敌意。</p>
+<p>吉罗拉莫·卡尔达诺（Girolamo Cardano）于1545年出版的《大术》（<em>Ars Magna</em>）通常被认为是复数的出生证明。然而在这部著作中，卡尔达诺引入这些数只是为了立即将其斥为“既精妙又无用”。正如我们将要讨论的那样，对复数的首次实质性计算是由拉斐尔·邦贝利（Rafael Bombelli）进行的，这些计算出现在他1572年的著作《代数》（<em>L'Algebra</em>）中。然而，在这里我们同样发现这位创新者似乎不承认自己的发现（至少最初是这样），他说“整个事情似乎基于诡辩而非真理”。直到1702年，莱布尼茨还将 <span class="arithmatex">\(-1\)</span> 的平方根 <span class="arithmatex">\(\mathrm{i}\)</span> 描述为“存在与非存在之间的两栖动物”。当时的术语也呼应了这种观点。就它们被讨论的程度而言，复</p>
+<!-- page 47 -->
+
+<p><img alt="显示了表示复数（如 \(3i\)、\(4+3i\)、\(4\)、\(2-2i\)、\(-2-3i\)、\(-7+i\) 和 \(0\)）的点在网格上的复平面。" src="../assets/page047_fig01.jpg" /></p>
+<p><em>显示了表示复数（如 <span class="arithmatex">\(3i\)</span>、<span class="arithmatex">\(4+3i\)</span>、<span class="arithmatex">\(4\)</span>、<span class="arithmatex">\(2-2i\)</span>、<span class="arithmatex">\(-2-3i\)</span>、<span class="arithmatex">\(-7+i\)</span> 和 <span class="arithmatex">\(0\)</span>）的点在网格上的复平面。</em></p>
+<p><strong>[1.1]</strong> 复平面使我们能够将抽象的复数 <span class="arithmatex">\(a + ib\)</span> 可视化为平面上的一个简单点，其笛卡尔坐标为 <span class="arithmatex">\((a, b)\)</span>。</p>
+<p>数字曾被称为“不可能的”或“虚构的”，后一个术语（不幸地）一直沿用至今<span class="arithmatex">\(^1\)</span>。甚至在 1770 年，情况仍然十分混乱，以至于像欧拉这样伟大的数学家也会错误地认为 <span class="arithmatex">\(\sqrt{-2}\sqrt{-3} = \sqrt{6}\)</span>。</p>
+<p>所有这些麻烦的根本原因似乎在于心理或哲学上的障碍。当没有人觉得自己知道“什么是复数？”这个问题的答案时，人们又怎么能满腔热情或充满信心地去研究这些问题呢？</p>
+<p>直到十八世纪末，这个问题才得到了令人满意的解答<span class="arithmatex">\(^2\)</span>。威塞尔（Wessel）、阿尔冈（Argand）和高斯（Gauss）独立且相继地认识到，复数可以被赋予一种简单、具体、几何学的解释，即平面上的点（或向量）：神秘的量 <span class="arithmatex">\(a + ib\)</span> 应该被简单地视为 <span class="arithmatex">\(xy\)</span> 平面上具有笛卡尔坐标（Cartesian coordinates）<span class="arithmatex">\((a, b)\)</span> 的点，或者等价地视为连接原点与该点的向量。见 [1.1]。以这种方式思考时，该平面记作 <span class="arithmatex">\(\mathbb{C}\)</span>，被称为<em>复平面</em>（complex plane）<span class="arithmatex">\(^3\)</span>。</p>
+<p>现在，两个复数的加法或乘法运算也可以作为这两个数的几何运算，被赋予同样明确的意义。</p>
+<p><span class="arithmatex">\(^1\)</span> 然而，现在的“虚数”指的是 <span class="arithmatex">\(i\)</span> 的实数倍，而不是指一般的复数。顺便提及，“实数”一词的引入正是为了将这类数与“虚数”区分开来。</p>
+<p><span class="arithmatex">\(^2\)</span> 华利斯（Wallis）在 1673 年差点找到了答案；关于这个有趣的差一点成功的历史细节，请参见 Stillwell（2010, §14.4）。</p>
+<p><span class="arithmatex">\(^3\)</span> 也被称为“高斯平面”或“阿尔冈平面”。</p>
+<!-- page 48 -->
+
+<p><img alt="复数 A 和 B 的几何加法得到 A+B；复数 A 和 B 的几何乘法得到 AB" src="../assets/page048_fig01.jpg" /></p>
+<p><em>复数 A 和 B 的几何加法得到 A+B；复数 A 和 B 的几何乘法得到 AB</em></p>
+<p><strong>[1.2]</strong> <strong>[a]</strong> 从几何上看，复数 A 和 B 的和是以 A 和 B 为邻边的平行四边形的对角线。 <strong>[b]</strong> 从几何上看，A 和 B 的<strong>乘积</strong>的长度等于它们各自长度的乘积，其角度等于它们各自角度的和。</p>
+<p>平面上的对应点（或向量）。加法规则如图 [1.2a] 所示：</p>
+<div class="arithmatex">\[\text{两个复数的和 } A + B \text{ 由普通向量加法的}\]</div>
+<div class="arithmatex">\[\text{平行四边形法则给出。} \tag{1.1}\]</div>
+<p>注意，这与 [1.1] 是相容的，因为（例如）<span class="arithmatex">\(4 + 3\text{i}\)</span> 确实是 <span class="arithmatex">\(4\)</span> 和 <span class="arithmatex">\(3\text{i}\)</span> 的和。</p>
+<p>图 [1.2b] 展示了不太显而易见的乘法规则：</p>
+<div class="arithmatex">\[\text{} AB \text{ 的长度是 A 和 B 长度的乘积，} AB \text{ 的角度}\]</div>
+<div class="arithmatex">\[\text{是 A 和 B 角度的和。} \tag{1.2}\]</div>
+<p>这个规则并不是由 [1.1] 以任何显而易见的方式强加给我们的，但请注意，它至少与之相容，因为（例如）<span class="arithmatex">\(3\text{i}\)</span> 确实是 <span class="arithmatex">\(3\)</span> 和 <span class="arithmatex">\(\text{i}\)</span> 的乘积。请亲自验证这一点。作为一个更令人兴奋的例子，考虑 <span class="arithmatex">\(\text{i}\)</span> 与自身的乘积。由于 <span class="arithmatex">\(\text{i}\)</span> 具有单位长度和角度 <span class="arithmatex">\((\pi/2)\)</span>，因此 <span class="arithmatex">\(\text{i}^2\)</span> 具有单位长度和角度 <span class="arithmatex">\(\pi\)</span>。因此 <span class="arithmatex">\(\text{i}^2 = -1\)</span>。</p>
+<p>韦塞尔（Wessel）和阿尔冈（Argand）对几何解释的发表几乎无人注意，但高斯（当时和现在一样伟大）的声誉确保了复数作为平面上的点得到广泛传播和接受。也许比这种新解释的细节（至少在最初）更不重要的是，仅仅存在着某种赋予这些数字以意义的方法——即它们现在成了合法的研究对象。无论如何，发明的闸门即将打开。</p>
+<p>人们花了两个半多世纪才接受复数，但关于如何利用这些数进行微积分运算的美丽新理论（我们现在称之为<em>复变函数论</em>）的发展速度快得惊人。大部分基本结果（由柯西、黎曼等人获得）是在 1814 年到 1851 年间取得的——跨度不到四十年！</p>
+<!-- page 49 -->
+
+<p>关于该学科历史的其他观点当然也是可能的。例如，Stewart 和 Tall (2018) 认为，几何解释<span class="arithmatex">\(^4\)</span> 对于复分析的爆发式发展在某种程度上只是附带的。然而，应当指出的是，特别是如果没有对复平面几何的先前了解，黎曼的思想根本是不可能产生的。</p>
+<h3 id="112-邦贝利的狂野想法">1.1.2 邦贝利的“狂野想法”<a class="headerlink" href="#112-邦贝利的狂野想法" title="Permanent link">&para;</a></h3>
+<p>复分析的力量与美感最终源于乘法规则 (1.2) 与加法规则 (1.1) 的结合。这些规则最初由邦贝利以符号形式发现；两个多世纪后，复平面才揭示出图 [1.2]。既然我们只是凭空得出了这些规则，让我们回到十六世纪，去理解它们的代数起源。</p>
+<p>许多教材试图通过一个基于求解二次方程的便捷历史虚构来引入复数，</p>
+<div class="arithmatex">\[x^2 = mx + c. \tag{1.3}\]</div>
+<p>在公元前两千年，人们就已经知道可以使用等价于现代公式的方法来求解此类方程<span class="arithmatex">\(，x = \frac{1}{2} \left[ m \pm \sqrt{m^2 + 4c} \right].\)</span></p>
+<p>但是，如果 <span class="arithmatex">\(m^2 + 4c\)</span> 是负数呢？正是这个问题引导卡尔达诺（Cardano）去考虑负数的平方根。到目前为止，教科书在历史记录上还是准确的，但接下来我们读到，(1.3) 必须总是有解的需求<em>迫使</em>我们认真对待复数。这个论点在现在和在十六世纪时一样，几乎没有什么分量。事实上，我们已经指出，卡尔达诺毫不犹豫地将这样的“解”当作无用的东西抛弃了。</p>
+<p>这并不是说卡尔达诺缺乏进一步探索该问题的想象力，而是他有一个相当引人注目的理由<em>不去</em>这样做。对于古希腊人来说，数学是几何学的同义词，这种观念在十六世纪仍然占统治地位。因此，像 (1.3) 这样的代数关系与其说是一个独立的问题，不如说是解决一个真正的几何问题的纯粹工具。例如，(1.3) 可以被认为代表了寻找抛物线 <span class="arithmatex">\(y = x^2\)</span> 与直线 <span class="arithmatex">\(y = mx + c\)</span> 交点的问题。见 [1.3a]。</p>
+<p>对于 <span class="arithmatex">\(L_1\)</span> 的情况，该问题有解；从代数上讲，<span class="arithmatex">\((m^2 + 4c) &gt; 0\)</span>，两个交点由上面的公式给出。对于 <span class="arithmatex">\(L_2\)</span> 的情况，该问题显然<em>没有</em>解；从代数上讲，<span class="arithmatex">\((m^2 + 4c) &lt; 0\)</span>，并且缺乏</p>
+<p>^4 我们必须对他们证据中的一点提出异议：尽管沃利斯（Wallis）在 1673 年确实尝试过对复数进行几何解释，但他并没有找到“正确”的图像；见脚注 2。</p>
+<!-- page 50 -->
+
+<p><img alt="两个分别标记为 a 和 b 的图表。图 a 显示了一条抛物线以及两条在不同点与其相交的虚线 \(L_1\) 和 \(L_2\)。图 b 显示了一条三次曲线和一条与其相交的虚线。" src="../assets/page050_fig01.jpg" /></p>
+<p><em>两个分别标记为 [a] 和 [b] 的图表。图 [a] 显示了一条抛物线以及两条在不同点与其相交的虚线 <span class="arithmatex">\(L_1\)</span> 和 <span class="arithmatex">\(L_2\)</span>。图 [b] 显示了一条三次曲线和一条与其相交的虚线。</em></p>
+<p>[1.3] [a] 某些直线与抛物线相交，而另一些则不相交，因此二次方程 <span class="arithmatex">\(x^2 = mx + c\)</span> 可能有解，也可能无解。[b] 但 <span class="arithmatex">\(x^3 = mx + c\)</span> 必定总有解。</p>
+<p>解的情况通过公式中“不可能”的数字的出现得到了正确的体现。</p>
+<p>并非二次方程迫使人们认真对待复数，而是三次方程，</p>
+<div class="arithmatex">\[x^3 = 3px + 2q.\]</div>
+<p>[习题 1 表明，一般的三次方程总可以简化为这种形式。] 这个方程表示寻找三次曲线 <span class="arithmatex">\(y = x^3\)</span> 与直线 <span class="arithmatex">\(y = 3px + 2q\)</span> 的交点的问题。见 [1.3b]。在德尔·费罗（del Ferro）和塔尔塔利亚（Tartaglia）工作的基础上，卡尔达诺（Cardano）的《大术》（<em>Ars Magna</em>）表明，这个方程可以通过一个非凡的公式来求解 [见习题 2]：</p>
+<p><span class="arithmatex">\(x = \sqrt[3]{q + \sqrt{q^2 - p^3}} + \sqrt[3]{q - \sqrt{q^2 - p^3}}.$$ \tag{1.4}\)</span></p>
+<p>你自己尝试一下 <span class="arithmatex">\(x^3 = 6x + 6\)</span>。</p>
+<p>在这个公式出现大约三十年后，邦别利（Bombelli）认识到它有一些奇怪和悖论的地方。首先注意，如果直线 <span class="arithmatex">\(y = 3px + 2q\)</span> 使得 <span class="arithmatex">\(p^3 &gt; q^2\)</span>，那么该公式涉及复数。例如，邦别利考虑了 <span class="arithmatex">\(x^3 = 15x + 4\)</span>，这得出</p>
+<div class="arithmatex">\[x = \sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i}.\]</div>
+<p>在前面 [1.3a] 的情况下，这仅仅表明几何问题没有解，但在 [1.3b] 中，很明显直线将<em>总是</em>与曲线相交！事实上，检查邦别利的例子可以得出解 <span class="arithmatex">\(x = 4\)</span>。</p>
+<p>当他努力解决这个悖论时，邦别利产生了他所谓的“大胆想法”：如果 <span class="arithmatex">\(\sqrt[3]{2 + 11i} = 2 + ni\)</span> 且 <span class="arithmatex">\(\sqrt[3]{2 - 11i} = 2 - ni\)</span>，也许可以从上述表达式中恢复出解 <span class="arithmatex">\(x = 4\)</span>。当然，要使这一点成立，他需要</p>
+<!-- page 51 -->
+
+<p>不得不假设两个复数 <span class="arithmatex">\(A = a + i\tilde{a}\)</span> 和 <span class="arithmatex">\(B = b + i\tilde{b}\)</span> 的相加遵循合理的规则，</p>
+<div class="arithmatex">\[A + B = (a + i\tilde{a}) + (b + i\tilde{b}) = (a + b) + i(\tilde{a} + \tilde{b}). \tag{1.5}\]</div>
+<p>接着，为了看是否存在某个 <span class="arithmatex">\(n\)</span> 值使得 <span class="arithmatex">\(\sqrt[3]{2 + 11i} = 2 + in\)</span> 成立，他需要计算 <span class="arithmatex">\((2 + in)^3\)</span>。为此，他假设自己可以像在普通代数中那样展开括号，从而得到</p>
+<div class="arithmatex">\[(a + i\tilde{a})(b + i\tilde{b}) = ab + i(a\tilde{b} + \tilde{a}b) + i^2\tilde{a}\tilde{b}.\]</div>
+<p>利用 <span class="arithmatex">\(i^2 = -1\)</span>，他得出结论：两个复数的乘积应由下式给出</p>
+<div class="arithmatex">\[AB = (a + i\tilde{a})(b + i\tilde{b}) = (ab - \tilde{a}\tilde{b}) + i(a\tilde{b} + \tilde{a}b). \tag{1.6}\]</div>
+<p>这条规则证明了他的“大胆想法”，因为他现在能够证明 <span class="arithmatex">\((2 \pm i)^3 = 2 \pm 11i\)</span>。请读者自行验证这一点。</p>
+<p>尽管复数本身依然充满神秘色彩，但邦贝利（Bombelli）在三次方程上的工作从而确立了：完全实数的问题需要通过复数算术来求解。</p>
+<p>正如其诞生之时一样，复数理论随后的发展与数学（以及物理学）其他领域的进展密不可分。遗憾的是，本书只能略微触及这些内容；关于这些内在联系全面而迷人的叙述，建议读者参阅 Stillwell (2010)。重申前言中所说的话，阅读 Stillwell 的书并将其与本书结合起来的价值，是怎么强调都不为过的。</p>
+<h3 id="113-一些术语和符号">1.1.3 一些术语和符号<a class="headerlink" href="#113-一些术语和符号" title="Permanent link">&para;</a></h3>
+<p>抛开历史不谈，我们现在介绍用于描述复数的现代术语和符号。相关信息总结在下表中，并在 [1.4] 中进行了图示。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">名称</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">符号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的模</td>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的长度 <span class="arithmatex">\(r\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\|z\|\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的辐角</td>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的角度 <span class="arithmatex">\(\theta\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\arg (z)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的实部</td>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的 <span class="arithmatex">\(x\)</span> 坐标</td>
+<td style="text-align: left;"><span class="arithmatex">\(\text{Re}(z)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的虚部</td>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的 <span class="arithmatex">\(y\)</span> 坐标</td>
+<td style="text-align: left;"><span class="arithmatex">\(\text{Im}(z)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">虚数</td>
+<td style="text-align: left;"><span class="arithmatex">\(i\)</span> 的实数倍</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">实轴</td>
+<td style="text-align: left;">实数集合</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">虚轴</td>
+<td style="text-align: left;">虚数集合</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 的复共轭</td>
+<td style="text-align: left;"><span class="arithmatex">\(z\)</span> 关于实轴的反射</td>
+<td style="text-align: left;"><span class="arithmatex">\(\bar{z}\)</span></td>
+</tr>
+</tbody>
+</table>
+<!-- page 52 -->
+
+<p><img alt="Complex plane showing a complex number \(z = x + iy = r\angle\theta\), its real part \(x = \text{Re}(z)\), imaginary part \(y = \text{Im}(z)\), modulus \(r = |z|\), argument \(\theta = \arg(z)\), and complex conjugate \(\bar{z} = x - iy\)." src="../assets/page052_fig01.jpg" /></p>
+<p><em>复平面展示了一个复数 <span class="arithmatex">\(z = x + iy = r\angle\theta\)</span> 及其实部 <span class="arithmatex">\(x = \text{Re}(z)\)</span>、虚部 <span class="arithmatex">\(y = \text{Im}(z)\)</span>、模长 <span class="arithmatex">\(r = |z|\)</span>、幅角 <span class="arithmatex">\(\theta = \arg(z)\)</span> 以及共轭复数 <span class="arithmatex">\(\bar{z} = x - iy\)</span>。</em></p>
+<p><strong>[1.4]</strong> <em>用于描述复数的术语和符号的视觉总结。</em></p>
+<p>从一开始我们就值得理解的是（根据几何观点），一个复数是一个单一的、不可分割的实体——平面上的一个点。只有当我们选择用数值坐标来描述这样一个点时，复数才显得是复合的或“复杂”的。更准确地说，人们称 <span class="arithmatex">\(\mathbb{C}\)</span> 是<em>二维的</em>，这意味着需要<em>两个</em>实数（坐标）来标记其中的一个点，但具体<em>如何</em>进行标记完全取决于我们。</p>
+<p>标记点的一种方法是使用笛卡尔坐标（实部 <span class="arithmatex">\(x\)</span> 和虚部 <span class="arithmatex">\(y\)</span>），此时复数写作 <span class="arithmatex">\(z = x + iy\)</span>. 当我们处理两个复数的相加时，这是最自然的标记方式，因为 (1.5) 表明 <span class="arithmatex">\(A+B\)</span> 的实部和虚部是通过将 <span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(B\)</span> 的实部和虚部相加得到的。</p>
+<p>在乘法的情况下，笛卡尔标记法显得不再自然，因为它会导致混乱且毫无启发性的规则 (1.6)。简单得多的几何规则 (1.2) 清楚地表明，我们应该改用极坐标（polar coordinates）<span class="arithmatex">\(r = |z|\)</span> 和 <span class="arithmatex">\(\theta = \arg z\)</span> 来标记典型的点 <span class="arithmatex">\(z\)</span>. 我们现在可以用 <span class="arithmatex">\(z = r\angle\theta\)</span> 来代替 <span class="arithmatex">\(z = x + iy\)</span>，其中符号 <span class="arithmatex">\(\angle\)</span> 用于提醒我们 <span class="arithmatex">\(\theta\)</span> 是 <span class="arithmatex">\(z\)</span> 的夹角。[尽管这种符号仍被某些人使用，但我们只会短暂地使用它；在本章的后面，我们将发现一种更好的符号（标准符号），它将在本书的其余部分贯穿使用。] 几何乘法规则 (1.2) 现在呈现出简单的形式，</p>
+<div class="arithmatex">\[(R\angle\phi)\ (r\angle\theta) = (Rr)\angle(\phi + \theta).\tag{1.7}\]</div>
+<p>与笛卡尔标记 <span class="arithmatex">\(x + iy\)</span> 类似，给定的极坐标标记 <span class="arithmatex">\(r\angle\theta\)</span> 指定了一个唯一的点，但（与笛卡尔情况不同）给定的点并没有一个唯一的</p>
+<!-- page 53 -->
+
+<p>极坐标标签。由于任何相差 <span class="arithmatex">\(2\pi\)</span> 的整数倍的两个角都对应于相同的方向，因此给定点有无穷多种不同的标签：</p>
+<div class="arithmatex">\[\dots = r \angle (\theta - 4\pi) = r \angle (\theta - 2\pi) = r \angle \theta = r \angle (\theta + 2\pi) = r \angle (\theta + 4\pi) = \dots\]</div>
+<p>随着我们学科的展开，关于角的这一简单事实将变得愈发重要。</p>
+<p>笛卡尔坐标和极坐标是标记复数最常见的方法，但并不是唯一的方法。在第 3 章中，我们将遇到另一种特别有用的方法，称为“球极”坐标。</p>
+<h3 id="114-练习">1.1.4 练习<a class="headerlink" href="#114-练习" title="Permanent link">&para;</a></h3>
+<p>在继续之前，我们强烈建议您熟悉迄今为止引入的概念、术语和符号。为此，请尝试从几何（<em>和/或代数</em>）上说服自己接受以下每一个事实：</p>
+<div class="arithmatex">\[\operatorname{Re}(z) = \tfrac{1}{2}(z + \bar{z}) \quad \operatorname{Im}(z) = \tfrac{1}{2i}(z - \bar{z}) \quad |z| = \sqrt{x^2 + y^2}\]</div>
+<div class="arithmatex">\[\tan[\arg z] = \frac{\operatorname{Im}(z)}{\operatorname{Re}(z)} \quad z\bar{z} = |z|^2 \quad r \angle \theta = r (\cos\theta + i\sin\theta)\]</div>
+<p>通过 <span class="arithmatex">\((1/z) z = 1\)</span> 定义 <span class="arithmatex">\(\frac{1}{z}\)</span>，从而得出 <span class="arithmatex">\(\frac{1}{z} = \frac{1}{r\angle\theta} = \frac{1}{r}\angle(-\theta)\)</span>。</p>
+<div class="arithmatex">\[\frac{R\angle\phi}{r\angle\theta} = \frac{R}{r}\angle(\phi - \theta) \quad \frac{1}{(x + iy)} = \frac{x}{x^2 + y^2} - i\frac{y}{x^2 + y^2}\]</div>
+<div class="arithmatex">\[(1 + i)^4 = -4 \quad (1 + i)^{13} = -2^6(1 + i) \quad (1 + i\sqrt{3})^6 = 2^6\]</div>
+<div class="arithmatex">\[\frac{(1 + i\sqrt{3})^3}{(1 - i)^2} = -4i \quad \frac{(1 + i)^5}{(\sqrt{3} + i)^2} = -\sqrt{2}\angle-(\pi/12) \quad r \angle \theta = \bar{r \angle(-\theta)}\]</div>
+<div class="arithmatex">\[\overline{z_1 + z_2} = \bar{z_1} + \bar{z_2} \quad \overline{z_1 z_2} = \bar{z_1} \bar{z_2} \quad \overline{z_1/z_2} = \bar{z_1}/\bar{z_2}.\]</div>
+<p>最后，建立所谓的广义三角不等式：</p>
+<div class="arithmatex">\[|z_1 + z_2 + \dots + z_n| \leqslant |z_1| + |z_2| + \dots + |z_n|.\]</div>
+<p>等号何时成立？</p>
+<h3 id="115-符号运算法则与几何运算法则的等价性">1.1.5 符号运算法则与几何运算法则的等价性<a class="headerlink" href="#115-符号运算法则与几何运算法则的等价性" title="Permanent link">&para;</a></h3>
+<p>我们一直交替使用符号规则（1.5）与（1.6）和几何规则（1.1）与（1.2），现在我们通过证明它们确实等价来验证这一点。对于学过向量的人来说，加法规则（1.1）和（1.5）的等价性是显而易见的；无论如何，验证过程足够简单，我们可以放心地留给读者去完成。因此，我们仅探讨乘法规则（1.2）和（1.6）的等价性。</p>
+<!-- page 54 -->
+
+<p><img alt="复数乘法的几何解释，展示了坐标平面上图形的旋转和缩放，带有标签 0、\(AC\)、\(AB\)、\(A(B+C)\)、\(B\)、\(C\)、\(B+C\)。" src="../assets/page054_fig01.jpg" /></p>
+<p><em>复数乘法的几何解释，展示了坐标平面上图形的旋转和缩放，带有标签 0、<span class="arithmatex">\(AC\)</span>、<span class="arithmatex">\(AB\)</span>、<span class="arithmatex">\(A(B+C)\)</span>、<span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span>、<span class="arithmatex">\(B+C\)</span>。</em></p>
+<p>[1.5] <strong>复数可以被解释为平面的旋转和缩放。</strong> 从几何上看，乘以一个复数 <span class="arithmatex">\(A = R\angle\phi\)</span> 会使平面旋转角度 <span class="arithmatex">\(\phi\)</span>，并将其按 <span class="arithmatex">\(R\)</span> 倍放大，因此，特别是平行四边形会被变换为相似的平行四边形。由此可得 <span class="arithmatex">\(A(B + C) = AB + AC\)</span>。</p>
+<p>首先，我们将展示如何从几何规则推导出符号规则。为此，我们将以一种特别有用且重要的方式重新表述几何规则 (1.7)。设 <span class="arithmatex">\(z\)</span> 表示 <span class="arithmatex">\(\mathbb{C}\)</span> 中的一个通用点，并考虑当它乘以一个固定的复数 <span class="arithmatex">\(A = R\angle\phi\)</span> 时会发生什么——它会移动到哪里。根据 (1.7)，<span class="arithmatex">\(z\)</span> 的长度被放大了 <span class="arithmatex">\(R\)</span> 倍，而 <span class="arithmatex">\(z\)</span> 的角度增加了 <span class="arithmatex">\(\phi\)</span>。现在想象一下，平面的<em>每一个</em>点同时都进行了这样的操作：</p>
+<div class="arithmatex">\[\text{从几何上看，乘以复数 } A = R\angle\phi \text{ 就是将平面}\]</div>
+<div class="arithmatex">\[\text{旋转角度 } \phi \text{，并按因子 } R \text{ 缩放平面。} \tag{1.9}\]</div>
+<p>需要说明几点：</p>
+<ul>
+<li>旋转和缩放的中心都是原点。</li>
+<li>先旋转后缩放，与先缩放后旋转，效果是一样的。</li>
+<li>如果 <span class="arithmatex">\(R &lt; 1\)</span>，那么所谓的“缩放”实际上是收缩。</li>
+</ul>
+<p>图 [1.5] 展示了这种变换的效果，浅色阴影的形状被变换为了深色阴影的形状。请自行验证，在此示例中 <span class="arithmatex">\(A = 1 + i\sqrt{3} = 2\angle\frac{\pi}{3}\)</span>。</p>
+<p>现在，从几何规则推导符号规则就变得很简单了。回想一下邦贝利（Bombelli）在推导 (1.6) 时采取的几个关键步骤：(i) <span class="arithmatex">\(i^2 = -1\)</span>；(ii) 可以展开括号，即如果 <span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(C\)</span> 是复数，那么</p>
+<!-- page 55 -->
+
+<p><img alt="标有 a、b 和 c 的图表，说明了复数乘法与向量、直角三角形和角度的几何关系。" src="../assets/page055_fig01.jpg" /></p>
+<p><em>标有 [a]、[b] 和 [c] 的图表，说明了复数乘法与向量、直角三角形和角度的几何关系。</em></p>
+<p><strong>[1.6] 乘法几何意义的几何解释。</strong> <strong>[a]</strong> <span class="arithmatex">\(iz = (z \text{ 旋转 } \frac{\pi}{2})\)</span>。 <strong>[b]</strong> <span class="arithmatex">\(A = 4 + 3i = 5\angle\phi\)</span>。 <strong>[c]</strong> <em>由于这个阴影三角形与</em> <strong>[b]</strong> <em>中的三角形相似，我们看到乘以</em> <span class="arithmatex">\(5\angle\phi\)</span> <em>确实使平面旋转了</em> <span class="arithmatex">\(\phi\)</span>，<em>并将其放大了</em> <span class="arithmatex">\(5\)</span> <em>倍。</em></p>
+<p><span class="arithmatex">\(A(B + C) = AB + AC\)</span>。我们已经看到，几何规则给出了 (i)，而图 <strong>[1.5]</strong> 现在表明 (ii) 也是成立的，原因很简单，因为<em>旋转和放大保持了平行四边形不变</em>。根据加法的几何定义，<span class="arithmatex">\(B + C\)</span> 是顶点为 <span class="arithmatex">\(0, B, C\)</span> 的平行四边形的第四个顶点。为了证明 (ii)，我们只需观察到，乘以 <span class="arithmatex">\(A\)</span> 会将这个平行四边形旋转并放大为另一个顶点为 <span class="arithmatex">\(0, AB, AC\)</span> 和 <span class="arithmatex">\(A(B + C)\)</span> 的平行四边形。这就完成了 (1.6) 的推导。</p>
+<p>反过来，我们现在展示如何从符号规则推导几几何规则<span class="arithmatex">\(^5\)</span>。我们首先考虑变换 <span class="arithmatex">\(z \mapsto iz\)</span>。根据符号规则，这意味着 <span class="arithmatex">\((x + iy) \mapsto (-y + ix)\)</span>，而 <strong>[1.6a]</strong> 表明 <span class="arithmatex">\(iz\)</span> 是 <span class="arithmatex">\(z\)</span> 旋转直角后的结果。我们现在利用这个事实来解释变换 <span class="arithmatex">\(z \mapsto Az\)</span>，其中 <span class="arithmatex">\(A\)</span> 是一个一般的复数。通过使用示例 <span class="arithmatex">\(A = 4 + 3i = 5\angle\phi\)</span>（其中 <span class="arithmatex">\(\phi = \tan^{-1}(3/4)\)</span>），我们可以充分理解这是如何做到的。</p>
+<p><span class="arithmatex">\(^5\)</span> 在我们检查过的每一本教科书中，这都是使用三角恒等式完成的。我们认为，目前的论证支持这样一种观点，即此类恒等式仅仅是复数乘法简单规则的复杂表现形式。</p>
+<!-- page 56 -->
+
+<p>参见 [1.6b]。符号规则表明括号可以展开，因此我们的变换可以重写如下：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+z \mapsto Az &amp;= (4 + 3\mathrm{i})z \\
+&amp;= 4z + 3(\mathrm{i}z) \\
+&amp;= 4z + 3\left(z \text{ 旋转 } \frac{\pi}{2}\right) .
+\end{aligned}
+\]</div>
+<p>这在 [1.6c] 中得到了直观展示。我们现在可以看到，[1.6c] 和 [1.6b] 中的阴影三角形是<em>相似</em>的，因此乘以 <span class="arithmatex">\(5\angle\phi\)</span> 确实将平面旋转了 <span class="arithmatex">\(\phi\)</span>，并将其放大了 <span class="arithmatex">\(5\)</span> 倍。证毕。</p>
+<h2 id="12-欧拉公式">1.2 欧拉公式<a class="headerlink" href="#12-欧拉公式" title="Permanent link">&para;</a></h2>
+<h3 id="121-简介">1.2.1 简介<a class="headerlink" href="#121-简介" title="Permanent link">&para;</a></h3>
+<p>是时候用一种好得多的记号来代替 <span class="arithmatex">\(r\angle\theta\)</span> 记号了，它依赖于以下神奇的事实：</p>
+<div class="arithmatex">\[\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta \quad ! \tag{1.10}\]</div>
+<p>这一结果由莱昂哈德·欧拉（Leonhard Euler）在 1740 年左右发现，为了纪念他，该公式被称为<em>欧拉公式</em>。</p>
+<p>在试图解释这个结果之前，让我们先谈谈它的含义和效用。如图 [1.7a] 所示，该公式表明 <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\theta}\)</span> 是单位圆上角度为 <span class="arithmatex">\(\theta\)</span> 的点。我们现在可以将一般的复数写为 <span class="arithmatex">\(z = r\mathrm{e}^{\mathrm{i}\theta}\)</span>，而不是写成 <span class="arithmatex">\(z = r\angle\theta\)</span>。具体而言，这表明要到达 <span class="arithmatex">\(z\)</span>，我们必须取单位</p>
+<p><img alt="Two diagrams labeled a and b. Diagram a shows a unit circle in the complex plane with points marked at \(0\), \(\mathrm{e}^{\mathrm{i}\theta}\), \(\mathrm{e}^{\mathrm{i}\pi/2} = \mathrm{i}\), \(\mathrm{e}^{\mathrm{i}\pi} = -1\), \(\mathrm{e}^{-\mathrm{i}\pi/2} = -\mathrm{i}\), and \(\mathrm{e}^{\mathrm{i}2\pi} = 1\), along with a vector of length \(r\) pointing to \(r\mathrm{e}^{\mathrm{i}\theta}\). Diagram b illustrates a curve representing a complex orbit \(Z(t)\) with vectors to \(Z(t)\), \(Z(t+\delta)\), point \(M\), and velocity \(V(t)\) relative to origin \(0\)." src="../assets/page056_fig01.jpg" /></p>
+<p><em>两个分别标有 [a] 和 [b] 的图表。[a] 图展示了复平面上的一个单位圆，标出了 <span class="arithmatex">\(0\)</span>、<span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\theta}\)</span>、<span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\pi/2} = \mathrm{i}\)</span>、<span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\pi} = -1\)</span>、<span class="arithmatex">\(\mathrm{e}^{-\mathrm{i}\pi/2} = -\mathrm{i}\)</span> 和 <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}2\pi} = 1\)</span> 等点，以及一个指向 <span class="arithmatex">\(r\mathrm{e}^{\mathrm{i}\theta}\)</span> 的长度为 <span class="arithmatex">\(r\)</span> 的向量。[b] 图展示了一条表示复数轨道 <span class="arithmatex">\(Z(t)\)</span> 的曲线，其中包含指向 <span class="arithmatex">\(Z(t)\)</span>、<span class="arithmatex">\(Z(t+\delta)\)</span>、点 <span class="arithmatex">\(M\)</span> 以及相对于原点 <span class="arithmatex">\(0\)</span> 的速度 <span class="arithmatex">\(V(t)\)</span> 的向量。</em></p>
+<p>[1.7] <strong>[a] 欧拉公式</strong>表明 <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\theta}\)</span> 具有单位长度并指向角度 <span class="arithmatex">\(\theta\)</span>；将其乘以 <span class="arithmatex">\(r\)</span> 进行缩放，我们就可以到达任何复数。<strong>[b]</strong> 当 <span class="arithmatex">\(\delta \to 0\)</span> 时，复速度 <span class="arithmatex">\(V(t)\)</span>（切线于复数轨道 <span class="arithmatex">\(Z(t)\)</span>）最终等于 <span class="arithmatex">\(M/\delta\)</span>。</p>
+<!-- page 57 -->
+
+<p>向量 <span class="arithmatex">\(e^{i\theta}\)</span> 指向 <span class="arithmatex">\(z\)</span>，然后将其拉伸 <span class="arithmatex">\(z\)</span> 的长度。这种表示法的美妙之处在于，复数相乘的几何规则（1.7）现在看起来几乎是显而易见的：</p>
+<div class="arithmatex">\[(Re^{i\phi})(re^{i\theta}) = Rre^{i(\phi+\theta)}.\]</div>
+<p>换句话说，以与实函数 <span class="arithmatex">\(e^x\)</span> 相同的方式对 <span class="arithmatex">\(e^{i\theta}\)</span> 进行代数运算，会得出关于复数的真实事实。</p>
+<p>为了解释欧拉公式，我们首先必须解决一个更基础的问题：“<span class="arithmatex">\(e^{i\theta}\)</span> 是什么意思？”令人惊讶的是，许多作者给出的解答是，莫名其妙地将 <span class="arithmatex">\(e^{i\theta}\)</span> 定义为 <span class="arithmatex">\((\cos\theta + i\sin\theta)\)</span>！这种策略在逻辑上无可指责，但这也是对欧拉的致命一击，它将他最伟大的成就之一贬低为一个单纯的同义反复。因此，我们将给出两个启发式论证来支持（1.10）；更深入的论证将在后面的章节中出现。</p>
+<h3 id="122-运动粒子论证">1.2.2 运动粒子论证<a class="headerlink" href="#122-运动粒子论证" title="Permanent link">&para;</a></h3>
+<p>回顾一个基本事实：<span class="arithmatex">\(e^x\)</span> 的导数是它本身：<span class="arithmatex">\(\frac{d}{dx} e^x = e^x\)</span>。这实际上是一个定义性质，也就是说，如果 <span class="arithmatex">\(\frac{d}{dx} f(x) = f(x)\)</span>，且 <span class="arithmatex">\(f(0) = 1\)</span>，那么 <span class="arithmatex">\(f(x) = e^x\)</span>。类似地，如果 <span class="arithmatex">\(k\)</span> 是实常数，那么 <span class="arithmatex">\(e^{kx}\)</span> 可以由性质 <span class="arithmatex">\(\frac{d}{dx} f(x) = kf(x)\)</span> 来定义。为了将普通指数函数 <span class="arithmatex">\(e^x\)</span> 的作用从实数 <span class="arithmatex">\(x\)</span> 扩展到虚数，让我们坚守这一性质，坚持当 <span class="arithmatex">\(k = i\)</span> 时它仍然成立，从而</p>
+<div class="arithmatex">\[\frac{d}{dt} e^{it} = i e^{it}.\]</div>
+<p>我们用字母 <span class="arithmatex">\(t\)</span> 代替了 <span class="arithmatex">\(x\)</span>，因为我们现在将变量视为<em>时间</em>。我们习惯于将实函数的导数视为函数图形切线的斜率，但是我们该如何理解上述方程中的导数呢？</p>
+<p>为了理解这一点，想象一个粒子在 <span class="arithmatex">\(\mathbb{C}\)</span> 中的曲线上运动。参见 [1.7b]。粒子的运动可以通过<em>参数化</em>的方式来描述，即在时间 <span class="arithmatex">\(t\)</span> 时其位置是复数 <span class="arithmatex">\(Z(t)\)</span>。接着，回想一下物理学中的概念：<em>速度</em> <span class="arithmatex">\(V(t)\)</span> 是一个向量（现在被视为一个复数），其大小和方向由运动粒子的瞬时速率以及瞬时运动方向（切于轨迹）决定。该图显示了粒子在时间 <span class="arithmatex">\(t\)</span> 和 <span class="arithmatex">\(t + \delta\)</span> 之间的位移 <span class="arithmatex">\(M\)</span>，这应该可以清楚地表明</p>
+<div class="arithmatex">\[\frac{d}{dt} Z(t) = \lim_{\delta \to 0} \frac{Z(t + \delta) - Z(t)}{\delta} = \lim_{\delta \to 0} \frac{M}{\delta} = V(t).\]</div>
+<p>因此，给定实变量 <span class="arithmatex">\(t\)</span> 的复函数 <span class="arithmatex">\(Z(t)\)</span>，我们始终可以把 <span class="arithmatex">\(Z\)</span> 想象成一个运动粒子的位置，把 <span class="arithmatex">\(\frac{dZ}{dt}\)</span> 想象成它的速度。</p>
+<!-- page 58 -->
+
+<p><img alt="Euler公式的几何图解，显示了圆形轨迹、初始位置 = 1、初始速度 = i、位置 Z 以及速度 V = iZ。" src="../assets/page058_fig01.jpg" /></p>
+<p><em>Euler公式的几何图解，显示了圆形轨迹、初始位置 = 1、初始速度 = i、位置 Z 以及速度 V = iZ。</em></p>
+<p>[1.8] <strong>Euler公式的第一个解释。</strong> 轨道 <span class="arithmatex">\(Z(t) = e^{it}\)</span> 的特征在于其速度 <span class="arithmatex">\(V = iZ\)</span>（即其位置旋转 <span class="arithmatex">\(\frac{\pi}{2}\)</span>）。因此，质点必须始终以垂直于其当前位置的方向、且以单位速率运动。因此，经过时间 <span class="arithmatex">\(t = \theta\)</span> 后，它将沿着单位圆移动距离 <span class="arithmatex">\(\theta\)</span>，在原点处对出角度 <span class="arithmatex">\(\theta\)</span>，从而 <span class="arithmatex">\(e^{i\theta} = \cos\theta + i\sin\theta\)</span>。</p>
+<p>我们现在可以利用这个想法来寻找 <span class="arithmatex">\(Z(t) = e^{it}\)</span> 情况下的轨迹。见 [1.8]。根据 (1.11)，</p>
+<div class="arithmatex">\[\text{velocity} = V = iZ = \text{position, rotated through a right angle.}\]</div>
+<p>由于质点的初始位置为 <span class="arithmatex">\(Z(0) = e^0 = 1\)</span>，其初始速度为 <span class="arithmatex">\(i\)</span>，因此它正垂直向上运动。极小的一瞬间后，质点将沿该方向移动极小的距离，并且其<em>新</em>速度将垂直于其<em>新</em>的位置向量。通过这种方式继续构建运动，显然质点将沿着单位圆运动。</p>
+<p>既然我们现在知道在整个运动过程中 <span class="arithmatex">\(|Z(t)|\)</span> 始终保持为 <span class="arithmatex">\(1\)</span>，由此可知质点的速率 <span class="arithmatex">\(|V(t)|\)</span> 也始终保持为 <span class="arithmatex">\(1\)</span>。因此，经过时间 <span class="arithmatex">\(t = \theta\)</span> 后，质点将沿着单位圆运动了距离 <span class="arithmatex">\(\theta\)</span>，因此 <span class="arithmatex">\(Z(\theta) = e^{i\theta}\)</span> 的辐角将为 <span class="arithmatex">\(\theta\)</span>。这就是 Euler公式的几何表述。</p>
+<h3 id="123-幂级数论证">1.2.3 幂级数论证<a class="headerlink" href="#123-幂级数论证" title="Permanent link">&para;</a></h3>
+<p>对于我们的第二个论证，我们首先用幂级数重新表达定义性质 <span class="arithmatex">\(\frac{d}{dx}f(x) = f(x)\)</span>。假设 <span class="arithmatex">\(f(x)\)</span> 可以表示为 <span class="arithmatex">\(a_0 + a_1 x + a_2 x^2 + \dots\)</span> 的形式，一个简单的计算表明</p>
+<div class="arithmatex">\[e^x = f(x) = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots,\]</div>
+<p>进一步的研究表明，该级数对于 <span class="arithmatex">\(x\)</span> 的所有（实数）值都收敛。</p>
+<!-- page 59 -->
+
+<p><img alt="A diagram in the complex plane showing a spiral constructed from segments of lengths \(1\), \(\theta\), \(\theta^2/2!\), \(\theta^3/3!\), etc., corresponding to the terms of the power series for \(e^{i\theta}\)." src="../assets/page059_fig01.jpg" /></p>
+<p><em>复平面上的示意图：由长度分别为 <span class="arithmatex">\(1\)</span>、<span class="arithmatex">\(\theta\)</span>、<span class="arithmatex">\(\theta^2/2!\)</span>、<span class="arithmatex">\(\theta^3/3!\)</span> 等的线段构成的螺线，对应 <span class="arithmatex">\(e^{i\theta}\)</span> 幂级数的各项。</em></p>
+<p><strong>[1.9] 欧拉公式的第二种解释。</strong> <em>想象 <span class="arithmatex">\(e^\theta\)</span> 的水平幂级数的各项是由铰链连接的杆。现在将该级数盘绕成图示的螺旋线，其中每根杆与前一根杆呈直角。正文中的论证证实了欧拉神奇的结论：该螺旋线终结于单位圆上角度为 <span class="arithmatex">\(\theta\)</span> 的点。因此，设想将刚性的垂直 <span class="arithmatex">\(i\theta\)</span> 杆变换为柔性细绳，我们可以把它缠绕在单位圆上，它的端点将与螺旋线的端点重合！</em></p>
+<p>令 <span class="arithmatex">\(x\)</span> 等于实数值 <span class="arithmatex">\(\theta\)</span>，这个由水平实数组成的无穷级数在 [1.9] 中得到了直观展示。为了赋予 <span class="arithmatex">\(e^{i\theta}\)</span> 以意义，我们现在紧扣幂级数并令 <span class="arithmatex">\(\text{x} = i\theta\)</span>：</p>
+<div class="arithmatex">\[e^{i\theta} = 1 + i\theta + \frac{(i\theta)^2}{2!} + \frac{(i\theta)^3}{3!} + \cdots\]</div>
+<p>正如 [1.9] 所示，这个级数与 <span class="arithmatex">\(e^\theta\)</span> 的级数具有同样的意义，但各项的方向不再完全相同，而是每一项都与前一项呈直角，从而产生了一种螺旋线。</p>
+<p>这幅图清楚地表明，<span class="arithmatex">\(e^\theta\)</span> 级数的已知收敛性保证了 <span class="arithmatex">\(e^{i\theta}\)</span> 的螺旋级数收敛于 <span class="arithmatex">\(\mathbb{C}\)</span> 中的一个确定的点。然而，它是否会收敛于单位圆上角度为 <span class="arithmatex">\(\theta\)</span> 的点，这一点显然是<em>不</em>明显的。为了看出这一点，我们将螺旋线拆分为其实部和虚部：</p>
+<div class="arithmatex">\[e^{i\theta} = \text{C}(\theta) + i\text{S}(\theta),\]</div>
+<p>其中</p>
+<div class="arithmatex">\[\text{C}(\theta) = 1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots, \quad \text{and} \quad \text{S}(\theta) = \theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\]</div>
+<p>在这一点上，我们可以通过诉诸泰勒定理来获得欧拉公式，泰勒定理表明 <span class="arithmatex">\(\text{C}(\theta)\)</span> 和 <span class="arithmatex">\(\text{S}(\theta)\)</span> 分别是 <span class="arithmatex">\(\cos\theta\)</span> 和 <span class="arithmatex">\(\sin\theta\)</span> 的幂级数。然而，我们也可以通过以下不需要泰勒定理的初等论证来得出该结果。</p>
+<!-- page 60 -->
+
+<p>我们希望证明关于 <span class="arithmatex">\(e^{i\theta} = C(\theta) + iS(\theta)\)</span> 的两件事：(i) 它的长度为单位长度，(ii) 它的夹角为 <span class="arithmatex">\(\theta\)</span>。为此，首先注意到对幂级数 <span class="arithmatex">\(C\)</span> 和 <span class="arithmatex">\(S\)</span> 求导可得</p>
+<div class="arithmatex">\[C' = -S \quad \text{and} \quad S' = C,\]</div>
+<p>其中撇号表示对 <span class="arithmatex">\(\theta\)</span> 求导。</p>
+<p>为了证明 (i)，观察到</p>
+<div class="arithmatex">\[\frac{d}{d\theta} |e^{i\theta}|^2 = (C^2 + S^2)' = 2(CC' + SS') = 0,\]</div>
+<p>这意味着 <span class="arithmatex">\(e^{i\theta}\)</span> 的长度与 <span class="arithmatex">\(\theta\)</span> 无关。由于 <span class="arithmatex">\(e^{i0} = 1\)</span>，我们推断出对所有的 <span class="arithmatex">\(\theta\)</span>，都有 <span class="arithmatex">\(|e^{i\theta}| = 1\)</span>。</p>
+<p>为了证明 (ii)，我们必须证明 <span class="arithmatex">\(\Theta(\theta) = \theta\)</span>，其中 <span class="arithmatex">\(\Theta(\theta)\)</span> 表示 <span class="arithmatex">\(e^{i\theta}\)</span> 的夹角，从而有</p>
+<div class="arithmatex">\[\tan \Theta(\theta) = \frac{S(\theta)}{C(\theta)}.\]</div>
+<p>既然我们已经知道 <span class="arithmatex">\(C^2 + S^2 = 1\)</span>，我们发现上述方程左边的导数为</p>
+<div class="arithmatex">\[[\tan \Theta(\theta)]' = (1 + \tan^2 \Theta) \Theta' = \left(1 + \frac{S^2}{C^2}\right)\Theta' = \frac{\Theta'}{C^2},\]</div>
+<p>而右边的导数为</p>
+<div class="arithmatex">\[\left[\frac{S}{C}\right]' = \frac{S'C - C'S}{C^2} = \frac{1}{C^2}.\]</div>
+<p>因此</p>
+<div class="arithmatex">\[\frac{d\Theta}{d\theta} = \Theta' = 1,\]</div>
+<p>这意味着 <span class="arithmatex">\(\Theta(\theta) = \theta + \text{const}\)</span>。假设 <span class="arithmatex">\(e^{i0} = 1\)</span> 的夹角为 <span class="arithmatex">\(0\)</span> [如果我们将其设为 <span class="arithmatex">\(2\pi\)</span>，会对几何有任何影响吗？]，我们得出 <span class="arithmatex">\(\Theta = \theta\)</span>。</p>
+<p>尽管这与我们的主要目的无关，但请注意，我们现在可以得出结论（无需泰勒定理）：<span class="arithmatex">\(C(\theta)\)</span> 和 <span class="arithmatex">\(S(\theta)\)</span> 分别是 <span class="arithmatex">\(\cos \theta\)</span> 和 <span class="arithmatex">\(\sin \theta\)</span> 的幂级数。</p>
+<h3 id="124-用欧拉公式表示正弦和余弦">1.2.4 用欧拉公式表示正弦和余弦<a class="headerlink" href="#124-用欧拉公式表示正弦和余弦" title="Permanent link">&para;</a></h3>
+<p>欧拉公式的一个简单但重要的推论是，正弦和余弦可以由指数函数构建。更准确地说，观察 [1.10] 可得</p>
+<div class="arithmatex">\[e^{i\theta} + e^{-i\theta} = 2\cos \theta \quad \text{and} \quad e^{i\theta} - e^{-i\theta} = 2i\sin \theta,\]</div>
+<p>或者等价地<span class="arithmatex">\(，\cos \theta = \frac{e^{i\theta} + e^{-i\theta}}{2} \quad \text{and} \quad \sin \theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}. \tag{1.12}\)</span></p>
+<!-- page 61 -->
+
+<p><img alt="复平面上的两个单位圆，分别图解了向量 \(e^{i\theta}\) 和 \(e^{-i\theta}\) 的几何加法与减法，其结果分别为 \(2\cos\theta\) 和 \(2i\sin\theta\)。" src="../assets/page061_fig01.jpg" /></p>
+<p><em>复平面上的两个单位圆，分别图解了向量 <span class="arithmatex">\(e^{i\theta}\)</span> 和 <span class="arithmatex">\(e^{-i\theta}\)</span> 的几何加法与减法，其结果分别为 <span class="arithmatex">\(2\cos\theta\)</span> 和 <span class="arithmatex">\(2i\sin\theta\)</span>。</em></p>
+<p><span class="arithmatex">\([1.10] \quad e^{i\theta} + e^{-i\theta} = 2\cos\theta \quad \text{and} \quad e^{i\theta} - e^{-i\theta} = 2i\sin\theta.\)</span></p>
+<h2 id="13-一些应用">1.3 一些应用<a class="headerlink" href="#13-一些应用" title="Permanent link">&para;</a></h2>
+<h3 id="131-引言">1.3.1 引言<a class="headerlink" href="#131-引言" title="Permanent link">&para;</a></h3>
+<p>许多初看起来不涉及复数的问题，如果通过复数的视角来看待它们，往往能得到最优雅的解答。在本节中，我们将通过取自数学各个不同领域的各种示例来阐述这一观点。更多的示例可以在本章末尾的习题中找到。</p>
+<p>第一个示例 [三角学] 仅仅展示了已发展概念的威力，而其余的示例则发展了重要的新思想。</p>
+<h3 id="132-三角学">1.3.2 三角学<a class="headerlink" href="#132-三角学" title="Permanent link">&para;</a></h3>
+<p>所有的三角恒等式都可以看作是由复数乘法法则产生的。在接下来的示例中，为了减少繁琐的符号，我们将使用以下简写：<span class="arithmatex">\(C \equiv \cos\theta\)</span>、<span class="arithmatex">\(S \equiv \sin\theta\)</span>，同理，<span class="arithmatex">\(c \equiv \cos\phi\)</span>、<span class="arithmatex">\(s \equiv \sin\phi\)</span>。</p>
+<p>为了求出关于 <span class="arithmatex">\(\cos(\theta + \phi)\)</span> 的恒等式，将其视为 <span class="arithmatex">\(e^{i(\theta + \phi)}\)</span> 的一个分量。见 [1.11a]。由于</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\cos(\theta + \phi) + i\sin(\theta + \phi) &amp;= e^{i(\theta + \phi)} \\
+&amp;= e^{i\theta}e^{i\phi} \\
+&amp;= (C + iS)(c + is) \\
+&amp;= [Cc - Ss] + i[Sc + Cs],
+\end{aligned}
+\]</div>
+<p>我们不仅得到了关于 <span class="arithmatex">\(\cos(\theta + \phi)\)</span> 的恒等式，还得到了关于 <span class="arithmatex">\(\sin(\theta + \phi)\)</span> 的恒等式：</p>
+<div class="arithmatex">\[\cos(\theta + \phi) = Cc - Ss \quad \text{and} \quad \sin(\theta + \phi) = Sc + Cs.\]</div>
+<p>这说明了使用复数的另一个强大特性：每一个复数方程同时表达了两件事。</p>
+<!-- page 62 -->
+
+<p><img alt="Figure on page 62." src="../assets/page062_fig01.jpg" /></p>
+<p><em>Figure on page 62.</em></p>
+<p>[1.11] <strong>[a]</strong> <span class="arithmatex">\(\cos(\theta + \phi)\)</span> 和 <span class="arithmatex">\(\sin(\theta + \phi)\)</span> 的三角恒等式可以通过取 <span class="arithmatex">\(e^{i(\theta+\phi)} = e^{i\theta}e^{i\phi}\)</span> 的实部和虚部轻松得出。<strong>[b]</strong> 根据图示中 <span class="arithmatex">\((1 + iT)^3\)</span> 的辐角为 <span class="arithmatex">\(3\theta\)</span>，可以轻松推导出 <span class="arithmatex">\(\tan 3\theta\)</span> 用 <span class="arithmatex">\(T = \tan \theta\)</span> 表示的恒等式。</p>
+<p>为了同时求出 <span class="arithmatex">\(\cos 3\theta\)</span> 和 <span class="arithmatex">\(\sin 3\theta\)</span> 的恒等式，考虑 <span class="arithmatex">\(e^{i3\theta}\)</span>：</p>
+<div class="arithmatex">\[\cos 3\theta + i\sin 3\theta = e^{i3\theta} = (e^{i\theta})^3 = (C + iS)^3 = [C^3 - 3CS^2] + i[3C^2S - S^3]\,.\]</div>
+<p>利用 <span class="arithmatex">\(C^2 + S^2 = 1\)</span>，这些恒等式可以写成更常见的形式，</p>
+<div class="arithmatex">\[\cos 3\theta = 4C^3 - 3C \quad \text{and} \quad \sin 3\theta = -4S^3 + 3S\,.\]</div>
+<p>我们刚刚看到了如何将 <span class="arithmatex">\(\theta\)</span> 的整数倍的三角函数表示为 <span class="arithmatex">\(\theta\)</span> 的三角函数幂次的形式，但我们也可以反过来做。例如，假设我们想要一个将 <span class="arithmatex">\(\cos^4 \theta\)</span> 表示为 <span class="arithmatex">\(\theta\)</span> 的整数倍形式的恒等式。由于 <span class="arithmatex">\(2\cos \theta = e^{i\theta} + e^{-i\theta}\)</span>，</p>
+<div class="arithmatex">\[
+\begin{aligned}
+2^4 \cos^4 \theta &amp;= (e^{i\theta} + e^{-i\theta})^4 \\
+&amp;= (e^{i4\theta} + e^{-i4\theta}) + 4(e^{i2\theta} + e^{-i2\theta}) + 6 \\
+&amp;= 2\cos 4\theta + 8\cos 2\theta + 6 \\
+\implies \cos^4 \theta &amp;= \tfrac{1}{8}[\cos 4\theta + 4\cos 2\theta + 3]\,.
+\end{aligned}
+\]</div>
+<p>尽管欧拉公式在进行此类计算时极为方便，但它并不是必需的：我们实际使用的全部内容只是复数乘法的几何形式与符号形式的等价性。为了强调这一点，让我们在不用欧拉公式的情况下做一个例子。</p>
+<p>为了求出用 <span class="arithmatex">\(T = \tan \theta\)</span> 表示 <span class="arithmatex">\(\tan 3\theta\)</span> 的恒等式，考虑 <span class="arithmatex">\(z = 1 + iT\)</span>。见 [1.11b]。由于 <span class="arithmatex">\(z\)</span> 的辐角为 <span class="arithmatex">\(\theta\)</span>，因此 <span class="arithmatex">\(z^3\)</span> 的辐角将为 <span class="arithmatex">\(3\theta\)</span>，所以 <span class="arithmatex">\(\tan 3\theta = \operatorname{Im}(z^3)/\operatorname{Re}(z^3)\)</span>。因此，</p>
+<div class="arithmatex">\[z^3 = (1 + iT)^3 = (1 - 3T^2) + i(3T - T^3) \implies \tan 3\theta = \frac{3T - T^3}{1 - 3T^2}\,.\]</div>
+<!-- page 63 -->
+
+<p><img alt="标有 a 和 b 的几何图解，分别展示了在四边形和三角形各边上作出的正方形，带有标注的顶点和复数向量。" src="../assets/page063_fig01.jpg" /></p>
+<p><em>标有 [a] 和 [b] 的几何图解，分别展示了在四边形和三角形各边上作出的正方形，带有标注的顶点和复数向量。</em></p>
+<p><strong>[1.12] 四边形的一个惊人性质。</strong> <strong>[a]</strong> 如果在四边形的各边上作正方形，那么连接相对正方形中心的线段相互垂直且长度相等！<em>通过将四边形的边长视为和为零的复数，可以得出一个简短的代数证明。</em> <strong>[b]</strong> <em>另一个几何证明基于图示的事实：</em> 如果在一个任意三角形的两边上作正方形，那么从它们的中心到剩余边中点 <span class="arithmatex">\(\mathrm{m}\)</span> 的线段相互垂直且长度相等。</p>
+<h3 id="133-几何学">1.3.3 几何学<a class="headerlink" href="#133-几何学" title="Permanent link">&para;</a></h3>
+<p>我们将以一个单一的例子来展开对几何应用的讨论。在 [1.12a] 中，我们在一个任意四边形的各边上作了正方形。让我们来证明这张图强力暗示的结论：<em>连接相对正方形中心的线段相互垂直且长度相等。</em> 寻找这个惊人结果的纯几何证明需要极大的智慧，因此我们不依赖自身的智力，而是借助复数的智慧！</p>
+<p>为了方便起见，引入一个因子 2，设 <span class="arithmatex">\(2a, 2b, 2c\)</span> 和 <span class="arithmatex">\(2d\)</span> 分别表示沿四边形各边延伸的复数。唯一的条件是四边形首尾相接闭合，即</p>
+<div class="arithmatex">\[a + b + c + d = 0.\]</div>
+<p>如图所示，选择 <span class="arithmatex">\(\mathbb{C}\)</span> 的原点位于 <span class="arithmatex">\(2a\)</span> 起始的顶点处。为了到达在该边上所作正方形的中心 <span class="arithmatex">\(\mathrm{p}\)</span>，我们沿 <span class="arithmatex">\(a\)</span> 前进，然后以垂直于 <span class="arithmatex">\(a\)</span> 的方向前进相等的距离。因此，由于 <span class="arithmatex">\(\mathrm{i}a\)</span> 是旋转了直角的向量，我们有 <span class="arithmatex">\(\mathrm{p} = a + \mathrm{i}a = (1 + \mathrm{i})a\)</span>。同理，</p>
+<div class="arithmatex">\[\mathrm{q} = 2a + (1 + \mathrm{i})b, \quad \mathrm{r} = 2a + 2b + (1 + \mathrm{i})c, \quad \mathrm{s} = 2a + 2b + 2c + (1 + \mathrm{i})d.\]</div>
+<!-- page 64 -->
+
+<p>因此，复数 <span class="arithmatex">\(A = s - q\)</span>（从 <span class="arithmatex">\(q\)</span> 到 <span class="arithmatex">\(s\)</span>）和 <span class="arithmatex">\(B = r - p\)</span>（从 <span class="arithmatex">\(p\)</span> 到 <span class="arithmatex">\(r\)</span>）由下式给出：</p>
+<div class="arithmatex">\[A = (b + 2c + d) + i(d - b) \quad \text{and} \quad B = (a + 2b + c) + i(c - a).\]</div>
+<p>我们希望证明 <span class="arithmatex">\(A\)</span> 和 <span class="arithmatex">\(B\)</span> 互相垂直且长度相等。这两个陈述可以合并为一个单一的复数陈述 <span class="arithmatex">\(B = iA\)</span>，它表示 <span class="arithmatex">\(B\)</span> 是 <span class="arithmatex">\(A\)</span> 旋转 <span class="arithmatex">\((\pi/2)\)</span> 得到的。为了完成证明，请注意这与 <span class="arithmatex">\(A + iB = 0\)</span> 是同一回事，对其进行验证是一个常规的计算：</p>
+<div class="arithmatex">\[A + iB = (a + b + c + d) + i(a + b + c + d) = 0.\]</div>
+<p>作为对 [1.12a] 中结果给出纯几何解释的第一步，请考虑 [1.12b]。这里在任意三角形的两侧构建了正方形，正如图片所示，<em>从它们的中心到剩余边中点 <span class="arithmatex">\(m\)</span> 的线段互相垂直且长度相等</em>。正如练习 21 中所示，[1.12a] 可以从 [1.12b] 中快速推导出来<span class="arithmatex">\(^6\)</span>。当然，后一个结果可以用与上面相同的方法来证明，但让我们转而尝试寻找一个纯几何的论证。</p>
+<p>为此，我们将进行一次有趣的绕道，用复变函数来研究平面的平移和旋转。实际上，这次“绕道”比我们将应用结果的几何谜题要重要得多。</p>
+<p>设 <span class="arithmatex">\(\mathcal{T}_v\)</span> 表示平面由 <span class="arithmatex">\(v\)</span> 引起的平移，使得一般点 <span class="arithmatex">\(z\)</span> 映射到 <span class="arithmatex">\(\mathcal{T}_v(z) = z + v\)</span>。参见 [1.13a]，其中还图示了该平移对三角形的影响。<span class="arithmatex">\(\mathcal{T}_v\)</span> 的<em>逆</em>（记作 <span class="arithmatex">\(\mathcal{T}_v^{-1}\)</span>）是撤销该平移的变换；更正式地说，<span class="arithmatex">\(\mathcal{T}_v^{-1}\)</span> 的定义为 <span class="arithmatex">\(\mathcal{T}_v^{-1} \circ \mathcal{T}_v = \mathcal{E} = \mathcal{T}_v \circ \mathcal{T}_v^{-1}\)</span>，其中 <span class="arithmatex">\(\mathcal{E}\)</span> 是将每个点映射到自身的“什么都不做”的变换（称为<em>恒等变换</em>）：<span class="arithmatex">\(\mathcal{E}(z) = z\)</span>。显然，<span class="arithmatex">\(\mathcal{T}_v^{-1} = \mathcal{T}_{-v}\)</span>。</p>
+<p>如果我们先执行平移 <span class="arithmatex">\(\mathcal{T}_v\)</span>，再执行另一个平移 <span class="arithmatex">\(\mathcal{T}_w\)</span>，则平面的复合映射 <span class="arithmatex">\(\mathcal{T}_w \circ \mathcal{T}_v\)</span> 是另一个平移：</p>
+<div class="arithmatex">\[\mathcal{T}_w \circ \mathcal{T}_v(z) = \mathcal{T}_w(z + v) = z + (w + v) = \mathcal{T}_{w+v}(z).\]</div>
+<p>这为我们提供了一种激发加法本身的有趣方法。如果我们最初将复数 <span class="arithmatex">\(v\)</span> 引入为平移 <span class="arithmatex">\(\mathcal{T}_v\)</span>，那么我们就可以将两个复数 <span class="arithmatex">\(\mathcal{T}_v\)</span> 和 <span class="arithmatex">\(\mathcal{T}_w\)</span> 的“和”定义为连续执行这些平移（以任意顺序）的净效果。当然，这等价于我们实际给出的加法定义。</p>
+<p>设 <span class="arithmatex">\(\mathcal{R}_a^\theta\)</span> 表示平面绕点 <span class="arithmatex">\(a\)</span> 旋转角度 <span class="arithmatex">\(\theta\)</span>。例如，<span class="arithmatex">\(\mathcal{R}_a^\phi \circ \mathcal{R}_a^\theta = \mathcal{R}_a^{\theta+\phi}\)</span>，且 <span class="arithmatex">\((\mathcal{R}_a^\theta)^{-1} = \mathcal{R}_a^{-\theta}\)</span>。作为将旋转表示为复变函数的第一步，请注意 (1.9) 表明绕原点的旋转可以写为 <span class="arithmatex">\(\mathcal{R}_0^\theta(z) = e^{i\theta} z\)</span>。</p>
+<p><span class="arithmatex">\(^6\)</span> 这种方法基于 Finney (1970) 的一篇论文。</p>
+<!-- page 65 -->
+
+<p><img alt="Diagram a showing the composition of translations represented by triangles and vectors. Diagram b showing the general rotation about point a." src="../assets/page065_fig01.jpg" /></p>
+<p><em>图 [a] 展示了由三角形和向量表示的平移复合。图 [b] 展示了关于点 <span class="arithmatex">\(a\)</span> 的一般旋转。</em></p>
+<p><strong>[1.13] 作为复变函数的平移与旋转。[a]</strong> 平移的复合等价于相加：<span class="arithmatex">\(\mathcal{T}_w \circ \mathcal{T}_v(z) = \mathcal{T}_{w+v}(z)\)</span>。<strong>[b]</strong> 一般旋转 <span class="arithmatex">\(\mathcal{R}_a^\theta\)</span> 可以通过以下步骤完成：将 <span class="arithmatex">\(a\)</span> 平移到 <span class="arithmatex">\(0\)</span>，绕 <span class="arithmatex">\(0\)</span> 旋转 <span class="arithmatex">\(\theta\)</span>，然后将 <span class="arithmatex">\(0\)</span> 平移回 <span class="arithmatex">\(a\)</span>。</p>
+<p>如图 [1.13b] 所示，一般旋转 <span class="arithmatex">\(\mathcal{R}_a^\theta\)</span> 可以通过将 <span class="arithmatex">\(a\)</span> 平移到 <span class="arithmatex">\(0\)</span>，绕 <span class="arithmatex">\(0\)</span> 旋转 <span class="arithmatex">\(\theta\)</span>，然后将 <span class="arithmatex">\(0\)</span> 平移回 <span class="arithmatex">\(a\)</span> 来完成：</p>
+<div class="arithmatex">\[\mathcal{R}_a^\theta(z) = \left( \mathcal{T}_a \circ \mathcal{R}_0^\theta \circ \mathcal{T}_a^{-1} \right) (z) = e^{i\theta}(z - a) + a = e^{i\theta}z + k,\]</div>
+<p>其中 <span class="arithmatex">\(k = a(1 - e^{i\theta})\)</span>。因此我们发现，绕任意点的旋转可以等价地表示为先进行一次相同角度的绕原点旋转，接着进行一次平移：<span class="arithmatex">\(\mathcal{R}_a^\theta = (\mathcal{T}_k \circ \mathcal{R}_0^\theta)\)</span>。反过来，先进行绕原点的 <span class="arithmatex">\(\alpha\)</span> 角旋转，接着进行向量为 <span class="arithmatex">\(v\)</span> 的平移，总是可以简化为单次旋转：</p>
+<div class="arithmatex">\[\mathcal{T}_v \circ \mathcal{R}_0^\alpha = \mathcal{R}_c^\alpha, \quad \text{其中} \quad c = v/(1 - e^{i\alpha}).\]</div>
+<p>同理，你可以轻松验证，如果我们先进行平移再进行旋转，其净变换同样可以通过单次旋转来实现：<span class="arithmatex">\(\mathcal{R}_0^\alpha \circ \mathcal{T}_v = \mathcal{R}_p^\alpha\)</span>。<span class="arithmatex">\(p\)</span> 是什么？</p>
+<p>刚刚得到的结果从几何上看绝对是不显而易见的[动手试试]，它们很好地说明了将平移和旋转视为复变函数的强大威力。作为进一步的说明，我们来考虑连续进行两次绕不同点的旋转的净效果。将这些旋转表示为复变函数，通过简单的计算[练习]可得</p>
+<div class="arithmatex">\[\left( \mathcal{R}_b^\phi \circ \mathcal{R}_a^\theta \right) (z) = e^{i(\theta + \phi)}z + v, \quad \text{其中} \quad v = ae^{i\phi}(1 - e^{i\theta}) + b(1 - e^{i\phi}).\]</div>
+<p>除非 <span class="arithmatex">\((\theta + \phi)\)</span> 是 <span class="arithmatex">\(2\pi\)</span> 的整数倍，否则根据上一段的结论可知</p>
+<div class="arithmatex">\[\mathcal{R}_b^\phi \circ \mathcal{R}_a^\theta = \mathcal{R}_c^{(\theta+\phi)}, \quad \text{其中} \quad c = \frac{v}{1 - e^{i(\theta+\phi)}} = \frac{ae^{i\phi}(1 - e^{i\theta}) + b(1 - e^{i\phi})}{1 - e^{i(\theta+\phi)}}.\]</div>
+<p>[如果 <span class="arithmatex">\(b = a\)</span> 或 <span class="arithmatex">\(\phi = 0\)</span>，<span class="arithmatex">\(c\)</span> 应当等于多少？请检查该公式。] 该结果如图 [1.14a] 所示。稍后我们将找到该结果的纯几何解释，并在该过程中，给出由上述复杂公式给出的点 <span class="arithmatex">\(c\)</span> 的一个非常简单的几何作图方法。</p>
+<!-- page 66 -->
+
+<p><img alt="Geometric diagrams illustrating the composition of rotations labeled a and b. Diagram a shows points a, b, c, z with angles \(\theta, \phi\), and \(\theta + \phi\). Diagram b shows points a, b, z, and \(\mathcal{R}_a^\pi(z)\) with angles \(\pi\), \(b-a\), and \(2(b-a)\)." src="../assets/page066_fig01.jpg" /></p>
+<p><em>说明旋转复合的几何图，分别标为 [a] 和 [b]。[a] 图标出点 a、b、c、z 以及角 <span class="arithmatex">\(\theta, \phi\)</span> 和 <span class="arithmatex">\(\theta + \phi\)</span>。[b] 图标出点 a、b、z 和 <span class="arithmatex">\(\mathcal{R}_a^\pi(z)\)</span>，以及角 <span class="arithmatex">\(\pi\)</span>、<span class="arithmatex">\(b-a\)</span> 和 <span class="arithmatex">\(2(b-a)\)</span>。</em></p>
+<p>[1.14] <strong>旋转的合成。</strong> [a] 通常，绕不同点（<span class="arithmatex">\(a\)</span> 和 <span class="arithmatex">\(b\)</span>）先后进行的两次旋转（角度分别为 <span class="arithmatex">\(\theta\)</span> 和 <span class="arithmatex">\(\phi\)</span>）等价于绕某个特殊点 <span class="arithmatex">\(c\)</span> 进行角度为 <span class="arithmatex">\((\theta + \phi)\)</span> 的单次旋转。[b] 但如果 <span class="arithmatex">\((\theta + \phi) = 2\pi\)</span>，则最终结果变为平移，从这里 <span class="arithmatex">\(\theta = \phi = \pi\)</span> 的特殊情况中可以轻松看出这一点。</p>
+<p>另一方面，如果 <span class="arithmatex">\((\theta + \phi)\)</span> 是 <span class="arithmatex">\(2\pi\)</span> 的整数倍，则 <span class="arithmatex">\(e^{i(\theta + \phi)} = 1\)</span>，并且</p>
+<div class="arithmatex">\[\mathcal{R}_b^\phi \circ \mathcal{R}_a^\theta = \mathcal{T}_\nu, \quad \text{其中} \quad \nu = (1 - e^{i\phi})(b - a)\]</div>
+<p>例如，令 <span class="arithmatex">\(\theta = \phi = \pi\)</span>，这预示着 <span class="arithmatex">\(\mathcal{R}_b^\pi \circ \mathcal{R}_a^\pi = \mathcal{T}_{2(b-a)}\)</span> 是一个平移，其平移量为连接第一个旋转中心与第二个旋转中心的复数的两倍。事实的确如此，这可以从 [1.14b] 直接推导得出。</p>
+<p>上述关于两次旋转合成的结果意味着[练习]以下结论：</p>
+<blockquote>
+<p>设 <span class="arithmatex">\(M = \mathcal{R}_{a_n}^{\theta_n} \circ \cdots \circ \mathcal{R}_{a_2}^{\theta_2} \circ \mathcal{R}_{a_1}^{\theta_1}\)</span> 为 <span class="arithmatex">\(n\)</span> 个旋转的合成，并设 <span class="arithmatex">\(\Theta = \theta_1 + \theta_2 + \cdots + \theta_n\)</span> 为总旋转量。通常情况下，<span class="arithmatex">\(M = \mathcal{R}_c^\Theta\)</span>（对于某个 <span class="arithmatex">\(c\)</span>），但如果 <span class="arithmatex">\(\Theta\)</span> 是 <span class="arithmatex">\(2\pi\)</span> 的整数倍，则 <span class="arithmatex">\(M = \mathcal{T}_\nu\)</span>（对于某个 <span class="arithmatex">\(\nu\)</span>）。</p>
+</blockquote>
+<p>回到我们最初的问题，我们现在可以对 [1.12b] 中的结果给出优雅的几何解释。参看 [1.15a]，设 <span class="arithmatex">\(M = \mathcal{R}_m^{\pi/2} \circ \mathcal{R}_p^{(\pi/2)} \circ \mathcal{R}_s^{(\pi/2)}\)</span>。根据刚刚得到的结果，<span class="arithmatex">\(M\)</span> 是一个平移。为了弄清楚具体是什么平移，我们只需要找出 <span class="arithmatex">\(M\)</span> 对单个点的作用。显然，<span class="arithmatex">\(M(k) = k\)</span>，因此 <span class="arithmatex">\(M\)</span> 是零平移，即恒等变换 <span class="arithmatex">\(\mathcal{E}\)</span>。因此</p>
+<div class="arithmatex">\[\mathcal{R}_p^{(\pi/2)} \circ \mathcal{R}_s^{(\pi/2)} = (\mathcal{R}_m^\pi)^{-1} \circ M = \mathcal{R}_m^\pi\]</div>
+<p>如果我们定义 <span class="arithmatex">\(s' = \mathcal{R}_m^\pi (s)\)</span>，那么 <span class="arithmatex">\(m\)</span> 就是 <span class="arithmatex">\(ss'\)</span> 的中点。另一方面，</p>
+<div class="arithmatex">\[s' = \left(\mathcal{R}_p^{(\pi/2)} \circ \mathcal{R}_s^{(\pi/2)}\right)(s) = \mathcal{R}_p^{(\pi/2)}(s)\]</div>
+<p>因此，三角形 <span class="arithmatex">\(sps'\)</span> 是一个在 <span class="arithmatex">\(p\)</span> 处有直角的等腰三角形，所以 <span class="arithmatex">\(\text{sm}\)</span> 和 <span class="arithmatex">\(\text{pm}\)</span> 互相垂直且长度相等。证毕。</p>
+<!-- page 67 -->
+
+<p><img alt="标记为 a 的几何图，显示两个相交平面以及点 \(p\)、\(m\)、\(k\)、\(s\) 和 \(s'\)；标记为 b 的几何图，显示从 1 开始的螺线，带有坐标点 \(Z(t) = e^{at} e^{ibt}\) 和包含 \(e^{ibt}\) 的内环" src="../assets/page067_fig01.jpg" /></p>
+<p><em>标记为 [a] 的几何图，显示两个相交平面以及点 <span class="arithmatex">\(p\)</span>、<span class="arithmatex">\(m\)</span>、<span class="arithmatex">\(k\)</span>、<span class="arithmatex">\(s\)</span> 和 <span class="arithmatex">\(s'\)</span>；标记为 [b] 的几何图，显示从 1 开始的螺线，带有坐标点 <span class="arithmatex">\(Z(t) = e^{at} e^{ibt}\)</span> 和包含 <span class="arithmatex">\(e^{ibt}\)</span> 的内环</em></p>
+<p><strong>[1.15] [a]</strong> <span class="arithmatex">\(\mathcal{M} = R_m^{\pi} \circ R_p^{(\pi/2)} \circ R_s^{(\pi/2)}\)</span> 的总旋转角为 <span class="arithmatex">\(2\pi\)</span>，因此它是一个平移。但我们看到 <span class="arithmatex">\(\mathcal{M}(k) = k\)</span>，所以平移消失了——<span class="arithmatex">\(\mathcal{M}\)</span> 是恒等变换。由此可知 [见正文]，<span class="arithmatex">\(\overline{sm}\)</span> 和 <span class="arithmatex">\(\overline{pm}\)</span> 互相垂直且长度相等。<strong>[b]</strong> 轨道 <span class="arithmatex">\(Z(t) = e^{at} e^{ibt}\)</span> 是一条螺线：当 <span class="arithmatex">\(e^{ibt}\)</span> 以角速度 <span class="arithmatex">\(b\)</span> 绕单位圆旋转时，它被迅速增长的因子 <span class="arithmatex">\(e^{at}\)</span> 拉伸。</p>
+<h3 id="134-微积分">1.3.4 微积分<a class="headerlink" href="#134-微积分" title="Permanent link">&para;</a></h3>
+<p>对于我们的微积分示例，考虑求 <span class="arithmatex">\(e^x \sin x\)</span> 的第 <span class="arithmatex">\(100\)</span> 阶导数的问题。更一般地，我们将展示如何利用复数来求 <span class="arithmatex">\(e^{ax} \sin bx\)</span> 的第 <span class="arithmatex">\(n\)</span> 阶导数。</p>
+<p>在讨论欧拉公式时，我们看到 <span class="arithmatex">\(e^{it}\)</span> 可以看作是以单位速率沿单位圆运动的粒子在时间 <span class="arithmatex">\(t\)</span> 的位置。同理，<span class="arithmatex">\(e^{ibt}\)</span> 可以看作是一个以（角）速度 <span class="arithmatex">\(b\)</span> 绕原点旋转的单位复数。如果在它旋转时用 <span class="arithmatex">\(e^{at}\)</span> 对这个单位复数进行拉伸，那么它的尖端就描述了一个正在远离原点的螺线运动的粒子。见 [1.15b]。</p>
+<p>这与开篇问题的关联在于，粒子在时间 <span class="arithmatex">\(t\)</span> 的位置是</p>
+<div class="arithmatex">\[Z(t) = e^{at}e^{ibt} = e^{at}\cos bt + i\,e^{at}\sin bt.\]</div>
+<p>因此，<span class="arithmatex">\(e^{at}\sin bt\)</span> 的导数正好是速度 <span class="arithmatex">\(V\)</span> 的垂直（虚数）分量。</p>
+<p>我们可以简单地通过对上述表达式中 <span class="arithmatex">\(Z\)</span> 的分量求导来找到 <span class="arithmatex">\(V\)</span>，但我们将转而使用这个示例来介绍贯穿本书的几何方法。在 [1.16] 中，考虑粒子在时间 <span class="arithmatex">\(t\)</span> 到 <span class="arithmatex">\((t+\delta)\)</span> 之间的位移 <span class="arithmatex">\(M = Z(t+\delta) - Z(t)\)</span>。</p>
+<p>回想一下，<span class="arithmatex">\(V\)</span> 的定义是当 <span class="arithmatex">\(\delta\)</span> 趋于零时 <span class="arithmatex">\((M/\delta)\)</span> 的极限。因此，如果 <span class="arithmatex">\(\delta\)</span> 非常小，那么 <span class="arithmatex">\(V\)</span> 和 <span class="arithmatex">\((M/\delta)\)</span> 非常接近。这暗示了两种直观的方法</p>
+<!-- page 68 -->
+
+<p><img alt="带有标注点和向量（如 \(V\)、\(M\)、\(A\)、\(B\)、\(Z(t) = e^{at}e^{ibt}\)、\(a+ib\) 和 \(1\)）的螺线上速度的几何评估。" src="../assets/page068_fig01.jpg" /></p>
+<p><em>带有标注点和向量（如 <span class="arithmatex">\(V\)</span>、<span class="arithmatex">\(M\)</span>、<span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(Z(t) = e^{at}e^{ibt}\)</span>、<span class="arithmatex">\(a+ib\)</span> 和 <span class="arithmatex">\(1\)</span>）的螺线上速度的几何评估。</em></p>
+<p><strong>[1.16] 速度的几何评估：</strong> <span class="arithmatex">\(V\delta \asymp M \asymp A + B \asymp e^{ibt}|Z|a\delta + ie^{ibt}|Z|b\delta\)</span>，因此 <span class="arithmatex">\(V = (a+ib)Z\)</span>。</p>
+<p>可以说，本书将用到这两种说法：(i) 我们将称“当 <span class="arithmatex">\(\delta\)</span> 是<em>无穷小</em>时，<span class="arithmatex">\(V = (M/\delta)\)</span>”；或者 (ii) “<span class="arithmatex">\(V\)</span> 与 <span class="arithmatex">\((M/\delta)\)</span> <em>最终相等</em>”（当 <span class="arithmatex">\(\delta\)</span> 趋于零时）。</p>
+<p>正如本<em>25周年纪念版</em>的新序言中所解释的，<em>最终相等</em>这一概念和语言都是由牛顿在他 1687 年伟大的《自然哲学的数学原理》（<em>Principia</em>）中引入的。该书充满了灵感迸发的几何作图，而<em>并非</em>枯燥乏味的微积分计算。遗憾的是，尽管这是推动他非凡发现的数学引擎，牛顿却选择效仿古希腊几何学家的阐述风格，用<em>文字</em>写出他的证明：他没有引入任何<em>符号</em>来表示他至关重要的“最终相等”概念。然而，我们将采用符号“<span class="arithmatex">\(\asymp\)</span>”来表示牛顿的概念，从而使我们能够书写，例如，<span class="arithmatex">\(V \asymp (M/\delta)\)</span>。</p>
+<p>我们要强调的是，这里的“最终相等”和“无穷小”这两个词是在确定的、技术性的意义上使用的；特别是，“无穷小”并不指代某种神秘的、无限小的量。<span class="arithmatex">\(^7\)</span> 更准确地说，遵循牛顿的指引</p>
+<p><span class="arithmatex">\(^7\)</span> 关于此区别的更多信息，请参见钱德拉塞卡（Chandrasekhar, 1995）中的讨论。</p>
+<!-- page 69 -->
+
+<p>在《自然哲学的数学原理》（<em>Principia</em>）中，如果两个量 <span class="arithmatex">\(X\)</span> 和 <span class="arithmatex">\(Y\)</span> 依赖于第三个量 <span class="arithmatex">\(\delta\)</span>，那么我们将采用以下语言和符号：</p>
+<div class="arithmatex">\[\lim_{\delta \to 0} \frac{X}{Y} = 1 \iff \text{&quot;}\text{对于无穷小量 } \delta\text{，}X = Y\text{&quot;}.\]</div>
+<div class="arithmatex">\[\iff \text{&quot;}X \text{ 与 } Y \text{ \emph{最终相等}（当 } \delta \text{ 趋于零时）}\text{&quot;}.\]</div>
+<div class="arithmatex">\[\iff X \asymp Y.\]</div>
+<p>根据关于极限的基本定理，牛顿的“最终相等”概念是一个[练习题] <em>等价关系</em>，并且它也继承了普通等号的其他性质。例如，由于 V 和 <span class="arithmatex">\((M/\delta)\)</span> 最终相等，因此 <span class="arithmatex">\(V\delta\)</span> 和 M 也最终相等：</p>
+<div class="arithmatex">\[V \asymp \frac{M}{\delta} \iff V\delta \asymp M.\]</div>
+<p>我们现在回到寻找螺线粒子速度的问题。如图 [1.16] 所示，从 0 引出射线穿过 <span class="arithmatex">\(Z(t)\)</span> 和 <span class="arithmatex">\(Z(t + \delta)\)</span>，并画出通过这些点的圆弧（以 0 为圆心）。现在让 A 和 B 是连接 <span class="arithmatex">\(Z(t)\)</span> 与这些射线和圆弧的图示交点的复数。如果 <span class="arithmatex">\(\delta\)</span> 是无穷小量，那么 B 与 A 和 Z 正交，且 <span class="arithmatex">\(M = A + B\)</span>.</p>
+<p>让我们求 A 和 B 的最终长度。在时间间隔 <span class="arithmatex">\(\delta\)</span> 内，Z 的辐角增加了 <span class="arithmatex">\(b\delta\)</span>，因此两条射线在单位圆上截出一段长度为 <span class="arithmatex">\(b\delta\)</span> 的弧，并在通过 Z 的圆上截出一段长度为 <span class="arithmatex">\(|Z|b\delta\)</span> 的弧。因此 <span class="arithmatex">\(|B|\)</span> 最终等于 <span class="arithmatex">\(|Z|b\delta\)</span>。接下来，注意 <span class="arithmatex">\(|A|\)</span> 是在时间间隔 <span class="arithmatex">\(\delta\)</span> 内 <span class="arithmatex">\(|Z(t)|\)</span> 的增量。因此，由于</p>
+<div class="arithmatex">\[\frac{\text{d}}{\text{d}t} |Z(t)| = \frac{\text{d}}{\text{d}t} e^{at} = a|Z|,\]</div>
+<p><span class="arithmatex">\(|A|\)</span> 最终等于 <span class="arithmatex">\(|Z|a\delta\)</span>.</p>
+<p>因此，Z 处的阴影三角形最终类似于斜边为 <span class="arithmatex">\(a + ib\)</span> 的阴影直角三角形。通过将后一个三角形旋转 Z 的辐角，你现在应该能够看出，如果 <span class="arithmatex">\(\delta\)</span> 是无穷小量，则有</p>
+<div class="arithmatex">\[M = (a + ib) \text{ 经 } Z \text{ 的辐角旋转，并按 } |Z|\,\delta \text{ 缩放}\]</div>
+<div class="arithmatex">\[= (a + ib)Z\delta\]</div>
+<div class="arithmatex">\[\implies V = \frac{\text{d}}{\text{d}t} Z = (a + ib)Z. \tag{1.13}\]</div>
+<p>因此，从原点出发的所有射线都以相同的角度[<span class="arithmatex">\((a + ib)\)</span> 的辐角]与螺线相交，并且粒子的速率与其到原点的距离成正比。</p>
+<p>请注意，尽管我们尚未赋予 <span class="arithmatex">\(e^z\)</span>（其中 <span class="arithmatex">\(z\)</span> 是广义复数）以意义，但写出 <span class="arithmatex">\(Z(t) = e^{at}e^{ibt} = e^{(a+ib)t}\)</span> 确实非常诱人。这使得结果 (1.13) 看起来非常自然。反过来，这表明我们应该将 <span class="arithmatex">\(e^z = e^{(x+iy)}\)</span> 定义为 <span class="arithmatex">\(e^x e^{iy}\)</span>；支持这一步骤的另一个理由将在下一章中出现。</p>
+<!-- page 70 -->
+
+<p>使用 (1.13) 式，现在可以很容易地求出更高阶的导数。例如，粒子的加速度为</p>
+<div class="arithmatex">\[\frac{\mathrm{d}^2}{\mathrm{d}t^2} Z = \frac{\mathrm{d}}{\mathrm{d}t} V = (a + \mathrm{i}b)^2 Z = (a + \mathrm{i}b) V.\]</div>
+<p>以此类推，每一个新导数都可以通过将前一个导数乘以 <span class="arithmatex">\((a + \mathrm{i}b)\)</span> 来获得。[尝试在 [1.16] 中草绘这些连续的导数。] 写出 <span class="arithmatex">\((a + \mathrm{i}b) = R \mathrm{e}^{\mathrm{i}\phi}\)</span>，其中 <span class="arithmatex">\(R = \sqrt{a^2 + b^2}\)</span> 且 <span class="arithmatex">\(\phi\)</span> 为 <span class="arithmatex">\(\tan^{-1}(b/a)\)</span> 的相应值，我们因此发现</p>
+<div class="arithmatex">\[\frac{\mathrm{d}^n}{\mathrm{d}t^n} Z = (a + \mathrm{i}b)^n Z = R^n \mathrm{e}^{\mathrm{i}n\phi} \mathrm{e}^{at} \mathrm{e}^{\mathrm{i}bt} = R^n \mathrm{e}^{at} \mathrm{e}^{\mathrm{i}(bt+n\phi)}.\]</div>
+<p>因此</p>
+<div class="arithmatex">\[\frac{\mathrm{d}^n}{\mathrm{d}t^n} \left[ \mathrm{e}^{at} \sin bt \right] = (a^2 + b^2)^{\frac{n}{2}} \mathrm{e}^{at} \sin \left[ bt + n \tan^{-1}(b/a) \right]. \tag{1.14}\]</div>
+<h3 id="135-代数">1.3.5 代数<a class="headerlink" href="#135-代数" title="Permanent link">&para;</a></h3>
+<p>在其生命中的最后一年（1716年），罗杰·科茨（Roger Cotes）作出了一项非凡的发现，这使他（原则上）能够计算一类积分<span class="arithmatex">\(，\int \frac{\mathrm{dx}}{x^n - 1},\)</span></p>
+<p>其中 <span class="arithmatex">\(n = 1, 2, 3, \dots\)</span>。为了看出它与代数的联系，我们考虑 <span class="arithmatex">\(n=2\)</span> 的情况。关键的观察在于，分母 <span class="arithmatex">\((x^2 - 1)\)</span> 可以因式分解为 <span class="arithmatex">\((x - 1)(x + 1)\)</span>，并且被积函数随后可以拆分为部分分式：</p>
+<div class="arithmatex">\[\int \frac{\mathrm{dx}}{x^2 - 1} = \frac{1}{2} \int \left[ \frac{1}{x - 1} - \frac{1}{x + 1} \right] \mathrm{dx} = \frac{1}{2} \ln \left[ \frac{x - 1}{x + 1} \right].\]</div>
+<p>正如我们将看到的，对于更大的 <span class="arithmatex">\(n\)</span> 值，如果不使用复数——在 1716 年这还是稀罕且存疑的东西——就无法将 <span class="arithmatex">\((x^n - 1)\)</span> 完全分解为一次因式！然而，科茨知道，如果他能将 <span class="arithmatex">\((x^n - 1)\)</span> 拆解为实一次因式和二次因式，那么他就能够计算该积分。这里，“实二次式”指的是系数全部为实数的二次多项式。</p>
+<p>例如，<span class="arithmatex">\((x^4 - 1)\)</span> 可以拆解为 <span class="arithmatex">\((x - 1)(x + 1)(x^2 + 1)\)</span>，从而产生以下形式的部分分式表达式</p>
+<div class="arithmatex">\[\frac{1}{x^4 - 1} = \frac{A}{x - 1} + \frac{B}{x + 1} + \frac{Cx}{x^2 + 1} + \frac{D}{x^2 + 1},\]</div>
+<p>进而得到一个可以利用 <span class="arithmatex">\(\ln\)</span> 和 <span class="arithmatex">\(\tan^{-1}\)</span> 来计算的积分。更一般地，即使因式分解涉及比 <span class="arithmatex">\((x^2 + 1)\)</span> 更复杂的二次式，也很容易证明计算所得的积分只需要 <span class="arithmatex">\(\ln\)</span> 和 <span class="arithmatex">\(\tan^{-1}\)</span>。</p>
+<!-- page 71 -->
+
+<p>为了将科茨（Cotes）关于 <span class="arithmatex">\((x^n - 1)\)</span> 的工作置于更广阔的背景中，我们将研究多项式根与其因式分解之间的一般联系。这种联系可以通过考虑几何级数来解释，</p>
+<div class="arithmatex">\[G_{m-1} = c^{m-1} + c^{m-2}z + c^{m-3}z^2 + \cdots + cz^{m-2} + z^{m-1},\]</div>
+<p>其中 <span class="arithmatex">\(c\)</span> 和 <span class="arithmatex">\(z\)</span> 是复数。正如在实代数中一样，该级数可以通过注意到 <span class="arithmatex">\(z G_{m-1}\)</span> 和 <span class="arithmatex">\(c G_{m-1}\)</span> 包含几乎相同的项来进行求和——如果你对此感到困惑，可以尝试一个例子，比如 <span class="arithmatex">\(m = 4\)</span>。相减这两个表达式得到</p>
+<div class="arithmatex">\[(z - c) G_{m-1} = z^m - c^m, \tag{1.15}\]</div>
+<p>从而</p>
+<div class="arithmatex">\[G_{m-1} = \frac{z^m - c^m}{z - c}.\]</div>
+<p>如果我们认为 <span class="arithmatex">\(c\)</span> 是固定的而 <span class="arithmatex">\(z\)</span> 是变量，那么 <span class="arithmatex">\((z^m - c^m)\)</span> 是一个关于 <span class="arithmatex">\(z\)</span> 的 <span class="arithmatex">\(m\)</span> 次多项式，且 <span class="arithmatex">\(z = c\)</span> 是它的一个根。结果 (1.15) 表明，这个 <span class="arithmatex">\(m\)</span> 次多项式可以分解为线性项 <span class="arithmatex">\((z - c)\)</span> 与 <span class="arithmatex">\((m - 1)\)</span> 次多项式 <span class="arithmatex">\(G_{m-1}\)</span> 的乘积。</p>
+<p>1637年，笛卡尔（Descartes）发表了该结果的一个重要推广。设 <span class="arithmatex">\(P_n(z)\)</span> 表示一个一般的 <span class="arithmatex">\(n\)</span> 次多项式：</p>
+<div class="arithmatex">\[P_n(z) = z^n + Az^{n-1} + \cdots + Dz + E,\]</div>
+<p>其中系数 <span class="arithmatex">\(A, \dots, E\)</span> 可以是复数。由于 (1.15) 蕴含了</p>
+<div class="arithmatex">\[P_n(z) - P_n(c) = (z - c)\left[G_{n-1} + AG_{n-2} + \cdots + D\right],\]</div>
+<p>我们得到了将根的存在性与可因式分解性联系起来的<em>笛卡尔因式定理</em>：</p>
+<p><em>如果 <span class="arithmatex">\(c\)</span> 是 <span class="arithmatex">\(P_n(z) = 0\)</span> 的一个解，那么 <span class="arithmatex">\(P_n(z) = (z - c) P_{n-1}\)</span>，其中 <span class="arithmatex">\(P_{n-1}\)</span> 的次数为 <span class="arithmatex">\((n - 1)\)</span>。</em></p>
+<p>如果我们接着能找到 <span class="arithmatex">\(P_{n-1}\)</span> 的一个根 <span class="arithmatex">\(c'\)</span>，那么同样的推理将产生 <span class="arithmatex">\(P_n = (z - c)(z - c') P_{n-2}\)</span>。通过这种方式继续下去，笛卡尔定理因此展现了一种将 <span class="arithmatex">\(P_n\)</span> 精确地分解为 <span class="arithmatex">\(n\)</span> 个线性因子的前景：</p>
+<div class="arithmatex">\[P_n(z) = (z - c_1)(z - c_2) \cdots (z - c_n). \tag{1.16}\]</div>
+<p>如果我们不承认复根的存在（如 18 世纪初那样），那么这种因式分解在某些情况下是可能的（例如 <span class="arithmatex">\(z^2 - 1\)</span>），而在其他情况下是不可能的（例如 <span class="arithmatex">\(z^2 + 1\)</span>）。但是，与此形成鲜明对比的是，如果人们承认复数，则可以证明 <span class="arithmatex">\(P_n\)</span> <em>在 <span class="arithmatex">\(\mathbb{C}\)</span> 中总是有 <span class="arithmatex">\(n\)</span> 个根，并且因式分解 (1.16) 总是可能的</em>。这被称为<em>代数基本定理</em>，我们将在第 7 章中解释其真实性。</p>
+<p>(1.16) 中的每个因子 <span class="arithmatex">\((z - c_k)\)</span> 都表示一个将根 <span class="arithmatex">\(c_k\)</span> 与变量点 <span class="arithmatex">\(z\)</span> 连接起来的复数。图 [1.17a] 为一般的三次多项式说明了这一点。</p>
+<!-- page 72 -->
+
+<p><img alt="Geometric diagram for polynomial evaluation with points z, R1, R2, R3, P3(z) and angles phi_1, phi_2, phi_3; Geometric diagram for x^n - 1 factorization showing a circle, point O, C1, C2, P, and distances x+1, x-1, 1, x" src="../assets/page072_fig01.jpg" /></p>
+<p><em>多项式求值的几何图，包含点 <span class="arithmatex">\(z\)</span>、<span class="arithmatex">\(R_1\)</span>、<span class="arithmatex">\(R_2\)</span>、<span class="arithmatex">\(R_3\)</span>、<span class="arithmatex">\(P_3(z)\)</span> 以及角 <span class="arithmatex">\(\phi_1\)</span>、<span class="arithmatex">\(\phi_2\)</span>、<span class="arithmatex">\(\phi_3\)</span>；<span class="arithmatex">\(x^n - 1\)</span> 因式分解的几何图，显示了一个圆、点 <span class="arithmatex">\(O\)</span>、<span class="arithmatex">\(C_1\)</span>、<span class="arithmatex">\(C_2\)</span>、<span class="arithmatex">\(P\)</span>，以及距离 <span class="arithmatex">\(x+1\)</span>、<span class="arithmatex">\(x-1\)</span>、<span class="arithmatex">\(1\)</span>、<span class="arithmatex">\(x\)</span></em></p>
+<p><strong>[1.17] 多项式的几何求值。</strong> <strong>[a]</strong> 如果已知多项式 <span class="arithmatex">\(P\)</span> 的根，那么它在 <span class="arithmatex">\(z\)</span> 处的值就可以很直观地呈现出来：将各个根与 <span class="arithmatex">\(z\)</span> 相连，然后将各角度相加、各长度相乘，即可得到 <span class="arithmatex">\(P(z)\)</span> 的方向和长度。<strong>[b]</strong> 科茨（Cotes）对 <span class="arithmatex">\(x^n - 1\)</span> 进行几何因式分解的第一个例子：这里，<span class="arithmatex">\(x^2 - 1 = \mathrm{PC}_1 \cdot \mathrm{PC}_2\)</span>。</p>
+<p>将这些复数分别写成 <span class="arithmatex">\(R_k e^{i\phi_k}\)</span> 的形式，(1.16) 式便呈现出更加生动的形式：</p>
+<div class="arithmatex">\[P_n(z) = R_1 R_2 \cdots R_n \, e^{i(\phi_1 + \phi_2 + \cdots + \phi_n)}.\]</div>
+<p>尽管当时科茨还无法使用代数基本定理，但让我们来看看它是如何保证科茨能够成功将 <span class="arithmatex">\(x^n - 1\)</span> 分解为实系数的一次和二次因式的。科茨的多项式具有实系数，且非常普遍地，我们可以证明：</p>
+<p><em>如果一个多项式具有实系数，那么它的复根必定以共轭复数对的形式出现，并且它可以被因式分解为实系数的一次和二次因式。</em></p>
+<p>因为如果 <span class="arithmatex">\(P_n(z)\)</span> 的系数 <span class="arithmatex">\(A, \dots, E\)</span> 均为实数，那么 <span class="arithmatex">\(P_n(c) = 0\)</span> 意味着 [练习] <span class="arithmatex">\(P_n(\bar{c}) = 0\)</span>，并且因式分解 (1.16) 中包含</p>
+<div class="arithmatex">\[(z - c)(z - \bar{c}) = z^2 - (c + \bar{c})z + c\bar{c} = z^2 - 2\operatorname{Re}(c) z + |c|^2,\]</div>
+<p>这是一个实系数二次式。</p>
+<p>现在让我们来讨论科茨是如何借助正 <span class="arithmatex">\(n\)</span> 边形的几何学，将 <span class="arithmatex">\(x^n - 1\)</span> 因式分解为实系数的一次和二次因式的。[“<span class="arithmatex">\(n\)</span> 边形”指的是一个拥有 <span class="arithmatex">\(n\)</span> 条边的多边形。] 为了体会以下内容，请把自己代入 18 世纪科茨的视角，忘掉你刚刚学到的关于代数基本定理的一切知识；甚至忘掉复数和复平面！</p>
+<p>对于 <span class="arithmatex">\(n\)</span> 的前几个较小值，<span class="arithmatex">\(U_n(x) = x^n - 1\)</span> 的期望因式分解并不难求出：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+U_2(x) &amp;= (x - 1)(x + 1), &amp;&amp; (1.17) \\
+U_3(x) &amp;= (x - 1)(x^2 + x + 1), &amp;&amp; (1.18)
+\end{aligned}
+\]</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

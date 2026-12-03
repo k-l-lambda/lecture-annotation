@@ -1,0 +1,2380 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/alpoge%E2%80%93claude-proof-explained/part_iii_04/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>III.4 θ核的大小（The size of the theta kernels；部分写出） - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#iii4-θ核的大小the-size-of-the-theta-kernels部分写出" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              III.4 θ核的大小（The size of the theta kernels；部分写出）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="iii4-θ核的大小the-size-of-the-theta-kernels部分写出">III.4 θ核的大小（The size of the theta kernels；部分写出）<a class="headerlink" href="#iii4-θ核的大小the-size-of-the-theta-kernels部分写出" title="Permanent link">&para;</a></h1>
+<!-- p.66 -->
+
+<p>本节讨论映射大小的上界：第二部分的不等式 (6.5) 的第一行。本节仅部分写出。以下内容将在下文给出证明：单变量模型；多变量与多分块（带周期）的系数估计；单位球面上多项式的界；单个映射以及映射链的界；θ函数由其均方给出的界；以及钩积。有四段论述是条件性的：参考均方；提升的特征值；核次数与钩积的逐行比较；链末端配对的范数。最后两者是从原文献的输入推出的，这些输入在使用处会指明名称。从这些估计过渡到 (6.5) 的论证尚未写出。它需要本节末尾所列的算术命题，而这些命题在本页中均未获证明。所以 (6.5) 的第一行仍然只是引用。我们从单变量模型开始。它展示了该界两个特征从何而来：大小 <span class="arithmatex">\(\sqrt{n!}\)</span> 以及含周期项的符号。</p>
+<p><strong>模型 (The model)。</strong> <em>设 <span class="arithmatex">\(F\)</span> 为整函数，对所有 <span class="arithmatex">\(z\)</span> 满足 <span class="arithmatex">\(|F(z)| \le S e^{|z|^2/2}\)</span>，其中 <span class="arithmatex">\(S &gt; 0\)</span>。则对 <span class="arithmatex">\(n \ge 1\)</span></em></p>
+<div class="arithmatex">\[|F^{(n)}(0)| \le S\, n!\left(\frac{e}{n}\right)^{n/2}, \tag{III.34}\]</div>
+<p>从而，若 <span class="arithmatex">\(F^{(n)}(0) \ne 0\)</span>，则</p>
+<div class="arithmatex">\[\log|F^{(n)}(0)|^2 \le 2\log S + n\log n - n + O(\log(n+1)). \tag{III.35}\]</div>
+<p><em>证明 (Proof)。</em> 由圆周 <span class="arithmatex">\(|z| = r\)</span> 上的 Cauchy 公式，<span class="arithmatex">\(|F^{(n)}(0)| \le n!\, S\, e^{r^2/2} r^{-n}\)</span>。取 <span class="arithmatex">\(r = \sqrt{n}\)</span>。第二种形式由 Stirling 公式 <span class="arithmatex">\(\log n! = n\log n - n + O(\log(n+1))\)</span> 得出。 <span class="arithmatex">\(\square\)</span></p>
+<p>于是，函数的 Gauss 界为其第 <span class="arithmatex">\(n\)</span> 阶导数的<em>平方</em>给出大小 <span class="arithmatex">\(n\log n - n\)</span>：即 <span class="arithmatex">\(\log n!\)</span>。与一个在有限距离处有极点的函数相比，例如 <span class="arithmatex">\(1/(1-z)\)</span>：它在 <span class="arithmatex">\(0\)</span> 处的第 <span class="arithmatex">\(n\)</span> 阶导数为 <span class="arithmatex">\(n!\)</span>，其平方的对数为 <span class="arithmatex">\(2\log n!\)</span>。这正是 §I.3 中双纽线正弦的情形。θ函数满足这样的 Gauss 界。这就是 §I.4.2 的第 (i) 点。</p>
+<p><em>周期 (The period)。</em> 如果坐标按一个因子变换，<span class="arithmatex">\(z = \lambda w\)</span> 且 <span class="arithmatex">\(|\lambda|^2 = 1/\Omega\)</span>，那么关于 <span class="arithmatex">\(w\)</span> 的第 <span class="arithmatex">\(n\)</span> 阶导数是关于 <span class="arithmatex">\(z\)</span> 的第 <span class="arithmatex">\(n\)</span> 阶导数的 <span class="arithmatex">\(\lambda^n\)</span> 倍，而关于对数的界</p>
+<!-- p.67 -->
+
+<p>其平方变为</p>
+<div class="arithmatex">\[n\log n - n - n\log\Omega + 2\log S + O(\log(n+1)). \tag{III.36}\]</div>
+<p>这正是 (6.5) 的形状 <span class="arithmatex">\(a(\log a - 1 - \log\Omega)\)</span>，符号也相符。那里相关的常数是 <span class="arithmatex">\(\Omega_E\)</span>，而不是 §I.7 的椭圆 <span class="arithmatex">\(\Omega\)</span>；两者相差因子 <span class="arithmatex">\(r\mathrm{d}_E/\sqrt{d}\)</span>。</p>
+<p>接下来的几段把该模型搬到证明的设定中：多个复变量，以取值于线性映射的多项式代替单个导数，若干个变量分块（每个位点一块），以及对格类的求和。直到并包括θ函数由其均方给出的界，以及钩积，这些内容按所述都是完整的；上文点名的四段则以原文献的输入为条件。其中第一段假设函数满足 Gauss 界 <span class="arithmatex">\(S\)</span>，并假设多项式在单位球面上有界；随后这两个假设都在抽象设定中得到证明：对于第一个，在段首列出的输入 (I1)–(I5) 之下，一个参考θ函数的均方被界定。构造中实际的θ核与多项式是本设定的实例，这一点取自原文献：带 <span class="arithmatex">\(v = r\mathrm{d}_E\)</span> 的优函数引理（majorant lemma）的假设，常数 <span class="arithmatex">\(S\)</span> 及其因子 <span class="arithmatex">\(\beta\)</span> 与 <span class="arithmatex">\(c\)</span> 的形式，以及构造中的多项式 <span class="arithmatex">\(P\)</span> 与下文所述那类替换的等同。</p>
+<p><strong>多变量：球面上的系数估计 (Several variables: a coefficient estimate on a sphere)。</strong> 设 <span class="arithmatex">\(F(z) = \sum_\alpha c_\alpha z^\alpha\)</span> 在 <span class="arithmatex">\(\mathbb{C}^d\)</span> 上整，<span class="arithmatex">\(d \ge 1\)</span>，且 <span class="arithmatex">\(|F(z)| \le S\exp(\|z\|^2/2)\)</span>，其中 <span class="arithmatex">\(\|z\|^2 = \sum_j |z_j|^2\)</span>。设 <span class="arithmatex">\(\bar P(\bar z) = \sum_{|\alpha|=n} A_\alpha \bar z^\alpha\)</span> 是齐次的，系数取自一个有限维赋范空间，例如一个线性映射空间。这里 <span class="arithmatex">\(\alpha\)</span> 是 <span class="arithmatex">\(d\)</span> 重非负整数，<span class="arithmatex">\(|\alpha| = \sum_j \alpha_j\)</span>，<span class="arithmatex">\(z^\alpha = \prod_j z_j^{\alpha_j}\)</span>，<span class="arithmatex">\(\alpha! = \prod_j \alpha_j!\)</span>。假设对单位向量 <span class="arithmatex">\(u\)</span> 有下式成立，其中 <span class="arithmatex">\(\nu_i = 0\)</span> 的因子略去：</p>
+<div class="arithmatex">\[\|P(\bar u)\| \le \prod_i s_i(u)^{\nu_i}, \qquad s_i(u) \ge 0, \quad \sum_i s_i(u)^2 = 1, \quad \nu_i \ge 0, \quad \sum_i \nu_i = n. \tag{III.37}\]</div>
+<p>令 <span class="arithmatex">\(h(v) = v\log v - v\)</span>（<span class="arithmatex">\(v &gt; 0\)</span>）且 <span class="arithmatex">\(h(0) = 0\)</span>。则</p>
+<div class="arithmatex">\[\left\|\sum_{|\alpha|=n} c_\alpha \alpha! A_\alpha\right\| \le S\, e^{1/2}(2n+2)^d \exp\left(\frac12\sum_i h(\nu_i)\right). \tag{III.38}\]</div>
+<p><em>证明 (Proof)。</em> 令 <span class="arithmatex">\(du\)</span> 为 <span class="arithmatex">\(\mathbb{C}^d\)</span> 中单位球面上的概率测度。坐标的独立旋转表明，<span class="arithmatex">\(u^\beta \bar u^\alpha\)</span> 的均值在 <span class="arithmatex">\(\alpha \ne \beta\)</span> 时为零。当 <span class="arithmatex">\(\alpha = \beta\)</span> 时其值为 <span class="arithmatex">\(\alpha!(d-1)!/(n+d-1)!\)</span>。事实上，将 <span class="arithmatex">\(|z^\alpha|^2\)</span> 对 <span class="arithmatex">\(\pi^{-d}e^{-\|z\|^2}\)</span> 积分，先在各个复坐标上分别积分，再取极坐标。所需两个径向矩为 <span class="arithmatex">\(\int_0^\infty t^j e^{-t}\,dt = j!\)</span>，其中 <span class="arithmatex">\(j = d-1,\ n+d-1\)</span>。于是对 <span class="arithmatex">\(r &gt; 0\)</span>，待界的和等于</p>
+<div class="arithmatex">\[\frac{(n+d-1)!}{(d-1)!\, r^n}\int F(ru)\overline{P(\bar u)}\,du. \tag{III.39}\]</div>
+<p>逐项积分因球面上的均匀收敛而合法。对 <span class="arithmatex">\(n &gt; 0\)</span>，以权重 <span class="arithmatex">\(\nu_i/n\)</span> 的加权算术—几何平均不等式给出 <span class="arithmatex">\(\prod_i s_i(u)^{\nu_i} \le \prod_{\nu_i&gt;0}(\nu_i/n)^{\nu_i/2}\)</span>。取 <span class="arithmatex">\(r = \sqrt{n}\)</span>。在除去 <span class="arithmatex">\(S\exp\left(\frac12\sum_i h(\nu_i)\right)\)</span> 之后，剩余因子为</p>
+<div class="arithmatex">\[n!(e/n)^n\binom{n+d-1}{d-1} \le e\,n(n+1)^{d-1} \le e^{1/2}(2n+2)^d. \tag{III.40}\]</div>
+<p>第一个不等式来自把 <span class="arithmatex">\(\sum_{j&lt;n}\log j\)</span> 与 <span class="arithmatex">\(\int_1^n \log t\,dt\)</span> 比较，并按前 <span class="arithmatex">\(d-1\)</span> 个分量对 <span class="arithmatex">\(n\)</span> 拆成 <span class="arithmatex">\(d\)</span> 部分的弱复合计数。当 <span class="arithmatex">\(n = 0\)</span> 时，估计直接由 <span class="arithmatex">\(|F(0)| \le S\)</span> 与 <span class="arithmatex">\(\|A_0\| \le 1\)</span> 得出。 <span class="arithmatex">\(\square\)</span></p>
+<!-- p.68 -->
+<p><strong>若干分块与周期 (Several blocks, and the period)。</strong> 对若干分块，记 <span class="arithmatex">\(z = (z_\tau)_\tau\)</span>。假设 <span class="arithmatex">\(|F(z)| \le S e^{\|z\|^2/2}\)</span>，其中 <span class="arithmatex">\(\|z\|^2 = \sum_\tau \|z_\tau\|^2\)</span>。取 <span class="arithmatex">\(P\)</span> 在每个分块中分别为 <span class="arithmatex">\(n_\tau\)</span> 次齐次，并假设前述各界的乘积在单位球面的乘积上对 <span class="arithmatex">\(P\)</span> 成立。在该乘积上积分，在每个正次数的分块中取半径 <span class="arithmatex">\(\sqrt{n_\tau}\)</span>，并把 <span class="arithmatex">\(F\)</span> 的零次分块的变量取零。这给出所显示因子的乘积，其中 <span class="arithmatex">\(S\)</span> 出现一次。将 <span class="arithmatex">\(F\)</span> 的第 <span class="arithmatex">\(\tau\)</span> 块中所有坐标乘以标量 <span class="arithmatex">\(\lambda_\tau\)</span>，会把所提取的和乘以 <span class="arithmatex">\(\prod_\tau \lambda_\tau^{n_\tau}\)</span>。于是若 <span class="arithmatex">\(|\lambda_\tau|^2 = \Omega_\tau^{-1}\)</span>，其平方范数就获得因子 <span class="arithmatex">\(\prod_\tau \Omega_\tau^{-n_\tau}\)</span>。</p>
+<p>该估计的第二个假设，即单位球面上的界 <span class="arithmatex">\(\|P(\bar u)\| \le \prod_i s_i(u)^{\nu_i}\)</span>，将在接下来的两段中得到证明。一个分块的变量构成一个矩阵；<span class="arithmatex">\(s_i(u)\)</span> 是它的奇异值；而 <span class="arithmatex">\(P(\bar u)\)</span> 通过代入变量矩阵的一个倍数作用在多项式空间上。（Lean：fock_subst_le 与 blockBound。）</p>
+<p><strong>多项式的界从何而来 (Where the bound for the polynomial comes from)。</strong> 数 <span class="arithmatex">\(s_i\)</span> 是变量矩阵的奇异值。整数 <span class="arithmatex">\(\nu_i\)</span> 是它规定的列次数。我们直接由定义这些多项式的两条性质来证明该估计。设 <span class="arithmatex">\(\nu_1 \ge \cdots \ge \nu_r \ge 0\)</span> 为整数。用 <span class="arithmatex">\(W_\nu\)</span> 表示复 <span class="arithmatex">\(r\times r\)</span> 矩阵上的多项式 <span class="arithmatex">\(f(X)\)</span> 所成空间，这些多项式在第 <span class="arithmatex">\(i\)</span> 列的次数为 <span class="arithmatex">\(\nu_i\)</span>（每个单项式都具有该次数），并且当一个较早列的倍数加到较晚的列上时保持不变。使用平方 Gauss 范数</p>
+<div class="arithmatex">\[\|f\|_G^2 = \pi^{-r^2}\int |f(X)|^2 e^{-\sum_{i,j}|X_{ij}|^2}\,dX. \tag{III.41}\]</div>
+<p>这里以及下文，复矩阵空间上的积分都指对其元素实部与虚部的通常 Lebesgue 测度。同样的定义（每个元素带一个因子 <span class="arithmatex">\(\pi^{-1}\)</span>）也适用于长方形矩阵。若 <span class="arithmatex">\(A\)</span> 是 <span class="arithmatex">\(r\times b\)</span> 矩阵，<span class="arithmatex">\(b \ge r\)</span>，令 <span class="arithmatex">\(s_1 \ge \cdots \ge s_r \ge 0\)</span> 为其奇异值。对 <span class="arithmatex">\(b\times r\)</span> 的变量矩阵 <span class="arithmatex">\(Y\)</span>，我们断言</p>
+<div class="arithmatex">\[\|f(AY)\|_G \le \left(\prod_{i=1}^r s_i^{\nu_i}\right)\|f\|_G, \qquad \sum_i s_i^2 = \sum_{i,j}|A_{ij}|^2. \tag{III.42}\]</div>
+<p>指数为零的因子取作一。</p>
+<p>先考虑 <span class="arithmatex">\(f\)</span> 中出现的一个单项式，令 <span class="arithmatex">\(d_i\)</span> 为它在第 <span class="arithmatex">\(i\)</span> 行中的次数。则</p>
+<div class="arithmatex">\[\sum_{i\le k} d_i \le \sum_{i\le k}\nu_i \quad (1 \le k &lt; r), \qquad \sum_i d_i = \sum_i \nu_i. \tag{III.43}\]</div>
+<p>为看清这一点，把 <span class="arithmatex">\(X\)</span> 的前 <span class="arithmatex">\(k\)</span> 行乘以一个不定元 <span class="arithmatex">\(t\)</span>。在左上 <span class="arithmatex">\(k\times k\)</span> 子式可逆的稠密集上，从每个较晚的列中减去前 <span class="arithmatex">\(k\)</span> 列的组合，使其前 <span class="arithmatex">\(k\)</span> 个元素为零。这些运算与行缩放可交换，并保持 <span class="arithmatex">\(f\)</span> 不变。此时 <span class="arithmatex">\(t\)</span> 只出现在前 <span class="arithmatex">\(k\)</span> 列中，故所得的关于 <span class="arithmatex">\(t\)</span> 的多项式次数至多为 <span class="arithmatex">\(\sum_{i\le k}\nu_i\)</span>。由多项式恒等，这对所有 <span class="arithmatex">\(X\)</span> 成立。当 <span class="arithmatex">\(k = r\)</span> 时等号即全齐次性。</p>
+<p>用酉矩阵作行替换同时保持 Gauss 范数与 <span class="arithmatex">\(W_\nu\)</span> 的两条定义性质。因此 <span class="arithmatex">\(A\)</span> 的奇异值分解把该断言归结为按 <span class="arithmatex">\(s_i\)</span> 的对角行缩放，同时把 <span class="arithmatex">\(Y\)</span> 的未使用行积掉。对正的 <span class="arithmatex">\(s_i\)</span>，用递减的数 <span class="arithmatex">\(\log s_i\)</span> 对次数不等式作部分求和，给出 <span class="arithmatex">\(\sum_i d_i\log s_i \le \sum_i \nu_i \log s_i\)</span>。于是每个单项式的乘子至多为 <span class="arithmatex">\(\prod_i s_i^{\nu_i}\)</span>。由坐标旋转，不同单项式在 Gauss 范数下正交。这就证明了该断言。零奇异值的情形由连续性得到，而它们平方之和是 <span class="arithmatex">\(AA^*\)</span> 的迹。</p>
+<p><strong>范数因子为何抵消 (Why the norm factors cancel)。</strong> 在应用中，输入次数向量是 <span class="arithmatex">\(\mu\)</span>，而多项式在代入前乘以 <span class="arithmatex">\(\det(X)^e\)</span>，其中整数 <span class="arithmatex">\(e \ge 0\)</span>。这恰好给出</p>
+<!-- p.69 -->
+
+<p><span class="arithmatex">\(\nu_i = \mu_i + e\)</span>。对次数向量 <span class="arithmatex">\(\mu\)</span>，令 <span class="arithmatex">\(p_\mu\)</span> 为前 <span class="arithmatex">\(i\)</span> 阶 <span class="arithmatex">\(i\times i\)</span> 子式的乘积的 <span class="arithmatex">\(\mu_i - \mu_{i+1}\)</span> 次幂，其中 <span class="arithmatex">\(\mu_{r+1} = 0\)</span>。<span class="arithmatex">\(W_\mu\)</span> 上的范数为 <span class="arithmatex">\(\|f\|_G/\|p_\mu\|_G\)</span>。在此范数下，乘以 <span class="arithmatex">\(\det^e\)</span> 是从 <span class="arithmatex">\(W_\mu\)</span> 到其在 <span class="arithmatex">\(W_\nu\)</span> 中的像的等距。</p>
+<p>事实上，把一个非奇异 Gauss 矩阵按其各列作 Gram–Schmidt 分解写成 <span class="arithmatex">\(X = QR\)</span>，其中 <span class="arithmatex">\(Q\)</span> 酉、<span class="arithmatex">\(R\)</span> 为上三角且对角元为正。定义性的列运算给出 <span class="arithmatex">\(f(QR) = f(Q)\prod_i R_{ii}^{\nu_i}\)</span>。在计算 <span class="arithmatex">\(\|f\|_G^2\)</span> 时，我们可以先对酉 <span class="arithmatex">\(U\)</span> 按其不变概率测度平均 <span class="arithmatex">\(|f(UX)|^2\)</span>，因为 <span class="arithmatex">\(X\)</span> 的 Gauss 测度不变。<span class="arithmatex">\(|f(UQ)|^2\)</span> 的平均就是 <span class="arithmatex">\(|f(U)|^2\)</span> 的平均。因此平方 Gauss 范数是 <span class="arithmatex">\(|f(U)|^2\)</span> 的酉平均乘以一个只依赖于 <span class="arithmatex">\(\mu\)</span> 的因子。奇异矩阵的测度为零。除以 <span class="arithmatex">\(p_\mu\)</span> 的同一公式便消去该因子。由于 <span class="arithmatex">\(p_\nu = \det^e p_\mu\)</span> 且 <span class="arithmatex">\(|\det U| = 1\)</span>，正规化后的范数在该移位下不变。用零把 <span class="arithmatex">\(\nu\)</span> 补齐到长度 <span class="arithmatex">\(b\)</span> 保持 <span class="arithmatex">\(p_\nu\)</span> 的范数，因为此时它只依赖于左上 <span class="arithmatex">\(r\times r\)</span> 的变量。于是正规化后的替换范数至多为 <span class="arithmatex">\(\prod_i s_i^{\nu_i}\)</span>。对独立的矩阵分块，这些映射构成张量积；其范数是各范数之积，这由奇异值分解可得。在每个单位球面上 <span class="arithmatex">\(\sum_i s_i^2 = 1\)</span>。这就给出了系数估计中所用的多项式界。</p>
+<p><strong>对类求和与映射的复合 (Sums over classes, and composing the maps)。</strong> 固定数域 <span class="arithmatex">\(K\)</span>，映射的矩阵即定义在其上。令 <span class="arithmatex">\(v\)</span> 遍历其阿基米德位点，每个共轭对取一个嵌入，并令 <span class="arithmatex">\(s\)</span> 为这些位点的个数。对 <span class="arithmatex">\(0 \le j \le m\)</span>，令 <span class="arithmatex">\(V_j\)</span> 为 <span class="arithmatex">\(K\)</span> 上的有限维向量空间。在 <span class="arithmatex">\(v\)</span> 处其复化带有一个范数 <span class="arithmatex">\(\|\cdot\|_{j,v}\)</span>。考虑 <span class="arithmatex">\(K\)</span>-线性映射 <span class="arithmatex">\(K_j : V_j \to V_{j+1}\)</span>（<span class="arithmatex">\(0 \le j &lt; m\)</span>）。我们用 <span class="arithmatex">\(\|K_j\|_v\)</span> 表示这两个范数下的算子范数。</p>
+<p>以下是一条映射为链所需的确切信息。第 <span class="arithmatex">\(j\)</span> 步的类被分成 <span class="arithmatex">\(a_j\)</span> 组，每组至多含 <span class="arithmatex">\(H_j\)</span> 个类。记 <span class="arithmatex">\(I_j\)</span> 为它们的并，并给每个类 <span class="arithmatex">\(p\)</span> 一个权重 <span class="arithmatex">\(0 &lt; w_j(p) \le 1\)</span>。在每个位点，向量 <span class="arithmatex">\(x\)</span> 由一个复赋范空间中的元组 <span class="arithmatex">\(f = (f_p)_{p\in I_j}\)</span> 表示，且 <span class="arithmatex">\(\|x\|_{j,v}^2 = \sum_p w_j(p)\|f_p\|^2\)</span>。假设 <span class="arithmatex">\(K_j x\)</span> 在第 <span class="arithmatex">\(j+1\)</span> 步相应的元组空间中由下式表示：</p>
+<div class="arithmatex">\[g_q = \sum_{p\in I_j} w_j(p)\epsilon_{pq}T_{pq}f_p \quad (q \in I_{j+1}), \qquad |\epsilon_{pq}| = 1, \quad \|T_{pq}\|^2 \le b_j(v). \tag{III.44}\]</div>
+<p>相位与分块算子可以依赖于 <span class="arithmatex">\(j\)</span> 和 <span class="arithmatex">\(v\)</span>。这里 <span class="arithmatex">\(b_j(v) \ge 0\)</span> 是一个平方界，由前面的系数估计提供。令 <span class="arithmatex">\(D_j(v) = a_j a_{j+1}H_j H_{j+1}b_j(v)\)</span>。则 <span class="arithmatex">\(\|K_j\|_v^2 \le D_j(v)\)</span>。事实上，Cauchy–Schwarz 给出</p>
+<div class="arithmatex">\[\|g_q\|^2 \le b_j(v)\left(\sum_p w_j(p)\right)\sum_p w_j(p)\|f_p\|^2. \tag{III.45}\]</div>
+<p>乘以 <span class="arithmatex">\(w_{j+1}(q)\)</span> 并对 <span class="arithmatex">\(q\)</span> 求和。权重之和至多分别为 <span class="arithmatex">\(|I_j| \le a_j H_j\)</span> 与 <span class="arithmatex">\(|I_{j+1}| \le a_{j+1}H_{j+1}\)</span>。这也证明了当表示向量的元组仅构成全部元组空间的子空间时的界。</p>
+<p>令 <span class="arithmatex">\(P = K_{m-1}\cdots K_0\)</span>。若 <span class="arithmatex">\(P \ne 0\)</span>，用 <span class="arithmatex">\(h(P) = s^{-1}\sum_v \log\|P\|_v^2\)</span> 定义其阿基米德高度。在每个 <span class="arithmatex">\(v\)</span> 处，<span class="arithmatex">\(P\)</span> 的矩阵的非零元素在 <span class="arithmatex">\(K\)</span> 的嵌入下仍非零。因此每个 <span class="arithmatex">\(K_j\)</span> 在该处范数为正，<span class="arithmatex">\(D_j(v)\)</span> 的每个因子也为正。逐次应用算子范数给出</p>
+<div class="arithmatex">\[\log\|P\|_v^2 \le \sum_{j=0}^{m-1}\log\|K_j\|_v^2 \le \sum_{j=0}^{m-1}\log D_j(v). \tag{III.46}\]</div>
+<!-- p.70 -->
+
+<p>对 <span class="arithmatex">\(v\)</span> 取平均即得</p>
+<div class="arithmatex">\[h(P) \le \sum_{j=0}^{m-1}\left\{\frac1s\sum_v \log b_j(v) + \log H_j + \log H_{j+1} + \log a_j + \log a_{j+1}\right\}. \tag{III.47}\]</div>
+<p>于是每个复位点的贡献可以在对对数取平均之前先作估计。把这一结果用于算术映射，要求所述元组表示在一个映射的输出与下一个映射的输入处范数相同。链末的周期配对在被接上链时，需要它自己的范数界。</p>
+<p><strong>两者结合 (Combining the two)。</strong> 取 <span class="arithmatex">\(b_j(v)\)</span> 为分块估计的平方，带周期：</p>
+<div class="arithmatex">\[\log b_j(v) \le 2\log S_{j,v} + \sum_\tau\left(\sum_i h(\nu_{\tau,i}) - n_\tau\log\Omega_\tau + 2d_\tau\log(2n_\tau+2) + 1\right), \tag{III.48}\]</div>
+<p>其中 <span class="arithmatex">\(d_\tau\)</span> 是第 <span class="arithmatex">\(\tau\)</span> 块的变量个数。那么 <span class="arithmatex">\(m\)</span> 个映射的复合的高度至多是这些量对 <span class="arithmatex">\(v\)</span> 的平均对 <span class="arithmatex">\(j\)</span> 的求和，再加上各类的个数取对数。由于当 <span class="arithmatex">\(\sum_i \nu_i = n\)</span> 时 <span class="arithmatex">\(\sum_i h(\nu_i) \le h(n) = n\log n - n\)</span>，只要常数 <span class="arithmatex">\(S_{j,v}\)</span> 与类的个数受到控制，并且周期 <span class="arithmatex">\(\Omega_\tau\)</span> 平均为 <span class="arithmatex">\(\Omega_E\)</span>，它就具有 (6.5) 第一行的形状。</p>
+<p><strong>Gauss 界从何而来 (Where the Gaussian bound comes from)。</strong> 上文的第一个假设 <span class="arithmatex">\(|F(z)| \le S e^{\|z\|^2/2}\)</span> 对θ函数成立，因为它们拟周期，而常数 <span class="arithmatex">\(S\)</span> 由一个均方控制。设 <span class="arithmatex">\(\mathcal{A}\)</span> 是 <span class="arithmatex">\(\mathbb{C}^g\)</span> 中的格，基本域 <span class="arithmatex">\(D\)</span> 的体积为 <span class="arithmatex">\(1\)</span>，并设 <span class="arithmatex">\(v \ge 1\)</span> 使每个非零 <span class="arithmatex">\(x \in \mathcal{A}\)</span> 满足 <span class="arithmatex">\(\|x\|^2 \ge 1/v\)</span>。设 <span class="arithmatex">\(G\)</span> 在 <span class="arithmatex">\(\mathbb{C}^g\)</span> 上整，并假设 <span class="arithmatex">\(N(z) = |G(z)|^2 e^{-\pi\|z\|^2}\)</span> 在 <span class="arithmatex">\(\mathcal{A}\)</span> 的平移下不变。则对每个 <span class="arithmatex">\(z\)</span>，</p>
+<div class="arithmatex">\[|G(z)|^2 e^{-\pi\|z\|^2} \le 3(2gv+1)^g\int_D N(w)\,dw. \tag{III.49}\]</div>
+<p><em>证明 (Proof)。</em> 令 <span class="arithmatex">\(r^2 = 1/(4v)\)</span>，<span class="arithmatex">\(B\)</span> 为以 <span class="arithmatex">\(z\)</span> 为心、半径为 <span class="arithmatex">\(r\)</span> 的球。<span class="arithmatex">\(B\)</span> 由 <span class="arithmatex">\(\mathcal{A}\)</span> 的不同元素所作的平移互不相交，因为它们的中心距离至少为 <span class="arithmatex">\(2r\)</span>。由于 <span class="arithmatex">\(N\)</span> 周期，<span class="arithmatex">\(\int_B N \le \int_D N\)</span>。令 <span class="arithmatex">\(\varphi(u) = G(u)\exp(-\pi\langle u-z,z\rangle)\)</span>，其中 <span class="arithmatex">\(\langle u,z\rangle = \sum_j u_j\bar z_j\)</span>；它对 <span class="arithmatex">\(u\)</span> 整，且 <span class="arithmatex">\(\varphi(z) = G(z)\)</span>。现在 <span class="arithmatex">\(|\varphi(z)|^2\)</span> 至多是 <span class="arithmatex">\(|\varphi|^2\)</span> 在 <span class="arithmatex">\(B\)</span> 上的平均：把 <span class="arithmatex">\(\varphi\)</span> 在 <span class="arithmatex">\(z\)</span> 处展成 Taylor 级数，并对每个以 <span class="arithmatex">\(z\)</span> 为心的球面积分 <span class="arithmatex">\(|\varphi|^2\)</span>；交叉项积分为零，常数项贡献 <span class="arithmatex">\(|\varphi(z)|^2\)</span>。<span class="arithmatex">\(B\)</span> 的体积为 <span class="arithmatex">\(\pi^g r^{2g}/g!\)</span>。由 <span class="arithmatex">\(\|u\|^2 = \|z\|^2 + 2\mathrm{Re}\langle u-z,z\rangle + \|u-z\|^2\)</span> 得 <span class="arithmatex">\(|\varphi(u)|^2 e^{-\pi\|z\|^2} = e^{\pi\|u-z\|^2}N(u) \le 3N(u)\)</span> 在 <span class="arithmatex">\(B\)</span> 上成立，因为 <span class="arithmatex">\(\pi r^2 \le \pi/4 &lt; 1\)</span>。因此</p>
+<div class="arithmatex">\[|G(z)|^2 e^{-\pi\|z\|^2} \le 3\,g!\left(\frac{4v}{\pi}\right)^g\int_B N \le 3(2gv+1)^g\int_D N, \tag{III.50}\]</div>
+<p>用到了 <span class="arithmatex">\(g! \le g^g\)</span> 与 <span class="arithmatex">\(4/\pi &lt; 2\)</span>。 <span class="arithmatex">\(\square\)</span></p>
+<p>在变量替换 <span class="arithmatex">\(z \mapsto z/\sqrt{\pi}\)</span> 之后，这就是该估计的假设，其中 <span class="arithmatex">\(S^2 = 3(2gv+1)^g\int_D N\)</span>。在原文献中（sup_le_mean_square、sup_translate_le）它被用于附在一对秩为 <span class="arithmatex">\(N\)</span>、<span class="arithmatex">\(N'\)</span> 的格上的θ函数，取 <span class="arithmatex">\(g = 2nNN'\)</span>，并以 <span class="arithmatex">\(v\)</span> 为 <span class="arithmatex">\(E\)</span> 的根判别式；故对这样一个θ函数有 <span class="arithmatex">\(\log S^2 \le g\log(2g\,r\mathrm{d}_E+1) + \log 3 + \log\int_D N\)</span>。</p>
+<p>应用中的常数更大。系数为代数整数的那个核并非单个这样的θ函数，而是参考θ函数的平移的有限组合。在原文献中，进入分块估计的常数为</p>
+<div class="arithmatex">\[S = \beta c^{2[E:\mathbb{Q}]NN'}\sqrt{3(2g\,r\mathrm{d}_E+1)^g}\;\Theta_0^{1/2}, \tag{III.51}\]</div>
+<!-- p.71 -->
+
+<p>其中 <span class="arithmatex">\(c\)</span> 是一个模，<span class="arithmatex">\(\beta\)</span> 界定该组合的系数，<span class="arithmatex">\(\Theta_0\)</span> 是参考θ函数在给定嵌入处的均方。平方根前的因子界定各系数绝对值之和。对 <span class="arithmatex">\(\Theta_0\)</span> 连同其算术正规化的界，是下一段的主题。（本节点名的所有 Lean 声明，按依赖计算，都是最终定理所依赖的声明之一：sup_le_mean_square、sup_translate_le、fock_subst_le、blockBound、blockBound_of_fockJet、gaussianCoeffIntegral、chain_coupled_bound、divClausesR_of；在「逐行」一段中：weights_rows、nu_eq_originRow、aPlus_eq_originBig、origin_rewrite、origin_interlace、originRow、originBig、RowsOriginOff、RowsOriginTop、Sw；在「链末的配对」一段中：brStd、brConst、brAt、BranchMap、sum_pair_le。）</p>
+<p><strong>参考均方 <span class="arithmatex">\(\Theta_0\)</span> (The reference mean square)。</strong> 本段以如下输入为条件，这些输入在此不予证明。记号在列表之后说明。</p>
+<p>(I1) 奇异模 <span class="arithmatex">\(j\)</span> 是代数整数（经典结论）。</p>
+<p>(I2) 一条具有 <span class="arithmatex">\(\mathcal{O}_K\)</span> 复乘的曲线的各个共轭，等频地遍历 <span class="arithmatex">\(K\)</span> 的理想类。</p>
+<p>(I3) 类平均周期公式：<span class="arithmatex">\(\langle\log A_\rho\rangle = \log\pi + \gamma + \log(2\pi/\sqrt{d}) - c_d\)</span>。（它由 Kronecker 极限公式 [Wei76, Ch. VIII, §8] 应用于 <span class="arithmatex">\(\mathbb{Q}(\sqrt{-d})\)</span> 的 zeta 函数按理想类的分解而得。）</p>
+<p>(I4) 秩为 <span class="arithmatex">\(N\)</span>、<span class="arithmatex">\(N'\)</span> 的正规化参考截面的张量幂描述；其平方范数为 <span class="arithmatex">\(\Theta_{0,\rho} = H_\rho^{fNN'}\)</span>。</p>
+<p>(I5) <span class="arithmatex">\(\rho\)</span> 处的参考截面是 <span class="arithmatex">\(\theta/\theta(0)\)</span>，取零点为被标记的半周期的特征，度量取坐标 <span class="arithmatex">\(z = u+v\tau\)</span> 下的 <span class="arithmatex">\(e^{-2\pi yv^2}\)</span>。</p>
+<p><em>结论 (Conclusion)。</em> 在 (I1)–(I5) 之下，</p>
+<div class="arithmatex">\[\langle\log\Theta_{0,\rho}\rangle \le \frac{fNN'}{2}\left(\log\sqrt{d} - \gamma + c_d\right). \tag{III.52}\]</div>
+<p>设 <span class="arithmatex">\(K = \mathbb{Q}(\sqrt{-d})\)</span> 的判别式为 <span class="arithmatex">\(-d\)</span>，其中 <span class="arithmatex">\(d\)</span> 为素数且 <span class="arithmatex">\(d \equiv 7 \pmod 8\)</span>（这些是应用的假设；下面的计算并不使用它们）。记 <span class="arithmatex">\(\chi_d\)</span> 为其二次特征，并令 <span class="arithmatex">\(c_d = L'(1,\chi_d)/L(1,\chi_d)\)</span>。设 <span class="arithmatex">\(M\)</span> 为具有 <span class="arithmatex">\(\mathcal{O}_K\)</span> 复乘的椭圆曲线及其二阶标记点的定义数域，必要时可予扩大。对所有 <span class="arithmatex">\([M:\mathbb{Q}]\)</span> 个嵌入 <span class="arithmatex">\(\rho : M \hookrightarrow \mathbb{C}\)</span> 取平均，并用尖括号记此平均。（映射链定义在一个包含 <span class="arithmatex">\(M\)</span> 的域上，且 <span class="arithmatex">\(H_{\bar\rho} = H_\rho\)</span>；因此，对该域的阿基米德位点取平均——如复合的界中那样——与这里这个平均相同。）<span class="arithmatex">\(\rho\)</span> 处的周期构成格 <span class="arithmatex">\(\Lambda = \omega(\mathbb{Z}+\tau\mathbb{Z})\)</span>，<span class="arithmatex">\(y = \Im\tau &gt; 0\)</span>。微分经过缩放，使 Weierstrass 不变量满足 <span class="arithmatex">\(g_2^3 - 27g_3^2 = 1\)</span>。于是 <span class="arithmatex">\(A_\rho = |\omega|^2 y\)</span> 就是这个特定格的面积。标记点及其共轭决定了三个偶θ函数中用哪一个。</p>
+<p>在环面上的坐标 <span class="arithmatex">\(z = u+v\tau\)</span> 中，令</p>
+<div class="arithmatex">\[\theta(z) = \sum_{m\in\mathbb{Z}+\alpha} e^{\pi i m^2\tau + 2\pi i m(z+\beta)}, \qquad (\alpha,\beta) \in \{(0,0), (0,\tfrac12), (\tfrac12,0)\}. \tag{III.53}\]</div>
+<p>选取在这些坐标下零点为被标记的半周期的特征。记 <span class="arithmatex">\(T = |\theta(0)| &gt; 0\)</span>。原点的截面正规化就是除以 <span class="arithmatex">\(\theta(0)\)</span>；这就是输入 (I5)。在 Jacobi 坐标下，其平方范数（在总质量为 <span class="arithmatex">\(1\)</span> 的环面上平均）为</p>
+<div class="arithmatex">\[H_\rho = \int_0^1\!\!\int_0^1 \frac{|\theta(u+v\tau)|^2}{T^2}e^{-2\pi yv^2}\,du\,dv = \frac{1}{\sqrt{2y}\,T^2}. \tag{III.54}\]</div>
+<!-- p.72 -->
+
+<p>事实上，对 <span class="arithmatex">\(u\)</span> 的积分消去了混合 Fourier 项。剩下的 <span class="arithmatex">\(e^{-2\pi y(m+v)^2}\)</span> 的积分铺满实轴。在闭平行四边形上的绝对收敛使逐项积分合法。</p>
+<p><strong>算术正规化 (The arithmetic normalisation)。</strong> 在曲线 <span class="arithmatex">\(Y^2 = 4x^3 - g_2x - g_3\)</span> 上，令 <span class="arithmatex">\(e\)</span> 为标记点的 <span class="arithmatex">\(x\)</span> 坐标，<span class="arithmatex">\(e'\)</span>、<span class="arithmatex">\(e''\)</span> 为三次方程的另外两个根。令 <span class="arithmatex">\(a = e-e'\)</span>，<span class="arithmatex">\(b = e-e''\)</span>，<span class="arithmatex">\(P = ab = 3e^2 - g_2/4\)</span>，<span class="arithmatex">\(X = P^{-3} \in M\)</span>。三个根互不相同。判别式恒等式给出 <span class="arithmatex">\(16P^2(a-b)^2 = 1\)</span>，而根之和给出 <span class="arithmatex">\(g_2 = \frac43((a-b)^2+P)\)</span>。把这些恒等式代入 <span class="arithmatex">\(j = 1728g_2^3\)</span> 得</p>
+<div class="arithmatex">\[(X+16)^3 - jX = 0. \tag{III.55}\]</div>
+<p>由复乘，奇异模 <span class="arithmatex">\(j\)</span> 是代数整数。所显示的首一方程于是使 <span class="arithmatex">\(X\)</span> 成为非零代数整数。这是这里所需的唯一整性计算。</p>
+<p>为清楚起见，用来恢复 <span class="arithmatex">\(X\)</span> 的绝对值的经典 Jacobi 恒等式如下。三个半周期差（差一个符号）等于 <span class="arithmatex">\(\pi^2\omega^{-2}\)</span> 乘以三个偶θ常数的四次幂。经过 <span class="arithmatex">\(e\)</span> 的两个差使用另外两个常数。三个常数之积为 <span class="arithmatex">\(2\eta(\tau)^3\)</span>，其中 <span class="arithmatex">\(\eta(\tau) = e^{\pi i\tau/12}\prod_{n\ge1}(1-e^{2\pi i n\tau})\)</span>。最后，判别式恒等式 <span class="arithmatex">\(1 = (2\pi/\omega)^{12}\eta(\tau)^{24}\)</span> 给出 <span class="arithmatex">\(|\omega| = 2\pi|\eta(\tau)|^2\)</span>。因此在每个嵌入处</p>
+<div class="arithmatex">\[|\rho X| = (T/|\eta(\tau)|)^{12}, \qquad A_\rho = 4\pi^2 y|\eta(\tau)|^4, \qquad \log H_\rho = \tfrac12\log(2\pi^2) - \tfrac12\log A_\rho - \tfrac16\log|\rho X|. \tag{III.56}\]</div>
+<p>这里同一个代数数 <span class="arithmatex">\(X\)</span> 在每个嵌入处都适用，因为它的公式只用到标记坐标 <span class="arithmatex">\(e\)</span> 与 <span class="arithmatex">\(g_2\)</span>。</p>
+<p>具有 <span class="arithmatex">\(\mathcal{O}_K\)</span> 复乘的曲线的各个共轭，等频地遍历 <span class="arithmatex">\(K\)</span> 的理想类（输入 (I2)）。由 §I.7 中判别式为一的尺度下的类平均周期公式（输入 (I3)），<span class="arithmatex">\(\langle\log A_\rho\rangle = \log\pi + \gamma + \log(2\pi/\sqrt{d}) - c_d\)</span>，其中 <span class="arithmatex">\(\gamma\)</span> 为 Euler 常数。由于 <span class="arithmatex">\(|N_{M/\mathbb{Q}}X|\)</span> 是正整数，取平均给出</p>
+<div class="arithmatex">\[\langle\log H_\rho\rangle = \tfrac12\left(\log\sqrt{d} - \gamma + c_d\right) - \frac{\log|N_{M/\mathbb{Q}}X|}{6[M:\mathbb{Q}]} \le \tfrac12\left(\log\sqrt{d} - \gamma + c_d\right). \tag{III.57}\]</div>
+<p>秩为 <span class="arithmatex">\(N\)</span>、<span class="arithmatex">\(N'\)</span> 的参考截面的平方范数为 <span class="arithmatex">\(\Theta_{0,\rho} = H_\rho^{fNN'}\)</span>，其中 <span class="arithmatex">\(f = 2n\)</span> 是权位点的个数（<span class="arithmatex">\(n\)</span> 如第二部分）。最后这个恒等式使用正规化参考截面的张量幂描述；在独立椭圆坐标上的乘积之积分可以分解。于是其平均对数至多为所显示界的 <span class="arithmatex">\(fNN'\)</span> 倍。这就是本段开头所述的结论。</p>
+<p><em>用到 <span class="arithmatex">\(L_{sc}\)</span> 的一步 (The step that uses <span class="arithmatex">\(L_{sc}\)</span>)。</em> 这一步与上面的结论彼此独立。在应用中 <span class="arithmatex">\(|c_d| \le 4\log x\)</span>，由定理 III.1.1(d) 取 <span class="arithmatex">\(M = 1\)</span>、<span class="arithmatex">\(\chi = \chi_d\)</span> 得到。令 <span class="arithmatex">\(v_{\mathrm{host}} = r\mathrm{d}_E/2\)</span>，<span class="arithmatex">\(L_{sc}\)</span> 为 Lean 开发中的对数尺度；它在原文献中定义。在链的参数中有 <span class="arithmatex">\(\log\sqrt{d} - \gamma \le \log v_{\mathrm{host}}\)</span>（不等式 <span class="arithmatex">\(\sqrt{d} \le v_{\mathrm{host}}\)</span> 本身对 <span class="arithmatex">\(N \ge 8\)</span> 成立，但对 <span class="arithmatex">\(N = 4\)</span>、<span class="arithmatex">\(q = 3\)</span> 不成立）以及 <span class="arithmatex">\(\log v_{\mathrm{host}} + |c_d| \le 2L_{sc}\)</span>；两个不等式都取自原文献。于是贡献至多为 <span class="arithmatex">\(fNN'L_{sc}\)</span>。</p>
+<p><strong>钩积 (The hook product)。</strong> 钩积作为一个精确的 Gauss 积分出现。给定整数 <span class="arithmatex">\(\lambda_1 \ge \cdots \ge \lambda_s \ge 0\)</span>，作一个图，第 <span class="arithmatex">\(i\)</span> 行有 <span class="arithmatex">\(\lambda_i\)</span> 个方格，左对齐。一个方格的钩长等于一加上它同一行右侧的方格数与同一列下方的方格数。令 <span class="arithmatex">\(H(\lambda)\)</span> 为所有钩长之积，空积取一。对 <span class="arithmatex">\(s\)</span> 阶复方阵 <span class="arithmatex">\(X\)</span>，令</p>
+<div class="arithmatex">\[p_\lambda(X) = \prod_{i=1}^s \det(X_{1\le i,1\le \lambda_i})^{\lambda_i-\lambda_{i+1}}, \qquad \lambda_{s+1} = 0. \tag{III.58}\]</div>
+<!-- p.73 -->
+
+<p>用上文的高斯概率范数，<span class="arithmatex">\(\|p_\lambda\|_G^2 = H(\lambda)\)</span>。</p>
+<p>这里给出一个通过删除整列所作的证明。如同多项式估计的证明那样写 <span class="arithmatex">\(X = QR\)</span>。在给定前面各列的条件下，<span class="arithmatex">\(R_{ii}^2\)</span> 是 <span class="arithmatex">\(s-i+1\)</span> 维标准复高斯向量的平方长度。由极坐标积分，其密度在 <span class="arithmatex">\(t &gt; 0\)</span> 处为 <span class="arithmatex">\(t^{s-i}e^{-t}/(s-i)!\)</span>。该条件分布为常数，故各 <span class="arithmatex">\(R_{ii}^2\)</span> 相互独立。如上面那样先对左乘的酉矩阵取平均，给出</p>
+<div class="arithmatex">\[\|p_\lambda\|_G^2 = \left(\int_{U(s)}|p_\lambda(U)|^2\,dU\right)\prod_{i=1}^s\frac{(\lambda_i+s-i)!}{(s-i)!}, \tag{III.59}\]</div>
+<p>其中 <span class="arithmatex">\(dU\)</span> 的总质量为 <span class="arithmatex">\(1\)</span>。令 <span class="arithmatex">\(a = \lambda_s\)</span>，<span class="arithmatex">\(\mu_i = \lambda_i - a\)</span>。则 <span class="arithmatex">\(p_\lambda = (\det X)^a p_\mu\)</span>，故 <span class="arithmatex">\(\lambda\)</span> 与 <span class="arithmatex">\(\mu\)</span> 的酉积分相同。于是它们平方 Gauss 范数之比为</p>
+<div class="arithmatex">\[\prod_{i=1}^s\frac{(\lambda_i+s-i)!}{(\lambda_i-a+s-i)!}. \tag{III.60}\]</div>
+<p>这恰好是前 <span class="arithmatex">\(a\)</span> 列中的钩长，因为那里 <span class="arithmatex">\((i,j)\)</span> 处的钩长为 <span class="arithmatex">\(\lambda_i - j + 1 + s - i\)</span>。删去这些列不改变其余所有钩长。此时最后一行是空的，而 <span class="arithmatex">\(p_\mu\)</span> 只依赖于左上 <span class="arithmatex">\((s-1)\times(s-1)\)</span> 矩阵。对 <span class="arithmatex">\(s\)</span> 归纳即证得该公式，包括 <span class="arithmatex">\(a = 0\)</span> 的情形。</p>
+<p><strong>提升的特征值：内积公式贡献了什么 (The eigenvalues of a lift: what the inner-product formula contributes)。</strong> 本段以如下假设为条件，它们取自原文献，在此不予证明。记号在列表之后说明。</p>
+<p>(E1) 在每个权位点，θ提升中的多项式是形如 <span class="arithmatex">\(p_\lambda\)</span> 的两个多项式在互不相交的变量集上的乘积。</p>
+<p>(E2) 在目标的每个非空同时赫克分量上，Rallis 内积公式以所选局部检验函数求值后给出 <span class="arithmatex">\(TT^* = \lambda I\)</span>，其中标量 <span class="arithmatex">\(\lambda\)</span> 具有下文所示的形式；其中 <span class="arithmatex">\(D_0 \ge 1\)</span>，且水平指数乘以有限检验函数的平方范数等于 <span class="arithmatex">\(1/D_S\)</span>。</p>
+<p>(E3) 参数条件：<span class="arithmatex">\(1 \le f \le \varrho\)</span>，<span class="arithmatex">\(1 \le r \le \varrho/2\)</span>，<span class="arithmatex">\(t \ge r+5\)</span>，<span class="arithmatex">\(\varrho \ge 8\)</span>，<span class="arithmatex">\(L \ge 5.5\)</span>，<span class="arithmatex">\(\log\varrho \le L\)</span>，并且 <span class="arithmatex">\(\log(d_\rho+2) \le 2L\)</span>。</p>
+<p>(E4) 质量 <span class="arithmatex">\(M_0\)</span> 的界、正规化因子 <span class="arithmatex">\(D_S\)</span>、<span class="arithmatex">\(D_{S^c}\)</span> 的界，以及 <span class="arithmatex">\(J_\rho\)</span> 的形式次数估计，如下文所示。</p>
+<p>(E5) 非分歧 Euler 因子的参数满足局部参数界 <span class="arithmatex">\(|x| \le (N\mathfrak{p})^{(r-t-2)/2}\)</span>。</p>
+<p>(E6) 在指定嵌入处所用的提升为 <span class="arithmatex">\(S = PT\)</span>，其中 <span class="arithmatex">\(P\)</span> 是目标上的正交投影，且赫克分量张成目标。</p>
+<p>(E7) 在其余嵌入处，结论的下界同样成立。</p>
+<p><em>结论 (Conclusion)。</em> 在 (E1)–(E7) 之下，<span class="arithmatex">\(SS^*\)</span> 的每个正特征值至少为</p>
+<div class="arithmatex">\[\exp\left(\sum_\rho \log H(A_\rho^+) - 8f\varrho^2 L\right). \tag{III.61}\]</div>
+<p>这些特征值的下界是本节末尾所列输入之一。固定链中的一步。在 <span class="arithmatex">\(f = 2n\)</span> 个权位点 <span class="arithmatex">\(\rho\)</span> 的每一个处，θ提升中的多项式是</p>
+<!-- p.74 -->
+
+<p>形如 <span class="arithmatex">\(p_\lambda\)</span> 的两个多项式在互不相交变量集上的乘积（由 (E1)）。记它们的图为 <span class="arithmatex">\(A_\rho^+\)</span> 与 <span class="arithmatex">\(A_\rho^-\)</span>；其行长为两个子式乘积的列次数，按递减顺序排列。在角子式中反转行或列，在相应的变量变换之后不改变其绝对值。互不相交坐标上的 Gauss 积分可分解，给出平方范数 <span class="arithmatex">\(\prod_\rho H(A_\rho^+)H(A_\rho^-)\)</span>。</p>
+<p>令 <span class="arithmatex">\(T\)</span> 为其有限维复内积空间之间的完整θ提升。在目标的每个非空同时赫克分量上，Rallis 内积公式以所选局部检验函数求值后给出 <span class="arithmatex">\(TT^* = \lambda I\)</span>（由 (E2)）。在原文献的正规化下，其标量具有形式</p>
+<div class="arithmatex">\[\lambda = D_0 M_0 \frac{E_0}{D_S D_{S^c}}\prod_\rho H(A_\rho^+)H(A_\rho^-)J_\rho. \tag{III.62}\]</div>
+<p>这里 <span class="arithmatex">\(D_0 \ge 1\)</span> 是表示维数之积，<span class="arithmatex">\(M_0\)</span> 是质量（稳定化子阶数倒数之和），<span class="arithmatex">\(E_0\)</span> 是非分歧 Euler 积的绝对值，而 <span class="arithmatex">\(D_S\)</span>、<span class="arithmatex">\(D_{S^c}\)</span> 是例外有限位点及其补集处的正正规化因子。水平指数乘以有限检验函数的平方范数等于 <span class="arithmatex">\(1/D_S\)</span>。因子 <span class="arithmatex">\(J_\rho\)</span> 是单位向量的矩阵系数在 <span class="arithmatex">\(\rho\)</span> 处实酉群上的平方绝对值的积分，按公式所用的测度；它在原文献中定义。</p>
+<p>以下是对这些因子的充分界。这里 <span class="arithmatex">\(k\)</span>、<span class="arithmatex">\(m\)</span>、<span class="arithmatex">\(t\)</span> 是构造的参数（在第二部分 §6.2 中：初始秩 <span class="arithmatex">\(k\)</span>、提升的数目 <span class="arithmatex">\(m\)</span>，以及那里记作 <span class="arithmatex">\(\tau_0\)</span> 的奇参数），<span class="arithmatex">\(f = 2n\)</span> 是权位点的个数。记 <span class="arithmatex">\(r = k+m-1\)</span>，<span class="arithmatex">\(\varrho = r+t\)</span> 为秩参数，<span class="arithmatex">\(g_0\)</span>、<span class="arithmatex">\(g_1\)</span> 为两个水平素数，<span class="arithmatex">\(b\)</span> 为权界，<span class="arithmatex">\(L = \log(b\,r\mathrm{d}_E g_0 g_1 \varrho)\)</span>。（在第二部分 §6.6 中，字母 <span class="arithmatex">\(h\)</span> 表示 <span class="arithmatex">\(k+m-1\)</span>，即这里的 <span class="arithmatex">\(r\)</span>。）由 (E3)，参数条件给出 <span class="arithmatex">\(1 \le f \le \varrho\)</span>，<span class="arithmatex">\(1 \le r \le \varrho/2\)</span>，<span class="arithmatex">\(t \ge r+5\)</span>，<span class="arithmatex">\(\varrho \ge 8\)</span>，<span class="arithmatex">\(L \ge 5.5\)</span> 以及 <span class="arithmatex">\(\log\varrho \le L\)</span>。原文献所用的质量界、有限 Euler 因子估计与形式次数估计给出</p>
+<div class="arithmatex">\[M_0 \ge \frac{1}{(8f^2)^{\varrho}\,\varrho!}, \qquad E_0 \ge e^{-2rf}, \qquad D_S, D_{S^c} \le e^{4rf}, \qquad -\log J_\rho \le 2 + r^2\log\left(2\sqrt2\,r^2\varrho(d_\rho+2)\right), \tag{III.63}\]</div>
+<p>其中 <span class="arithmatex">\(d_\rho = |A_\rho^+| + |A_\rho^-|\)</span> 计算它们的方格数，且 <span class="arithmatex">\(\log(d_\rho+2) \le 2L\)</span>。<span class="arithmatex">\(M_0\)</span>、<span class="arithmatex">\(D_S\)</span>、<span class="arithmatex">\(D_{S^c}\)</span> 与 <span class="arithmatex">\(J_\rho\)</span> 的界即 (E4)。<span class="arithmatex">\(E_0\)</span> 的界由 (E5) 得到：<span class="arithmatex">\(E_0\)</span> 的因子是 <span class="arithmatex">\(|1-x|^{-1}\)</span>，在 <span class="arithmatex">\(E\)</span> 的每个非分歧素理想 <span class="arithmatex">\(\mathfrak{p}\)</span> 处有 <span class="arithmatex">\(r\)</span> 个参数。由局部参数界与 <span class="arithmatex">\(t \ge r+5\)</span>，其绝对值满足 <span class="arithmatex">\(|x| \le (N\mathfrak{p})^{(r-t-2)/2} \le (N\mathfrak{p})^{-2}\)</span>。任一有理素数 <span class="arithmatex">\(p\)</span> 上至多有 <span class="arithmatex">\([E:\mathbb{Q}] = 2f\)</span> 个素理想，而每个范数至少为 <span class="arithmatex">\(p\)</span>，故 <span class="arithmatex">\(\sum_\mathfrak{p}(N\mathfrak{p})^{-2} \le 2f\sum_p p^{-2} \le 2f\)</span>，最后一个和对有理素数取。取对数并用 <span class="arithmatex">\(\log|1-x| \le |x|\)</span> 即得所述的 <span class="arithmatex">\(E_0\)</span> 界。对数损失至多为：来自质量的 <span class="arithmatex">\(4\varrho L\)</span>、来自有限因子的 <span class="arithmatex">\(10rf\)</span>、以及来自实积分的 <span class="arithmatex">\(f(2+6r^2L)\)</span>。由前述不等式，其和至多为 <span class="arithmatex">\(8f\varrho^2 L\)</span>。由于每个钩长至少为一，这给出</p>
+<div class="arithmatex">\[\log\lambda \ge \sum_\rho \log H(A_\rho^+) - 8f\varrho^2 L. \tag{III.64}\]</div>
+<p>这一推导使用了所述的检验函数算术与解析估计。</p>
+<p>最后，由 (E6)，在指定嵌入处所用的提升为 <span class="arithmatex">\(S = PT\)</span>，其中 <span class="arithmatex">\(P\)</span> 是目标上的正交投影，且赫克分量张成目标。由于 <span class="arithmatex">\(TT^*\)</span> 自伴，这些分量上的标量界给出 <span class="arithmatex">\(TT^* \ge cI\)</span>，其中 <span class="arithmatex">\(c\)</span> 是最后一个下界的指数。在 <span class="arithmatex">\(P\)</span> 的值域上有 <span class="arithmatex">\(\langle SS^*x,x\rangle = \|T^*x\|^2 \ge c\|x\|^2\)</span>。这界定了 <span class="arithmatex">\(SS^*\)</span> 的每个正特征值。在其余嵌入处，同样的界取自 Lean 开发；这就是 (E7)。</p>
+<!-- p.75 -->
+
+<p><strong>逐行：为何只有第一行存活 (Row by row: why only the first row survives)。</strong> 本段是条件性的：它是从原文献所取的输入所作的推导，这些输入列于下方。它把分块估计的项 <span class="arithmatex">\(\sum_i h(\nu_i)\)</span> 与上一段的钩积逐行比较。固定链中的一步 <span class="arithmatex">\(1 \le j \le m\)</span>（这里步数从 <span class="arithmatex">\(1\)</span> 开始编号，与原文献一致）以及一个权位点 <span class="arithmatex">\(\rho\)</span>。令 <span class="arithmatex">\(k\)</span> 与 <span class="arithmatex">\(t\)</span> 为上一段的参数，<span class="arithmatex">\(k \ge 2\)</span>。所用的各项如下。</p>
+<ul>
+<li><em>核次数 (kernel degrees)</em> 是该步的核的多项式在此位点分块中的列次数。我们假设（作为取自原文献的输入 (o)），这些就是施加分块估计的次数 <span class="arithmatex">\(\nu_i\)</span>（每个权位点一块）；在 Lean 开发中确实如此：送入分块估计的次数被等同于这些数（weights_rows、nu_eq_originRow）。我们也称它们为核行的长度。它们至少有 <span class="arithmatex">\(k\)</span> 个。</li>
+<li><span class="arithmatex">\(A_\rho^+\)</span> 是上一段的正署名图，<span class="arithmatex">\(H(A_\rho^+)\)</span> 是其钩积。</li>
+<li>该步的权移位 <span class="arithmatex">\(w\)</span>、该位点处定义域的权参数 <span class="arithmatex">\(u_1,\ldots,u_k\)</span>，以及正署名行的参数 <span class="arithmatex">\(v_1,\ldots,v_{k-1}\)</span>，均如原文献（Lean：origin_rewrite、origin_interlace，公式 originRow、originBig）。我们在此不定义它们。</li>
+<li>一个权位点或为<em>寻常的 (ordinary)</em>，或为<em>指定的 (distinguished)</em>，如原文献（Lean：两种情形 RowsOriginOff 与 RowsOriginTop）。在指定位置（我们用 t 记之），有两个整数 <span class="arithmatex">\(a_t \ge 0\)</span> 与 <span class="arithmatex">\(b_t \ge 0\)</span>；<span class="arithmatex">\(a_t\)</span> 就是本节末尾不等式中出现的数 <span class="arithmatex">\(a_t\)</span>。指标 t 不是参数 <span class="arithmatex">\(t\)</span>。</li>
+<li><span class="arithmatex">\(\Delta\)</span> 是权区间的宽度（原文献中为 Sw）。</li>
+<li><span class="arithmatex">\(B\)</span> 是除前 <span class="arithmatex">\(k\)</span> 个之外的核次数之和的界。</li>
+<li><span class="arithmatex">\(L_a = \log(a\,r\mathrm{d}_E)\)</span>，其中 <span class="arithmatex">\(a\)</span> 如本节末尾的不等式。</li>
+</ul>
+<p>令</p>
+<div class="arithmatex">\[\varsigma = \frac{k+(2j-1)(t+1)}{2}, \qquad W = w-\varsigma, \qquad \delta = (j-1)t, \tag{III.65}\]</div>
+<div class="arithmatex">\[x_i = u_i - \frac{k+1-2i}{2}, \qquad y_i = v_i - \frac{k-2i}{2}. \tag{III.66}\]</div>
+<p>以下假设取自原文献：</p>
+<p>(a) <em>次数公式 (The degree formulas)。</em> <span class="arithmatex">\(W \ge 0\)</span>，前 <span class="arithmatex">\(k\)</span> 个核次数由下面 <span class="arithmatex">\(\nu_i\)</span> 的公式给出，且 <span class="arithmatex">\(A_\rho^+\)</span> 的 <span class="arithmatex">\(k-1\)</span> 行具有下面的长度 <span class="arithmatex">\(R_i\)</span>：</p>
+<div class="arithmatex">\[\nu_i = W + x_i \quad (1 \le i \le k), \qquad R_i = W + y_i + \delta \quad (1 \le i &lt; k). \tag{III.67}\]</div>
+<p>两侧可能还有更多的行。（Lean：nu_eq_originRow、aPlus_eq_originBig。）</p>
+<p>(b) <em>严格交错 (Strict interlacing)。</em> 当 <span class="arithmatex">\(i &lt; k\)</span> 时 <span class="arithmatex">\(u_i &gt; v_i &gt; u_{i+1}\)</span>。</p>
+<p>(c) <em>整性与奇偶性 (Integrality and parity)。</em> 次数 <span class="arithmatex">\(\nu_i\)</span> 与 <span class="arithmatex">\(R_i\)</span> 是非负整数；<span class="arithmatex">\(k \ge 2\)</span> 为偶数，<span class="arithmatex">\(t \ge 1\)</span> 为奇数，且权 <span class="arithmatex">\(w\)</span> 是整数。于是 <span class="arithmatex">\(\varsigma\)</span>、<span class="arithmatex">\(x_i\)</span> 与 <span class="arithmatex">\(y_i\)</span> 为整数。（下文论证只用到 <span class="arithmatex">\(x_i - y_i = \nu_i - R_i + \delta\)</span> 与 <span class="arithmatex">\(y_i - x_{i+1} = R_i - \delta - \nu_{i+1}\)</span> 为整数，而这由 <span class="arithmatex">\(\nu_i\)</span>、<span class="arithmatex">\(R_i\)</span> 与 <span class="arithmatex">\(\delta\)</span> 的整性得出。）</p>
+<p>(d) <em>端点界 (The endpoint bounds)。</em> 在寻常位置，<span class="arithmatex">\(x_1 \le \Delta\)</span> 且 <span class="arithmatex">\(x_k \ge 0\)</span>。在指定位置，<span class="arithmatex">\(x_1 = a_t\)</span>，<span class="arithmatex">\(x_k = -b_t\)</span>，<span class="arithmatex">\(y_{k-1} \ge 0\)</span> 且 <span class="arithmatex">\(y_1 \le \Delta\)</span>。</p>
+<!-- p.76 -->
+
+<p>(e) <em>额外次数与大小 (The extra degrees and the sizes)。</em> 除前 <span class="arithmatex">\(k\)</span> 个之外的核次数之和至多为 <span class="arithmatex">\(B\)</span>，且 <span class="arithmatex">\(B \le a\,r\mathrm{d}_E\)</span>；在寻常位置 <span class="arithmatex">\(w+\Delta \le a\,r\mathrm{d}_E\)</span>，在指定位置 <span class="arithmatex">\(w+a_t \le a\,r\mathrm{d}_E\)</span>。原文献的大小假设允许 <span class="arithmatex">\(B = m(t+1)\eta\)</span>，其中 <span class="arithmatex">\(\eta\)</span> 是那里对额外行所用的界。</p>
+<p>(a)–(e) 均不在本页中证明。</p>
+<p><em>行的比较 (The comparison of rows)。</em> 严格交错与整性给出 <span class="arithmatex">\(x_i \ge y_i \ge x_{i+1}\)</span>，因为两个差都是大于 <span class="arithmatex">\(-1/2\)</span> 的整数。于是</p>
+<div class="arithmatex">\[R_i \ge \nu_{i+1} \quad (1 \le i &lt; k). \tag{III.68}\]</div>
+<p>特别地，前 <span class="arithmatex">\(k\)</span> 个核行中除第一个之外的每一行，在 <span class="arithmatex">\(A_\rho^+\)</span> 中都有自己的一行长度不小于它。</p>
+<p>回忆 <span class="arithmatex">\(h(v) = v\log v - v\)</span>（<span class="arithmatex">\(v &gt; 0\)</span>）且 <span class="arithmatex">\(h(0) = 0\)</span>。对整数 <span class="arithmatex">\(d \ge 0\)</span>，由对 <span class="arithmatex">\(\log x\)</span> 积分得 <span class="arithmatex">\(h(d) \le \log(d!)\)</span>。长度为 <span class="arithmatex">\(R\)</span> 的一行上的钩至少为 <span class="arithmatex">\(R, R-1, \ldots, 1\)</span>。因此 <span class="arithmatex">\(\log H(A_\rho^+) \ge \sum_{i&lt;k}\log(R_i!) \ge \sum_{i=2}^k h(\nu_i)\)</span>。每个剩余的核次数 <span class="arithmatex">\(d\)</span> 满足 <span class="arithmatex">\(h(d) \le dL_a\)</span>（由 (e)，因为 <span class="arithmatex">\(d \le B\)</span>），故</p>
+<div class="arithmatex">\[\sum_{\text{all kernel rows}} h(\nu_i) - \log H(A_\rho^+) \le h(\nu_1) + B L_a. \tag{III.69}\]</div>
+<p>在寻常位置 <span class="arithmatex">\(x_1 \le \Delta\)</span> 且 <span class="arithmatex">\(w+\Delta \le a\,r\mathrm{d}_E\)</span>。因此右端至多为 <span class="arithmatex">\((w+\Delta+B)L_a\)</span>。在指定位置 <span class="arithmatex">\(x_1 = a_t\)</span> 且 <span class="arithmatex">\(w+a_t \le a\,r\mathrm{d}_E\)</span>。对 <span class="arithmatex">\(h'(v) = \log v\)</span> 积分给出 <span class="arithmatex">\(h(a_t+W) \le h(a_t) + WL_a\)</span>，<span class="arithmatex">\(a_t = 0\)</span> 时亦然。于是右端至多为 <span class="arithmatex">\(h(a_t) + (w+B)L_a\)</span>。这解释了每个指定位置处留下的那一个大的阶乘项。</p>
+<p><em>乘以周期的次数 (The degree that multiplies the period)。</em> 同样的比较也解释了周期项。在寻常位置 <span class="arithmatex">\(0 \le x_k \le x_1 \le \Delta\)</span>。这里下界 <span class="arithmatex">\(x_k \ge 0\)</span> 是 (d) 中的假设；它不能由 <span class="arithmatex">\(\nu_k \ge 0\)</span> 推出，而没有它下面的界就不成立。在指定位置，内权满足 <span class="arithmatex">\(0 \le y_{k-1} \le y_1 \le \Delta\)</span>，从而对 <span class="arithmatex">\(1 &lt; i &lt; k\)</span> 有 <span class="arithmatex">\(0 \le x_i \le \Delta\)</span>；最后的端点是 <span class="arithmatex">\(x_k = -b_t\)</span>，其中 <span class="arithmatex">\(0 \le b_t \le W\)</span>，因为 <span class="arithmatex">\(\nu_k \ge 0\)</span>。在指定位置记 <span class="arithmatex">\(a_* = a_t\)</span>，否则 <span class="arithmatex">\(a_* = 0\)</span>。对各行长求和给出</p>
+<div class="arithmatex">\[\left|\sum_{\text{all kernel rows}} \nu_i - kw - a_*\right| \le k(\varsigma+\Delta) + w + B. \tag{III.70}\]</div>
+<p>于是乘以 <span class="arithmatex">\(-\log\Omega_E\)</span> 的次数，在指定位置为 <span class="arithmatex">\(kw + a_t\)</span>，在寻常位置为 <span class="arithmatex">\(kw\)</span>，直到所显示的误差。<span class="arithmatex">\(kw\)</span> 这部分只能通过周期的比较——本节末尾列表的第 (iii) 项——才能消去。这里没有任何东西把分块的周期与余体积中的周期等同起来。</p>
+<p><em>这证明了什么，假设了什么 (What this proves, and what it assumes)：</em> 由 (a)–(e) 它证明：前 <span class="arithmatex">\(k\)</span> 个核行中除第一个之外的每一行，都被 <span class="arithmatex">\(A_\rho^+\)</span> 中长度不小于它的一行所匹配；项 <span class="arithmatex">\(\sum_i h(\nu_i)\)</span> 超出 <span class="arithmatex">\(\log H(A_\rho^+)\)</span> 的量，在寻常位置至多为 <span class="arithmatex">\((w+\Delta+B)L_a\)</span>，在指定位置至多为 <span class="arithmatex">\(h(a_t)+(w+B)L_a\)</span>；总次数为 <span class="arithmatex">\(kw+a_*\)</span>，直到 <span class="arithmatex">\(k(\varsigma+\Delta)+w+B\)</span> 的误差。它假设 (o) 与 (a)–(e)，这些是关于构造权重的陈述，取自原文献而未在此证明。</p>
+<p><strong>链末的配对 (The pairing at the end of the chain)。</strong> 本段是条件性的：最后映射的形式、其水平因子以及最终泛函的形式是取自原文献的输入，下面会标记出来。这里秩从 <span class="arithmatex">\(\Psi = \psi+1\)</span> 降到 <span class="arithmatex">\(\psi\)</span>，<span class="arithmatex">\(\psi \ge 1\)</span>。链的最后一个映射从 <span class="arithmatex">\(\Psi\times\Psi\)</span> 矩阵上的权 <span class="arithmatex">\(\lambda\)</span> 多项式（空间 <span class="arithmatex">\(W_{\lambda'}\)</span>，按上文 <span class="arithmatex">\(W_\nu\)</span> 的记号）到 <span class="arithmatex">\(\psi\times\psi\)</span> 矩阵上的权 <span class="arithmatex">\(\sigma\)</span> 多项式（空间 <span class="arithmatex">\(W_{\sigma'}\)</span>）；<span class="arithmatex">\(\mathcal{T}\)</span> 是第二部分 §6.7 的水平。我们</p>
+<!-- p.77 -->
+<p>在一个位点处给出计算。设 <span class="arithmatex">\(\lambda_1 \ge \cdots \ge \lambda_\Psi\)</span> 与 <span class="arithmatex">\(\sigma_1 \ge \cdots \ge \sigma_\psi\)</span> 为整数权，满足 <span class="arithmatex">\(\lambda_i \ge \sigma_i \ge \lambda_{i+1}\)</span> 且 <span class="arithmatex">\(\lambda_\Psi = \sigma_\psi\)</span>。减去它们共同的最末项，得到多项式次数 <span class="arithmatex">\(\lambda'_i\)</span>、<span class="arithmatex">\(\sigma'_i\)</span>。在上文所用的多项式空间中，把每个 Gauss 范数除以其相应最高多项式 <span class="arithmatex">\(p_{\lambda'}\)</span> 或 <span class="arithmatex">\(p_{\sigma'}\)</span> 的 Gauss 范数。令</p>
+<div class="arithmatex">\[a_i = \sigma_i - \lambda_{i+1}, \quad b_i = \lambda_i - \sigma_i, \quad d_0 = \sum_{i=1}^{\psi} a_i, \quad \ell = \sum_{i=1}^{\Psi}\lambda_i - \sum_{i=1}^{\psi}\sigma_i = \lambda_1 - d_0. \tag{III.71}\]</div>
+<p>指数 <span class="arithmatex">\(\ell\)</span> 使用的是原来的整数权。</p>
+<p>把变量矩阵写成其前 <span class="arithmatex">\(\psi\)</span> 行加上最后一行为 <span class="arithmatex">\((z_1,\ldots,z_\psi)\)</span>，并略去其最后一列，该列次数为零。令 <span class="arithmatex">\(C\)</span> 提取 <span class="arithmatex">\(z_1^{b_1}\cdots z_\psi^{b_\psi}\)</span> 的系数，并将其正交投影到目标权空间上。令 <span class="arithmatex">\(D_i\)</span> 为左上 <span class="arithmatex">\(i\)</span> 阶 <span class="arithmatex">\(i\times i\)</span> 子式，<span class="arithmatex">\(D_i'\)</span> 为该子式把第 <span class="arithmatex">\(i\)</span> 行替换为最后一行后所得。令</p>
+<div class="arithmatex">\[\xi = \prod_{i=1}^{\psi} D_i^{a_i}(D_i')^{b_i}, \qquad \kappa = \frac{\|\xi\|_G^2}{\|p_{\lambda'}\|_G^2}. \tag{III.72}\]</div>
+<p>则 <span class="arithmatex">\(C\xi = p_{\sigma'}\)</span>。事实上，指数 <span class="arithmatex">\(b_\psi\)</span> 迫使每个因子 <span class="arithmatex">\(D_\psi'\)</span> 使用 <span class="arithmatex">\(z_\psi\)</span>。递降归纳迫使每个 <span class="arithmatex">\(D_i'\)</span> 贡献 <span class="arithmatex">\(z_iD_{i-1}\)</span>，其中 <span class="arithmatex">\(D_0 = 1\)</span>。剩余之积即 <span class="arithmatex">\(p_{\sigma'}\)</span>。</p>
+<p>下一个恒等式是 <span class="arithmatex">\(C\)</span> 的范数所需的：<span class="arithmatex">\(C^*p_{\sigma'} = \xi/\kappa\)</span>。算子 <span class="arithmatex">\(C\)</span> 在前 <span class="arithmatex">\(\psi\)</span> 行上的酉替换下不变，其伴随亦然。这样的 intertwiner 在复可逆行替换下也不变：在酉群上求导并取复线性组合，因为斜 Hermite 矩阵张成 <span class="arithmatex">\(\mathbb{C}\)</span> 上所有矩阵。因此 <span class="arithmatex">\(C^*p_{\sigma'}\)</span> 在前 <span class="arithmatex">\(\psi\)</span> 行中的行次数为 <span class="arithmatex">\(\sigma'_i\)</span>，并且在把它们中较早的一行加到较晚的一行之下不变。（这里指的是行，而 <span class="arithmatex">\(W_\nu\)</span> 的定义用的是列：这一步用到 <span class="arithmatex">\(p_{\sigma'}\)</span> 的行次数为 <span class="arithmatex">\(\sigma'_i\)</span>，并在把较早的一行加到较晚的一行时不变，以及列的相应性质。）在定义域的权空间中，这样的多项式至多相差一个标量。事实上，在主子式非零处，这些行运算与允许的列运算把上 <span class="arithmatex">\(\psi\times\psi\)</span> 矩阵化为对角矩阵。在该切片上，行次数与列次数迫使单项式唯一，即 <span class="arithmatex">\(\prod_i X_{ii}^{\sigma'_i}z_\psi^{b_\psi}\)</span>。由多项式恒等，唯一性推广到所有矩阵。多项式 <span class="arithmatex">\(\xi\)</span> 具有这些性质，与 <span class="arithmatex">\(\xi\)</span> 配对即给出所声称的标量。<span class="arithmatex">\(p_{\sigma'}\)</span> 的酉行平移张成目标。为看清这一点，任何非零的不变正交补都会在其对角环面权中含有一个字典序行次数最大的向量。把较早的一行加到较晚的一行会固定该向量，因为替换的每个非常数项都会提高该权。如上化简为对角矩阵，就把该向量等同于 <span class="arithmatex">\(p_{\sigma'}\)</span> 的一个倍数。它不可能落在补中。由等变性可得 <span class="arithmatex">\(CC^* = 1/\kappa\)</span> 在目标上成立。</p>
+<p><em>整性正规化是取自原文献的输入 (The integral normalisation is an input from the source)。</em> 那里映射为 <span class="arithmatex">\(\vartheta\kappa C\)</span>（Lean：brStd，常数为 brConst），其中 <span class="arithmatex">\(\vartheta\)</span> 是如下非零整数。对每个 <span class="arithmatex">\(i \le \psi\)</span>，取从 <span class="arithmatex">\(\lambda_{i+1}\)</span> 到 <span class="arithmatex">\(\min(\lambda_i, \lambda_{i+1}+d_0)\)</span> 的所有整数 <span class="arithmatex">\(v\)</span>，略去 <span class="arithmatex">\(\sigma_i\)</span>。把这些 <span class="arithmatex">\(i\)</span>、<span class="arithmatex">\(v\)</span> 以及 <span class="arithmatex">\(1 \le j \le \psi\)</span> 上的 <span class="arithmatex">\(v - i - (\sigma_j - j)\)</span> 相乘。交错性给出，当 <span class="arithmatex">\(i &lt; j\)</span> 时 <span class="arithmatex">\(v - i &gt; \sigma_j - j\)</span>，当 <span class="arithmatex">\(i &gt; j\)</span> 时反向不等式成立。略去 <span class="arithmatex">\(\sigma_i\)</span> 在 <span class="arithmatex">\(i = j\)</span> 时排除了零。令 <span class="arithmatex">\(\Gamma = \lambda_1 - \lambda_\Psi + \Psi\)</span>，<span class="arithmatex">\(d_1 = \sum_{i=1}^{\psi}\min(\lambda_i - \lambda_{i+1}, d_0)\)</span>。每个因子的绝对值至多为 <span class="arithmatex">\(\Gamma\)</span>，共有 <span class="arithmatex">\(\psi d_1\)</span> 个。原文献证明为整的，是转置映射 <span class="arithmatex">\(\vartheta\kappa C^*\)</span>（Lean：BranchMap）；映射 <span class="arithmatex">\(\vartheta\kappa C\)</span> 本身可以有分母。映射与其伴随范数相同，故这里关于范数的陈述不受影响。由 <span class="arithmatex">\(CC^* = 1/\kappa\)</span>，任一映射的平方范数为 <span class="arithmatex">\(\vartheta^2\kappa\)</span>。</p>
+<p>也可以用上面的 Gauss 计算来界定 <span class="arithmatex">\(\kappa\)</span>。其比值中的两个多项式 <span class="arithmatex">\(\xi\)</span> 与 <span class="arithmatex">\(p_{\lambda'}\)</span> 具有相同的列次数，且当较早列的倍数加到较晚的列上时都不变。</p>
+<!-- p.78 -->
+
+<p>因此两者都落在 <span class="arithmatex">\(W_{\lambda'}\)</span> 中，<span class="arithmatex">\(X = QR\)</span> 的论证对两者都适用，它们的径向因子相消。仅列次数相同还不够。酉矩阵的每个子式绝对值至多为一。此外，Gauss 钩公式与径向矩给出</p>
+<div class="arithmatex">\[\kappa \le \left(\int_{U(\Psi)}|p_{\lambda'}(U)|^2\,dU\right)^{-1} = \frac{1}{H(\lambda')}\prod_{i=1}^{\Psi}\frac{(\lambda'_i+\Psi-i)!}{(\Psi-i)!} \le \prod_{i=1}^{\Psi}(\lambda'_i+\Psi-i) \le \Gamma^{\Psi(\Psi-1)/2}. \tag{III.73}\]</div>
+<p>中间的界使用 <span class="arithmatex">\(H(\lambda')\)</span> 的行阶乘下界。</p>
+<p><em>水平因子取自原文献，不在此推导 (The level factor is taken from the source, not derived here)（Lean：brAt）。</em> 在水平 <span class="arithmatex">\(\mathcal{T}\)</span>，该映射在正交坐标下带有额外的标量 <span class="arithmatex">\(\varpi^{-\ell}\)</span>，其中 <span class="arithmatex">\(|\varpi|^2 = \mathcal{T}\)</span>。于是其平方范数为 <span class="arithmatex">\(\mathcal{T}^{-\ell}\vartheta^2\kappa\)</span>。独立位点处的因子相乘。取对数，完整的界为</p>
+<div class="arithmatex">\[-\sum_\rho \ell_\rho\log\mathcal{T} + \sum_\rho\left(2\psi d_{1,\rho} + \Psi(\Psi-1)/2\right)\log\Gamma_\rho. \tag{III.74}\]</div>
+<p>最终泛函通过按格类的加权和把这些像与目标配对，权重为稳定化子阶数的倒数。它具有这种形式是取自原文献的输入。对此有限和用 Cauchy–Schwarz，恰好给出单位向量上平方配对的同一界。这里单位向量是按类编号的元组，在「对类求和」一段的加权类范数 <span class="arithmatex">\(\sum_p w(p)\|f_p\|^2\)</span> 下范数为一，其中 <span class="arithmatex">\(w(p)\)</span> 是稳定化子阶数的倒数；而平方配对是如下的平方绝对值：对各类 <span class="arithmatex">\(p\)</span> 求和，<span class="arithmatex">\(w(p)\)</span> 乘以 <span class="arithmatex">\(f_p\)</span> 的像与第二个元组第 <span class="arithmatex">\(p\)</span> 个元素的内积（Lean：sum_pair_le）。</p>
+<p><em>这证明了什么，假设了什么 (What this proves, and what it assumes)：</em> 它证明在正规化范数下 <span class="arithmatex">\(CC^* = 1/\kappa\)</span>，从而 <span class="arithmatex">\(\vartheta\kappa C\)</span> 及其伴随的平方范数为 <span class="arithmatex">\(\vartheta^2\kappa\)</span>；<span class="arithmatex">\(|\vartheta| \le \Gamma^{\psi d_1}\)</span> 且 <span class="arithmatex">\(\kappa \le \Gamma^{\Psi(\Psi-1)/2}\)</span>；以及所显示的平方配对的界。它假设两个权以共同的最末项交错，构造的最后映射在水平因子之外就是 <span class="arithmatex">\(\vartheta\kappa C\)</span>，该因子为 <span class="arithmatex">\(\varpi^{-\ell}\)</span>，并且最终泛函是按类的加权和；它并未把实际的权代入 <span class="arithmatex">\(\ell\)</span> 与 <span class="arithmatex">\(d_1\)</span>。</p>
+<p><strong>与 Lean 证明的关系 (Relation to the Lean proof)。</strong> 一个分块的估计，其常数为 <span class="arithmatex">\(e^{1/2}(2n+2)^d\exp\left(\frac12\sum_i h(\nu_i)\right)\)</span>、因子为 <span class="arithmatex">\(\Omega_\tau^{-n_\tau}\)</span>，正是最终定理所依赖的 Lean 开发中的陈述（blockBound_of_fockJet，连同 gaussianCoeffIntegral）；Lean 的陈述是针对范数的平方，这就是为什么周期以 <span class="arithmatex">\(\Omega_\tau^{-n_\tau}\)</span> 进入；带上来自对类求和的因子 <span class="arithmatex">\(|I|/|J|\)</span>，它就成为单个提升的界。原文献通过对 <span class="arithmatex">\(\mathbb{C}^d\)</span> 上关于 Gauss 测度的积分来证明它；上面的证明改用球面。对 <span class="arithmatex">\(m\)</span> 个提升组成的链，原文献在每个阿基米德位点以这种方式界定每个映射的范数，把各界的相乘（复合的范数至多为各范数之积），并对各位点取对数的平均（chain_coupled_bound）。钩积与提升特征值的下界作为每个映射减去的一项进入这一装配：在原文献中，高度的界具有形式 <span class="arithmatex">\(h_A + \sum_j(h_{B,j} - h_{X,j})\)</span>，其中 <span class="arithmatex">\(h_{B,j}\)</span> 来自分块估计，<span class="arithmatex">\(h_{X,j}\)</span> 来自特征值界。</p>
+<p><strong>尚待写出者 (What remains to be written)。</strong> 在 Lean 开发中，从这一估计过渡到 (6.5) 第一行的工作，是把下列进一步陈述装配起来（divClausesR_of），其中每一条都在该开发的别处得到证明。装配本身在 §III.7 中完成，那里证明了 (6.5) 的第一行可由一串此类陈述推出，并证明了关于周期的一条陈述。这些陈述本身不在本页中证明。在它们得到证明之前，(6.5) 的第一行仍只是被引用的陈述。</p>
+<p>(i) <em>上文参考均方的输入 (I1)–(I5)：</em> 奇异模的整性（经典），曲线的共轭等频地遍历理想类，<span class="arithmatex">\(\log A_\rho\)</span> 在各类上的均值公式</p>
+<!-- p.79 -->
+
+<p>（类平均周期公式），参考截面作为张量幂的描述，以及 <span class="arithmatex">\(\rho\)</span> 处参考截面与 <span class="arithmatex">\(\theta/\theta(0)\)</span> 及其度量的等同。还有：映射链定义在一个包含 <span class="arithmatex">\(M\)</span> 的域上，且 <span class="arithmatex">\(H_{\bar\rho} = H_\rho\)</span>；那里最后一步所用的关于 <span class="arithmatex">\(v_{\mathrm{host}}\)</span> 与 <span class="arithmatex">\(L_{sc}\)</span> 的两个不等式；以及常数 <span class="arithmatex">\(S\)</span> 中 <span class="arithmatex">\(\beta\)</span> 与 <span class="arithmatex">\(c\)</span> 的界。</p>
+<p>(ii) <em>链末的配对，以及提升的特征值 (The pairing at the end of the chain, and the eigenvalues of a lift)。</em> 链末配对的范数以及逐行比较已在上文证明，以那里点名的输入为条件。尚余：最后映射的整性实现及其水平因子；把构造的实际权代入（代入配对的 <span class="arithmatex">\(\ell\)</span> 与 <span class="arithmatex">\(d_1\)</span>，以及代入比较的输入 (o) 与 (a)–(e)）；以及，对提升特征值的下界，上文条件段中的假设 (E1)–(E7)：每个权位点处多项式的形式 (E1)；带所选检验函数的 Rallis 内积公式及其标量的形式 (E2)；参数条件 (E3)；质量界、正规化因子的界与形式次数估计 (E4)；局部参数界 (E5)；提升的形式 <span class="arithmatex">\(S = PT\)</span> 以及赫克分量的张成性 (E6)；以及在其余嵌入处的界 (E7)。</p>
+<p>(iii) <em>周期 (The periods)：</em> <span class="arithmatex">\(\log\Omega_\tau\)</span> 在阿基米德位点上的平均是 §I.7 的常数 <span class="arithmatex">\(\log\Omega_E\)</span>（这里相关的常数是 <span class="arithmatex">\(\Omega_E\)</span>，不是椭圆 <span class="arithmatex">\(\Omega\)</span>；两者相差因子 <span class="arithmatex">\(r\mathrm{d}_E/\sqrt{d}\)</span>），并且同一常数出现在格的余体积中。这正是使用 Chowla–Selberg 公式之处，也是 <span class="arithmatex">\(\log\Omega\)</span> 的两次出现相消到一个小误差之处。</p>
+<p>(iv) <em>局部指数界 (Local index bounds)</em>，在有限位点处，包括第二部分 §6.7 的项 <span class="arithmatex">\(F_0\)</span>，它由可除性陈述（§I.7 的第 1 项）提供。</p>
+<p>(v) <em>层间的过渡 (The passage between levels)</em>，以及类数与核的常数的界。</p>
+<p>(vi) <em>构造的核与多项式是抽象设定的实例 (That the kernels and polynomials of the construction are instances of the abstract setting)：</em> 带 <span class="arithmatex">\(v = r\mathrm{d}_E\)</span> 的格假设、<span class="arithmatex">\(S\)</span> 的形式 (III.51)、<span class="arithmatex">\(P\)</span> 与一个替换的等同，以及每个映射具有相配范数的元组表示。</p>
+<p>所得的不等式，用第二部分 §6.7 的记号，为</p>
+<div class="arithmatex">\[\mu_{CC} + h - F_0 \le \sum_{t\in T}\Big(m\big(a_t\log a_t - a_t - a_t\log\Omega_E\big) - a_t\log\mathcal{T}\Big) + C|T|aL_a + Cm(B_0+N_c)x^{2\varepsilon}, \tag{III.75}\]</div>
+<p>其中 <span class="arithmatex">\(a = xb\)</span>（并不假设各阶 <span class="arithmatex">\(a_t\)</span> 至多为 <span class="arithmatex">\(a\)</span>；第二部分允许 <span class="arithmatex">\(a_t\)</span> 达到 <span class="arithmatex">\((x+1)b\)</span>），<span class="arithmatex">\(L_a = \log(a\,r\mathrm{d}_E)\)</span>，<span class="arithmatex">\(B_0 = 2n\,m\,b\,x^\varepsilon\)</span>，<span class="arithmatex">\(N_c = |T_2|\,k\,b\,x^{2\varepsilon}/n^2\)</span>。（在 Lean 记录 RecNums.rhs 中，最后的因子是 <span class="arithmatex">\(x^\varepsilon\)</span> 乘一个常数，上面的形式更弱；最终的 Lean 陈述带有因子 <span class="arithmatex">\(x^{C_{\mathrm{abs}}\varepsilon}\)</span>，其中 <span class="arithmatex">\(C_{\mathrm{abs}}\)</span> 是自由常数，上面的形式是 <span class="arithmatex">\(C_{\mathrm{abs}} = 2\)</span> 的情形。<span class="arithmatex">\(N_c\)</span> 的值就是 Lean 文件 DataArith.lean 中所固定的那个。）这里 <span class="arithmatex">\(h\)</span> 是配对映射高度的一个上界，<span class="arithmatex">\(\mu_{CC}\)</span> 是配对映射取值所在格的均斜率（在原文献中它是某个固定格的对偶），按平方范数的正规化，如第二部分 §6.7；<span class="arithmatex">\(F_0\)</span> 如第二部分 §6.7。除以 <span class="arithmatex">\(|T|mb\delta/2\)</span>（其中 <span class="arithmatex">\(\delta = |T_2|/n\)</span>）后，项 <span class="arithmatex">\(C|T|aL_a\)</span> 给出 (M) 的误差 <span class="arithmatex">\(x/m\)</span>，含 <span class="arithmatex">\(B_0\)</span> 的项给出 <span class="arithmatex">\(m\)</span>，含 <span class="arithmatex">\(N_c\)</span> 的项给出 <span class="arithmatex">\(k/n^2\)</span>（各自相差一个因子 <span class="arithmatex">\(x^{O(\varepsilon)}\)</span>）；第四个误差 <span class="arithmatex">\(xm/k\)</span> 并非来自这个不等式。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

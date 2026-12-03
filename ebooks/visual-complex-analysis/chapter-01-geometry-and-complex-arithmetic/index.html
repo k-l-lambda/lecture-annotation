@@ -1,0 +1,2856 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/visual-complex-analysis/chapter-01-geometry-and-complex-arithmetic/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chapter 01 geometry and complex arithmetic - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-geometry-and-complex-arithmetic" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 01 geometry and complex arithmetic
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Introduction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-historical-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.1 Historical Sketch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-bombellis-wild-thought" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.2 Bombelli's "Wild Thought"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-some-terminology-and-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.3 Some Terminology and Notation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.4 Practice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-equivalence-of-symbolic-and-geometric-arithmetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.5 Equivalence of Symbolic and Geometric Arithmetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-eulers-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Euler's Formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Euler&#39;s Formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1 Introduction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-moving-particle-argument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.2 Moving Particle Argument
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-power-series-argument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.3 Power Series Argument
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-sine-and-cosine-in-terms-of-eulers-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.4 Sine and Cosine in Terms of Euler's Formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-some-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Some Applications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Some Applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 Introduction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-trigonometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 Trigonometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3 Geometry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-calculus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.4 Calculus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#135-algebra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.5 Algebra
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- page 46 -->
+
+<p><img alt="Five spherical diagrams with latitude and longitude lines arranged diagonally across the top right" src="../assets/page046_fig01.jpg" /></p>
+<p><em>Five spherical diagrams with latitude and longitude lines arranged diagonally across the top right</em></p>
+<h1 id="1-geometry-and-complex-arithmetic">1 Geometry and Complex Arithmetic<a class="headerlink" href="#1-geometry-and-complex-arithmetic" title="Permanent link">&para;</a></h1>
+<h2 id="11-introduction">1.1 Introduction<a class="headerlink" href="#11-introduction" title="Permanent link">&para;</a></h2>
+<h3 id="111-historical-sketch">1.1.1 Historical Sketch<a class="headerlink" href="#111-historical-sketch" title="Permanent link">&para;</a></h3>
+<p>Half a millennium has elapsed since complex numbers were first discovered. Here, as the reader is probably already aware, the term <em>complex number</em> refers to an entity of the form <span class="arithmatex">\(a + ib\)</span>, where <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> are ordinary real numbers and, unlike any ordinary number, <span class="arithmatex">\(\mathrm{i}\)</span> has the property that <span class="arithmatex">\(\mathrm{i}^2 = -1\)</span>. This discovery would ultimately have a profound impact on the whole of mathematics, unifying much that had previously seemed disparate, and explaining much that had previously seemed inexplicable. Despite this happy ending—in reality the story continues to unfold to this day—progress following the initial discovery of complex numbers was painfully slow. Indeed, relative to the advances made in the nineteenth century, <em>little was achieved during the first 250 years of the life of the complex numbers</em>.</p>
+<p>How is it possible that complex numbers lay dormant through ages that saw the coming and the passing of such great minds as Descartes, Fermat, Leibniz, and even the visionary genius of Newton? The answer appears to lie in the fact that, far from being embraced, complex numbers were initially greeted with suspicion, confusion, and even hostility.</p>
+<p>Girolamo Cardano's <em>Ars Magna</em>, which appeared in 1545, is conventionally taken to be the birth certificate of the complex numbers. Yet in that work Cardano introduced such numbers only to immediately dismiss them as “subtle as they are useless”. As we shall discuss, the first substantial calculations with complex numbers were carried out by Rafael Bombelli, appearing in his <em>L'Algebra</em> of 1572. Yet here too we find the innovator seemingly disowning his discoveries (at least initially), saying that “the whole matter seems to rest on sophistry rather than truth”. As late as 1702, Leibniz described <span class="arithmatex">\(\mathrm{i}\)</span>, the square root of <span class="arithmatex">\(-1\)</span>, as “that amphibian between existence and nonexistence”. Such sentiments were echoed in the terminology of the period. To the extent that they were discussed at all, complex</p>
+<!-- page 47 -->
+
+<p><img alt="The Complex Plane showing points representing complex numbers such as \(3i\), \(4+3i\), \(4\), \(2-2i\), \(-2-3i\), \(-7+i\), and \(0\) on a grid." src="../assets/page047_fig01.jpg" /></p>
+<p><em>The Complex Plane showing points representing complex numbers such as <span class="arithmatex">\(3i\)</span>, <span class="arithmatex">\(4+3i\)</span>, <span class="arithmatex">\(4\)</span>, <span class="arithmatex">\(2-2i\)</span>, <span class="arithmatex">\(-2-3i\)</span>, <span class="arithmatex">\(-7+i\)</span>, and <span class="arithmatex">\(0\)</span> on a grid.</em></p>
+<p><strong>[1.1]</strong> The complex plane enables us to visualize the abstract complex number <span class="arithmatex">\(a + ib\)</span> as a simple point in the plane, with Cartesian coordinates <span class="arithmatex">\((a, b)\)</span>.</p>
+<p>numbers were called "impossible" or "imaginary", the latter term having (unfortunately) lingered to the present day<span class="arithmatex">\(^1\)</span>. Even in 1770 the situation was still sufficiently confused that it was possible for so great a mathematician as Euler to mistakenly argue that <span class="arithmatex">\(\sqrt{-2}\sqrt{-3} = \sqrt{6}\)</span>.</p>
+<p>The root cause of all this trouble seems to have been a psychological or philosophical block. How could one investigate these matters with enthusiasm or confidence when nobody felt they knew the answer to the question, "What is a complex number?"</p>
+<p>A satisfactory answer to this question was only found at the end of the eighteenth century<span class="arithmatex">\(^2\)</span>. Independently, and in rapid succession, Wessel, Argand, and Gauss all recognized that complex numbers could be given a simple, concrete, geometric interpretation as points (or vectors) in the plane: The mystical quantity <span class="arithmatex">\(a + ib\)</span> should be viewed simply as the point in the <span class="arithmatex">\(xy\)</span>-plane having Cartesian coordinates <span class="arithmatex">\((a, b)\)</span>, or equivalently as the vector connecting the origin to that point. See [1.1]. When thought of in this way, the plane is denoted <span class="arithmatex">\(\mathbb{C}\)</span> and is called the <em>complex plane</em><span class="arithmatex">\(^3\)</span>.</p>
+<p>The operations of adding or multiplying two complex numbers could now be given equally definite meanings as geometric operations on the two</p>
+<p><span class="arithmatex">\(^1\)</span> However, an "imaginary number" now refers to a real multiple of i, rather than to a general complex number. Incidentally, the term "real number" was introduced precisely to distinguish such a number from an "imaginary number".</p>
+<p><span class="arithmatex">\(^2\)</span> Wallis almost hit on the answer in 1673; see Stillwell (2010, §14.4) for a detailed account of this interesting near miss.</p>
+<p><span class="arithmatex">\(^3\)</span> Also known as the "Gauss plane" or the "Argand plane".</p>
+<!-- page 48 -->
+
+<p><img alt="Geometric addition of complex numbers A and B resulting in A+B; Geometric multiplication of complex numbers A and B resulting in AB" src="../assets/page048_fig01.jpg" /></p>
+<p><em>Geometric addition of complex numbers A and B resulting in A+B; Geometric multiplication of complex numbers A and B resulting in AB</em></p>
+<p><strong>[1.2]</strong> <strong>[a]</strong> Geometrically, the sum of the complex numbers A and B is the diagonal of the parallelogram with sides A and B. <strong>[b]</strong> Geometrically, the length of the <strong>product</strong> of A and B is the product of their separate lengths, and its angle is the sum of their separate angles.</p>
+<p>corresponding points (or vectors) in the plane. The rule for addition is illustrated in [1.2a]:</p>
+<div class="arithmatex">\[\text{The sum } A + B \text{ of two complex numbers is given by the parallelogram}\]</div>
+<div class="arithmatex">\[\text{rule of ordinary vector addition.} \tag{1.1}\]</div>
+<p>Note that this is consistent with [1.1], in the sense that <span class="arithmatex">\(4 + 3\text{i}\)</span> (for example) is indeed the sum of <span class="arithmatex">\(4\)</span> and <span class="arithmatex">\(3\text{i}\)</span>.</p>
+<p>Figure [1.2b] illustrates the much less obvious rule for multiplication:</p>
+<div class="arithmatex">\[\text{The length of } AB \text{ is the product of the lengths of A and B, and the angle}\]</div>
+<div class="arithmatex">\[\text{of } AB \text{ is the sum of the angles of A and B.} \tag{1.2}\]</div>
+<p>This rule is not forced on us in any obvious way by [1.1], but note that it is at least consistent with it, in the sense that <span class="arithmatex">\(3\text{i}\)</span> (for example) is indeed the product of <span class="arithmatex">\(3\)</span> and <span class="arithmatex">\(\text{i}\)</span>. Check this for yourself. As a more exciting example, consider the product of <span class="arithmatex">\(\text{i}\)</span> with itself. Since <span class="arithmatex">\(\text{i}\)</span> has unit length and angle <span class="arithmatex">\((\pi/2)\)</span>, <span class="arithmatex">\(\text{i}^2\)</span> has unit length and angle <span class="arithmatex">\(\pi\)</span>. Thus <span class="arithmatex">\(\text{i}^2 = -1\)</span>.</p>
+<p>The publication of the geometric interpretation by Wessel and by Argand went all but unnoticed, but the reputation of Gauss (as great then as it is now) ensured wide dissemination and acceptance of complex numbers as points in the plane. Perhaps less important than the details of this new interpretation (at least initially) was the mere fact that there now existed <em>some</em> way of making sense of these numbers— that they were now <em>legitimate</em> objects of investigation. In any event, the floodgates of invention were about to open.</p>
+<p>It had taken more than two and a half centuries to come to terms with complex numbers, but the development of a beautiful new theory of how to do calculus with such numbers (what we now call <em>complex analysis</em>) was astonishingly rapid. Most of the fundamental results were obtained (by Cauchy, Riemann, and others) between 1814 and 1851—a span of less than forty years!</p>
+<!-- page 49 -->
+
+<p>Other views of the history of the subject are certainly possible. For example, Stewart and Tall (2018) suggest that the geometric interpretation<span class="arithmatex">\(^4\)</span> was somewhat incidental to the explosive development of complex analysis. However, it should be noted that Riemann's ideas, in particular, would simply not have been possible without prior knowledge of the geometry of the complex plane.</p>
+<h3 id="112-bombellis-wild-thought">1.1.2 Bombelli's "Wild Thought"<a class="headerlink" href="#112-bombellis-wild-thought" title="Permanent link">&para;</a></h3>
+<p>The power and beauty of complex analysis ultimately springs from the multiplication rule (1.2) in conjunction with the addition rule (1.1). These rules were first discovered by Bombelli in symbolic form; more than two centuries passed before the complex plane revealed figure [1.2]. Since we merely plucked the rules out of thin air, let us return to the sixteenth century in order to understand their algebraic origins.</p>
+<p>Many texts seek to introduce complex numbers with a convenient historical fiction based on solving quadratic equations,</p>
+<div class="arithmatex">\[x^2 = mx + c. \tag{1.3}\]</div>
+<p>Two thousand years BCE, it was already known that such equations could be solved using a method that is equivalent to the modern formula,</p>
+<div class="arithmatex">\[x = \frac{1}{2} \left[ m \pm \sqrt{m^2 + 4c} \right].\]</div>
+<p>But what if <span class="arithmatex">\(m^2 + 4c\)</span> is negative? This was the very problem that led Cardano to consider square roots of negative numbers. Thus far the textbook is being historically accurate, but next we read that the need for (1.3) to always have a solution <em>forces</em> us to take complex numbers seriously. This argument carries almost as little weight now as it did in the sixteenth century. Indeed, we have already pointed out that Cardano did not hesitate to discard such "solutions" as useless.</p>
+<p>It was not that Cardano lacked the imagination to pursue the matter further, rather he had a fairly compelling reason <em>not to</em>. For the ancient Greeks mathematics was synonymous with geometry, and this conception still held sway in the sixteenth century. Thus an algebraic relation such as (1.3) was not so much thought of as a problem in its own right, but rather as a mere vehicle for solving a genuine problem of geometry. For example, (1.3) may be considered to represent the problem of finding the intersection points of the parabola <span class="arithmatex">\(y = x^2\)</span> and the line <span class="arithmatex">\(y = mx + c\)</span>. See [1.3a].</p>
+<p>In the case of <span class="arithmatex">\(L_1\)</span> the problem has a solution; algebraically, <span class="arithmatex">\((m^2 + 4c) &gt; 0\)</span> and the two intersection points are given by the formula above. In the case of <span class="arithmatex">\(L_2\)</span> the problem clearly does <em>not</em> have a solution; algebraically, <span class="arithmatex">\((m^2 + 4c) &lt; 0\)</span> and the absence of</p>
+<p>^4 We must protest one piece of their evidence: Although Wallis did attempt a geometric interpretation of complex numbers in 1673, he did <em>not</em> hit upon the "correct" picture; see footnote 2.</p>
+<!-- page 50 -->
+
+<p><img alt="Two graphs labeled a and b. Graph a shows a parabola and two dashed lines \(L_1\) and \(L_2\) intersecting it at different points. Graph b shows a cubic curve and a dashed line intersecting it." src="../assets/page050_fig01.jpg" /></p>
+<p><em>Two graphs labeled [a] and [b]. Graph [a] shows a parabola and two dashed lines <span class="arithmatex">\(L_1\)</span> and <span class="arithmatex">\(L_2\)</span> intersecting it at different points. Graph [b] shows a cubic curve and a dashed line intersecting it.</em></p>
+<p>[1.3] [a] While some lines intersect a parabola, some do not, so the quadratic equation <span class="arithmatex">\(x^2 = mx + c\)</span> may or may not have solutions. [b] But <span class="arithmatex">\(x^3 = mx + c\)</span> must always have a solution.</p>
+<p>solutions is correctly manifested by the occurrence of "impossible" numbers in the formula.</p>
+<p>It was not the quadratic that forced complex numbers to be taken seriously, it was the cubic,</p>
+<div class="arithmatex">\[x^3 = 3px + 2q.\]</div>
+<p>[Ex. 1 shows that a general cubic can always be reduced to this form.] This equation represents the problem of finding the intersection points of the cubic curve <span class="arithmatex">\(y = x^3\)</span> and the line <span class="arithmatex">\(y = 3px + 2q\)</span>. See [1.3b]. Building on the work of del Ferro and Tartaglia, Cardano's <em>Ars Magna</em> showed that this equation could be solved by means of a remarkable formula [see Ex. 2]:</p>
+<p><span class="arithmatex">\(x = \sqrt[3]{q + \sqrt{q^2 - p^3}} + \sqrt[3]{q - \sqrt{q^2 - p^3}}.$$ \tag{1.4}\)</span></p>
+<p>Try it yourself on <span class="arithmatex">\(x^3 = 6x + 6\)</span>.</p>
+<p>Some thirty years after this formula appeared, Bombelli recognized that there was something strange and paradoxical about it. First note that if the line <span class="arithmatex">\(y = 3px + 2q\)</span> is such that <span class="arithmatex">\(p^3 &gt; q^2\)</span> then the formula involves complex numbers. For example, Bombelli considered <span class="arithmatex">\(x^3 = 15x + 4\)</span>, which yields</p>
+<div class="arithmatex">\[x = \sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i}.\]</div>
+<p>In the previous case of [1.3a] this merely signalled that the geometric problem had no solution, but in [1.3b] it is clear that the line will <em>always</em> hit the curve! In fact inspection of Bombelli's example yields the solution <span class="arithmatex">\(x = 4\)</span>.</p>
+<p>As he struggled to resolve this paradox, Bombelli had what he called a "wild thought": perhaps the solution <span class="arithmatex">\(x = 4\)</span> could be recovered from the above expression if <span class="arithmatex">\(\sqrt[3]{2 + 11i} = 2 + ni\)</span> and <span class="arithmatex">\(\sqrt[3]{2 - 11i} = 2 - ni\)</span>. Of course for this to work he would</p>
+<!-- page 51 -->
+
+<p>have to assume that the addition of two complex numbers <span class="arithmatex">\(A = a + i\tilde{a}\)</span> and <span class="arithmatex">\(B = b + i\tilde{b}\)</span> obeyed the plausible rule,</p>
+<div class="arithmatex">\[A + B = (a + i\tilde{a}) + (b + i\tilde{b}) = (a + b) + i(\tilde{a} + \tilde{b}). \tag{1.5}\]</div>
+<p>Next, to see if there was indeed a value of <span class="arithmatex">\(n\)</span> for which <span class="arithmatex">\(\sqrt[3]{2 + 11i} = 2 + in\)</span>, he needed to calculate <span class="arithmatex">\((2 + in)^3\)</span>. To do so he assumed that he could multiply out brackets as in ordinary algebra, so that</p>
+<div class="arithmatex">\[(a + i\tilde{a})(b + i\tilde{b}) = ab + i(a\tilde{b} + \tilde{a}b) + i^2\tilde{a}\tilde{b}.\]</div>
+<p>Using <span class="arithmatex">\(i^2 = -1\)</span>, he concluded that the product of two complex numbers would be given by</p>
+<div class="arithmatex">\[AB = (a + i\tilde{a})(b + i\tilde{b}) = (ab - \tilde{a}\tilde{b}) + i(a\tilde{b} + \tilde{a}b). \tag{1.6}\]</div>
+<p>This rule vindicated his "wild thought", for he was now able to show that <span class="arithmatex">\((2 \pm i)^3 = 2 \pm 11i\)</span>. Check this for yourself.</p>
+<p>While complex numbers themselves remained mysterious, Bombelli's work on cubic equations thus established that perfectly real problems required complex arithmetic for their solution.</p>
+<p>Just as with its birth, the subsequent development of the theory of complex numbers was inextricably bound up with progress in other areas of mathematics (and also physics). Sadly, we can only touch on these matters in this book; for a full and fascinating account of these interconnections, the reader is instead referred to Stillwell (2010). Repeating what was said in the Preface, we cannot overstate the value of reading Stillwell's book alongside this one.</p>
+<h3 id="113-some-terminology-and-notation">1.1.3 Some Terminology and Notation<a class="headerlink" href="#113-some-terminology-and-notation" title="Permanent link">&para;</a></h3>
+<p>Leaving history behind us, we now introduce the modern terminology and notation used to describe complex numbers. The information is summarized in the table below, and is illustrated in [1.4].</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">modulus of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;">length <span class="arithmatex">\(r\)</span> of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\|z\|\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">argument of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;">angle <span class="arithmatex">\(\theta\)</span> of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\arg (z)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">real part of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(x\)</span> coordinate of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\text{Re}(z)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">imaginary part of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(y\)</span> coordinate of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;"><span class="arithmatex">\(\text{Im}(z)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">imaginary number</td>
+<td style="text-align: left;">real multiple of <span class="arithmatex">\(i\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">real axis</td>
+<td style="text-align: left;">set of real numbers</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">imaginary axis</td>
+<td style="text-align: left;">set of imaginary numbers</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">complex conjugate of <span class="arithmatex">\(z\)</span></td>
+<td style="text-align: left;">reflection of <span class="arithmatex">\(z\)</span> in the real axis</td>
+<td style="text-align: left;"><span class="arithmatex">\(\bar{z}\)</span></td>
+</tr>
+</tbody>
+</table>
+<!-- page 52 -->
+
+<p><img alt="Complex plane showing a complex number \(z = x + iy = r\angle\theta\), its real part \(x = \text{Re}(z)\), imaginary part \(y = \text{Im}(z)\), modulus \(r = |z|\), argument \(\theta = \arg(z)\), and complex conjugate \(\bar{z} = x - iy\)." src="../assets/page052_fig01.jpg" /></p>
+<p><em>Complex plane showing a complex number <span class="arithmatex">\(z = x + iy = r\angle\theta\)</span>, its real part <span class="arithmatex">\(x = \text{Re}(z)\)</span>, imaginary part <span class="arithmatex">\(y = \text{Im}(z)\)</span>, modulus <span class="arithmatex">\(r = |z|\)</span>, argument <span class="arithmatex">\(\theta = \arg(z)\)</span>, and complex conjugate <span class="arithmatex">\(\bar{z} = x - iy\)</span>.</em></p>
+<p><strong>[1.4]</strong> <em>Visual summary of the terminology and notation used to describe complex numbers.</em></p>
+<p>It is valuable to grasp from the outset that (according to the geometric view) a complex number is a single, indivisible entity—a point in the plane. Only when we choose to describe such a point with numerical coordinates does a complex number appear to be compound or "complex". More precisely, <span class="arithmatex">\(\mathbb{C}\)</span> is said to be <em>two dimensional</em>, meaning that <em>two</em> real numbers (coordinates) are needed to label a point within it, but exactly <em>how</em> the labelling is done is entirely up to us.</p>
+<p>One way to label the points is with Cartesian coordinates (the real part <span class="arithmatex">\(x\)</span> and the imaginary part <span class="arithmatex">\(y\)</span>), the complex number being written as <span class="arithmatex">\(z = x + iy\)</span>. This is the natural labelling when we are dealing with the addition of two complex numbers, because (1.5) says that the real and imaginary parts of <span class="arithmatex">\(A+B\)</span> are obtained by adding the real and imaginary parts of <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span>.</p>
+<p>In the case of multiplication, the Cartesian labelling no longer appears natural, for it leads to the messy and unenlightening rule (1.6). The much simpler geometric rule (1.2) makes it clear that we should instead label a typical point <span class="arithmatex">\(z\)</span> with its polar coordinates, <span class="arithmatex">\(r = |z|\)</span> and <span class="arithmatex">\(\theta = \arg z\)</span>. In place of <span class="arithmatex">\(z = x + iy\)</span> we may now write <span class="arithmatex">\(z = r\angle\theta\)</span>, where the symbol <span class="arithmatex">\(\angle\)</span> serves to remind us that <span class="arithmatex">\(\theta\)</span> is the angle of <span class="arithmatex">\(z\)</span>. [Although this notation is still used by some, we shall only employ it briefly; later in this chapter we will discover a much better notation (the standard one) which will then be used throughout the remainder of the book.] The geometric multiplication rule (1.2) now takes the simple form,</p>
+<div class="arithmatex">\[(R\angle\phi)\ (r\angle\theta) = (Rr)\angle(\phi + \theta).\tag{1.7}\]</div>
+<p>In common with the Cartesian label <span class="arithmatex">\(x + iy\)</span>, a given polar label <span class="arithmatex">\(r\angle\theta\)</span> specifies a unique point, but (unlike the Cartesian case) a given point does not have a unique</p>
+<!-- page 53 -->
+
+<p>polar label. Since any two angles that differ by a multiple of <span class="arithmatex">\(2\pi\)</span> correspond to the same direction, a given point has infinitely many different labels:</p>
+<div class="arithmatex">\[\dots = r \angle (\theta - 4\pi) = r \angle (\theta - 2\pi) = r \angle \theta = r \angle (\theta + 2\pi) = r \angle (\theta + 4\pi) = \dots\]</div>
+<p>This simple fact about angles will become increasingly important as our subject unfolds.</p>
+<p>The Cartesian and polar coordinates are the most common ways of labelling complex numbers, but they are not the only ways. In Chapter 3 we will meet another particularly useful method, called "stereographic" coordinates.</p>
+<h3 id="114-practice">1.1.4 Practice<a class="headerlink" href="#114-practice" title="Permanent link">&para;</a></h3>
+<p>Before continuing, we strongly suggest that you make yourself comfortable with the concepts, terminology, and notation introduced thus far. To do so, try to convince yourself geometrically (<em>and/or algebraically</em>) of each of the following facts:</p>
+<div class="arithmatex">\[\operatorname{Re}(z) = \tfrac{1}{2}(z + \bar{z}) \quad \operatorname{Im}(z) = \tfrac{1}{2i}(z - \bar{z}) \quad |z| = \sqrt{x^2 + y^2}\]</div>
+<div class="arithmatex">\[\tan[\arg z] = \frac{\operatorname{Im}(z)}{\operatorname{Re}(z)} \quad z\bar{z} = |z|^2 \quad r \angle \theta = r (\cos\theta + i\sin\theta)\]</div>
+<p>Defining <span class="arithmatex">\(\frac{1}{z}\)</span> by <span class="arithmatex">\((1/z) z = 1\)</span>, it follows that <span class="arithmatex">\(\frac{1}{z} = \frac{1}{r\angle\theta} = \frac{1}{r}\angle(-\theta)\)</span>.</p>
+<div class="arithmatex">\[\frac{R\angle\phi}{r\angle\theta} = \frac{R}{r}\angle(\phi - \theta) \quad \frac{1}{(x + iy)} = \frac{x}{x^2 + y^2} - i\frac{y}{x^2 + y^2}\]</div>
+<div class="arithmatex">\[(1 + i)^4 = -4 \quad (1 + i)^{13} = -2^6(1 + i) \quad (1 + i\sqrt{3})^6 = 2^6\]</div>
+<div class="arithmatex">\[\frac{(1 + i\sqrt{3})^3}{(1 - i)^2} = -4i \quad \frac{(1 + i)^5}{(\sqrt{3} + i)^2} = -\sqrt{2}\angle-(\pi/12) \quad r \angle \theta = \bar{r \angle(-\theta)}\]</div>
+<div class="arithmatex">\[\overline{z_1 + z_2} = \bar{z_1} + \bar{z_2} \quad \overline{z_1 z_2} = \bar{z_1} \bar{z_2} \quad \overline{z_1/z_2} = \bar{z_1}/\bar{z_2}.\]</div>
+<p>Lastly, establish the so-called generalized triangle inequality:</p>
+<div class="arithmatex">\[|z_1 + z_2 + \dots + z_n| \leqslant |z_1| + |z_2| + \dots + |z_n|.\]</div>
+<p>When does equality hold?</p>
+<h3 id="115-equivalence-of-symbolic-and-geometric-arithmetic">1.1.5 Equivalence of Symbolic and Geometric Arithmetic<a class="headerlink" href="#115-equivalence-of-symbolic-and-geometric-arithmetic" title="Permanent link">&para;</a></h3>
+<p>We have been using the symbolic rules (1.5) and (1.6) interchangeably with the geometric rules (1.1) and (1.2), and we now justify this by showing that they are indeed equivalent. The equivalence of the addition rules (1.1) and (1.5) will be familiar to those who have studied vectors; in any event, the verification is sufficiently straightforward that we may safely leave it to the reader. We therefore only address the equivalence of the multiplication rules (1.2) and (1.6).</p>
+<!-- page 54 -->
+
+<p><img alt="Geometric interpretation of complex multiplication showing rotation and expansion of shapes on a coordinate plane, with labels 0, \(AC\), \(AB\), \(A(B+C)\), \(B\), \(C\), \(B+C\)." src="../assets/page054_fig01.jpg" /></p>
+<p><em>Geometric interpretation of complex multiplication showing rotation and expansion of shapes on a coordinate plane, with labels 0, <span class="arithmatex">\(AC\)</span>, <span class="arithmatex">\(AB\)</span>, <span class="arithmatex">\(A(B+C)\)</span>, <span class="arithmatex">\(B\)</span>, <span class="arithmatex">\(C\)</span>, <span class="arithmatex">\(B+C\)</span>.</em></p>
+<p>[1.5] <strong>A complex number can be interpreted as a rotation and expansion of the plane.</strong> Geometrically, multiplication by a complex number <span class="arithmatex">\(A = R\angle\phi\)</span> rotates the plane through angle <span class="arithmatex">\(\phi\)</span>, and expands it by <span class="arithmatex">\(R\)</span>, so, in particular, parallelograms are transformed into similar parallelograms. It follows that <span class="arithmatex">\(A(B + C) = AB + AC\)</span>.</p>
+<p>First we will show how the symbolic rule may be derived from the geometric rule. To do so we shall rephrase the geometric rule (1.7) in a particularly useful and important way. Let <span class="arithmatex">\(z\)</span> denote a general point in <span class="arithmatex">\(\mathbb{C}\)</span>, and consider what happens to it—where it moves to—when it is multiplied by a fixed complex number <span class="arithmatex">\(A = R\angle\phi\)</span>. According to (1.7), the length of <span class="arithmatex">\(z\)</span> is magnified by <span class="arithmatex">\(R\)</span>, while the angle of <span class="arithmatex">\(z\)</span> is increased by <span class="arithmatex">\(\phi\)</span>. Now imagine that this is done simultaneously to <em>every</em> point of the plane:</p>
+<div class="arithmatex">\[\text{Geometrically, multiplication by a complex number } A = R\angle\phi \text{ is a rotation}\]</div>
+<div class="arithmatex">\[\text{of the plane through angle } \phi \text{, and an expansion of the plane by factor } R. \tag{1.9}\]</div>
+<p>A few comments are in order:</p>
+<ul>
+<li>Both the rotation and the expansion are centred at the origin.</li>
+<li>It makes no difference whether we do the rotation followed by the expansion, or the expansion followed by the rotation.</li>
+<li>If <span class="arithmatex">\(R &lt; 1\)</span> then the "expansion" is in reality a contraction.</li>
+</ul>
+<p>Figure [1.5] illustrates the effect of such a transformation, the lightly shaded shapes being transformed into the darkly shaded shapes. Check for yourself that in this example <span class="arithmatex">\(A = 1 + i\sqrt{3} = 2\angle\frac{\pi}{3}\)</span>.</p>
+<p>It is now a simple matter to deduce the symbolic rule from the geometric rule. Recall the essential steps taken by Bombelli in deriving (1.6): (i) <span class="arithmatex">\(i^2 = -1\)</span>; (ii) brackets can be multiplied out, i.e., if <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(B\)</span>, <span class="arithmatex">\(C\)</span>, are complex numbers then</p>
+<!-- page 55 -->
+
+<p><img alt="Diagrams labeled a, b, and c illustrating the geometry of complex multiplication with vectors, right triangles, and angles." src="../assets/page055_fig01.jpg" /></p>
+<p><em>Diagrams labeled [a], [b], and [c] illustrating the geometry of complex multiplication with vectors, right triangles, and angles.</em></p>
+<p><strong>[1.6] Geometric explanation of the geometry of multiplication.</strong> <strong>[a]</strong> <span class="arithmatex">\(iz = (z \text{ rotated by } \frac{\pi}{2})\)</span>. <strong>[b]</strong> <span class="arithmatex">\(A = 4 + 3i = 5\angle\phi\)</span>. <strong>[c]</strong> <em>Since this shaded triangle is similar to the one in</em> <strong>[b]</strong>, <em>we see that multiplication by</em> <span class="arithmatex">\(5\angle\phi\)</span> <em>does indeed rotate the plane by</em> <span class="arithmatex">\(\phi\)</span>, <em>and expand it by</em> <span class="arithmatex">\(5\)</span>.</p>
+<p><span class="arithmatex">\(A(B + C) = AB + AC\)</span>. We have already seen that the geometric rule gives us (i), and figure <strong>[1.5]</strong> now reveals that (ii) is also true, for the simple reason that <em>rotations and expansions preserve parallelograms</em>. By the geometric definition of addition, <span class="arithmatex">\(B + C\)</span> is the fourth vertex of the parallelogram with vertices <span class="arithmatex">\(0, B, C\)</span>. To establish (ii), we merely observe that multiplication by <span class="arithmatex">\(A\)</span> rotates and expands this parallelogram into another parallelogram with vertices <span class="arithmatex">\(0, AB, AC\)</span> and <span class="arithmatex">\(A(B + C)\)</span>. This completes the derivation of (1.6).</p>
+<p>Conversely, we now show how the geometric rule may be derived from the symbolic rule<span class="arithmatex">\(^5\)</span>. We begin by considering the transformation <span class="arithmatex">\(z \mapsto iz\)</span>. According to the symbolic rule, this means that <span class="arithmatex">\((x + iy) \mapsto (-y + ix)\)</span>, and <strong>[1.6a]</strong> reveals that <span class="arithmatex">\(iz\)</span> is <span class="arithmatex">\(z\)</span> rotated through a right angle. We now use this fact to interpret the transformation <span class="arithmatex">\(z \mapsto Az\)</span>, where <span class="arithmatex">\(A\)</span> is a general complex number. How this is done may be grasped sufficiently well using the example <span class="arithmatex">\(A = 4 + 3i = 5\angle\phi\)</span>, where <span class="arithmatex">\(\phi = \tan^{-1}(3/4)\)</span>.</p>
+<p><span class="arithmatex">\(^5\)</span> In every text we have examined this is done using trigonometric identities. We believe that the present argument supports the view that such identities are merely complicated manifestations of the simple rule for complex multiplication.</p>
+<!-- page 56 -->
+
+<p>See [1.6b]. The symbolic rule says that brackets can be multiplied out, so our transformation may be rewritten as follows:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+z \mapsto Az &amp;= (4 + 3\mathrm{i})z \\
+&amp;= 4z + 3(\mathrm{i}z) \\
+&amp;= 4z + 3\left(z \text{ rotated by } \frac{\pi}{2}\right) .
+\end{aligned}
+\]</div>
+<p>This is visualized in [1.6c]. We can now see that the shaded triangles in [1.6c] and [1.6b] are <em>similar</em>, so multiplication by <span class="arithmatex">\(5\angle\phi\)</span> does indeed rotate the plane by <span class="arithmatex">\(\phi\)</span>, and expand it by <span class="arithmatex">\(5\)</span>. Done.</p>
+<h2 id="12-eulers-formula">1.2 Euler's Formula<a class="headerlink" href="#12-eulers-formula" title="Permanent link">&para;</a></h2>
+<h3 id="121-introduction">1.2.1 Introduction<a class="headerlink" href="#121-introduction" title="Permanent link">&para;</a></h3>
+<p>It is time to replace the <span class="arithmatex">\(r\angle\theta\)</span> notation with a much better one that depends on the following miraculous fact:</p>
+<div class="arithmatex">\[\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta \quad ! \tag{1.10}\]</div>
+<p>This result was discovered by Leonhard Euler around 1740, and it is called <em>Euler's formula</em> in his honour.</p>
+<p>Before attempting to explain this result, let us say something of its meaning and utility. As illustrated in [1.7a], the formula says that <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\theta}\)</span> is the point on the unit circle at angle <span class="arithmatex">\(\theta\)</span>. Instead of writing a general complex number as <span class="arithmatex">\(z = r\angle\theta\)</span>, we can now write <span class="arithmatex">\(z = r\mathrm{e}^{\mathrm{i}\theta}\)</span>. Concretely, this says that to reach <span class="arithmatex">\(z\)</span> we must take the unit</p>
+<p><img alt="Two diagrams labeled a and b. Diagram a shows a unit circle in the complex plane with points marked at \(0\), \(\mathrm{e}^{\mathrm{i}\theta}\), \(\mathrm{e}^{\mathrm{i}\pi/2} = \mathrm{i}\), \(\mathrm{e}^{\mathrm{i}\pi} = -1\), \(\mathrm{e}^{-\mathrm{i}\pi/2} = -\mathrm{i}\), and \(\mathrm{e}^{\mathrm{i}2\pi} = 1\), along with a vector of length \(r\) pointing to \(r\mathrm{e}^{\mathrm{i}\theta}\). Diagram b illustrates a curve representing a complex orbit \(Z(t)\) with vectors to \(Z(t)\), \(Z(t+\delta)\), point \(M\), and velocity \(V(t)\) relative to origin \(0\)." src="../assets/page056_fig01.jpg" /></p>
+<p><em>Two diagrams labeled [a] and [b]. Diagram [a] shows a unit circle in the complex plane with points marked at <span class="arithmatex">\(0\)</span>, <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\theta}\)</span>, <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\pi/2} = \mathrm{i}\)</span>, <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\pi} = -1\)</span>, <span class="arithmatex">\(\mathrm{e}^{-\mathrm{i}\pi/2} = -\mathrm{i}\)</span>, and <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}2\pi} = 1\)</span>, along with a vector of length <span class="arithmatex">\(r\)</span> pointing to <span class="arithmatex">\(r\mathrm{e}^{\mathrm{i}\theta}\)</span>. Diagram [b] illustrates a curve representing a complex orbit <span class="arithmatex">\(Z(t)\)</span> with vectors to <span class="arithmatex">\(Z(t)\)</span>, <span class="arithmatex">\(Z(t+\delta)\)</span>, point <span class="arithmatex">\(M\)</span>, and velocity <span class="arithmatex">\(V(t)\)</span> relative to origin <span class="arithmatex">\(0\)</span>.</em></p>
+<p>[1.7] <strong>[a] Euler's formula</strong> states that <span class="arithmatex">\(\mathrm{e}^{\mathrm{i}\theta}\)</span> has unit length and points at angle <span class="arithmatex">\(\theta\)</span>; expanding this by <span class="arithmatex">\(r\)</span>, we may reach any complex number. <strong>[b]</strong> The complex velocity <span class="arithmatex">\(V(t)\)</span> (tangent to the complex orbit <span class="arithmatex">\(Z(t)\)</span>) is ultimately equal to <span class="arithmatex">\(M/\delta\)</span>, as <span class="arithmatex">\(\delta \to 0\)</span>.</p>
+<!-- page 57 -->
+
+<p>vector <span class="arithmatex">\(e^{i\theta}\)</span> that points at <span class="arithmatex">\(z\)</span>, then stretch it by the length of <span class="arithmatex">\(z\)</span>. Part of the beauty of this representation is that the geometric rule (1.7) for multiplying complex numbers now looks almost obvious:</p>
+<div class="arithmatex">\[(Re^{i\phi})(re^{i\theta}) = Rre^{i(\phi+\theta)}.\]</div>
+<p>Put differently, algebraically manipulating <span class="arithmatex">\(e^{i\theta}\)</span> in the same way as the real function <span class="arithmatex">\(e^x\)</span> yields true facts about complex numbers.</p>
+<p>In order to explain Euler's formula we must first address the more basic question, "What does <span class="arithmatex">\(e^{i\theta}\)</span> mean?" Surprisingly, many authors answer this by defining <span class="arithmatex">\(e^{i\theta}\)</span>, out of the blue, to be <span class="arithmatex">\((\cos\theta + i\sin\theta)\)</span>! This gambit is logically unimpeachable, but it is also a low blow to Euler, reducing one of his greatest achievements to a mere tautology. We will therefore give two heuristic arguments in support of (1.10); deeper arguments will emerge in later chapters.</p>
+<h3 id="122-moving-particle-argument">1.2.2 Moving Particle Argument<a class="headerlink" href="#122-moving-particle-argument" title="Permanent link">&para;</a></h3>
+<p>Recall the basic fact that <span class="arithmatex">\(e^x\)</span> is its own derivative: <span class="arithmatex">\(\frac{d}{dx} e^x = e^x\)</span>. This is actually a defining property, that is, if <span class="arithmatex">\(\frac{d}{dx} f(x) = f(x)\)</span>, and <span class="arithmatex">\(f(0) = 1\)</span>, then <span class="arithmatex">\(f(x) = e^x\)</span>. Similarly, if <span class="arithmatex">\(k\)</span> is a real constant, then <span class="arithmatex">\(e^{kx}\)</span> may be defined by the property <span class="arithmatex">\(\frac{d}{dx} f(x) = kf(x)\)</span>. To extend the action of the ordinary exponential function <span class="arithmatex">\(e^x\)</span> from real values of <span class="arithmatex">\(x\)</span> to imaginary ones, let us cling to this property by insisting that it remain true if <span class="arithmatex">\(k = i\)</span>, so that</p>
+<div class="arithmatex">\[\frac{d}{dt} e^{it} = i e^{it}.\]</div>
+<p>We have used the letter <span class="arithmatex">\(t\)</span> instead of <span class="arithmatex">\(x\)</span> because we will now think of the variable as being <em>time</em>. We are used to thinking of the derivative of a real function as the slope of the tangent to the graph of the function, but how are we to understand the derivative in the above equation?</p>
+<p>To make sense of this, imagine a particle moving along a curve in <span class="arithmatex">\(\mathbb{C}\)</span>. See [1.7b]. The motion of the particle can be described <em>parametrically</em> by saying that at time <span class="arithmatex">\(t\)</span> its position is the complex number <span class="arithmatex">\(Z(t)\)</span>. Next, recall from physics that the <em>velocity</em> <span class="arithmatex">\(V(t)\)</span> is the vector---now thought of as a complex number---whose length and direction are given by the instantaneous speed, and the instantaneous direction of motion (tangent to the trajectory), of the moving particle. The figure shows the movement <span class="arithmatex">\(M\)</span> of the particle between time <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\(t + \delta\)</span>, and this should make it clear that</p>
+<div class="arithmatex">\[\frac{d}{dt} Z(t) = \lim_{\delta \to 0} \frac{Z(t + \delta) - Z(t)}{\delta} = \lim_{\delta \to 0} \frac{M}{\delta} = V(t).\]</div>
+<p>Thus, given a complex function <span class="arithmatex">\(Z(t)\)</span> of a real variable <span class="arithmatex">\(t\)</span>, we can always visualize <span class="arithmatex">\(Z\)</span> as the position of a moving particle, and <span class="arithmatex">\(\frac{dZ}{dt}\)</span> as its velocity.</p>
+<!-- page 58 -->
+
+<p><img alt="Geometric illustration of Euler's formula showing a circular trajectory, initial position = 1, initial velocity = i, position Z, and velocity V = iZ." src="../assets/page058_fig01.jpg" /></p>
+<p><em>Geometric illustration of Euler's formula showing a circular trajectory, initial position = 1, initial velocity = i, position Z, and velocity V = iZ.</em></p>
+<p>[1.8] <strong>First explanation of Euler's formula.</strong> The orbit <span class="arithmatex">\(Z(t) = e^{it}\)</span> is characterized by the fact that its velocity <span class="arithmatex">\(V = iZ\)</span> (its position rotated by <span class="arithmatex">\(\frac{\pi}{2}\)</span>). Thus, the particle must always move at right angles to its current position, and at unit speed. Therefore, after time <span class="arithmatex">\(t = \theta\)</span> it will have travelled distance <span class="arithmatex">\(\theta\)</span> round the unit circle, subtending angle <span class="arithmatex">\(\theta\)</span> at the origin, so <span class="arithmatex">\(e^{i\theta} = \cos\theta + i\sin\theta\)</span>.</p>
+<p>We can now use this idea to find the trajectory in the case <span class="arithmatex">\(Z(t) = e^{it}\)</span>. See [1.8]. According to (1.11),</p>
+<div class="arithmatex">\[\text{velocity} = V = iZ = \text{position, rotated through a right angle.}\]</div>
+<p>Since the initial position of the particle is <span class="arithmatex">\(Z(0) = e^0 = 1\)</span>, its initial velocity is <span class="arithmatex">\(i\)</span>, and so it is moving vertically upwards. A split second later the particle will have moved very slightly in this direction, and its <em>new</em> velocity will be at right angles to its <em>new</em> position vector. Continuing to construct the motion in this way, it is clear that the particle will travel round the unit circle.</p>
+<p>Since we now know that <span class="arithmatex">\(|Z(t)|\)</span> remains equal to <span class="arithmatex">\(1\)</span> throughout the motion, it follows that the particle's speed <span class="arithmatex">\(|V(t)|\)</span> also remains equal to <span class="arithmatex">\(1\)</span>. Thus after time <span class="arithmatex">\(t = \theta\)</span> the particle will have travelled a distance <span class="arithmatex">\(\theta\)</span> round the unit circle, and so the angle of <span class="arithmatex">\(Z(\theta) = e^{i\theta}\)</span> will be <span class="arithmatex">\(\theta\)</span>. This is the geometric statement of Euler's formula.</p>
+<h3 id="123-power-series-argument">1.2.3 Power Series Argument<a class="headerlink" href="#123-power-series-argument" title="Permanent link">&para;</a></h3>
+<p>For our second argument, we begin by re-expressing the defining property <span class="arithmatex">\(\frac{d}{dx}f(x) = f(x)\)</span> in terms of power series. Assuming that <span class="arithmatex">\(f(x)\)</span> can be expressed in the form <span class="arithmatex">\(a_0 + a_1 x + a_2 x^2 + \dots\)</span>, a simple calculation shows that</p>
+<div class="arithmatex">\[e^x = f(x) = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots,\]</div>
+<p>and further investigation shows that this series converges for all (real) values of <span class="arithmatex">\(x\)</span>.</p>
+<!-- page 59 -->
+
+<p><img alt="A diagram in the complex plane showing a spiral constructed from segments of lengths \(1\), \(\theta\), \(\theta^2/2!\), \(\theta^3/3!\), etc., corresponding to the terms of the power series for \(e^{i\theta}\)." src="../assets/page059_fig01.jpg" /></p>
+<p><em>A diagram in the complex plane showing a spiral constructed from segments of lengths <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(\theta\)</span>, <span class="arithmatex">\(\theta^2/2!\)</span>, <span class="arithmatex">\(\theta^3/3!\)</span>, etc., corresponding to the terms of the power series for <span class="arithmatex">\(e^{i\theta}\)</span>.</em></p>
+<p><strong>[1.9] Second explanation of Euler's formula.</strong> <em>Imagine the terms of the horizontal power series for <span class="arithmatex">\(e^\theta\)</span> to be rods connected by hinges. Now wrap the series into the illustrated spiral, with each rod making a right angle with the one before it. The argument in the text confirms Euler's miraculous conclusion: the spiral ends at the point on the unit circle at angle <span class="arithmatex">\(\theta\)</span>. So, imagining the rigid, vertical <span class="arithmatex">\(i\theta\)</span>-rod transformed into flexible string, we may wrap it onto the unit circle, and its end will coincide with the end of the spiral!</em></p>
+<p>Putting x equal to a real value <span class="arithmatex">\(\theta\)</span>, this infinite sum of horizontal real numbers is visualized in [1.9]. To make sense of <span class="arithmatex">\(e^{i\theta}\)</span>, we now cling to the power series and put <span class="arithmatex">\(\text{x} = i\theta\)</span>:</p>
+<div class="arithmatex">\[e^{i\theta} = 1 + i\theta + \frac{(i\theta)^2}{2!} + \frac{(i\theta)^3}{3!} + \cdots\]</div>
+<p>As illustrated in [1.9], this series is just as meaningful as the series for <span class="arithmatex">\(e^\theta\)</span>, but instead of the terms all having the same direction, here each term makes a right angle with the previous one, producing a kind of spiral.</p>
+<p>This picture make it clear that the known convergence of the series for <span class="arithmatex">\(e^\theta\)</span> guarantees that the spiral series for <span class="arithmatex">\(e^{i\theta}\)</span> converges to a definite point in <span class="arithmatex">\(\mathbb{C}\)</span>. However, it is certainly <em>not</em> clear that it will converge to the point on the unit circle at angle <span class="arithmatex">\(\theta\)</span>. To see this, we split the spiral into its real and imaginary parts:</p>
+<div class="arithmatex">\[e^{i\theta} = \text{C}(\theta) + i\text{S}(\theta),\]</div>
+<p>where</p>
+<div class="arithmatex">\[\text{C}(\theta) = 1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots, \quad \text{and} \quad \text{S}(\theta) = \theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\]</div>
+<p>At this point we could obtain Euler's formula by appealing to Taylor's Theorem, which shows that <span class="arithmatex">\(\text{C}(\theta)\)</span> and <span class="arithmatex">\(\text{S}(\theta)\)</span> are the power series for <span class="arithmatex">\(\cos\theta\)</span> and <span class="arithmatex">\(\sin\theta\)</span>. However, we can also get the result by means of the following elementary argument that does not require Taylor's Theorem.</p>
+<!-- page 60 -->
+
+<p>We wish to show two things about <span class="arithmatex">\(e^{i\theta} = C(\theta) + iS(\theta)\)</span>: (i) it has unit length, and (ii) it has angle <span class="arithmatex">\(\theta\)</span>. To do this, first note that differentiation of the power series C and S yields</p>
+<div class="arithmatex">\[C' = -S \quad \text{and} \quad S' = C,\]</div>
+<p>where a prime denotes differentiation with respect to <span class="arithmatex">\(\theta\)</span>.</p>
+<p>To establish (i), observe that</p>
+<div class="arithmatex">\[\frac{d}{d\theta} |e^{i\theta}|^2 = (C^2 + S^2)' = 2(CC' + SS') = 0,\]</div>
+<p>which means that the length of <span class="arithmatex">\(e^{i\theta}\)</span> is independent of <span class="arithmatex">\(\theta\)</span>. Since <span class="arithmatex">\(e^{i0} = 1\)</span>, we deduce that <span class="arithmatex">\(|e^{i\theta}| = 1\)</span> for all <span class="arithmatex">\(\theta\)</span>.</p>
+<p>To establish (ii) we must show that <span class="arithmatex">\(\Theta(\theta) = \theta\)</span>, where <span class="arithmatex">\(\Theta(\theta)\)</span> denotes the angle of <span class="arithmatex">\(e^{i\theta}\)</span>, so that</p>
+<div class="arithmatex">\[\tan \Theta(\theta) = \frac{S(\theta)}{C(\theta)}.\]</div>
+<p>Since we already know that <span class="arithmatex">\(C^2 + S^2 = 1\)</span>, we find that the derivative of the LHS of the above equation is</p>
+<div class="arithmatex">\[[\tan \Theta(\theta)]' = (1 + \tan^2 \Theta) \Theta' = \left(1 + \frac{S^2}{C^2}\right)\Theta' = \frac{\Theta'}{C^2},\]</div>
+<p>and that the derivative of the RHS is</p>
+<div class="arithmatex">\[\left[\frac{S}{C}\right]' = \frac{S'C - C'S}{C^2} = \frac{1}{C^2}.\]</div>
+<p>Thus</p>
+<div class="arithmatex">\[\frac{d\Theta}{d\theta} = \Theta' = 1,\]</div>
+<p>which implies that <span class="arithmatex">\(\Theta(\theta) = \theta + \text{const}\)</span>. Taking the angle of <span class="arithmatex">\(e^{i0} = 1\)</span> to be <span class="arithmatex">\(0\)</span> [would it make any geometric difference if we took it to be <span class="arithmatex">\(2\pi\)</span>?], we find that <span class="arithmatex">\(\Theta = \theta\)</span>.</p>
+<p>Although it is incidental to our purpose, note that we can now conclude (without Taylor's Theorem) that <span class="arithmatex">\(C(\theta)\)</span> and <span class="arithmatex">\(S(\theta)\)</span> are the power series of <span class="arithmatex">\(\cos \theta\)</span> and <span class="arithmatex">\(\sin \theta\)</span>.</p>
+<h3 id="124-sine-and-cosine-in-terms-of-eulers-formula">1.2.4 Sine and Cosine in Terms of Euler's Formula<a class="headerlink" href="#124-sine-and-cosine-in-terms-of-eulers-formula" title="Permanent link">&para;</a></h3>
+<p>A simple but important consequence of Euler's formula is that sine and cosine can be constructed from the exponential function. More precisely, inspection of [1.10] yields</p>
+<div class="arithmatex">\[e^{i\theta} + e^{-i\theta} = 2\cos \theta \quad \text{and} \quad e^{i\theta} - e^{-i\theta} = 2i\sin \theta,\]</div>
+<p>or equivalently,</p>
+<div class="arithmatex">\[\cos \theta = \frac{e^{i\theta} + e^{-i\theta}}{2} \quad \text{and} \quad \sin \theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}. \tag{1.12}\]</div>
+<!-- page 61 -->
+
+<p><img alt="Two unit circles in the complex plane illustrating geometric addition and subtraction of vectors \(e^{i\theta}\) and \(e^{-i\theta}\), resulting in \(2\cos\theta\) and \(2i\sin\theta\) respectively." src="../assets/page061_fig01.jpg" /></p>
+<p><em>Two unit circles in the complex plane illustrating geometric addition and subtraction of vectors <span class="arithmatex">\(e^{i\theta}\)</span> and <span class="arithmatex">\(e^{-i\theta}\)</span>, resulting in <span class="arithmatex">\(2\cos\theta\)</span> and <span class="arithmatex">\(2i\sin\theta\)</span> respectively.</em></p>
+<p><span class="arithmatex">\([1.10] \quad e^{i\theta} + e^{-i\theta} = 2\cos\theta \quad \text{and} \quad e^{i\theta} - e^{-i\theta} = 2i\sin\theta.\)</span></p>
+<h2 id="13-some-applications">1.3 Some Applications<a class="headerlink" href="#13-some-applications" title="Permanent link">&para;</a></h2>
+<h3 id="131-introduction">1.3.1 Introduction<a class="headerlink" href="#131-introduction" title="Permanent link">&para;</a></h3>
+<p>Often problems that do not appear to involve complex numbers are nevertheless solved most elegantly by viewing them through complex spectacles. In this section we will illustrate this point with a variety of examples taken from diverse areas of mathematics. Further examples may be found in the exercises at the end of the chapter.</p>
+<p>The first example [trigonometry] merely illustrates the power of the concepts already developed, but the remaining examples develop important new ideas.</p>
+<h3 id="132-trigonometry">1.3.2 Trigonometry<a class="headerlink" href="#132-trigonometry" title="Permanent link">&para;</a></h3>
+<p>All trigonometric identities may be viewed as arising from the rule for complex multiplication. In the following examples we will reduce clutter by using the following shorthand: <span class="arithmatex">\(C \equiv \cos\theta, S \equiv \sin\theta\)</span>, and similarly, <span class="arithmatex">\(c \equiv \cos\phi, s \equiv \sin\phi\)</span>.</p>
+<p>To find an identity for <span class="arithmatex">\(\cos(\theta + \phi)\)</span>, view it as a component of <span class="arithmatex">\(e^{i(\theta + \phi)}\)</span>. See [1.11a]. Since</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\cos(\theta + \phi) + i\sin(\theta + \phi) &amp;= e^{i(\theta + \phi)} \\
+&amp;= e^{i\theta}e^{i\phi} \\
+&amp;= (C + iS)(c + is) \\
+&amp;= [Cc - Ss] + i[Sc + Cs],
+\end{aligned}
+\]</div>
+<p>we obtain not only an identity for <span class="arithmatex">\(\cos(\theta + \phi)\)</span>, but also one for <span class="arithmatex">\(\sin(\theta + \phi)\)</span>:</p>
+<div class="arithmatex">\[\cos(\theta + \phi) = Cc - Ss \quad \text{and} \quad \sin(\theta + \phi) = Sc + Cs.\]</div>
+<p>This illustrates another powerful feature of using complex numbers: every complex equation says two things at once.</p>
+<!-- page 62 -->
+
+<p><img alt="Figure on page 62." src="../assets/page062_fig01.jpg" /></p>
+<p><em>Figure on page 62.</em></p>
+<p>[1.11] <strong>[a]</strong> Trigonometric identities for <span class="arithmatex">\(\cos(\theta + \phi)\)</span> and <span class="arithmatex">\(\sin(\theta + \phi)\)</span> are easily obtained by taking the real and imaginary parts of <span class="arithmatex">\(e^{i(\theta+\phi)} = e^{i\theta}e^{i\phi}\)</span>. <strong>[b]</strong> An identity for <span class="arithmatex">\(\tan 3\theta\)</span> in terms of <span class="arithmatex">\(T = \tan \theta\)</span> follows easily from the illustrated fact that <span class="arithmatex">\((1 + iT)^3\)</span> has angle <span class="arithmatex">\(3\theta\)</span>.</p>
+<p>To simultaneously find identities for <span class="arithmatex">\(\cos 3\theta\)</span> and <span class="arithmatex">\(\sin 3\theta\)</span>, consider <span class="arithmatex">\(e^{i3\theta}\)</span>:</p>
+<div class="arithmatex">\[\cos 3\theta + i\sin 3\theta = e^{i3\theta} = (e^{i\theta})^3 = (C + iS)^3 = [C^3 - 3CS^2] + i[3C^2S - S^3]\,.\]</div>
+<p>Using <span class="arithmatex">\(C^2 + S^2 = 1\)</span>, these identities may be rewritten in the more familiar forms,</p>
+<div class="arithmatex">\[\cos 3\theta = 4C^3 - 3C \quad \text{and} \quad \sin 3\theta = -4S^3 + 3S\,.\]</div>
+<p>We have just seen how to express trig functions of multiples of <span class="arithmatex">\(\theta\)</span> in terms of powers of trig functions of <span class="arithmatex">\(\theta\)</span>, but we can also go in the opposite direction. For example, suppose we want an identity for <span class="arithmatex">\(\cos^4 \theta\)</span> in terms of multiples of <span class="arithmatex">\(\theta\)</span>. Since <span class="arithmatex">\(2\cos \theta = e^{i\theta} + e^{-i\theta}\)</span>,</p>
+<div class="arithmatex">\[
+\begin{aligned}
+2^4 \cos^4 \theta &amp;= (e^{i\theta} + e^{-i\theta})^4 \\
+&amp;= (e^{i4\theta} + e^{-i4\theta}) + 4(e^{i2\theta} + e^{-i2\theta}) + 6 \\
+&amp;= 2\cos 4\theta + 8\cos 2\theta + 6 \\
+\implies \cos^4 \theta &amp;= \tfrac{1}{8}[\cos 4\theta + 4\cos 2\theta + 3]\,.
+\end{aligned}
+\]</div>
+<p>Although Euler's formula is extremely convenient for doing such calculations, it is not essential: all we are really using is the equivalence of the geometric and symbolic forms of complex multiplication. To stress this point, let us do an example without Euler's formula.</p>
+<p>To find an identity for <span class="arithmatex">\(\tan 3\theta\)</span> in terms of <span class="arithmatex">\(T = \tan \theta\)</span>, consider <span class="arithmatex">\(z = 1 + iT\)</span>. See [1.11b]. Since <span class="arithmatex">\(z\)</span> is at angle <span class="arithmatex">\(\theta\)</span>, <span class="arithmatex">\(z^3\)</span> will be at angle <span class="arithmatex">\(3\theta\)</span>, so <span class="arithmatex">\(\tan 3\theta = \operatorname{Im}(z^3)/\operatorname{Re}(z^3)\)</span>. Thus,</p>
+<div class="arithmatex">\[z^3 = (1 + iT)^3 = (1 - 3T^2) + i(3T - T^3) \implies \tan 3\theta = \frac{3T - T^3}{1 - 3T^2}\,.\]</div>
+<!-- page 63 -->
+
+<p><img alt="Geometric diagrams labeled a and b showing squares constructed on the sides of a quadrilateral and a triangle respectively, with labeled vertices and complex number vectors." src="../assets/page063_fig01.jpg" /></p>
+<p><em>Geometric diagrams labeled [a] and [b] showing squares constructed on the sides of a quadrilateral and a triangle respectively, with labeled vertices and complex number vectors.</em></p>
+<p><strong>[1.12] A surprising property of quadrilaterals.</strong> <strong>[a]</strong> If squares are constructed on the sides of a quadrilateral, the line-segments joining the centres of opposite squares are perpendicular and of equal length! <em>A short algebraic proof is made possible by taking the edges of the quadrilateral to be complex numbers that sum to zero.</em> <strong>[b]</strong> <em>An alternative geometric proof is based on the illustrated fact:</em> If squares are constructed on two sides of an arbitrary triangle, then the line-segments from their centres to the midpoint <span class="arithmatex">\(\mathrm{m}\)</span> of the remaining side are perpendicular and of equal length.</p>
+<h3 id="133-geometry">1.3.3 Geometry<a class="headerlink" href="#133-geometry" title="Permanent link">&para;</a></h3>
+<p>We shall base our discussion of geometric applications on a single example. In [1.12a] we have constructed squares on the sides of an arbitrary quadrilateral. Let us prove what this picture strongly suggests: <em>the line-segments joining the centres of opposite squares are perpendicular and of equal length.</em> It would require a great deal of ingenuity to find a purely geometric proof of this surprising result, so instead of relying on our own intelligence, let us invoke the intelligence of the complex numbers!</p>
+<p>Introducing a factor of 2 for convenience, let <span class="arithmatex">\(2a, 2b, 2c\)</span>, and <span class="arithmatex">\(2d\)</span> represent complex numbers running along the edges of the quadrilateral. The only condition is that the quadrilateral close up, i.e.,</p>
+<div class="arithmatex">\[a + b + c + d = 0.\]</div>
+<p>As illustrated, choose the origin of <span class="arithmatex">\(\mathbb{C}\)</span> to be at the vertex where <span class="arithmatex">\(2a\)</span> begins. To reach the centre <span class="arithmatex">\(\mathrm{p}\)</span> of the square constructed on that side, we go along <span class="arithmatex">\(a\)</span>, then an equal distance at right angles to <span class="arithmatex">\(a\)</span>. Thus, since <span class="arithmatex">\(\mathrm{i}a\)</span> is a rotated through a right angle, <span class="arithmatex">\(\mathrm{p} = a + \mathrm{i}a = (1 + \mathrm{i})a\)</span>. Likewise,</p>
+<div class="arithmatex">\[\mathrm{q} = 2a + (1 + \mathrm{i})b, \quad \mathrm{r} = 2a + 2b + (1 + \mathrm{i})c, \quad \mathrm{s} = 2a + 2b + 2c + (1 + \mathrm{i})d.\]</div>
+<!-- page 64 -->
+
+<p>The complex numbers <span class="arithmatex">\(A = s - q\)</span> (from <span class="arithmatex">\(q\)</span> to <span class="arithmatex">\(s\)</span>) and <span class="arithmatex">\(B = r - p\)</span> (from <span class="arithmatex">\(p\)</span> to <span class="arithmatex">\(r\)</span>) are therefore given by</p>
+<div class="arithmatex">\[A = (b + 2c + d) + i(d - b) \quad \text{and} \quad B = (a + 2b + c) + i(c - a).\]</div>
+<p>We wish to show that <span class="arithmatex">\(A\)</span> and <span class="arithmatex">\(B\)</span> are perpendicular and of equal length. These two statements can be combined into the single complex statement <span class="arithmatex">\(B = iA\)</span>, which says that <span class="arithmatex">\(B\)</span> is <span class="arithmatex">\(A\)</span> rotated by <span class="arithmatex">\((\pi/2)\)</span>. To finish the proof, note that this is the same thing as <span class="arithmatex">\(A + iB = 0\)</span>, the verification of which is a routine calculation:</p>
+<div class="arithmatex">\[A + iB = (a + b + c + d) + i(a + b + c + d) = 0.\]</div>
+<p>As a first step towards a purely geometric explanation of the result in [1.12a], consider [1.12b]. Here squares have been constructed on two sides of an arbitrary triangle, and, as the picture suggests, the <em>line-segments from their centres to the midpoint <span class="arithmatex">\(m\)</span> of the remaining side are perpendicular and of equal length</em>. As is shown in Ex. 21, [1.12a] can be quickly deduced<span class="arithmatex">\(^6\)</span> from [1.12b]. The latter result can, of course, be proved in the same manner as above, but let us instead try to find a purely geometric argument.</p>
+<p>To do so we will take an interesting detour, investigating translations and rotations of the plane in terms of complex functions. In reality, this "detour" is much more important than the geometric puzzle to which our results will be applied.</p>
+<p>Let <span class="arithmatex">\(\mathcal{T}_v\)</span> denote a translation of the plane by <span class="arithmatex">\(v\)</span>, so that a general point <span class="arithmatex">\(z\)</span> is mapped to <span class="arithmatex">\(\mathcal{T}_v(z) = z + v\)</span>. See [1.13a], which also illustrates the effect of the translation on a triangle. The <em>inverse</em> of <span class="arithmatex">\(\mathcal{T}_v\)</span>, written <span class="arithmatex">\(\mathcal{T}_v^{-1}\)</span>, is the transformation that undoes it; more formally, <span class="arithmatex">\(\mathcal{T}_v^{-1}\)</span> is defined by <span class="arithmatex">\(\mathcal{T}_v^{-1} \circ \mathcal{T}_v = \mathcal{E} = \mathcal{T}_v \circ \mathcal{T}_v^{-1}\)</span>, where <span class="arithmatex">\(\mathcal{E}\)</span> is the "do nothing" transformation (called the <em>identity</em>) that maps each point to itself: <span class="arithmatex">\(\mathcal{E}(z) = z\)</span>. Clearly, <span class="arithmatex">\(\mathcal{T}_v^{-1} = \mathcal{T}_{-v}\)</span>.</p>
+<p>If we perform <span class="arithmatex">\(\mathcal{T}_v\)</span>, followed by another translation <span class="arithmatex">\(\mathcal{T}_w\)</span>, then the composite mapping <span class="arithmatex">\(\mathcal{T}_w \circ \mathcal{T}_v\)</span> of the plane is another translation:</p>
+<div class="arithmatex">\[\mathcal{T}_w \circ \mathcal{T}_v(z) = \mathcal{T}_w(z + v) = z + (w + v) = \mathcal{T}_{w+v}(z).\]</div>
+<p>This gives us an interesting way of motivating addition itself. If we had introduced a complex number <span class="arithmatex">\(v\)</span> as being the translation <span class="arithmatex">\(\mathcal{T}_v\)</span>, then we could have defined the "sum" of two complex numbers <span class="arithmatex">\(\mathcal{T}_v\)</span> and <span class="arithmatex">\(\mathcal{T}_w\)</span> to be the net effect of performing these translations in succession (in either order). Of course this would have been equivalent to the definition of addition that we actually gave.</p>
+<p>Let <span class="arithmatex">\(\mathcal{R}_a^\theta\)</span> denote a rotation of the plane through angle <span class="arithmatex">\(\theta\)</span> about the point <span class="arithmatex">\(a\)</span>. For example, <span class="arithmatex">\(\mathcal{R}_a^\phi \circ \mathcal{R}_a^\theta = \mathcal{R}_a^{\theta+\phi}\)</span>, and <span class="arithmatex">\((\mathcal{R}_a^\theta)^{-1} = \mathcal{R}_a^{-\theta}\)</span>. As a first step towards expressing rotations as complex functions, note that (1.9) says that a rotation about the origin can be written as <span class="arithmatex">\(\mathcal{R}_0^\theta(z) = e^{i\theta} z\)</span>.</p>
+<p><span class="arithmatex">\(^6\)</span> This approach is based on a paper of Finney (1970).</p>
+<!-- page 65 -->
+
+<p><img alt="Diagram a showing the composition of translations represented by triangles and vectors. Diagram b showing the general rotation about point a." src="../assets/page065_fig01.jpg" /></p>
+<p><em>Diagram [a] showing the composition of translations represented by triangles and vectors. Diagram [b] showing the general rotation about point a.</em></p>
+<p><strong>[1.13] Translations and rotations as complex functions. [a]</strong> Composition of translations is equivalent to addition: <span class="arithmatex">\(\mathcal{T}_w \circ \mathcal{T}_v(z) = \mathcal{T}_{w+v}(z)\)</span>. <strong>[b]</strong> The general rotation <span class="arithmatex">\(\mathcal{R}_a^\theta\)</span> can be performed by translating <span class="arithmatex">\(a\)</span> to <span class="arithmatex">\(0\)</span>, rotating by <span class="arithmatex">\(\theta\)</span> about <span class="arithmatex">\(0\)</span>, then translating <span class="arithmatex">\(0\)</span> back to <span class="arithmatex">\(a\)</span>.</p>
+<p>As illustrated in [1.13b], the general rotation <span class="arithmatex">\(\mathcal{R}_a^\theta\)</span> can be performed by translating <span class="arithmatex">\(a\)</span> to <span class="arithmatex">\(0\)</span>, rotating <span class="arithmatex">\(\theta\)</span> about <span class="arithmatex">\(0\)</span>, then translating <span class="arithmatex">\(0\)</span> back to <span class="arithmatex">\(a\)</span>:</p>
+<div class="arithmatex">\[\mathcal{R}_a^\theta(z) = \left( \mathcal{T}_a \circ \mathcal{R}_0^\theta \circ \mathcal{T}_a^{-1} \right) (z) = e^{i\theta}(z - a) + a = e^{i\theta}z + k,\]</div>
+<p>where <span class="arithmatex">\(k = a(1 - e^{i\theta})\)</span>. Thus we find that a rotation about any point can instead be expressed as an equal rotation about the origin, followed by a translation: <span class="arithmatex">\(\mathcal{R}_a^\theta = (\mathcal{T}_k \circ \mathcal{R}_0^\theta)\)</span>. Conversely, a rotation of <span class="arithmatex">\(\alpha\)</span> about the origin followed by a translation of <span class="arithmatex">\(v\)</span> can always be reduced to a single rotation:</p>
+<div class="arithmatex">\[\mathcal{T}_v \circ \mathcal{R}_0^\alpha = \mathcal{R}_c^\alpha, \quad \text{where} \quad c = v/(1 - e^{i\alpha}).\]</div>
+<p>In the same way, you can easily check that if we perform the translation before the rotation, the net transformation can again be accomplished with a single rotation: <span class="arithmatex">\(\mathcal{R}_0^\alpha \circ \mathcal{T}_v = \mathcal{R}_p^\alpha\)</span>. What is <span class="arithmatex">\(p\)</span>?</p>
+<p>The results just obtained are certainly not obvious geometrically [try them], and they serve to illustrate the power of thinking of translations and rotations as complex functions. As a further illustration, consider the net effect of performing two rotations about different points. Representing the rotations as complex functions, an easy calculation [exercise] yields</p>
+<div class="arithmatex">\[\left( \mathcal{R}_b^\phi \circ \mathcal{R}_a^\theta \right) (z) = e^{i(\theta + \phi)}z + v, \quad \text{where} \quad v = ae^{i\phi}(1 - e^{i\theta}) + b(1 - e^{i\phi}).\]</div>
+<p>Unless <span class="arithmatex">\((\theta + \phi)\)</span> is a multiple of <span class="arithmatex">\(2\pi\)</span>, the previous paragraph therefore tells us that</p>
+<div class="arithmatex">\[\mathcal{R}_b^\phi \circ \mathcal{R}_a^\theta = \mathcal{R}_c^{(\theta+\phi)}, \quad \text{where} \quad c = \frac{v}{1 - e^{i(\theta+\phi)}} = \frac{ae^{i\phi}(1 - e^{i\theta}) + b(1 - e^{i\phi})}{1 - e^{i(\theta+\phi)}}.\]</div>
+<p>[What should <span class="arithmatex">\(c\)</span> equal if <span class="arithmatex">\(b = a\)</span> or <span class="arithmatex">\(\phi = 0\)</span>? Check the formula.] This result is illustrated in [1.14a]. Later we shall find a purely geometric explanation of this result, and, in the process, a very simple geometric construction of the point <span class="arithmatex">\(c\)</span> given by the complicated formula above.</p>
+<!-- page 66 -->
+
+<p><img alt="Geometric diagrams illustrating the composition of rotations labeled a and b. Diagram a shows points a, b, c, z with angles \(\theta, \phi\), and \(\theta + \phi\). Diagram b shows points a, b, z, and \(\mathcal{R}_a^\pi(z)\) with angles \(\pi\), \(b-a\), and \(2(b-a)\)." src="../assets/page066_fig01.jpg" /></p>
+<p><em>Geometric diagrams illustrating the composition of rotations labeled [a] and [b]. Diagram [a] shows points a, b, c, z with angles <span class="arithmatex">\(\theta, \phi\)</span>, and <span class="arithmatex">\(\theta + \phi\)</span>. Diagram [b] shows points a, b, z, and <span class="arithmatex">\(\mathcal{R}_a^\pi(z)\)</span> with angles <span class="arithmatex">\(\pi\)</span>, <span class="arithmatex">\(b-a\)</span>, and <span class="arithmatex">\(2(b-a)\)</span>.</em></p>
+<p>[1.14] <strong>Composition of rotations.</strong> [a] In general, two successive rotations (of <span class="arithmatex">\(\theta\)</span> and <span class="arithmatex">\(\phi\)</span>) about different points (<span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span>) are equivalent to a single rotation of <span class="arithmatex">\((\theta + \phi)\)</span> about a special point <span class="arithmatex">\(c\)</span>. [b] But if <span class="arithmatex">\((\theta + \phi) = 2\pi\)</span> then the net result is instead a translation, as can easily be seen here in the special case <span class="arithmatex">\(\theta = \phi = \pi\)</span>.</p>
+<p>If, on the other hand, <span class="arithmatex">\((\theta + \phi)\)</span> is a multiple of <span class="arithmatex">\(2\pi\)</span>, then <span class="arithmatex">\(e^{i(\theta + \phi)} = 1\)</span>, and</p>
+<div class="arithmatex">\[\mathcal{R}_b^\phi \circ \mathcal{R}_a^\theta = \mathcal{T}_\nu, \quad \text{where} \quad \nu = (1 - e^{i\phi})(b - a).\]</div>
+<p>For example, putting <span class="arithmatex">\(\theta = \phi = \pi\)</span>, this predicts that <span class="arithmatex">\(\mathcal{R}_b^\pi \circ \mathcal{R}_a^\pi = \mathcal{T}_{2(b-a)}\)</span> is a translation by twice the complex number connecting the first centre of rotation to the second. That this is indeed true can be deduced directly from [1.14b].</p>
+<p>The above result on the composition of two rotations implies [exercise] the following:</p>
+<blockquote>
+<p>Let <span class="arithmatex">\(M = \mathcal{R}_{a_n}^{\theta_n} \circ \cdots \circ \mathcal{R}_{a_2}^{\theta_2} \circ \mathcal{R}_{a_1}^{\theta_1}\)</span> be the composition of <span class="arithmatex">\(n\)</span> rotations, and let <span class="arithmatex">\(\Theta = \theta_1 + \theta_2 + \cdots + \theta_n\)</span> be the total amount of rotation. In general, <span class="arithmatex">\(M = \mathcal{R}_c^\Theta\)</span> (for some <span class="arithmatex">\(c\)</span>), but if <span class="arithmatex">\(\Theta\)</span> is a multiple of <span class="arithmatex">\(2\pi\)</span> then <span class="arithmatex">\(M = \mathcal{T}_\nu\)</span>, for some <span class="arithmatex">\(\nu\)</span>.</p>
+</blockquote>
+<p>Returning to our original problem, we can now give an elegant geometric explanation of the result in [1.12b]. Referring to [1.15a], let <span class="arithmatex">\(M = \mathcal{R}_m^{\pi/2} \circ \mathcal{R}_p^{(\pi/2)} \circ \mathcal{R}_s^{(\pi/2)}\)</span>. According to the result just obtained, <span class="arithmatex">\(M\)</span> is a translation. To find out what translation, we need only discover the effect of <span class="arithmatex">\(M\)</span> on a single point. Clearly, <span class="arithmatex">\(M(k) = k\)</span>, so <span class="arithmatex">\(M\)</span> is the zero translation, i.e., the identity transformation <span class="arithmatex">\(\mathcal{E}\)</span>. Thus</p>
+<div class="arithmatex">\[\mathcal{R}_p^{(\pi/2)} \circ \mathcal{R}_s^{(\pi/2)} = (\mathcal{R}_m^\pi)^{-1} \circ M = \mathcal{R}_m^\pi.\]</div>
+<p>If we define <span class="arithmatex">\(s' = \mathcal{R}_m^\pi (s)\)</span> then <span class="arithmatex">\(m\)</span> is the midpoint of <span class="arithmatex">\(ss'\)</span>. But, on the other hand,</p>
+<div class="arithmatex">\[s' = \left(\mathcal{R}_p^{(\pi/2)} \circ \mathcal{R}_s^{(\pi/2)}\right)(s) = \mathcal{R}_p^{(\pi/2)}(s).\]</div>
+<p>Thus the triangle <span class="arithmatex">\(sps'\)</span> is isosceles and has a right angle at <span class="arithmatex">\(p\)</span>, so <span class="arithmatex">\(\text{sm}\)</span> and <span class="arithmatex">\(\text{pm}\)</span> are perpendicular and of equal length. Done.</p>
+<!-- page 67 -->
+
+<p><img alt="Geometric diagram labeled a showing two intersecting planes with points \(p\), \(m\), \(k\), \(s\), and \(s'\); Geometric diagram labeled b showing a spiral curve starting from 1 with a point \(Z(t) = e^{at} e^{ibt}\) and an inner loop with \(e^{ibt}\)" src="../assets/page067_fig01.jpg" /></p>
+<p><em>Geometric diagram labeled [a] showing two intersecting planes with points <span class="arithmatex">\(p\)</span>, <span class="arithmatex">\(m\)</span>, <span class="arithmatex">\(k\)</span>, <span class="arithmatex">\(s\)</span>, and <span class="arithmatex">\(s'\)</span>; Geometric diagram labeled [b] showing a spiral curve starting from 1 with a point <span class="arithmatex">\(Z(t) = e^{at} e^{ibt}\)</span> and an inner loop with <span class="arithmatex">\(e^{ibt}\)</span></em></p>
+<p><strong>[1.15] [a]</strong> The total angle of rotation of <span class="arithmatex">\(\mathcal{M} = R_m^{\pi} \circ R_p^{(\pi/2)} \circ R_s^{(\pi/2)}\)</span> is <span class="arithmatex">\(2\pi\)</span>, so it is a translation. But we see that <span class="arithmatex">\(\mathcal{M}(k) = k\)</span>, so the translation vanishes—<span class="arithmatex">\(\mathcal{M}\)</span> is the identity. It follows [see text] that <span class="arithmatex">\(\overline{sm}\)</span> and <span class="arithmatex">\(\overline{pm}\)</span> are perpendicular and of equal length. <strong>[b]</strong> The orbit <span class="arithmatex">\(Z(t) = e^{at} e^{ibt}\)</span> is a spiral: as <span class="arithmatex">\(e^{ibt}\)</span> rotates round the unit circle with angular speed <span class="arithmatex">\(b\)</span>, it is stretched by the rapidly increasing factor <span class="arithmatex">\(e^{at}\)</span>.</p>
+<h3 id="134-calculus">1.3.4 Calculus<a class="headerlink" href="#134-calculus" title="Permanent link">&para;</a></h3>
+<p>For our calculus example, consider the problem of finding the <span class="arithmatex">\(100^{\text{th}}\)</span> derivative of <span class="arithmatex">\(e^x \sin x\)</span>. More generally, we will show how complex numbers may be used to find the <span class="arithmatex">\(n^{\text{th}}\)</span> derivative of <span class="arithmatex">\(e^{ax} \sin bx\)</span>.</p>
+<p>In discussing Euler's formula we saw that <span class="arithmatex">\(e^{it}\)</span> may be thought of as the location at time <span class="arithmatex">\(t\)</span> of a particle travelling around the unit circle at unit speed. In the same way, <span class="arithmatex">\(e^{ibt}\)</span> may be thought of as a unit complex number rotating about the origin with (angular) speed <span class="arithmatex">\(b\)</span>. If we stretch this unit complex number by <span class="arithmatex">\(e^{at}\)</span> as it turns, then its tip describes the motion of a particle that is spiralling away from the origin. See [1.15b].</p>
+<p>The relevance of this to the opening problem is that the location of the particle at time <span class="arithmatex">\(t\)</span> is</p>
+<div class="arithmatex">\[Z(t) = e^{at}e^{ibt} = e^{at}\cos bt + i\,e^{at}\sin bt.\]</div>
+<p>Thus the derivative of <span class="arithmatex">\(e^{at}\sin bt\)</span> is simply the vertical (imaginary) component of the velocity <span class="arithmatex">\(V\)</span> of <span class="arithmatex">\(Z\)</span>.</p>
+<p>We could find <span class="arithmatex">\(V\)</span> simply by differentiating the components of <span class="arithmatex">\(Z\)</span> in the above expression, but we shall instead use this example to introduce the geometric approach that will be used throughout this book. In [1.16], consider the movement <span class="arithmatex">\(M = Z(t+\delta) - Z(t)\)</span> of the particle between time <span class="arithmatex">\(t\)</span> and <span class="arithmatex">\((t+\delta)\)</span>.</p>
+<p>Recall that <span class="arithmatex">\(V\)</span> is defined to be the limit of <span class="arithmatex">\((M/\delta)\)</span> as <span class="arithmatex">\(\delta\)</span> tends to zero. Thus <span class="arithmatex">\(V\)</span> and <span class="arithmatex">\((M/\delta)\)</span> are very nearly equal if <span class="arithmatex">\(\delta\)</span> is very small. This suggests two intuitive ways of</p>
+<!-- page 68 -->
+
+<p><img alt="Geometric evaluation of the velocity on a spiral curve with labeled points and vectors such as \(V\), \(M\), \(A\), \(B\), \(Z(t) = e^{at}e^{ibt}\), \(a+ib\), and \(1\)." src="../assets/page068_fig01.jpg" /></p>
+<p><em>Geometric evaluation of the velocity on a spiral curve with labeled points and vectors such as <span class="arithmatex">\(V\)</span>, <span class="arithmatex">\(M\)</span>, <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(B\)</span>, <span class="arithmatex">\(Z(t) = e^{at}e^{ibt}\)</span>, <span class="arithmatex">\(a+ib\)</span>, and <span class="arithmatex">\(1\)</span>.</em></p>
+<p><strong>[1.16] Geometric evaluation of the velocity:</strong> <span class="arithmatex">\(V\delta \asymp M \asymp A + B \asymp e^{ibt}|Z|a\delta + ie^{ibt}|Z|b\delta\)</span>, so <span class="arithmatex">\(V = (a+ib)Z\)</span>.</p>
+<p>speaking, both of which will be used in this book: (i) we shall say that "<span class="arithmatex">\(V = (M/\delta)\)</span> when <span class="arithmatex">\(\delta\)</span> is <em>infinitesimal</em>" or (ii) that "<span class="arithmatex">\(V\)</span> and <span class="arithmatex">\((M/\delta)\)</span> are <em>ultimately equal</em>" (as <span class="arithmatex">\(\delta\)</span> tends to zero).</p>
+<p>As explained in the new Preface to this <em>25th Anniversary Edition</em>, both the concept and the language of <em>ultimate equality</em> were introduced by Newton in his great <em>Principia</em> of 1687, which is filled with inspired geometrical constructions, <em>not</em> tedious calculus computations. Sadly, although it was the mathematical engine that propelled his extraordinary discoveries, Newton chose to emulate the expository style of the ancient Greek geometers, writing out his proofs in <em>words</em>: he did not introduce any <em>symbol</em> to represent his critical concept of ultimate equality. We, however, shall employ the symbol "<span class="arithmatex">\(\asymp\)</span>" to denote Newton's concept, enabling us to write, for example, <span class="arithmatex">\(V \asymp (M/\delta)\)</span>.</p>
+<p>We stress that here the words "ultimately equal" and "infinitesimal" are being used in definite, technical senses; in particular, "infinitesimal" does not refer to some mystical, infinitely small quantity.<span class="arithmatex">\(^7\)</span> More precisely, following Newton's lead</p>
+<p><span class="arithmatex">\(^7\)</span> For more on this distinction, see the discussion in Chandrasekhar (1995).</p>
+<!-- page 69 -->
+
+<p>in the <em>Principia</em>, if two quantities X and Y depend on a third quantity <span class="arithmatex">\(\delta\)</span>, then we shall employ the following language and notation:</p>
+<div class="arithmatex">\[\lim_{\delta \to 0} \frac{X}{Y} = 1 \iff \text{&quot;}X = Y \text{ for infinitesimal } \delta\text{&quot;}.\]</div>
+<div class="arithmatex">\[\iff \text{&quot;}X \text{ and } Y \text{ are \emph{ultimately equal} (as } \delta \text{ tends to zero)}\text{&quot;}.\]</div>
+<div class="arithmatex">\[\iff X \asymp Y.\]</div>
+<p>It follows from the basic theorems on limits that Newton's concept of "ultimate equality" is [exercise] an <em>equivalence relation</em>, and that it also inherits other properties of ordinary equality. For example, since V and <span class="arithmatex">\((M/\delta)\)</span> are ultimately equal, so are <span class="arithmatex">\(V\delta\)</span> and M:</p>
+<div class="arithmatex">\[V \asymp \frac{M}{\delta} \iff V\delta \asymp M.\]</div>
+<p>We now return to the problem of finding the velocity of the spiralling particle. As illustrated in [1.16], draw rays from 0 through <span class="arithmatex">\(Z(t)\)</span> and <span class="arithmatex">\(Z(t + \delta)\)</span>, together with circular arcs (centred at 0) through those points. Now let A and B be the complex numbers connecting <span class="arithmatex">\(Z(t)\)</span> to the illustrated intersection points of these rays and arcs. If <span class="arithmatex">\(\delta\)</span> is infinitesimal, then B is at right angles to A and Z, and <span class="arithmatex">\(M = A + B\)</span>.</p>
+<p>Let us find the ultimate lengths of A and B. During the time interval <span class="arithmatex">\(\delta\)</span>, the angle of Z increases by <span class="arithmatex">\(b\delta\)</span>, so the two rays cut off an arc of length <span class="arithmatex">\(b\delta\)</span> on the unit circle, and an arc of length <span class="arithmatex">\(|Z|b\delta\)</span> on the circle through Z. Thus <span class="arithmatex">\(|B|\)</span> is ultimately equal to <span class="arithmatex">\(|Z|b\delta\)</span>. Next, note that <span class="arithmatex">\(|A|\)</span> is the increase in <span class="arithmatex">\(|Z(t)|\)</span> occurring in the time interval <span class="arithmatex">\(\delta\)</span>. Thus, since</p>
+<div class="arithmatex">\[\frac{\text{d}}{\text{d}t} |Z(t)| = \frac{\text{d}}{\text{d}t} e^{at} = a|Z|,\]</div>
+<p><span class="arithmatex">\(|A|\)</span> is ultimately equal to <span class="arithmatex">\(|Z|a\delta\)</span>.</p>
+<p>The shaded triangle at Z is therefore ultimately similar to the shaded right triangle with hypotenuse <span class="arithmatex">\(a + ib\)</span>. Rotating the latter triangle by the angle of Z, you should now be able to see that if <span class="arithmatex">\(\delta\)</span> is infinitesimal then</p>
+<div class="arithmatex">\[M = (a + ib) \text{ rotated by the angle of } Z, \text{ and expanded by } |Z|\,\delta\]</div>
+<div class="arithmatex">\[= (a + ib)Z\delta\]</div>
+<div class="arithmatex">\[\implies V = \frac{\text{d}}{\text{d}t} Z = (a + ib)Z. \tag{1.13}\]</div>
+<p>Thus all rays from the origin cut the spiral at the same angle [the angle of <span class="arithmatex">\((a + ib)\)</span>], and the speed of the particle is proportional to its distance from the origin.</p>
+<p>Note that although we have not yet given meaning to <span class="arithmatex">\(e^z\)</span> (where <span class="arithmatex">\(z\)</span> is a general complex number), it is certainly tempting to write <span class="arithmatex">\(Z(t) = e^{at}e^{ibt} = e^{(a+ib)t}\)</span>. This makes the result (1.13) look very natural. Conversely, this suggests that we should define <span class="arithmatex">\(e^z = e^{(x+iy)}\)</span> to be <span class="arithmatex">\(e^x e^{iy}\)</span>; another justification for this step will emerge in the next chapter.</p>
+<!-- page 70 -->
+
+<p>Using (1.13), it is now easy to take further derivatives. For example, the acceleration of the particle is</p>
+<div class="arithmatex">\[\frac{\mathrm{d}^2}{\mathrm{d}t^2} Z = \frac{\mathrm{d}}{\mathrm{d}t} V = (a + \mathrm{i}b)^2 Z = (a + \mathrm{i}b) V.\]</div>
+<p>Continuing in this way, each new derivative is obtained by multiplying the previous one by <span class="arithmatex">\((a + \mathrm{i}b)\)</span>. [Try sketching these successive derivatives in [1.16].] Writing <span class="arithmatex">\((a + \mathrm{i}b) = R \mathrm{e}^{\mathrm{i}\phi}\)</span>, where <span class="arithmatex">\(R = \sqrt{a^2 + b^2}\)</span> and <span class="arithmatex">\(\phi\)</span> is the appropriate value of <span class="arithmatex">\(\tan^{-1}(b/a)\)</span>, we therefore find that</p>
+<div class="arithmatex">\[\frac{\mathrm{d}^n}{\mathrm{d}t^n} Z = (a + \mathrm{i}b)^n Z = R^n \mathrm{e}^{\mathrm{i}n\phi} \mathrm{e}^{at} \mathrm{e}^{\mathrm{i}bt} = R^n \mathrm{e}^{at} \mathrm{e}^{\mathrm{i}(bt+n\phi)}.\]</div>
+<p>Thus</p>
+<div class="arithmatex">\[\frac{\mathrm{d}^n}{\mathrm{d}t^n} \left[ \mathrm{e}^{at} \sin bt \right] = (a^2 + b^2)^{\frac{n}{2}} \mathrm{e}^{at} \sin \left[ bt + n \tan^{-1}(b/a) \right]. \tag{1.14}\]</div>
+<h3 id="135-algebra">1.3.5 Algebra<a class="headerlink" href="#135-algebra" title="Permanent link">&para;</a></h3>
+<p>In the final year of his life (1716) Roger Cotes made a remarkable discovery that enabled him (in principle) to evaluate the family of integrals,</p>
+<div class="arithmatex">\[\int \frac{\mathrm{dx}}{x^n - 1},\]</div>
+<p>where <span class="arithmatex">\(n = 1, 2, 3, \dots\)</span>. To see the connection with algebra, consider the case <span class="arithmatex">\(n=2\)</span>. The key observations are that the denominator <span class="arithmatex">\((x^2 - 1)\)</span> can be factorized into <span class="arithmatex">\((x - 1)(x + 1)\)</span>, and that the integrand can then be split into partial fractions:</p>
+<div class="arithmatex">\[\int \frac{\mathrm{dx}}{x^2 - 1} = \frac{1}{2} \int \left[ \frac{1}{x - 1} - \frac{1}{x + 1} \right] \mathrm{dx} = \frac{1}{2} \ln \left[ \frac{x - 1}{x + 1} \right].\]</div>
+<p>As we shall see, for higher values of <span class="arithmatex">\(n\)</span> one cannot completely factorize <span class="arithmatex">\((x^n - 1)\)</span> into linear factors without employing complex numbers—a scarce and dubious commodity in 1716! However, Cotes was aware that if he could break down <span class="arithmatex">\((x^n - 1)\)</span> into real linear and quadratic factors, then he would be able to evaluate the integral. Here, a "real quadratic" refers to a quadratic whose coefficients are all real numbers.</p>
+<p>For example, <span class="arithmatex">\((x^4 - 1)\)</span> can be broken down into <span class="arithmatex">\((x - 1)(x + 1)(x^2 + 1)\)</span>, yielding a partial fraction expression of the form</p>
+<div class="arithmatex">\[\frac{1}{x^4 - 1} = \frac{A}{x - 1} + \frac{B}{x + 1} + \frac{Cx}{x^2 + 1} + \frac{D}{x^2 + 1},\]</div>
+<p>and hence an integral that can be evaluated in terms of <span class="arithmatex">\(\ln\)</span> and <span class="arithmatex">\(\tan^{-1}\)</span>. More generally, even if the factorization involves more complicated quadratics than <span class="arithmatex">\((x^2 + 1)\)</span>, it is easy to show that only <span class="arithmatex">\(\ln\)</span> and <span class="arithmatex">\(\tan^{-1}\)</span> are needed to evaluate the resulting integrals.</p>
+<!-- page 71 -->
+
+<p>In order to set Cotes' work on <span class="arithmatex">\((x^n - 1)\)</span> in a wider context, we shall investigate the general connection between the roots of a polynomial and its factorization. This connection can be explained by considering the geometric series,</p>
+<div class="arithmatex">\[G_{m-1} = c^{m-1} + c^{m-2}z + c^{m-3}z^2 + \cdots + cz^{m-2} + z^{m-1},\]</div>
+<p>in which <span class="arithmatex">\(c\)</span> and <span class="arithmatex">\(z\)</span> are complex. Just as in real algebra, this series may be summed by noting that <span class="arithmatex">\(z G_{m-1}\)</span> and <span class="arithmatex">\(c G_{m-1}\)</span> contain almost the same terms—try an example, say <span class="arithmatex">\(m = 4\)</span>, if you have trouble seeing this. Subtracting these two expressions yields</p>
+<div class="arithmatex">\[(z - c) G_{m-1} = z^m - c^m, \tag{1.15}\]</div>
+<p>and thus</p>
+<div class="arithmatex">\[G_{m-1} = \frac{z^m - c^m}{z - c}.\]</div>
+<p>If we think of <span class="arithmatex">\(c\)</span> as fixed and <span class="arithmatex">\(z\)</span> as variable, then <span class="arithmatex">\((z^m - c^m)\)</span> is an <span class="arithmatex">\(m^{\text{th}}\)</span>-degree polynomial in <span class="arithmatex">\(z\)</span>, and <span class="arithmatex">\(z = c\)</span> is a root. The result (1.15) says that this <span class="arithmatex">\(m^{\text{th}}\)</span>-degree polynomial can be factored into the product of the linear term <span class="arithmatex">\((z - c)\)</span> and the <span class="arithmatex">\((m - 1)^{\text{th}}\)</span>-degree polynomial <span class="arithmatex">\(G_{m-1}\)</span>.</p>
+<p>In 1637 Descartes published an important generalization of this result. Let <span class="arithmatex">\(P_n(z)\)</span> denote a general polynomial of degree <span class="arithmatex">\(n\)</span>:</p>
+<div class="arithmatex">\[P_n(z) = z^n + Az^{n-1} + \cdots + Dz + E,\]</div>
+<p>where the coefficients <span class="arithmatex">\(A, \dots, E\)</span> may be complex. Since (1.15) implies</p>
+<div class="arithmatex">\[P_n(z) - P_n(c) = (z - c)\left[G_{n-1} + AG_{n-2} + \cdots + D\right],\]</div>
+<p>we obtain <em>Descartes' Factor Theorem</em> linking the existence of roots to factorizability:</p>
+<p><em>If <span class="arithmatex">\(c\)</span> is a solution of <span class="arithmatex">\(P_n(z) = 0\)</span> then <span class="arithmatex">\(P_n(z) = (z - c) P_{n-1}\)</span>, where <span class="arithmatex">\(P_{n-1}\)</span> is of degree <span class="arithmatex">\((n - 1)\)</span>.</em></p>
+<p>If we could in turn find a root <span class="arithmatex">\(c'\)</span> of <span class="arithmatex">\(P_{n-1}\)</span>, then the same reasoning would yield <span class="arithmatex">\(P_n = (z - c)(z - c') P_{n-2}\)</span>. Continuing in this way, Descartes' theorem therefore holds out the promise of factoring <span class="arithmatex">\(P_n\)</span> into precisely <span class="arithmatex">\(n\)</span> linear factors:</p>
+<div class="arithmatex">\[P_n(z) = (z - c_1)(z - c_2) \cdots (z - c_n). \tag{1.16}\]</div>
+<p>If we do not acknowledge the existence of complex roots (as in the early <span class="arithmatex">\(18^{\text{th}}\)</span> century) then this factorization will be possible in some cases (e.g., <span class="arithmatex">\(z^2 - 1\)</span>), and impossible in others (e.g., <span class="arithmatex">\(z^2 + 1\)</span>). But, in splendid contrast to this, if one admits complex numbers then it can be shown that <span class="arithmatex">\(P_n\)</span> <em>always has <span class="arithmatex">\(n\)</span> roots in <span class="arithmatex">\(\mathbb{C}\)</span>, and the factorization (1.16) is always possible</em>. This is called the <em>Fundamental Theorem of Algebra</em>, and we shall explain its truth in Chapter 7.</p>
+<p>Each factor <span class="arithmatex">\((z - c_k)\)</span> in (1.16) represents a complex number connecting the root <span class="arithmatex">\(c_k\)</span> to the variable point <span class="arithmatex">\(z\)</span>. Figure [1.17a] illustrates this for a general cubic polynomial.</p>
+<!-- page 72 -->
+
+<p><img alt="Geometric diagram for polynomial evaluation with points z, R1, R2, R3, P3(z) and angles phi_1, phi_2, phi_3; Geometric diagram for x^n - 1 factorization showing a circle, point O, C1, C2, P, and distances x+1, x-1, 1, x" src="../assets/page072_fig01.jpg" /></p>
+<p><em>Geometric diagram for polynomial evaluation with points z, R1, R2, R3, P3(z) and angles phi_1, phi_2, phi_3; Geometric diagram for x^n - 1 factorization showing a circle, point O, C1, C2, P, and distances x+1, x-1, 1, x</em></p>
+<p><strong>[1.17] Geometric evaluation of polynomials.</strong> <strong>[a]</strong> If the roots of polynomial <span class="arithmatex">\(P\)</span> are known, then its value at <span class="arithmatex">\(z\)</span> can easily be visualized: Connect the roots to <span class="arithmatex">\(z\)</span>, then add the angles and multiply the lengths to obtain the direction and length of <span class="arithmatex">\(P(z)\)</span>. <strong>[b]</strong> First example of Cotes's geometrical factorization of <span class="arithmatex">\(x^n - 1\)</span>: Here, <span class="arithmatex">\(x^2 - 1 = \mathrm{PC}_1 \cdot \mathrm{PC}_2\)</span>.</p>
+<p>Writing each of these complex numbers in the form <span class="arithmatex">\(R_k e^{i\phi_k}\)</span>, (1.16) takes the more vivid form</p>
+<div class="arithmatex">\[P_n(z) = R_1 R_2 \cdots R_n \, e^{i(\phi_1 + \phi_2 + \cdots + \phi_n)}.\]</div>
+<p>Although the Fundamental Theorem of Algebra was not available to Cotes, let us see how it guarantees that he would succeed in his quest to decompose <span class="arithmatex">\(x^n - 1\)</span> into real linear and quadratic factors. Cotes' polynomial has real coefficients, and, quite generally, we can show that</p>
+<p><em>If a polynomial has real coefficients then its complex roots occur in complex conjugate pairs, and it can be factored into real linear and quadratic factors.</em></p>
+<p>For if the coefficients <span class="arithmatex">\(A, \dots, E\)</span> of <span class="arithmatex">\(P_n(z)\)</span> are all real then <span class="arithmatex">\(P_n(c) = 0\)</span> implies [exercise] <span class="arithmatex">\(P_n(\bar{c}) = 0\)</span>, and the factorization (1.16) contains</p>
+<div class="arithmatex">\[(z - c)(z - \bar{c}) = z^2 - (c + \bar{c})z + c\bar{c} = z^2 - 2\operatorname{Re}(c) z + |c|^2,\]</div>
+<p>which is a real quadratic.</p>
+<p>Let us now discuss how Cotes was able to factorize <span class="arithmatex">\(x^n - 1\)</span> into real linear and quadratic factors by appealing to the geometry of the regular <span class="arithmatex">\(n\)</span>-gon. [An "<span class="arithmatex">\(n\)</span>-gon" is an <span class="arithmatex">\(n\)</span>-sided polygon.] To appreciate the following, place yourself in his <span class="arithmatex">\(18^{\text{th}}\)</span> century shoes and forget all you have just learnt concerning the Fundamental Theorem of Algebra; even forget about complex numbers and the complex plane!</p>
+<p>For the first few values of <span class="arithmatex">\(n\)</span>, the desired factorizations of <span class="arithmatex">\(U_n(x) = x^n - 1\)</span> are not too hard to find:</p>
+<div class="arithmatex">\[
+\begin{aligned}
+U_2(x) &amp;= (x - 1)(x + 1), &amp;&amp; (1.17) \\
+U_3(x) &amp;= (x - 1)(x^2 + x + 1), &amp;&amp; (1.18)
+\end{aligned}
+\]</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

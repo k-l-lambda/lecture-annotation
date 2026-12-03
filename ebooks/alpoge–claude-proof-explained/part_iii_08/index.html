@@ -1,0 +1,2574 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/alpoge%E2%80%93claude-proof-explained/part_iii_08/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>III.8 一般位置下的像：迹公式估计（The images in general position: the trace-formula estimates） - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#iii8-一般位置下的像迹公式估计the-images-in-general-position-the-trace-formula-estimates" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              III.8 一般位置下的像：迹公式估计（The images in general position: the trace-formula estimates）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-源文献中的三条陈述the-three-statements-in-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 源文献中的三条陈述（The three statements in the source）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-从三条陈述到第二部分的假设69from-the-three-statements-to-the-hypotheses-of-part-ii-69" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 从三条陈述到第二部分的假设，§6.9（From the three statements to the hypotheses of Part II, §6.9）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-有限模型中的机制the-mechanism-in-a-finite-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 有限模型中的机制（The mechanism in a finite model）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-源文献中-si-与-p-背后的陈述the-statements-behind-s-i-and-p-in-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 源文献中 (S)、(I) 与 (P) 背后的陈述（The statements behind (S), (I) and (P) in the source）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-权重的交织the-interlacing-of-the-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 权重的交织（The interlacing of the weights）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-此处从源文献假定的内容assumed-here-from-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 此处从源文献假定的内容（Assumed here, from the source）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="iii8-一般位置下的像迹公式估计the-images-in-general-position-the-trace-formula-estimates">III.8 一般位置下的像：迹公式估计（The images in general position: the trace-formula estimates）<a class="headerlink" href="#iii8-一般位置下的像迹公式估计the-images-in-general-position-the-trace-formula-estimates" title="Permanent link">&para;</a></h1>
+<!-- p.129 -->
+
+<p>本节关注第二部分 §6.9–6.10 的线性代数所消耗的两条“小性”陈述，以及把它们与提升链的配对联系起来的那个恒等式。在 Lean 开发中这是三条陈述：LinkS（一族映射的 Gram 块的界；迹陈述）、LinkIRR（一个计数；秩陈述）以及 BesselId（链末端的配对是与这样一张映射的像的内积；配对陈述）。标题需要一点解释。源文献并不证明这些映射的像是几乎正交的。这些像不可能两两正交：由迹陈述，它们的维数之和超过目标的维数（第 2 小节的注 (1)）。源文献所界定的是这一点：每个 <span class="arithmatex">\(w \neq w'\)</span> 的块 <span class="arithmatex">\(B_w^\dagger B_{w'}\)</span>，其大小至多为它在一股位置 (general position) 下所具有的平均大小的 <span class="arithmatex">\((1+\eta_0)(1+\eta_1)\)</span> 倍，其中 <span class="arithmatex">\(\eta_0\)</span> 与 <span class="arithmatex">\(\eta_1\)</span> 是第 1 小节陈述 (S) 中的那些数，至多为 <span class="arithmatex">\(\exp(-x^{\varepsilon/8})\)</span>。于是算子 <span class="arithmatex">\(Q = \sum_w B_w B_w^\dagger\)</span> 在 Hilbert–Schmidt 范数下接近其平均特征值（第 2 小节的注 (1)）。算子 <span class="arithmatex">\(Q\)</span> 不是投影之和。<em>此处证明的 (Proved here)</em>：引理 T1 与推论 T2。本节由三条迹、秩与配对陈述以及 T2 中的大小与子空间条件推出维数界，并带显式常数。它还证明引理 T3，一条关于有限集与权重的陈述，它是“二阶矩”在最简单情形下的机制（对扭 (twist) 求和的 <span class="arithmatex">\(B_\chi^\dagger B_\chi\)</span> 是一个表示的配对数，而其主项是一个质量）。<em>取自源文献的 (Quoted from the source)</em>：三条陈述本身（转写于第 1 小节），以及源文献据以推出它们的那些定理（列于第 4 小节，附 Lean 名称）。空间与映射的构造、算术输入以及 (M) 的组装都是引用的。这些在此一律不加证明。第二部分 §6.10 从本节取用的误差项在第 2 小节末尾复述。下文中的 §1、§2 等，不带部分编号时，指本节的各小节。</p>
+<p>本节引入的字母：<span class="arithmatex">\(\mathrm{W}\)</span>、<span class="arithmatex">\(\mathrm{w}\)</span>（词 (word)）；<span class="arithmatex">\(\mathcal{H}\)</span>、<span class="arithmatex">\(\mathcal{C}_{\mathrm{w}}\)</span>、<span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span>、<span class="arithmatex">\(\mathcal{E}_0\)</span>、<span class="arithmatex">\(\mathcal{E}\)</span>、<span class="arithmatex">\(\mathcal{U}_{\mathrm{w}}\)</span>（空间），连同 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span>、<span class="arithmatex">\(\mathcal{E}_L\)</span>（数域 <span class="arithmatex">\(L\)</span> 上的空间）；<span class="arithmatex">\(P_{\mathrm{w}}\)</span>、<span class="arithmatex">\(B_{\mathrm{w}}\)</span>、<span class="arithmatex">\(K_{\mathrm{ww}'}\)</span>、<span class="arithmatex">\(\mathrm{s}\)</span>、<span class="arithmatex">\(\mathfrak{B}_{\mathrm{w}}\)</span>、<span class="arithmatex">\(\beta_{\mathrm{w}}\)</span>、<span class="arithmatex">\(\Psi\)</span>、<span class="arithmatex">\(\Psi_{\mathrm{w}}\)</span>、<span class="arithmatex">\(\Lambda\)</span>、<span class="arithmatex">\(\pi_\Sigma\)</span>（映射与配对）；<span class="arithmatex">\(d_{\mathrm{w}}\)</span>、<span class="arithmatex">\(d_{\mathrm{w}}^{\mathrm{ram}}\)</span>、<span class="arithmatex">\(D_*\)</span>、<span class="arithmatex">\(D_r\)</span>（维数）；<span class="arithmatex">\(\eta_0\)</span>、<span class="arithmatex">\(\eta_1\)</span>、<span class="arithmatex">\(\varepsilon_0\)</span>、<span class="arithmatex">\(\delta_p\)</span>、<span class="arithmatex">\(\delta_\varepsilon\)</span>、<span class="arithmatex">\(\varkappa\)</span>、<span class="arithmatex">\(\alpha_{\mathrm{ram}}\)</span>、<span class="arithmatex">\(\alpha'\)</span>、<span class="arithmatex">\(\varepsilon_z\)</span>、<span class="arithmatex">\(\varepsilon_C\)</span>（小数）；<span class="arithmatex">\(G\)</span>、<span class="arithmatex">\(C_G\)</span>、<span class="arithmatex">\(C_0\)</span>、<span class="arithmatex">\(C_H\)</span>、<span class="arithmatex">\(J\)</span>、<span class="arithmatex">\(c_0(\mathrm{w})\)</span>、<span class="arithmatex">\(\lambda_{\mathrm{w}}\)</span>（常数）；<span class="arithmatex">\(\mathrm{Wg}\)</span>、<span class="arithmatex">\(\mathcal{T}(\mathrm{w})\)</span>、<span class="arithmatex">\(\xi_i\)</span>、<span class="arithmatex">\(\psi_i\)</span>、<span class="arithmatex">\(\theta_j\)</span>、<span class="arithmatex">\(e_j'\)</span>、<span class="arithmatex">\(\Delta\)</span>（在 §2、§4、§5 中）；以及仅在 §3 中出现的 <span class="arithmatex">\(\mathcal{I}\)</span>、<span class="arithmatex">\(\mathcal{I}'\)</span>、<span class="arithmatex">\(\omega\)</span>、<span class="arithmatex">\(\omega'\)</span>、<span class="arithmatex">\(G_i\)</span>、<span class="arithmatex">\(\mathrm{Rep}\)</span>、<span class="arithmatex">\(A\)</span>、<span class="arithmatex">\(\mathrm{inv}\)</span>、<span class="arithmatex">\(\Theta_\chi\)</span>、<span class="arithmatex">\(B_\chi\)</span>、<span class="arithmatex">\(\mathcal{N}\)</span>、<span class="arithmatex">\(\mathcal{N}^\circ\)</span>、<span class="arithmatex">\(\mathrm{m}\)</span>、<span class="arithmatex">\(\sigma\)</span>、<span class="arithmatex">\(\ell_0\)</span>、<span class="arithmatex">\(s_i\)</span>。字母 <span class="arithmatex">\(Q\)</span>、<span class="arithmatex">\(D\)</span>、<span class="arithmatex">\(S\)</span>、<span class="arithmatex">\(\varepsilon\)</span>、<span class="arithmatex">\(\eta\)</span>、<span class="arithmatex">\(\alpha\)</span>、<span class="arithmatex">\(u\)</span>、<span class="arithmatex">\(H\)</span> 取第二部分 §6.9–6.10 的含义：<span class="arithmatex">\(Q\)</span> 是算子 <span class="arithmatex">\(B_{\mathrm{w}}B_{\mathrm{w}}^\dagger\)</span> 之和，<span class="arithmatex">\(D\)</span> 是</p>
+<!-- p.130 -->
+
+<p>目标的维数，<span class="arithmatex">\(S\)</span> 是各源空间的总维数，<span class="arithmatex">\(\varepsilon\)</span>、<span class="arithmatex">\(\eta\)</span>、<span class="arithmatex">\(\alpha\)</span> 是 §6.9 的引理的三个常数，而 <span class="arithmatex">\(u\)</span>、<span class="arithmatex">\(H\)</span> 是 §6.10 的展度 (spread) 与高度界。自推论 T2 起，在水平素数 (level prime) 处损失的方向所占的份额记作 <span class="arithmatex">\(\alpha_{\mathrm{ram}}\)</span>；它是该引理常数 <span class="arithmatex">\(\alpha\)</span> 的一部分，在推论 T2 中该常数为 <span class="arithmatex">\(\alpha_{\mathrm{ram}} + \alpha'\)</span>，它不是 §6.10 的 <span class="arithmatex">\(\alpha = u/(u+t)\)</span>。目标空间在 §6.9 中称为 <span class="arithmatex">\(\mathcal{H}\)</span>，此处写作 <span class="arithmatex">\(\mathcal{H}\)</span>。字母 <span class="arithmatex">\(k\)</span>、<span class="arithmatex">\(m\)</span>、<span class="arithmatex">\(t_0\)</span>、<span class="arithmatex">\(f\)</span>、<span class="arithmatex">\(r\)</span>、<span class="arithmatex">\(g_0\)</span>、<span class="arithmatex">\(g_1\)</span>、<span class="arithmatex">\(q\)</span>、<span class="arithmatex">\(d\)</span>、<span class="arithmatex">\(b\)</span> 取 §III.4 与 §III.5 的含义；<span class="arithmatex">\(k\)</span> 是初始秩，<span class="arithmatex">\(m\)</span> 是提升的个数，<span class="arithmatex">\(t_0\)</span> 是在 §III.4 中写作 <span class="arithmatex">\(t\)</span>、在 §III.5 中写作 <span class="arithmatex">\(t_0\)</span> 的那个整数参数（即秩的 Lean 记录中的字段 t），<span class="arithmatex">\(f = 2n\)</span> 是权重位的个数，<span class="arithmatex">\(r = k + m - 1\)</span>，<span class="arithmatex">\(g_0\)</span>、<span class="arithmatex">\(g_1\)</span> 是两个水平素数，<span class="arithmatex">\(q\)</span>、<span class="arithmatex">\(d\)</span> 是辅助素数，而 <span class="arithmatex">\(b = \exp(x^\varepsilon)\)</span> 且 <span class="arithmatex">\(0 &lt; \varepsilon &lt; 1/52\)</span>。<span class="arithmatex">\(\|A\|_{\mathrm{HS}}^2 = \operatorname{tr}(A^\dagger A)\)</span> 是平方 Hilbert–Schmidt 范数，<span class="arithmatex">\(A^\dagger\)</span> 是伴随。内积在第一变量上共轭线性、在第二变量上线性。<span class="arithmatex">\(V^\vee\)</span> 是复空间 <span class="arithmatex">\(V\)</span> 上 <span class="arithmatex">\(\mathbb{C}\)</span>-线性形式构成的空间。字母 <span class="arithmatex">\(\nu\)</span> 在出现之处表示一个维数，而 <span class="arithmatex">\(j\)</span>、<span class="arithmatex">\(j'\)</span>、<span class="arithmatex">\(l\)</span>、<span class="arithmatex">\(t\)</span> 是下标。指数函数在本节写作 <span class="arithmatex">\(\exp\)</span>，因为 <span class="arithmatex">\(e\)</span> 是 §6.9 的引理中的一个常数。</p>
+<p><em>其他字母 (Other letters)。</em> 在不止一处使用的：<span class="arithmatex">\(\varphi\)</span> 与 <span class="arithmatex">\(F\)</span>（<span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span> 或 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 的元素，以及 <span class="arithmatex">\(\mathcal{E}_0\)</span> 或 <span class="arithmatex">\(\mathcal{E}_L\)</span> 的元素）；<span class="arithmatex">\(x_0\)</span>（关于 <span class="arithmatex">\(x\)</span> 的阈值）以及 <span class="arithmatex">\(c\)</span>、<span class="arithmatex">\(c'\)</span>、<span class="arithmatex">\(C\)</span>、<span class="arithmatex">\(C'\)</span>（正常数），它们在各处出现时并不相同；<span class="arithmatex">\(y\)</span>（引理 T3 证明中的一个实数，以及 §4 中的 <span class="arithmatex">\(x^{\varepsilon/8}\)</span>）；<span class="arithmatex">\(i\)</span>（<span class="arithmatex">\(c_i\)</span>、<span class="arithmatex">\(\xi_i\)</span>、<span class="arithmatex">\(\psi_i\)</span> 中的下标，§3 中 <span class="arithmatex">\(\mathcal{I}\)</span> 的一个元素，以及 §1 中 <span class="arithmatex">\(iF\)</span> 里的虚数单位）；<span class="arithmatex">\(v\)</span>（(R1) 与 (R2) 中的一个有限位，以及 (R3) 中的一个正实数）；<span class="arithmatex">\(X\)</span>（(R2) 中一族向量，以及 (R4) 中一个多项式的变量）；<span class="arithmatex">\(g\)</span>（(R2) 中一个群元素，以及 (R4) 中一个素数）；<span class="arithmatex">\(A\)</span>（一个秩，在 (R2) 与 (R3) 中）。仅在一处使用并在该处解释的：<span class="arithmatex">\(\mathrm{s}\)</span>（§2 的内均值，一个实数；它不是映射 <span class="arithmatex">\(\mathrm{s}\)</span>）；<span class="arithmatex">\(\mathcal{X}\)</span>、<span class="arithmatex">\(\mathcal{Z}\)</span>、<span class="arithmatex">\(\mathcal{Y}\)</span>、<span class="arithmatex">\(h\)</span>（引理 T1(d) 与推论 T2 的证明中）；<span class="arithmatex">\(\Xi\)</span>、<span class="arithmatex">\(\zeta\)</span>、<span class="arithmatex">\(\zeta'\)</span>、<span class="arithmatex">\(p\)</span>（注中）；<span class="arithmatex">\(Y\)</span>、<span class="arithmatex">\(\rho\)</span>、<span class="arithmatex">\(\chi\)</span>（§3）；<span class="arithmatex">\(\tau\)</span>、<span class="arithmatex">\(K(\tau)\)</span>、<span class="arithmatex">\(K''\)</span>、<span class="arithmatex">\(s_0\)</span>（(R1)）；<span class="arithmatex">\(E/E^+\)</span>、<span class="arithmatex">\(J\)</span>、<span class="arithmatex">\(Z\)</span>、<span class="arithmatex">\(\Phi\)</span>、<span class="arithmatex">\(\varrho_v\)</span>（(R2)）。§5 的数 <span class="arithmatex">\(e_0'\)</span> 是诸 <span class="arithmatex">\(e_j'\)</span> 中的第一个；它不是 (S) 的 <span class="arithmatex">\(\varepsilon_0\)</span>。</p>
+<p><em>这些字母是局部的 (The letters are local)。</em> 本节没有任何字母被改动以与第三部分其他节保持一致，而其中若干在其他节另有含义。最可能造成混淆的冲突如下。<span class="arithmatex">\(C_0\)</span> 在此为 3；在 §III.7 中它是一个满足 <span class="arithmatex">\(C_0 \ge 28\)</span> 的常数。<span class="arithmatex">\(\mathcal{H}\)</span> 在此是目标空间；在 §III.7 中它是一个高度。<span class="arithmatex">\(G\)</span> 在此以及在第二部分 §6.10 中是数 <span class="arithmatex">\(\exp(C_G m^5 f x^\varepsilon)\)</span>；在 §III.7 中它是一个群。<span class="arithmatex">\(\mathcal{T}(\mathrm{w})\)</span> 在此是一个水平素数，正如 <span class="arithmatex">\(\mathcal{T}\)</span> 在第二部分 §6.7 中那样；在 §III.6 中 <span class="arithmatex">\(\mathcal{T}\)</span> 是一个集合。<span class="arithmatex">\(\varsigma_i\)</span> 在此是子式 (minor)（§3）；在 §III.4 与 §III.7 中 <span class="arithmatex">\(\varsigma\)</span> 是由秩构成的一个数。<span class="arithmatex">\(\Lambda\)</span> 在此是一张映射；在 §III.6 中 <span class="arithmatex">\(\Lambda_w\)</span> 是格，而在别处 <span class="arithmatex">\(\Lambda\)</span> 是 von Mangoldt 函数。<span class="arithmatex">\(\Xi\)</span> 在此是一张随机酉映射；在 §III.6 中它是一个素数集合，在 §III.7 中它是一个算子。<span class="arithmatex">\(\Psi\)</span>、<span class="arithmatex">\(\Psi_{\mathrm{w}}\)</span> 在此是酉映射，<span class="arithmatex">\(\psi_i\)</span> 是权重；在 §III.4 中 <span class="arithmatex">\(\Psi = \psi + 1\)</span>，而 <span class="arithmatex">\(\psi\)</span> 是秩；在 §III.9 中 <span class="arithmatex">\(\Psi\)</span> 是一个特征。<span class="arithmatex">\(\Delta\)</span> 在此是权重的步长（§5）；在 §III.4 中它是权重区间的宽度。另：<span class="arithmatex">\(\alpha\)</span> 在此是一个常数，而在 §III.6 中是族的一个成员（本节的“词”；见 §1）；<span class="arithmatex">\(\mathfrak{B}\)</span> 与 <span class="arithmatex">\(c_0\)</span> 出现于 §III.9，<span class="arithmatex">\(\varkappa_v\)</span> 出现于 §III.7，<span class="arithmatex">\(\mathcal{Y}\)</span> 出现于 §III.5，含义各不相同。</p>
+<h2 id="1-源文献中的三条陈述the-three-statements-in-the-source">1. 源文献中的三条陈述（The three statements in the source）<a class="headerlink" href="#1-源文献中的三条陈述the-three-statements-in-the-source" title="Permanent link">&para;</a></h2>
+<p><em>数据 (The data)。</em> 在尺度 <span class="arithmatex">\(x\)</span> 上，源文献处理一个记录（Lean：D7），它在许多其他东西之外还含有以下内容。它们是该记录的字段。它们与自守形式空间的等同是在源文献中由进一步的假设作出的，那些假设未被阅读（见 §6）。</p>
+<ul>
+<li>
+<p>词的有限集 <span class="arithmatex">\(\mathrm{W}\)</span>。每个词 <span class="arithmatex">\(\mathrm{w}\)</span> 有 <span class="arithmatex">\(\{0,1\}^{k-2}\)</span> 中的一个字母序列，且不同的词有不同的序列（letter、letter_inj）。一个词在 <span class="arithmatex">\(f\)</span> 个权重位中的每一处固定一个 <span class="arithmatex">\(k\)</span> 个变量的酉群的权重 <span class="arithmatex">\(\xi = (\xi_0 &gt; \cdots &gt; \xi_{k-1})\)</span>；见 §5。</p>
+</li>
+<li>
+<p>一个维数为 <span class="arithmatex">\(D\)</span> 的复内积空间 <span class="arithmatex">\(\mathcal{H}\)</span>（HH、Da11），以及一个实数 <span class="arithmatex">\(D_* &gt; 0\)</span>（Dstar）。<span class="arithmatex">\(D_*\)</span> 的正性不是该记录的一个字段。它由其他记录的两个字段推出：Dstar_eq 与 Dstar_pos。</p>
+</li>
+<li>
+<p>对每个词，一个维数为 <span class="arithmatex">\(d_{\mathrm{w}}\)</span> 的复内积空间 <span class="arithmatex">\(\mathcal{C}_{\mathrm{w}}\)</span>（Cu、duS），一个子空间</p>
+</li>
+</ul>
+<!-- p.131 -->
+
+<p><span class="arithmatex">\(\mathcal{M}_{\mathrm{w}} \subset \mathcal{C}_{\mathrm{w}}\)</span>，其维数为 <span class="arithmatex">\(d_{\mathrm{w}}^{\mathrm{ram}}\)</span>（Mram、du），一张线性映射 <span class="arithmatex">\(P_{\mathrm{w}} : \mathcal{C}_{\mathrm{w}} \to \mathcal{H}\)</span>（Pu），以及一个数 <span class="arithmatex">\(c_0(\mathrm{w}) \ge 0\)</span>（c0，两个体积之积除以一个维数）。当 <span class="arithmatex">\(c_0(\mathrm{w}) &gt; 0\)</span> 时置</p>
+<div class="arithmatex">\[
+B_{\mathrm{w}} = c_0(\mathrm{w})^{-1/2}P_{\mathrm{w}}, \qquad K_{\mathrm{ww}'} = B_{\mathrm{w}}^\dagger B_{\mathrm{w}'} : \mathcal{C}_{\mathrm{w}'} \to \mathcal{C}_{\mathrm{w}}. \tag{III.214}
+\]</div>
+<p>当 <span class="arithmatex">\(c_0(\mathrm{w}) = 0\)</span> 时，源文献的定义给出 <span class="arithmatex">\(K_{\mathrm{ww}'} = 0\)</span>。用第二部分 §6.9 的记号，映射 <span class="arithmatex">\(B_i\)</span> 即 <span class="arithmatex">\(P_{\mathrm{w}}\)</span>，空间 <span class="arithmatex">\(V_i\)</span> 即 <span class="arithmatex">\(\mathcal{C}_{\mathrm{w}}\)</span>，而权重为 <span class="arithmatex">\(c_i = 1/c_0(\mathrm{w})\)</span>（字母 <span class="arithmatex">\(c_i\)</span> 是 §6.9 的那个；记录中的数 <span class="arithmatex">\(c_0(\mathrm{w})\)</span> 不是诸 <span class="arithmatex">\(c_i\)</span> 之一）；于是 <span class="arithmatex">\(K_i = K_{\mathrm{ww}}\)</span>，且 <span class="arithmatex">\(Q = \sum_{\mathrm{w}} B_{\mathrm{w}}B_{\mathrm{w}}^\dagger\)</span>。</p>
+<ul>
+<li>
+<p>一个维数为 <span class="arithmatex">\(D_t\)</span> 的复内积空间 <span class="arithmatex">\(\mathcal{E}_0\)</span>（EE），以及一张保持范数的共轭线性映射 <span class="arithmatex">\(\mathrm{s} : \mathcal{E}_0 \to \mathcal{H}\)</span>（sEE）。于是对 <span class="arithmatex">\(c \in \mathbb{C}\)</span> 有 <span class="arithmatex">\(\mathrm{s}(cF) = \bar{c}\,\mathrm{s}(F)\)</span>，且 <span class="arithmatex">\(\mathrm{s}\)</span> 是单射。其像 <span class="arithmatex">\(\mathcal{E} = \mathrm{s}(\mathcal{E}_0)\)</span> 是 <span class="arithmatex">\(\mathcal{H}\)</span> 的一个维数为 <span class="arithmatex">\(D_t\)</span> 的复子空间。存在一个数 <span class="arithmatex">\(\delta_p \le 1\)</span> 使 <span class="arithmatex">\(D_t = (1-\delta_p)D\)</span>（Drows、delp、D_eq）。空间 <span class="arithmatex">\(\mathcal{E}_0\)</span> 与 <span class="arithmatex">\(\mathcal{E}\)</span> 的元素在 <span class="arithmatex">\(\mathrm{s}\)</span> 之下相同，标量作用互为共轭。下文将它们分开看待。</p>
+</li>
+<li>
+<p>对每个词，一个配对 <span class="arithmatex">\(\mathfrak{B}_{\mathrm{w}} : \mathcal{M}_{\mathrm{w}} \times \mathcal{E}_0 \to \mathbb{C}\)</span>，在每个变量上对 <span class="arithmatex">\(\mathbb{C}\)</span> 线性（Bu、Bu_linL、Bu_linR）。在源文献中它代表第二部分 §6.2 的 <span class="arithmatex">\(m\)</span> 个提升之链末端的配对，即链的起点空间与终点空间之间的配对（它通过字段 perCo1 与 Pt1lCo1 与链相连，这两个字段未被阅读）。两个空间都带有数域 <span class="arithmatex">\(L \subset \mathbb{C}\)</span> 上的结构：有 <span class="arithmatex">\(L\)</span>-向量空间 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 与 <span class="arithmatex">\(\mathcal{E}_L\)</span>，其中含格，以及映射 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L} \to \mathcal{M}_{\mathrm{w}}\)</span> 与 <span class="arithmatex">\(\mathcal{E}_L \to \mathcal{E}_0\)</span>，它们在 <span class="arithmatex">\(L\)</span> 上线性（jN、jEE），并且在此之下 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 的一个 <span class="arithmatex">\(L\)</span>-基是 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span> 的一个 <span class="arithmatex">\(\mathbb{C}\)</span>-基，<span class="arithmatex">\(\mathcal{E}_L\)</span> 的一个 <span class="arithmatex">\(L\)</span>-基是 <span class="arithmatex">\(\mathcal{E}_0\)</span> 的一个 <span class="arithmatex">\(\mathbb{C}\)</span>-基（jN_basis、jEE_basis；线性无关与张成）。第二张映射到 <span class="arithmatex">\(\mathcal{E}_0\)</span> 而不映到 <span class="arithmatex">\(\mathcal{E}\)</span>：与 <span class="arithmatex">\(\mathrm{s}\)</span> 复合后它在 <span class="arithmatex">\(L\)</span> 上共轭半线性，故仅当 <span class="arithmatex">\(L \subset \mathbb{R}\)</span> 时才是 <span class="arithmatex">\(L\)</span>-线性的。特别地</p>
+</li>
+</ul>
+<div class="arithmatex">\[
+\dim_L \mathcal{E}_L = D_t. \tag{III.215}
+\]</div>
+<p>（RRV_finrank）。存在一张 <span class="arithmatex">\(L\)</span>-双线性的配对 <span class="arithmatex">\(\mathfrak{B}_{\mathrm{w}}^{\mathrm{alg}} : \mathcal{M}_{\mathrm{w},L} \times \mathcal{E}_L \to L\)</span>（Bk）。第二部分 §6.8–6.10 的斜率就是这些格的斜率。</p>
+<p><em>与 §III.6 的字母的比较 (Comparison with the letters of §III.6)。</em> 以下内容是在 Lean 记录的类型中被核对的。字段 <span class="arithmatex">\(L\)</span> 就是 §III.6 的系数域 <span class="arithmatex">\(L_0\)</span>（LL，以及嵌入 embLL）。各词就是 §III.6 的成员 <span class="arithmatex">\(\alpha\)</span>（Word）。空间 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 就是承载粘合格 (glued lattice) <span class="arithmatex">\(\Lambda_\alpha^0\)</span> 的空间 <span class="arithmatex">\(U_\alpha\)</span>（Nu），而 <span class="arithmatex">\(\mathcal{E}_L\)</span> 就是带格 <span class="arithmatex">\(\mathcal{R}\)</span> 的空间 <span class="arithmatex">\(U'\)</span>（RR）：映射 jN 与 jEE 的源是 (div_Nu u).V 与 div_RR.V，在 Lean 中未作核对；<span class="arithmatex">\(\mathfrak{B}_{\mathrm{w}}^{\mathrm{alg}}\)</span>（BK）就是 §III.6 的配对 <span class="arithmatex">\(\langle,\rangle_\alpha\)</span>（perCo1），而 §2 的水平素数 <span class="arithmatex">\(\mathcal{T}(\mathrm{w})\)</span> 就是 §III.6 的素数 <span class="arithmatex">\(\mathrm{Lv}_\alpha\)</span>；两节用同样的话描述它们。§III.7 的字母未被比较。族的指标 (index) 是词。它不是赫克特征 (Hecke character)：在源文献中，按赫克特征作的扭构成另一个指标（Tup），每个位附加一个扭（muAt）。按我们的理解，它用于粘合格（第二部分 §6.8）。空间 <span class="arithmatex">\(\mathcal{E}_0\)</span> 与配对 <span class="arithmatex">\(\mathfrak{B}_{\mathrm{w}}\)</span> 不依赖它：Tup 不出现在 EE 与 Bu 的类型中，也不出现在 LinkS_at、Frame_at 与 frame_at_of 中。</p>
+<p><em>平移 (Translates)。</em> 第二部分 §4.2 的每个平移对应一个记录，且每个记录有自己的一套词（Lean：QuadraticLogDerivCongr.lean 中的定义 data，其指标集族为 fun u0 =&gt; (Fin.D x (M.pt u0)).what2_word；其中 u0 是平移而 u 是词）。第二部分 §4.2 的表格中的权重依赖于平移而不依赖于词（w u0 j）。水平素数、高度与秩同时依赖于平移与词（T u0 u、h u0 u、d u0 u）。</p>
+<p><strong>陈述 (S) (Statement (S))</strong>（Lean：LinkS_at、LinkS，取 <span class="arithmatex">\(C_0 = 3\)</span>）。置 <span class="arithmatex">\(G = \exp(C_G m^5 f x^\varepsilon)\)</span>，其中 <span class="arithmatex">\(C_G &gt; 0\)</span> 是该族的一个常数。存在 <span class="arithmatex">\(x_0\)</span>，使得对每个 <span class="arithmatex">\(x \ge x_0\)</span> 以及族在尺度 <span class="arithmatex">\(x\)</span> 上的每个记录，</p>
+<!-- p.132 -->
+
+<p>都有实数 <span class="arithmatex">\(\eta_0\)</span>、<span class="arithmatex">\(\eta_1\)</span> 与 <span class="arithmatex">\(\varepsilon_0 \ge 0\)</span> 满足</p>
+<div class="arithmatex">\[
+\eta_0 \le \exp(-x^{\varepsilon/8}), \qquad \eta_1 \le \exp(-x^{\varepsilon/8}), \qquad \sqrt{\varepsilon_0} \le \exp(-x^{\varepsilon/8}), \tag{III.216}
+\]</div>
+<p>使得，若</p>
+<div class="arithmatex">\[
+C_0^{-1} \le \frac{d_{\mathrm{w}} G^2}{D_*} \le C_0 \quad \text{对每个词 } \mathrm{w}, \tag{III.217}
+\]</div>
+<p>则</p>
+<div class="arithmatex">\[
+\|K_{\mathrm{ww}'}\|_{\mathrm{HS}}^2 \le (1+\eta_0)\frac{d_{\mathrm{w}}d_{\mathrm{w}'}}{D_*} \quad (\mathrm{w} \neq \mathrm{w}'), \tag{III.218}
+\]</div>
+<div class="arithmatex">\[
+\|K_{\mathrm{ww}} - 1\|_{\mathrm{HS}}^2 \le \varepsilon_0 d_{\mathrm{w}}, \tag{III.219}
+\]</div>
+<div class="arithmatex">\[
+D \le (1+\eta_1)D_*. \tag{III.220}
+\]</div>
+<p>在源文献的证明中，这三个数取 <span class="arithmatex">\(\eta_0 = b^{-6}\)</span>、<span class="arithmatex">\(\varepsilon_0 = 2C_0/G + 2\exp(-kf\log k)\)</span> 与 <span class="arithmatex">\(\eta_1 = \exp(-crf\log r)\)</span>，其中 <span class="arithmatex">\(c &gt; 0\)</span> 是常数（linkS_concl）。所以它们的大小为 <span class="arithmatex">\(\exp(-c'x^\varepsilon)\)</span>，而 (III.216) 是对此的一个较弱、一致的记录方式。当 (III.217) 对某个记录不成立时，该证明取 <span class="arithmatex">\(\eta_0 = \eta_1 = \varepsilon_0 = 0\)</span>，蕴含便为空（linkS_of_standing_hypotheses）。源文献对满足关于词的各水平素数的进一步条件的族证明 (S)（TuSize）。</p>
+<p><strong>陈述 (I) (Statement (I))</strong>（Lean：LinkIRR）。存在 <span class="arithmatex">\(x_0\)</span>，使得对 <span class="arithmatex">\(x \ge x_0\)</span> 以及族在尺度 <span class="arithmatex">\(x\)</span> 上的每个记录，</p>
+<div class="arithmatex">\[
+0 \le \delta_p \le \exp(-x^{\varepsilon_z/7}), \qquad \varepsilon_z = \varepsilon/J_z, \tag{III.221}
+\]</div>
+<p>其中 <span class="arithmatex">\(J_z \ge 1\)</span> 是该族的一个常数。于是 <span class="arithmatex">\(\mathcal{E}\)</span> 几乎就是整个 <span class="arithmatex">\(\mathcal{H}\)</span>。</p>
+<p><strong>陈述 (P) (Statement (P))</strong>（Lean：BesselId）。对每个记录：(P1) 对 <span class="arithmatex">\(\varphi \in \mathcal{M}_{\mathrm{w},L}\)</span> 与 <span class="arithmatex">\(F \in \mathcal{E}_L\)</span>，有 <span class="arithmatex">\(\mathfrak{B}_{\mathrm{w}}(\varphi,F) = \mathfrak{B}_{\mathrm{w}}^{\mathrm{alg}}(\mathrm{s}\varphi,F)\)</span>，右端经由 <span class="arithmatex">\(L\)</span> 的固定嵌入在 <span class="arithmatex">\(\mathbb{C}\)</span> 中被读取，而左端的 <span class="arithmatex">\(\varphi\)</span>、<span class="arithmatex">\(F\)</span> 取它们在 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span> 与 <span class="arithmatex">\(\mathcal{E}_0\)</span> 中的像；(P2) 存在 <span class="arithmatex">\(\mathcal{E}_0\)</span> 的一张酉映射 <span class="arithmatex">\(\Psi\)</span>，并且对每个词存在一个复数 <span class="arithmatex">\(\lambda_{\mathrm{w}} \neq 0\)</span> 与 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span> 的一张酉映射 <span class="arithmatex">\(\Psi_{\mathrm{w}}\)</span>，使得</p>
+<div class="arithmatex">\[
+\mathfrak{B}_{\mathrm{w}}(\varphi,F) = \lambda_{\mathrm{w}}\,\langle \mathrm{s}\Psi F, P_{\mathrm{w}}\Psi_{\mathrm{w}}\varphi\rangle_{\mathcal{H}} \qquad (\varphi \in \mathcal{M}_{\mathrm{w}},\ F \in \mathcal{E}_0). \tag{III.222}
+\]</div>
+<p>两端对 <span class="arithmatex">\(\varphi\)</span> 与对 <span class="arithmatex">\(F\)</span> 都是线性的。对右端与 <span class="arithmatex">\(F\)</span>：把 <span class="arithmatex">\(F\)</span> 换成 <span class="arithmatex">\(iF\)</span>。则 <span class="arithmatex">\(\Psi F\)</span> 乘以 <span class="arithmatex">\(i\)</span>，因为 <span class="arithmatex">\(\Psi\)</span> 是线性的；<span class="arithmatex">\(\mathrm{s}\Psi F\)</span> 乘以 <span class="arithmatex">\(-i\)</span>，因为 <span class="arithmatex">\(\mathrm{s}\)</span> 是共轭线性的；而内积乘以 <span class="arithmatex">\(i\)</span>，因为它在其第一变量上共轭线性。映射 <span class="arithmatex">\(\mathrm{s}\)</span> 不能省去：对 <span class="arithmatex">\(\mathcal{H}\)</span> 的一个复子空间 <span class="arithmatex">\(\mathcal{E}\)</span>，在 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}} \times \mathcal{E}\)</span> 上线性、且等于 <span class="arithmatex">\(\lambda_{\mathrm{w}}\langle\Psi F, P_{\mathrm{w}}\Psi_{\mathrm{w}}\varphi\rangle\)</span>（其中 <span class="arithmatex">\(\Psi\)</span> 在 <span class="arithmatex">\(\mathcal{E}\)</span> 上酉）的配对，除非为零，否则不存在：左端会乘以 <span class="arithmatex">\(i\)</span> 而右端乘以 <span class="arithmatex">\(-i\)</span>。在 Lean 中，sEE 具有从 EE 到目标的共轭线性等距映射的类型，配对 besS 是 inner (sEE F) (Pu . . .)，而 BesselId 断言 Bu u phi F = a * besS u (U phi) (V F)，其中 V 是 EE 的、U 是 <span class="arithmatex">\(\varphi\)</span> 所在空间的线性等距等价。在源文献中 (P) 是陈述 LinkDIV_at 的一个条款。该名称指的是源文献中 <span class="arithmatex">\(\langle \mathrm{s}F, P_{\mathrm{w}}\varphi\rangle\)</span> 被实现为 <span class="arithmatex">\(F\)</span> 的一个 Bessel 周期；在 (III.222) 的形式中不出现任何积分。</p>
+<h2 id="2-从三条陈述到第二部分的假设69from-the-three-statements-to-the-hypotheses-of-part-ii-69">2. 从三条陈述到第二部分的假设，§6.9（From the three statements to the hypotheses of Part II, §6.9）<a class="headerlink" href="#2-从三条陈述到第二部分的假设69from-the-three-statements-to-the-hypotheses-of-part-ii-69" title="Permanent link">&para;</a></h2>
+<p>第二部分 §6.9 的引理有三个假设，常数分别为 <span class="arithmatex">\(\varepsilon\)</span>、<span class="arithmatex">\(\eta\)</span>、<span class="arithmatex">\(\alpha\)</span>：对角块的一个界 <span class="arithmatex">\(\sum_i \|K_i - 1\|_{\mathrm{HS}}^2 \le \varepsilon S\)</span>；算子 <span class="arithmatex">\(Q\)</span> 的一个界 <span class="arithmatex">\(\operatorname{tr}(Q^2) \le (1+\eta)(\operatorname{tr} Q)^2/D\)</span>；以及总余维数至多为 <span class="arithmatex">\(\alpha S\)</span> 的一些子空间。其结论是：这些像张成整个目标，至多除开一个维数不超过 <span class="arithmatex">\((\eta + 4\alpha + 4\sqrt{\varepsilon})D\)</span> 的部分。这就是 §6.9 中证明所给出的形式。§6.9 的式子中以 <span class="arithmatex">\(2\eta\)</span> 代替 <span class="arithmatex">\(\eta\)</span>，那更弱。本节处处使用带 <span class="arithmatex">\(\eta\)</span> 的形式，且</p>
+<!-- p.133 -->
+
+<p>源文献也是如此（FrameLA1；见下）。下一条引理由 (III.218)–(III.220) 得到前两个假设。</p>
+<p><strong>引理 T1 (Lemma T1)。</strong> 设 <span class="arithmatex">\(\mathcal{H}\)</span> 是一个维数 <span class="arithmatex">\(D \ge 1\)</span> 的复内积空间，<span class="arithmatex">\(\mathrm{W}\)</span> 是一个有限非空集，并且对 <span class="arithmatex">\(\mathrm{w} \in \mathrm{W}\)</span> 设 <span class="arithmatex">\(B_{\mathrm{w}} : \mathcal{C}_{\mathrm{w}} \to \mathcal{H}\)</span> 是从一个维数 <span class="arithmatex">\(d_{\mathrm{w}} \ge 1\)</span> 的内积空间出发的线性映射。置 <span class="arithmatex">\(K_{\mathrm{ww}'} = B_{\mathrm{w}}^\dagger B_{\mathrm{w}'}\)</span>、<span class="arithmatex">\(Q = \sum_{\mathrm{w}} B_{\mathrm{w}}B_{\mathrm{w}}^\dagger\)</span> 以及 <span class="arithmatex">\(S = \sum_{\mathrm{w}} d_{\mathrm{w}}\)</span>。</p>
+<p>(a) <span class="arithmatex">\(\operatorname{tr} Q = \sum_{\mathrm{w}} \operatorname{tr} K_{\mathrm{ww}}\)</span>，且 <span class="arithmatex">\(\operatorname{tr}(Q^2) = \sum_{\mathrm{w},\mathrm{w}'}\|K_{\mathrm{ww}'}\|_{\mathrm{HS}}^2\)</span>。</p>
+<p>(b) 设 <span class="arithmatex">\(D_* &gt; 0\)</span>、<span class="arithmatex">\(\eta_0 \ge -1\)</span>、<span class="arithmatex">\(\varepsilon_0 \ge 0\)</span>，并假定 (III.218) 与 (III.219)。则</p>
+<div class="arithmatex">\[
+\operatorname{tr}(Q^2) \le (1+\eta_0)\frac{S^2}{D_*} + (1+\sqrt{\varepsilon_0})^2 S, \qquad \operatorname{tr} Q \ge (1-\sqrt{\varepsilon_0})S, \qquad \sum_{\mathrm{w}}\|K_{\mathrm{ww}} - 1\|_{\mathrm{HS}}^2 \le \varepsilon_0 S. \tag{III.223}
+\]</div>
+<p>(c) 另外假定 (III.220)，并设 <span class="arithmatex">\(0 &lt; \varkappa \le \tfrac14\)</span> 使得</p>
+<div class="arithmatex">\[
+D_* \le \varkappa S, \qquad \eta_0 \le \varkappa/2, \qquad \eta_1 \le \varkappa/2, \qquad \sqrt{\varepsilon_0} \le \varkappa/2. \tag{III.224}
+\]</div>
+<p>则</p>
+<div class="arithmatex">\[
+\operatorname{tr}(Q^2) \le (1+5\varkappa)\frac{(\operatorname{tr} Q)^2}{D}, \qquad \varepsilon_0 \le \tfrac{1}{64}. \tag{III.225}
+\]</div>
+<p>(d) 在 (c) 的假设下，设 <span class="arithmatex">\(\mathcal{U}_{\mathrm{w}} \subset \mathcal{C}_{\mathrm{w}}\)</span> 是满足 <span class="arithmatex">\(\sum_{\mathrm{w}}(d_{\mathrm{w}} - \dim \mathcal{U}_{\mathrm{w}}) \le \alpha S\)</span> 的子空间，设 <span class="arithmatex">\(\mathcal{E} \subset \mathcal{H}\)</span> 是一个维数为 <span class="arithmatex">\((1-\delta_\varepsilon)D\)</span>、其中 <span class="arithmatex">\(0 \le \delta_\varepsilon &lt; 1\)</span> 的复子空间，并设 <span class="arithmatex">\(\pi_{\mathcal{E}}\)</span> 是到 <span class="arithmatex">\(\mathcal{E}\)</span> 的正交投影。则</p>
+<div class="arithmatex">\[
+\dim \mathcal{E} - \dim \sum_{\mathrm{w}} \pi_{\mathcal{E}} B_{\mathrm{w}}\mathcal{U}_{\mathrm{w}} \le \frac{5\varkappa + 4\alpha + 4\sqrt{\varepsilon_0}}{1-\delta_\varepsilon}\dim \mathcal{E}. \tag{III.226}
+\]</div>
+<p><em>证明 (Proof)。</em> (a) 第一个恒等式是 <span class="arithmatex">\(\operatorname{tr}(BB^\dagger) = \operatorname{tr}(B^\dagger B)\)</span>。对第二个，<span class="arithmatex">\(K_{\mathrm{ww}'}^\dagger = K_{\mathrm{w}'\mathrm{w}}\)</span>，故</p>
+<div class="arithmatex">\[
+\operatorname{tr}(B_{\mathrm{w}}B_{\mathrm{w}}^\dagger B_{\mathrm{w}'}B_{\mathrm{w}'}^\dagger) = \operatorname{tr}(B_{\mathrm{w}}^\dagger B_{\mathrm{w}} B_{\mathrm{w}'}^\dagger B_{\mathrm{w}'}) = \operatorname{tr}(K_{\mathrm{ww}'}^\dagger K_{\mathrm{ww}'}) = \|K_{\mathrm{ww}'}\|_{\mathrm{HS}}^2, \tag{III.227}
+\]</div>
+<p>而 <span class="arithmatex">\(\operatorname{tr}(Q^2)\)</span> 就是这些量对所有配对之和。</p>
+<p>(b) 设 <span class="arithmatex">\(K\)</span> 是维数为 <span class="arithmatex">\(\nu\)</span> 的空间上的一个算子。由 Hilbert–Schmidt 内积的 Cauchy–Schwarz 不等式，<span class="arithmatex">\(|\operatorname{tr}(K-1)| \le \sqrt{\nu}\,\|K-1\|_{\mathrm{HS}}\)</span>，故 <span class="arithmatex">\(\operatorname{Re}\operatorname{tr} K \ge \nu - \sqrt{\nu}\,\|K-1\|_{\mathrm{HS}}\)</span>；并且 <span class="arithmatex">\(\|K\|_{\mathrm{HS}} \le \sqrt{\nu} + \|K-1\|_{\mathrm{HS}}\)</span>。与 (III.219) 合用，这给出 <span class="arithmatex">\(\operatorname{tr} K_{\mathrm{ww}} \ge (1-\sqrt{\varepsilon_0})d_{\mathrm{w}}\)</span>（迹为实数）以及 <span class="arithmatex">\(\|K_{\mathrm{ww}}\|_{\mathrm{HS}}^2 \le (1+\sqrt{\varepsilon_0})^2 d_{\mathrm{w}}\)</span>。对 <span class="arithmatex">\(\mathrm{w}\)</span> 求和并用 (a)。对配对 <span class="arithmatex">\(\mathrm{w} \neq \mathrm{w}'\)</span> 用 (III.218) 以及 <span class="arithmatex">\(\sum_{\mathrm{w}\neq\mathrm{w}'} d_{\mathrm{w}} d_{\mathrm{w}'} \le S^2\)</span>；这里用到 <span class="arithmatex">\(1+\eta_0 \ge 0\)</span>。</p>
+<p>(c) 由 (III.220)，<span class="arithmatex">\(1+\eta_1 \ge D/D_* &gt; 0\)</span>，且 <span class="arithmatex">\(1/D \ge 1/((1+\varkappa/2)D_*)\)</span>。由 (b) 与 (III.224)，<span class="arithmatex">\(\operatorname{tr} Q \ge (1-\varkappa/2)S \ge 0\)</span>，且由于 <span class="arithmatex">\(S \le \varkappa S^2/D_*\)</span>，</p>
+<div class="arithmatex">\[
+\operatorname{tr}(Q^2) \le \Big((1+\tfrac{\varkappa}{2}) + (1+\tfrac{\varkappa}{2})^2\varkappa\Big)\frac{S^2}{D_*}, \tag{III.228}
+\]</div>
+<div class="arithmatex">\[
+(1+5\varkappa)\frac{(\operatorname{tr} Q)^2}{D} \ge (1+5\varkappa)\frac{(1-\tfrac{\varkappa}{2})^2}{1+\tfrac{\varkappa}{2}}\cdot\frac{S^2}{D_*}. \tag{III.229}
+\]</div>
+<p>故只需 <span class="arithmatex">\((1+\tfrac{\varkappa}{2})^2 + (1+\tfrac{\varkappa}{2})^3\varkappa \le (1+5\varkappa)(1-\tfrac{\varkappa}{2})^2\)</span>。把两端展开，右端与左端之差为</p>
+<div class="arithmatex">\[
+\varkappa\Big(2 - \tfrac{13}{2}\varkappa + \tfrac12\varkappa^2 - \tfrac18\varkappa^3\Big), \tag{III.230}
+\]</div>
+<!-- p.134 -->
+
+<p>当 <span class="arithmatex">\(0 &lt; \varkappa \le \tfrac14\)</span> 时它为正，因为此时括号至少为 <span class="arithmatex">\(2 - \tfrac{13}{8} - \tfrac{1}{512} &gt; 0\)</span>。最后 <span class="arithmatex">\(\varepsilon_0 \le \varkappa^2/4 \le 1/64\)</span>。</p>
+<p>(d) 由 (b) 与 (c)，第二部分 §6.9 的引理的假设对映射 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 成立，其中所有权重 <span class="arithmatex">\(c_i\)</span> 都等于 <span class="arithmatex">\(1\)</span>，<span class="arithmatex">\(e = \varepsilon_0 \le \tfrac14\)</span>，<span class="arithmatex">\(\eta = 5\varkappa\)</span>，<span class="arithmatex">\(\alpha\)</span> 如所给。于是，由该引理的、其证明所给出的带 <span class="arithmatex">\(\eta\)</span> 的形式，<span class="arithmatex">\(\mathcal{X} = \sum_{\mathrm{w}} B_{\mathrm{w}}\mathcal{U}_{\mathrm{w}}\)</span> 在 <span class="arithmatex">\(\mathcal{H}\)</span> 中的正交补 <span class="arithmatex">\(\mathcal{Z}\)</span> 的维数至多为 <span class="arithmatex">\((5\varkappa + 4\alpha + 4\sqrt{\varepsilon_0})D\)</span>。现在 <span class="arithmatex">\(\pi_{\mathcal{E}}(\mathcal{X}) = (\mathcal{X} + \mathcal{E}^\perp)\cap\mathcal{E}\)</span>，而这个空间在 <span class="arithmatex">\(\mathcal{E}\)</span> 中的余维数等于 <span class="arithmatex">\(\mathcal{X} + \mathcal{E}^\perp\)</span> 在 <span class="arithmatex">\(\mathcal{H}\)</span> 中的余维数，因为 <span class="arithmatex">\(\mathcal{X} + \mathcal{E}^\perp = \pi_{\mathcal{E}}(\mathcal{X}) \oplus \mathcal{E}^\perp\)</span> 且 <span class="arithmatex">\(\mathcal{H} = \mathcal{E}\oplus\mathcal{E}^\perp\)</span>。该余维数至多为 <span class="arithmatex">\(\mathcal{X}\)</span> 的余维数，即 <span class="arithmatex">\(\dim \mathcal{Z}\)</span>。最后 <span class="arithmatex">\(D = \dim \mathcal{E}/(1-\delta_\varepsilon)\)</span>。<span class="arithmatex">\(\square\)</span></p>
+<p><strong>注 (Remarks)。</strong> (1) <em>块并不小，像也并不近乎正交 (The blocks are not small, and the images are not nearly orthogonal)。</em> 对每个族，由关于 <span class="arithmatex">\(Q\)</span> 的特征值的 Cauchy–Schwarz 不等式有 <span class="arithmatex">\(\operatorname{tr}(Q^2) \ge (\operatorname{tr} Q)^2/D\)</span>。若所有 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 都是等距映射，则 <span class="arithmatex">\(K_{\mathrm{ww}} = 1\)</span>，而这一点与 (a) 给出</p>
+<div class="arithmatex">\[
+\sum_{\mathrm{w}\neq\mathrm{w}'}\|K_{\mathrm{ww}'}\|_{\mathrm{HS}}^2 \ge \frac{S^2}{D} - S. \tag{III.231}
+\]</div>
+<p>对同样这些配对，诸界 <span class="arithmatex">\(d_{\mathrm{w}}d_{\mathrm{w}'}/D\)</span> 之和为 <span class="arithmatex">\((S^2 - \sum_{\mathrm{w}} d_{\mathrm{w}}^2)/D\)</span>，它超过右端至多 <span class="arithmatex">\(S\)</span>，即至多相对量 <span class="arithmatex">\(D/S\)</span>。由 (III.220)，<span class="arithmatex">\(1/D_* \le (1+\eta_1)/D\)</span>。于是 (III.218) 与 (III.220) 断言：每个非对角块的平方范数至多为 <span class="arithmatex">\(d_{\mathrm{w}}d_{\mathrm{w}'}/D\)</span> 的 <span class="arithmatex">\((1+\eta_0)(1+\eta_1)\)</span> 倍。除这个因子与相对误差 <span class="arithmatex">\(D/S\)</span> 之外，这就是各块平均而言所能具有的最小大小。陈述 (S) 只从上方用 <span class="arithmatex">\(D_*\)</span> 界定 <span class="arithmatex">\(D\)</span>；另一方向的界在 §4 的 (R3) 中，本节不使用。数 <span class="arithmatex">\(d_{\mathrm{w}}d_{\mathrm{w}'}/D\)</span> 也是子空间处于一般位置时的平均大小：若 <span class="arithmatex">\(\Xi\)</span> 是 <span class="arithmatex">\(\mathcal{H}\)</span> 的一张关于 Haar 测度的随机酉映射，<span class="arithmatex">\(\zeta\)</span>、<span class="arithmatex">\(\zeta'\)</span> 是单位向量，则 <span class="arithmatex">\(|\langle\zeta,\Xi\zeta'\rangle|^2\)</span> 的均值为 <span class="arithmatex">\(1/D\)</span>，故对秩为 <span class="arithmatex">\(\nu\)</span>、<span class="arithmatex">\(\nu'\)</span> 的等距映射 <span class="arithmatex">\(B\)</span>、<span class="arithmatex">\(B'\)</span>，<span class="arithmatex">\(\|B^\dagger \Xi B'\|_{\mathrm{HS}}^2\)</span> 的均值为 <span class="arithmatex">\(\nu\nu'/D\)</span>。正交的像意味着 <span class="arithmatex">\(K_{\mathrm{ww}'} = 0\)</span>。两两正交的像的维数之和至多为 <span class="arithmatex">\(D\)</span>。对单射而言当 <span class="arithmatex">\(S &gt; D\)</span> 时这不可能。源文献的映射并不已知是单射，但 (III.219) 从下方界定它们的秩。算子 <span class="arithmatex">\(K_{\mathrm{ww}} - 1\)</span> 在 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 的核上等于 <span class="arithmatex">\(-1\)</span>，故 <span class="arithmatex">\(\|K_{\mathrm{ww}} - 1\|_{\mathrm{HS}}^2 \ge d_{\mathrm{w}} - \operatorname{rank} B_{\mathrm{w}}\)</span>，而 (III.219) 给出 <span class="arithmatex">\(\operatorname{rank} B_{\mathrm{w}} \ge (1-\varepsilon_0)d_{\mathrm{w}}\)</span>。在下文推论 T2 的假设下，<span class="arithmatex">\(\varepsilon_0 \le 1/64\)</span>，<span class="arithmatex">\(S \ge x^{C_H}D_{\ast}\)</span>，<span class="arithmatex">\(\ge 4D_*\)</span>，且 <span class="arithmatex">\(D \le \tfrac12 D_*\)</span>。于是这些秩之和至少为 <span class="arithmatex">\(\tfrac{63}{64}S &gt; D\)</span>，这超过了目标的维数，故这些像不可能两两正交。Gram 块的估计控制它们的总平方重叠，并使 <span class="arithmatex">\(Q\)</span> 在 Hilbert–Schmidt 范数下接近其平均特征值。确切地说，对 <span class="arithmatex">\(\mathcal{H}\)</span> 上的 Hermite 算子 <span class="arithmatex">\(Q\)</span> 有 <span class="arithmatex">\(\operatorname{tr}(Q^2) - (\operatorname{tr} Q)^2/D = \|Q - (\operatorname{tr} Q/D)\cdot 1\|_{\mathrm{HS}}^2\)</span>，故在引理 T1(c) 的假设下界 (III.225) 即</p>
+<div class="arithmatex">\[
+\Big\|Q - \frac{\operatorname{tr} Q}{D}\cdot 1\Big\|_{\mathrm{HS}}^2 \le 5\varkappa\,\frac{(\operatorname{tr} Q)^2}{D}. \tag{III.232}
+\]</div>
+<p>算子 <span class="arithmatex">\(Q = \sum_{\mathrm{w}} B_{\mathrm{w}}B_{\mathrm{w}}^\dagger\)</span>（其中对源文献的映射 <span class="arithmatex">\(B_{\mathrm{w}} = c_0(\mathrm{w})^{-1/2}P_{\mathrm{w}}\)</span>）不是到各像上的投影之和：<span class="arithmatex">\(B_{\mathrm{w}}B_{\mathrm{w}}^\dagger\)</span> 是投影仅当 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 是部分等距映射。(2) <em>常数 5 (The constant 5)。</em> (III.223) 中的项 <span class="arithmatex">\((1+\sqrt{\varepsilon_0})^2 S\)</span> 来自对角块。它正是 (III.225) 需要 <span class="arithmatex">\(D_* \le \varkappa S\)</span> 的原因：各源空间的总维数 <span class="arithmatex">\(S\)</span> 必须以因子 <span class="arithmatex">\(1/\varkappa\)</span> 超过目标的维数。对于处于一般位置的映射，这种量级的项平均而言是存在的：对由 <span class="arithmatex">\(\mathcal{H}\)</span> 的独立随机酉映射复合而成的等距映射 <span class="arithmatex">\(B_{\mathrm{w}}\)</span>，<span class="arithmatex">\(\operatorname{tr}(Q^2)\)</span> 的均值为 <span class="arithmatex">\((S + (S^2 - \sum_{\mathrm{w}} d_{\mathrm{w}}^2)/D)\)</span>（由注 (1)），而 <span class="arithmatex">\(\operatorname{tr} Q = S\)</span>；因此 <span class="arithmatex">\(\operatorname{tr}(Q^2)D/(\operatorname{tr} Q)^2 - 1\)</span> 的均值约为 <span class="arithmatex">\(D/S\)</span>。这是关于均值的陈述。引理 T1(c) 是一个上界，而 (III.218)–(III.220) 并不从下方界定 <span class="arithmatex">\(\operatorname{tr}(Q^2)D/(\operatorname{tr} Q)^2 - 1\)</span>。例如，若每个 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 都是 <span class="arithmatex">\(\mathcal{H}\)</span> 的酉映射，则 (III.218)–(III.220) 以 <span class="arithmatex">\(D_* = D\)</span> 与 <span class="arithmatex">\(\eta_0 = \varepsilon_0 = \eta_1 = 0\)</span> 成立，且 <span class="arithmatex">\(Q = |\mathrm{W}|\cdot 1\)</span>，故此和为 <span class="arithmatex">\(0\)</span>，而 <span class="arithmatex">\(D_*/S = 1/|\mathrm{W}|\)</span>。（另一个例子，取 <span class="arithmatex">\(d_{\mathrm{w}} = 1\)</span>：<span class="arithmatex">\(\mathbb{C}^p\)</span> 的 <span class="arithmatex">\(p+1\)</span> 个两两无偏基的向量所张成的 <span class="arithmatex">\(p(p+1)\)</span> 条直线，此处这样的一些基存在。这里 <span class="arithmatex">\(Q = (p+1)\cdot 1\)</span> 且</p>
+<!-- p.135 -->
+
+<p><span class="arithmatex">\(D_*/S = 1/(p+1)\)</span>。）(3) 档案中含有以这些名称命名的陈述。CorBounds 对应 (b)，TraceSquareAndDiagBounds 对应 (c)，其中 <span class="arithmatex">\(\varepsilon_0 \le 1/64\)</span>、<span class="arithmatex">\(c\)</span> 取 <span class="arithmatex">\(\tfrac{1}{64}\)</span>，而 CompressTraceSquareBound 是 (c) 而非 (d) 的一个变体：映射先被限制到总余维数至多为 <span class="arithmatex">\(\alpha S\)</span> 的子空间，结论是对受限映射的二阶矩界，其中 <span class="arithmatex">\(\eta = 5\varkappa + 3\sqrt{\alpha}\)</span>（对 <span class="arithmatex">\(\varkappa \le \tfrac{1}{20}\)</span>、<span class="arithmatex">\(0 \le \alpha \le \tfrac14\)</span>）。受限映射对角块的界（取 <span class="arithmatex">\(e = 2\varepsilon_0\)</span>）是另一条陈述 CompressDiagDefectBound（对 <span class="arithmatex">\(\alpha \le \tfrac12\)</span>）的结论。上面的证明是我们给出的。这些陈述的 Lean 证明未被阅读。按依赖计算，最终定理依赖 CompressTraceSquareBound，而不依赖 CorBounds 或 TraceSquareAndDiagBounds。名称 CompressDiagDefectBound 不在被查询的名称之列。</p>
+<p><strong>推论 T2 (Corollary T2)</strong>（第二部分 §6.9 的假设，对源文献的映射，以及任意子空间）。对某一个记录，假定 (S) 连同 (III.217)、(1) 且 <span class="arithmatex">\(\delta_p &lt; 1\)</span>，以及 (P)。设 <span class="arithmatex">\(C_H &gt; 0\)</span> 并置 <span class="arithmatex">\(\varkappa = x^{-C_H}\)</span>。设 <span class="arithmatex">\(\alpha_{\mathrm{ram}}\)</span>、<span class="arithmatex">\(\alpha' \ge 0\)</span>，并对每个词设 <span class="arithmatex">\(\mathcal{U}_{\mathrm{w}} \subset \mathcal{M}_{\mathrm{w}}\)</span> 是一个复子空间。进一步假定</p>
+<div class="arithmatex">\[
+|\mathrm{W}| \ge C_0 G^2 x^{C_H}, \qquad d_{\mathrm{w}} - d_{\mathrm{w}}^{\mathrm{ram}} \le \alpha_{\mathrm{ram}}d_{\mathrm{w}}\ (\mathrm{w} \in \mathrm{W}), \qquad \varkappa \le \tfrac14, \qquad \exp(-x^{\varepsilon/8}) \le \varkappa/2, \tag{III.233}
+\]</div>
+<div class="arithmatex">\[
+\sum_{\mathrm{w}} (d_{\mathrm{w}}^{\mathrm{ram}} - \dim \mathcal{U}_{\mathrm{w}}) \le \alpha'\sum_{\mathrm{w}} d_{\mathrm{w}}. \tag{III.234}
+\]</div>
+<p>对每个词，设 <span class="arithmatex">\(\beta_{\mathrm{w}} : \mathcal{M}_{\mathrm{w}} \to \operatorname{Hom}_L(\mathcal{E}_L, L)\otimes_L \mathbb{C}\)</span> 是映射 <span class="arithmatex">\(\varphi \mapsto \mathfrak{B}_{\mathrm{w}}^{\mathrm{alg}}(\varphi,\cdot)\)</span> 在 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 上的复化；这里按 §1 把 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\otimes_L\mathbb{C}\)</span> 与 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span> 等同起来。目标经由 §1 的映射 <span class="arithmatex">\(\mathcal{E}_L \to \mathcal{E}_0\)</span> 与 <span class="arithmatex">\(\mathcal{E}_0\)</span> 的对偶 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 等同。于是各空间 <span class="arithmatex">\(\beta_{\mathrm{w}}(\mathcal{U}_{\mathrm{w}})\)</span> 之和的余维数在 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 中至多为</p>
+<div class="arithmatex">\[
+\frac{5x^{-C_H} + 4(\alpha_{\mathrm{ram}} + \alpha') + 4\sqrt{\varepsilon_0}}{1-\delta_p}D_t, \tag{III.235}
+\]</div>
+<p>而由 (III.215)，<span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 的维数为 <span class="arithmatex">\(D_t\)</span>。特别地，当 <span class="arithmatex">\(\mathcal{U}_{\mathrm{w}} = \mathcal{M}_{\mathrm{w}}\)</span> 且 <span class="arithmatex">\(\alpha' = 0\)</span> 时，各 <span class="arithmatex">\(\beta_{\mathrm{w}}\)</span> 的像之和的余维数至多为 <span class="arithmatex">\((5x^{-C_H} + 4\alpha_{\mathrm{ram}} + 4\sqrt{\varepsilon_0})D_t/(1-\delta_p)\)</span>。</p>
+<p><em>证明。</em> 首先，对每个词都有 <span class="arithmatex">\(c_0(\mathrm{w}) &gt; 0\)</span>，从而 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 有定义。确实，由 (III.217) 的下界有 <span class="arithmatex">\(d_{\mathrm{w}} \ge 1\)</span>，且由 (III.216) 有 <span class="arithmatex">\(\varepsilon_0 &lt; 1\)</span>；若 <span class="arithmatex">\(c_0(\mathrm{w}) = 0\)</span>，则 <span class="arithmatex">\(K_{\mathrm{ww}} = 0\)</span>，而 (III.219) 将读作 <span class="arithmatex">\(d_{\mathrm{w}} \le \varepsilon_0 d_{\mathrm{w}}\)</span>。（这就是展开源文献中的 constant_pos_of_diagonal。）由 (III.217) 的下界，<span class="arithmatex">\(d_{\mathrm{w}} \ge D_*/(C_0G^2)\)</span>，故 <span class="arithmatex">\(S \ge |\mathrm{W}|D_*/(C_0G^2) \ge D_*/\varkappa\)</span>。由 (III.216) 与 (III.233) 的最后一个条件，(III.224) 成立；又 <span class="arithmatex">\(D \ge 1\)</span>，因为 (III.219) 与 <span class="arithmatex">\(\varepsilon_0 &lt; 1\)</span> 给出 <span class="arithmatex">\(B_{\mathrm{w}} \neq 0\)</span>。（若 <span class="arithmatex">\(\eta_0 &lt; -1\)</span>，(III.218) 迫使 <span class="arithmatex">\(|\mathrm{W}| = 1\)</span>，而 (III.233) 的第一个条件排除了这一点。）由 (III.233) 的第二个条件以及 (III.234)，<span class="arithmatex">\(\sum_{\mathrm{w}}(d_{\mathrm{w}} - \dim\mathcal{U}_{\mathrm{w}}) \le (\alpha_{\mathrm{ram}} + \alpha')S\)</span>。</p>
+<p><em>在 <span class="arithmatex">\(\mathcal{H}\)</span> 中的估计。</em> 空间 <span class="arithmatex">\(\mathcal{E} = \mathrm{s}(\mathcal{E}_0)\)</span> 是 <span class="arithmatex">\(\mathcal{H}\)</span> 的复子空间，因为 <span class="arithmatex">\(c\,\mathrm{s}(F) = \mathrm{s}(\bar{c}F)\)</span>。其维数为 <span class="arithmatex">\(D_t = (1-\delta_p)D\)</span>，因为 <span class="arithmatex">\(\mathrm{s}\)</span> 是单射并把 <span class="arithmatex">\(\mathcal{E}_0\)</span> 的一组基映为 <span class="arithmatex">\(\mathcal{E}\)</span> 的一组基。设 <span class="arithmatex">\(\pi_{\mathcal{E}}\)</span> 是 <span class="arithmatex">\(\mathcal{H}\)</span> 到 <span class="arithmatex">\(\mathcal{E}\)</span> 的正交投影。对子空间 <span class="arithmatex">\(\Psi_{\mathrm{w}}\mathcal{U}_{\mathrm{w}} \subset \mathcal{M}_{\mathrm{w}} \subset \mathcal{C}_{\mathrm{w}}\)</span> 应用引理 T1(d)，它们具有诸 <span class="arithmatex">\(\mathcal{U}_{\mathrm{w}}\)</span> 的维数，以 <span class="arithmatex">\(\alpha_{\mathrm{ram}} + \alpha'\)</span> 代替 <span class="arithmatex">\(\alpha\)</span>，并取 <span class="arithmatex">\(\delta_\varepsilon = \delta_p\)</span>。由于 <span class="arithmatex">\(P_{\mathrm{w}}\)</span> 与 <span class="arithmatex">\(B_{\mathrm{w}}\)</span> 相差一个正因子，空间 <span class="arithmatex">\(\mathcal{Y} = \sum_{\mathrm{w}} \pi_{\mathcal{E}}P_{\mathrm{w}}\Psi_{\mathrm{w}}\mathcal{U}_{\mathrm{w}}\)</span> 在 <span class="arithmatex">\(\mathcal{E}\)</span> 中的余维数至多为 (III.235)。这一步只用到 <span class="arithmatex">\(\mathcal{H}\)</span> 的子空间 <span class="arithmatex">\(\mathcal{E}\)</span>，既不涉及 <span class="arithmatex">\(\mathrm{s}\)</span> 也不涉及 <span class="arithmatex">\(\mathcal{E}_0\)</span> 的标量。</p>
+<p><em>过渡到对偶。</em> 设 <span class="arithmatex">\(\Lambda : \mathcal{H} \to \mathcal{E}_0^\vee\)</span> 把 <span class="arithmatex">\(h\)</span> 送到形式</p>
+<div class="arithmatex">\[
+\Lambda(h) : F \mapsto \langle \mathrm{s}\Psi F, h\rangle_{\mathcal{H}} \qquad (F \in \mathcal{E}_0). \tag{III.236}
+\]</div>
+<p>形式 <span class="arithmatex">\(\Lambda(h)\)</span> 对 <span class="arithmatex">\(F\)</span> 是 <span class="arithmatex">\(\mathbb{C}\)</span>-线性的，由 (III.222) 之后的计算可知；故它属于 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span>。映射 <span class="arithmatex">\(\Lambda\)</span> 对 <span class="arithmatex">\(h\)</span> 是 <span class="arithmatex">\(\mathbb{C}\)</span>-线性的。其核是与 <span class="arithmatex">\(\mathrm{s}\Psi(\mathcal{E}_0) = \mathrm{s}(\mathcal{E}_0) = \mathcal{E}\)</span> 正交的 <span class="arithmatex">\(h\)</span> 的集合，即 <span class="arithmatex">\(\mathcal{E}^\perp\)</span>。故 <span class="arithmatex">\(\Lambda = \Lambda_0 \circ \pi_{\mathcal{E}}\)</span>，<span class="arithmatex">\(\Lambda\)</span> 在 <span class="arithmatex">\(\mathcal{E}\)</span> 上的限制是单射，并且由于 <span class="arithmatex">\(\dim\mathcal{E} = D_t = \dim\mathcal{E}_0^\vee\)</span>，它把 <span class="arithmatex">\(\mathcal{E}\)</span> 同构地映到 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 上。因此 <span class="arithmatex">\(\Lambda\)</span> 把 <span class="arithmatex">\(\mathcal{H}\)</span> 映到 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 上，而 <span class="arithmatex">\(\Lambda(\mathcal{Y})\)</span> 在 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 中的余维数等于 <span class="arithmatex">\(\mathcal{Y}\)</span> 在 <span class="arithmatex">\(\mathcal{E}\)</span> 中的余维数。由 (III.222)，</p>
+<!-- p.136 -->
+
+<p>从 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span> 到 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 的映射 <span class="arithmatex">\(\varphi \mapsto \mathfrak{B}_{\mathrm{w}}(\varphi,\cdot)\)</span> 是 <span class="arithmatex">\(\lambda_{\mathrm{w}}\Lambda P_{\mathrm{w}}\Psi_{\mathrm{w}}\)</span>，一张 <span class="arithmatex">\(\mathbb{C}\)</span>-线性映射。<span class="arithmatex">\(\mathcal{U}_{\mathrm{w}}\)</span> 在其下的像是 <span class="arithmatex">\(\Lambda\pi_{\mathcal{E}}P_{\mathrm{w}}\Psi_{\mathrm{w}}\mathcal{U}_{\mathrm{w}}\)</span>，因为 <span class="arithmatex">\(\lambda_{\mathrm{w}} \neq 0\)</span> 且该像是复子空间。于是这些像之和为 <span class="arithmatex">\(\Lambda(\mathcal{Y})\)</span>。</p>
+<p><em>代数模型 (The algebraic model)。</em> 映射 <span class="arithmatex">\(\mathcal{E}_L \to \mathcal{E}_0\)</span> 在 <span class="arithmatex">\(L\)</span> 上线性并把一个 <span class="arithmatex">\(L\)</span>-基映为一个 <span class="arithmatex">\(\mathbb{C}\)</span>-基。故沿它作形式限制给出 <span class="arithmatex">\(\mathcal{E}_0^\vee\)</span> 与 <span class="arithmatex">\(\operatorname{Hom}_L(\mathcal{E}_L, L)\otimes_L\mathbb{C}\)</span> 之间的一个 <span class="arithmatex">\(\mathbb{C}\)</span>-线性同构。在此同构下以及在 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\otimes_L\mathbb{C} = \mathcal{M}_{\mathrm{w}}\)</span> 之下，映射 <span class="arithmatex">\(\varphi \mapsto \mathfrak{B}_{\mathrm{w}}^{\mathrm{alg}}(\varphi,\cdot)\)</span> 就是 <span class="arithmatex">\(\beta_{\mathrm{w}}\)</span>：两者都是 <span class="arithmatex">\(\mathbb{C}\)</span>-线性的，且由 (P1) 它们在 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 的像上一致，而该像张成 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w}}\)</span>。<span class="arithmatex">\(\square\)</span></p>
+<p><em>关于两种标量作用 (On the two scalar actions)。</em> 本证明中的每个空间都是复空间，其中每张映射都是 <span class="arithmatex">\(\mathbb{C}\)</span>-线性的，<span class="arithmatex">\(\mathrm{s}\)</span> 除外。共轭线性映射 <span class="arithmatex">\(\mathrm{s}\)</span> 只出现在内积内部，在其共轭线性的变量上。常数是引理 T1(d) 的那些。</p>
+<p>推论之陈述对任意子空间给出，是因为第二部分 §6.10 有此需要：在那里，秩界是在舍弃一些方向之后、对斜率滤链的每一层施加的。所出现的子空间是 <span class="arithmatex">\(\mathcal{M}_{\mathrm{w},L}\)</span> 的 <span class="arithmatex">\(L\)</span>-子空间的复化。</p>
+<p><em>源文献中的附带条件 (The side conditions in the source)。</em> 关于 (III.233) 的第二个条件：每个词有一个水平素数 <span class="arithmatex">\(\mathcal{T}(\mathrm{w}) \ge b^{m/2}\)</span>，且 <span class="arithmatex">\(d_{\mathrm{w}}^{\mathrm{ram}} = d_{\mathrm{w}}(1 - 1/(\mathcal{T}(\mathrm{w}) - 1))^f\)</span>（RamRank_at）；由 Bernoulli 不等式，对 <span class="arithmatex">\(b \ge 3\)</span> 这给出 <span class="arithmatex">\(\alpha_{\mathrm{ram}} = 2f/b\)</span>（ramShare_at_of）。数 <span class="arithmatex">\(\mathcal{T}(\mathrm{w})\)</span> 就是第二部分 §6.7 的水平 <span class="arithmatex">\(\mathcal{T}\)</span>，那里说它依附于格数据的一种选择。在源文献中它依赖于平移与词（T u0 u）。(III.233) 的第一个条件是 ChCode_at。在源文献中词的个数固定为该大小：取 <span class="arithmatex">\(C_0 = 3\)</span>，</p>
+<div class="arithmatex">\[
+|\mathrm{W}| = \lfloor 3G^2x^{C_H}\rfloor, \quad \text{于是由 (III.217)},\quad x^{C_H} \le \frac{S}{D_*} \le 9x^{C_H} + 3 \tag{III.237}
+\]</div>
+<p>（该等式是 DesignS.lean 中的一个条款，其中指数就是传给 ChCode_at 的那个；两个界是我们给出的，来自 <span class="arithmatex">\(D_*/(3G^2) \le d_{\mathrm{w}} \le 3D_*/G^2\)</span>）。由于各词有 <span class="arithmatex">\(k-2\)</span> 个字母，这要求 <span class="arithmatex">\(2^{k-2} \ge |\mathrm{W}|\)</span>。源文献有 <span class="arithmatex">\(\log|\mathrm{W}| \le (k-3)\log 2\)</span>（Win_at 的一个条款）以及大小条件 <span class="arithmatex">\(8C_Gm^5fx^\varepsilon \le k\)</span>（SizeReAl 的一个条款），其中 <span class="arithmatex">\(m \approx x^{1/2-\varepsilon/10}\)</span>、<span class="arithmatex">\(n \approx x^{2+8\varepsilon}\)</span>、<span class="arithmatex">\(k \approx x^{9/2+10\varepsilon}\)</span>，各差一个因子 <span class="arithmatex">\(x^{\varepsilon/100}\)</span>（SizeM、SizeN、SizeK）。§1.8 中取整后的大小 <span class="arithmatex">\(m \approx \sqrt{x}\)</span>、<span class="arithmatex">\(n \approx x^2\)</span>、<span class="arithmatex">\(k \approx x^{9/2}\)</span> 不满足此条件：它们给出 <span class="arithmatex">\(m^5fx^\varepsilon = 2x^{9/2+\varepsilon}\)</span>。按依赖计算，最终定理依赖 RamRank_at、ramShare_at_of 与 ChCode_at。名称 Win_at、SizeReAl、SizeM、SizeN 与 SizeK 不在被查询的名称之列。</p>
+<p><strong>源文献如何使用该推论 (How the source uses the corollary)。</strong> 源文献并不陈述推论 T2。它应用一条关于格的定理（TheoremF）。按各声明的名称，其证明以形式 FrameLA1 使用第二部分 §6.9 的引理，该形式对任意子空间陈述且写 <span class="arithmatex">\(\eta\)</span> 而非 <span class="arithmatex">\(2\eta\)</span>（从 frame_at_of 到 frame_linear_algebra_first 的名称链被跟踪过；证明项未被阅读）。结论是第二部分 §6.10 的平均斜率不等式，对每个平移，带误差项</p>
+<div class="arithmatex">\[
+\frac{1}{1-\delta_p}\Big(4u\log\Big(1 + \frac{H}{u}\Big) + (\eta + 4\sqrt{\varepsilon})H\Big), \qquad \eta = 5x^{-C_H} + 3\sqrt{\alpha_{\mathrm{ram}}}, \qquad \varepsilon = 2\varepsilon_0, \tag{III.238}
+\]</div>
+<p>并把 <span class="arithmatex">\(-\log|\mathrm{W}|\)</span> 作为下界的一个单独项，置于括号之外且不乘以 <span class="arithmatex">\((1-\delta_p)^{-1}\)</span>（Frame_at、frame_at_of）。这里 <span class="arithmatex">\(u\)</span> 与 <span class="arithmatex">\(H\)</span> 是第二部分 §6.10 的展度与高度界，而 <span class="arithmatex">\(\alpha_{\mathrm{ram}}\)</span> 是任一满足 (III.233) 第二个条件的 <span class="arithmatex">\(\alpha_{\mathrm{ram}} \le \tfrac14\)</span>（Lean 中的 de）；该陈述还要求 <span class="arithmatex">\(x^{-C_H} \le \tfrac14\)</span>。(III.238) 中 <span class="arithmatex">\(\eta\)</span> 与 <span class="arithmatex">\(\varepsilon\)</span> 的取值正是 frame_at_of 的证明所提供的那些。源文献随后取 <span class="arithmatex">\(\alpha_{\mathrm{ram}} = e^{-2x^{\varepsilon/8}}\)</span>，于是 <span class="arithmatex">\(\sqrt{\alpha_{\mathrm{ram}}} = \exp(-x^{\varepsilon/8})\)</span>，并使用来自 (III.216) 的 <span class="arithmatex">\(\sqrt{\varepsilon_0} \le \exp(-x^{\varepsilon/8})\)</span>（matRealF_of）。对所有充分大的 <span class="arithmatex">\(x\)</span>，<span class="arithmatex">\((3+4\sqrt2)\exp(-x^{\varepsilon/8})x^{C_H} \le 1\)</span>。由于 <span class="arithmatex">\(\eta = 5x^{-C_H} + 3\sqrt{\alpha_{\mathrm{ram}}}\)</span> 且 <span class="arithmatex">\(\varepsilon = 2\varepsilon_0\)</span>，这给出</p>
+<div class="arithmatex">\[
+(\eta + 4\sqrt{\varepsilon})x^{C_H} \le 6, \qquad \text{于是}\qquad (\eta + 4\sqrt{\varepsilon})H \le 6b \quad \text{当 } H = x^{C_H}b, \tag{III.239}
+\]</div>
+<!-- p.137 -->
+
+<p>（FrameF、frameF_of）。确实 <span class="arithmatex">\((\eta + 4\sqrt\varepsilon)x^{C_H} = 5 + (3\sqrt{\alpha_{\mathrm{ram}}} + 4\sqrt{2\varepsilon_0})x^{C_H}\)</span>，而括号至多为 <span class="arithmatex">\((3+4\sqrt2)\exp(-x^{\varepsilon/8})\)</span>。较弱的界 <span class="arithmatex">\(\exp(-x^{\varepsilon/8}) \le x^{-C_H}/2\)</span>（即 (III.233) 的最后一个条件）将不够：它给超出 5 的各项留下 <span class="arithmatex">\((3+4\sqrt2)/2 &gt; 1\)</span>。在 Lean 中，frameF_of 的假设是 <span class="arithmatex">\((3\sqrt{\mathrm{de}} + 4\sqrt{\mathrm{eB}})x^{C_H} \le 1\)</span>，其中 <span class="arithmatex">\(0 \le \mathrm{de} \le \tfrac14\)</span>、<span class="arithmatex">\(0 \le \mathrm{eB} \le \tfrac14\)</span>（FrameReAlF），de 即 <span class="arithmatex">\(\alpha_{\mathrm{ram}}\)</span>，eB 是 <span class="arithmatex">\(\varepsilon\)</span> 的一个上界；matRealF_of 对 <span class="arithmatex">\(x \ge 18 + |a_0| + |a_1|\)</span> 证明它。这里 <span class="arithmatex">\(a_0\)</span> 是其假设中的阈值（MatSF），<span class="arithmatex">\(a_1\)</span> 是一个数，使得对所有 <span class="arithmatex">\(x \ge \max(a_1, 1)\)</span> 有 <span class="arithmatex">\(x^{C_H+1} \le \exp(x^{\varepsilon/8})\)</span>。对这样的 <span class="arithmatex">\(x\)</span>，该证明推出 <span class="arithmatex">\(\exp(-x^{\varepsilon/8})x^{C_H} \le 1/8\)</span>，并且它用较粗的常数 11 代替 <span class="arithmatex">\(3+4\sqrt2\)</span>。故阈值不是 18；它依赖于 <span class="arithmatex">\(\varepsilon\)</span> 与 <span class="arithmatex">\(C_H\)</span>。指数 <span class="arithmatex">\(C_H\)</span> 就是源文献界 <span class="arithmatex">\(H \le x^{C_H}b\)</span> 中的那一个（LinkDIV_at 的一个条款）。</p>
+<p><em>关于这些声明之使用的已知情况 (What is known about the use of these declarations)。</em> blockReal_at_of 在依赖表中被列为最终定理所依赖的一个声明。frame_at_of 与 matRealF_of 最初是通过从 blockReal_at_of 读取证明项而到达的，后来的依赖计算确认最终定理同时依赖二者。证明项的链条如下。blockReal_at_of 只在 matKF_of 的证明中使用。matKF_of 在四处使用。在每一处，其取值都是 frameReALF_of 的一个参数，而 frameReALF_of 的取值又是 frameF_of 的一个参数。frameReALF_of 通过 frameReALF_of' 使用 matRealF_of，而 frameF_of 使用 frame_at_of。同一计算表明，最终定理依赖 LinkIRR、TheoremF、FrameLA1、frame_linear_algebra_first、Frame_at、FrameF、matSF_of、ChCode_at 与 CodeUpF，而不依赖 MeanBoundSecondForm。陈述 FrameLA 及其证明 frame_linear_algebra_bound 在表中被列为最终定理不使用，正如第二部分 §6.9 所指出的。最终定理还依赖 matKF_of、unfolding_constant_pos_of_diagonal 与 TheoremFSharp。</p>
+<p><strong>误差项与两种均值 (The error term and the two means)。</strong> 第二部分 §6.9–6.10 陈述了这些要点；这里用源文献的名称给出。<em>误差。</em> 对每个平移，源文献的平均斜率不等式具有形式</p>
+<div class="arithmatex">\[
+(\text{目标的平均斜率}) \ \ge\ s - \log|\mathrm{W}| - \frac{1}{1-\delta_p}\Big(4u\log\Big(1+\frac{H}{u}\Big) + (\eta + 4\sqrt\varepsilon)H\Big), \tag{III.240}
+\]</div>
+<p>其中 <span class="arithmatex">\(\eta = 5x^{-C_H} + 3\sqrt{\alpha_{\mathrm{ram}}}\)</span>，<span class="arithmatex">\(\varepsilon = 2\varepsilon_0\)</span>，与 (III.238) 中相同。这里 <span class="arithmatex">\(s\)</span> 是各源空间的斜率减去其高度、按秩加权、对各词取的均值（sFrame），目标是其对偶格（muDual）；这就是陈述 Frame_at。因子 <span class="arithmatex">\((1-\delta_p)^{-1}\)</span> 只乘在误差括号上。它之所以在那里，是因为目标的格张成一个维数为 <span class="arithmatex">\(D_t\)</span> 而非 <span class="arithmatex">\(D\)</span> 的空间，而二阶矩是在 <span class="arithmatex">\(\mathcal{H}\)</span> 中取的；这正是用到 (I) 之处，如引理 T1(d) 中那样。项 <span class="arithmatex">\(-\log|\mathrm{W}|\)</span> 是单独的。其绝对值至多为 <span class="arithmatex">\((k-3)\log 2\)</span>（Win_at），相对于 <span class="arithmatex">\(b\)</span> 可忽略。档案中有一条具有相同假设而无此项的陈述（TheoremFSharp）。在 <span class="arithmatex">\(\eta\)</span> 中只有 <span class="arithmatex">\(\sqrt{\alpha_{\mathrm{ram}}}\)</span> 是指数级小的。<span class="arithmatex">\(x\)</span> 的幂来自词的个数 (III.237)：由引理 T1(c)，为得到 <span class="arithmatex">\(\eta\)</span> 的界 <span class="arithmatex">\(5\varkappa\)</span> 需要 <span class="arithmatex">\(D_* \le \varkappa S\)</span>，而 <span class="arithmatex">\(D_*/S \ge 1/(9x^{C_H}+3)\)</span>。故由引理 T1，(S) 推不出比 <span class="arithmatex">\(x\)</span> 的负幂更好的 <span class="arithmatex">\(\eta\)</span> 的界。由 (III.239)，这已足够。我们并不断言该族的数 <span class="arithmatex">\(\operatorname{tr}(Q^2)D/(\operatorname{tr} Q)^2 - 1\)</span> 就是这个大小：它没有被从下方界定（注 (2)）。<em>两种均值 (The two means)。</em> 第二部分 §4.2 的每个平移有自己的记录，有自己的一套词（§1）。对词的均值是一个内均值，按秩加权，位于 (III.240) 中、对一个平移而言：该数 <span class="arithmatex">\(s\)</span> 在文件 MeanBoundSecondForm.lean 中（第二部分源文献 [7]），</p>
+<div class="highlight"><pre><span></span><code><span class="kd">def</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">(</span><span class="n">u0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">U0</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">wmean</span><span class="w"> </span><span class="o">(</span><span class="n">D.d</span><span class="w"> </span><span class="n">u0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">D.muN</span><span class="w"> </span><span class="n">u0</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">D.h</span><span class="w"> </span><span class="n">u0</span><span class="w"> </span><span class="n">u</span><span class="o">)</span><span class="bp">.</span>
+</code></pre></div>
+<p>该文件定义该记录及其假设，其中包含对每个平移的斜率不等式 (III.240)（Data.SlopeIneq；最终定理依赖它）。它还陈述对均值的界，</p>
+<!-- p.138 -->
+
+<p>该均值是对各平移取的，带一个误差 ErrX，其中含有 <span class="arithmatex">\(\log|\mathrm{W}|\)</span> 的均值（MeanBoundSecondForm）。最终定理不依赖那条陈述。最终定理的路径保持平移固定：文件 LevelOfCongruence.lean 中的 each_unit_bound_statement（第二部分源文献 [28]）具有结论</p>
+<div class="highlight"><pre><span></span><code><span class="n">D.ASK</span><span class="w"> </span><span class="n">u0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">D.Main</span><span class="w"> </span><span class="n">u0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">ErrX5at</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="n">Xpp</span><span class="w"> </span><span class="n">u0</span><span class="w">  </span><span class="n">for</span><span class="w"> </span><span class="n">every</span><span class="w"> </span><span class="n">u0</span><span class="o">,</span>
+</code></pre></div>
+<p>而 <span class="arithmatex">\(\log|\mathrm{W}|\)</span>（对该平移 u0 的词集）是 ErrX5at 的一项。最终定理依赖 each_unit_bound_statement；它的两处使用都在档案中，分别在文件 ChTop.lean（源文献 [5]）与 PChain.lean 里，又都是对一个平移。故源文献的界对每个平移成立，而 (M) 中对各平移的均值是一个外均值，事后才取。内均值在 (M) 中不可见。第二部分 §6.9–6.10 的“两个矩”正是那里的引理所需之物。源文献所假定的是 Gram 块的界 (III.218)–(III.220)；两个矩由引理 T1(b)、(c) 从它们推出。</p>
+<h2 id="3-有限模型中的机制the-mechanism-in-a-finite-model">3. 有限模型中的机制（The mechanism in a finite model）<a class="headerlink" href="#3-有限模型中的机制the-mechanism-in-a-finite-model" title="Permanent link">&para;</a></h2>
+<p>陈述 (S) 在源文献中被证明的办法是：把每个块 <span class="arithmatex">\(K_{\mathrm{ww}'}\)</span> 展开为若干项之和，并把其平方范数计算为对这些项之配对求和（见 §4）。这类计算的最简单实例是下面这个，对应第二部分 §6.1–6.2 中两个定 (definite) 群之间的 theta 提升。它是关于有限集的陈述。</p>
+<p><em>设定 (The setting)。</em> 设 <span class="arithmatex">\(\mathcal{I}\)</span> 与 <span class="arithmatex">\(\mathcal{I}'\)</span> 是非空有限集，带正权重 <span class="arithmatex">\(\omega\)</span> 与 <span class="arithmatex">\(\omega'\)</span>（格 <span class="arithmatex">\(L_i\)</span> 与 <span class="arithmatex">\(L'_{i'}\)</span> 的类，其中 <span class="arithmatex">\(\omega(i) = 1/|\mathrm{Aut}\,L_i|\)</span>）。对 <span class="arithmatex">\(i \in \mathcal{I}\)</span> 设 <span class="arithmatex">\(G_i\)</span> 是阶为 <span class="arithmatex">\(1/\omega(i)\)</span> 的有限群。对 <span class="arithmatex">\(i \in \mathcal{I}\)</span>、<span class="arithmatex">\(i' \in \mathcal{I}'\)</span> 设 <span class="arithmatex">\(\mathrm{Rep}(i, i')\)</span> 是 <span class="arithmatex">\(G_i\)</span> 在其上自由作用的有限集（即等距嵌入 <span class="arithmatex">\(\rho : L_i \to L'_{i'}\)</span>，其中 <span class="arithmatex">\(\sigma \in \mathrm{Aut}\,L_i\)</span> 按 <span class="arithmatex">\(\rho \mapsto \rho\sigma\)</span> 作用）。设 <span class="arithmatex">\(A\)</span> 是一个有限阿贝尔群，<span class="arithmatex">\(\mathrm{inv} : \mathrm{Rep}(i, i') \to A\)</span> 是一张满足 <span class="arithmatex">\(\mathrm{inv}(\rho\sigma) = \mathrm{inv}(\rho)\)</span>（<span class="arithmatex">\(\sigma \in G_i\)</span>）的映射。对 <span class="arithmatex">\(A\)</span> 的一个特征 <span class="arithmatex">\(\chi\)</span>，置</p>
+<div class="arithmatex">\[
+\Theta_\chi(i, i') = \sum_{\rho \in \mathrm{Rep}(i,i')}\chi(\mathrm{inv}(\rho)), \qquad (B_\chi f)(i') = \sum_{i \in \mathcal{I}}\omega(i)\Theta_\chi(i, i')f(i). \tag{III.241}
+\]</div>
+<p>于是 <span class="arithmatex">\(\Theta_1(i, i')\)</span> 是 <span class="arithmatex">\(L'_{i'}\)</span> 对 <span class="arithmatex">\(L_i\)</span> 的表示的个数，而 <span class="arithmatex">\(\Theta_\chi\)</span> 是被一个特征扭过的表示数。映射 <span class="arithmatex">\(B_\chi\)</span> 从 <span class="arithmatex">\(L^2(\mathcal{I}, \omega)\)</span> 到 <span class="arithmatex">\(L^2(\mathcal{I}', \omega')\)</span>，其中 <span class="arithmatex">\(\langle f, g\rangle = \sum_i \omega(i)\bar{f}(i)g(i)\)</span>，如本节处处那样在第一变量上共轭线性。<span class="arithmatex">\(L^2(\mathcal{I}, \omega)\)</span> 上的一个算子 <span class="arithmatex">\(Y\)</span> 有一个核，也记作 <span class="arithmatex">\(Y\)</span>，满足 <span class="arithmatex">\((Yf)(i') = \sum_{i_2}\omega(i_2)Y(i_1, i_2)f(i_2)\)</span>；恒等算子的核在 <span class="arithmatex">\(i_1 = i_2\)</span> 时为 <span class="arithmatex">\(1/\omega(i_1)\)</span>，否则为 <span class="arithmatex">\(0\)</span>，且 <span class="arithmatex">\(\|Y\|_{\mathrm{HS}}^2 = \sum_{i_1,i_2}\omega(i_1)\omega(i_2)|Y(i_1, i_2)|^2\)</span>。对 <span class="arithmatex">\(i_1, i_2 \in \mathcal{I}\)</span> 置</p>
+<div class="arithmatex">\[
+\mathcal{N}(i_1, i_2) = \sum_{i' \in \mathcal{I}'}\omega'(i')\,\#\big\langle(\rho_1, \rho_2) \in \mathrm{Rep}(i_1, i')\times\mathrm{Rep}(i_2, i') : \mathrm{inv}(\rho_1) = \mathrm{inv}(\rho_2)\big\rangle, \tag{III.242}
+\]</div>
+<p>并设 <span class="arithmatex">\(\mathcal{N}^\circ(i_1, i_2)\)</span> 为同一求和在那些<em>不</em>具有 <span class="arithmatex">\((\rho, \rho\sigma)\)</span> 形式（其中 <span class="arithmatex">\(i_1 = i_2\)</span> 且 <span class="arithmatex">\(\sigma \in G_{i_1}\)</span>）的配对上所受的限制。</p>
+<p><strong>引理 T3 (Lemma T3)。</strong> (a) 算子 <span class="arithmatex">\(\sum_\chi B_\chi^\dagger B_\chi\)</span>（求和遍及 <span class="arithmatex">\(A\)</span> 的所有特征）在 <span class="arithmatex">\(L^2(\mathcal{I}, \omega)\)</span> 上的核为 <span class="arithmatex">\(|A|\,\mathcal{N}\)</span>。</p>
+<p>(b) 假定存在一个数 <span class="arithmatex">\(\mathrm{m}\)</span> 使得</p>
+<div class="arithmatex">\[
+\sum_{i' \in \mathcal{I}'}\omega'(i')|\mathrm{Rep}(i, i')| = \mathrm{m} \qquad \text{对每个 } i \in \mathcal{I}. \tag{III.243}
+\]</div>
+<p>则 <span class="arithmatex">\(\sum_\chi B_\chi^\dagger B_\chi = |A|(\mathrm{m}\cdot 1 + \mathcal{N}^\circ)\)</span>，其中 <span class="arithmatex">\(\mathcal{N}^\circ\)</span> 是以 <span class="arithmatex">\(\mathcal{N}^\circ \ge 0\)</span> 为核的算子，并且</p>
+<div class="arithmatex">\[
+\Big\|\sum_\chi B_\chi^\dagger B_\chi - |A|\,\mathrm{m}\cdot 1\Big\|_{\mathrm{HS}}^2 = |A|^2\sum_{i_1,i_2 \in \mathcal{I}}\omega(i_1)\omega(i_2)\mathcal{N}^\circ(i_1, i_2)^2. \tag{III.244}
+\]</div>
+<!-- p.139 -->
+
+<p>(c) 在 (III.243) 与 <span class="arithmatex">\(\mathrm{m} &gt; 0\)</span> 之下，伴随映射族 <span class="arithmatex">\(B_\chi^\dagger : L^2(\mathcal{I}', \omega') \to L^2(\mathcal{I}, \omega)\)</span> 满足第二部分 §6.9 的二阶矩假设：记 <span class="arithmatex">\(Q = \sum_\chi B_\chi^\dagger B_\chi\)</span>，</p>
+<div class="arithmatex">\[
+\operatorname{tr}(Q^2) \le (1+\eta)\frac{(\operatorname{tr} Q)^2}{|\mathcal{I}|}, \qquad \eta = \frac{1}{\mathrm{m}^2|\mathcal{I}|}\sum_{i_1,i_2}\omega(i_1)\omega(i_2)\mathcal{N}^\circ(i_1, i_2)^2. \tag{III.245}
+\]</div>
+<p><em>证明。</em> (a) <span class="arithmatex">\(B_\chi\)</span> 的伴随是 <span class="arithmatex">\((B_\chi^\dagger g)(i) = \sum_{i'}\omega'(i')\overline{\Theta_\chi(i, i')}g(i')\)</span>，把 <span class="arithmatex">\(\langle B_\chi f, g\rangle = \langle f, B_\chi^\dagger g\rangle\)</span> 写开即可看出。故 <span class="arithmatex">\(B_\chi^\dagger B_\chi\)</span> 的核为 <span class="arithmatex">\(\sum_{i'}\omega'(i')\overline{\Theta_\chi(i_1, i')}\Theta_\chi(i_2, i')\)</span>。代入 (III.241) 并对 <span class="arithmatex">\(\chi\)</span> 求和：由 <span class="arithmatex">\(A\)</span> 的特征的正交性，若 <span class="arithmatex">\(\mathrm{inv}(\rho_1) = \mathrm{inv}(\rho_2)\)</span> 则 <span class="arithmatex">\(\sum_\chi \overline{\chi(\mathrm{inv}(\rho_1))}\chi(\mathrm{inv}(\rho_2))\)</span> 为 <span class="arithmatex">\(|A|\)</span>，否则为 <span class="arithmatex">\(0\)</span>。这给出 <span class="arithmatex">\(|A|\mathcal{N}(i_1, i_2)\)</span>。</p>
+<p>(b) 设 <span class="arithmatex">\(i_1 = i_2 = i\)</span>。配 <span class="arithmatex">\((\rho, \rho\sigma)\)</span>（<span class="arithmatex">\(\rho \in \mathrm{Rep}(i, i')\)</span>、<span class="arithmatex">\(\sigma \in G_i\)</span>）对不同的 <span class="arithmatex">\((\rho, \sigma)\)</span> 互不相同，因为作用是自由的；它们满足 <span class="arithmatex">\(\mathrm{inv}(\rho) = \mathrm{inv}(\rho\sigma)\)</span>；其个数为 <span class="arithmatex">\(|\mathrm{Rep}(i, i')|/\omega(i)\)</span>。由 (III.243)，它们对 <span class="arithmatex">\(\mathcal{N}(i, i)\)</span> 的贡献为 <span class="arithmatex">\(\mathrm{m}/\omega(i)\)</span>，即 <span class="arithmatex">\(\mathrm{m}\cdot 1\)</span> 的核。其余部分按定义为 <span class="arithmatex">\(\mathcal{N}^\circ\)</span>，且 <span class="arithmatex">\(\mathcal{N}^\circ \ge 0\)</span>，因为它是一个加权计数。(III.244) 是一个有核算子的 Hilbert–Schmidt 范数公式。</p>
+<p>(c) 对维数为 <span class="arithmatex">\(\nu\)</span> 的空间上的 Hermite 算子 <span class="arithmatex">\(Q\)</span> 与任意实数 <span class="arithmatex">\(y\)</span>，<span class="arithmatex">\(\operatorname{tr}(Q^2) - (\operatorname{tr} Q)^2/\nu = \|Q - (\operatorname{tr} Q/\nu)\cdot 1\|_{\mathrm{HS}}^2 \le \|Q - y\|_{\mathrm{HS}}^2\)</span>。取 <span class="arithmatex">\(\nu = |\mathcal{I}|\)</span>、<span class="arithmatex">\(y = |A|\mathrm{m}\)</span> 并利用 (III.244)。另有 <span class="arithmatex">\(\operatorname{tr} Q = |A|(\mathrm{m}|\mathcal{I}| + \operatorname{tr}\mathcal{N}^\circ) \ge |A|\mathrm{m}|\mathcal{I}|\)</span>，因为 <span class="arithmatex">\(\operatorname{tr}\mathcal{N}^\circ = \sum_i \omega(i)\mathcal{N}^\circ(i, i) \ge 0\)</span>。相除即得。<span class="arithmatex">\(\square\)</span></p>
+<p><em>该引理说明了什么 (What the lemma shows)。</em> 对扭的求和是受一个条件 <span class="arithmatex">\(\mathrm{inv}(\rho_1) = \mathrm{inv}(\rho_2)\)</span> 约束的表示的配对数：这正是当两个群都是定的 (definite) 时相对迹公式所取的形式。那些被强制的配对 <span class="arithmatex">\((\rho, \rho\sigma)\)</span> 给出恒等算子的一个倍数，而这个倍数就是表示的平均个数 (III.243)。其他配对是“巧合”，<span class="arithmatex">\(\eta\)</span> 是它们规范化后的均方。部分 (b) 用了三个假设，每一个都是必需的。第一是 <span class="arithmatex">\(G_i\)</span> 的作用自由：若有阶为 2 的稳定子，(b) 的恒等式就失效。第二是 <span class="arithmatex">\(\mathrm{inv}(\rho\sigma) = \mathrm{inv}(\rho)\)</span> 的不变性：没有它，被强制的配对不全满足该条件，(b) 的恒等式与 (III.244) 都失效。（数 <span class="arithmatex">\(\mathcal{N}^\circ\)</span> 是一个受限计数，保持非负；会变成负的是对角线上的核 <span class="arithmatex">\(\mathcal{N} - \mathrm{m}/\omega\)</span>。）第三是 (III.243)，它不是形式的。对格而言它是 Siegel 定理：若 <span class="arithmatex">\(\mathcal{I}'\)</span> 是一个完整亏格 (genus) 且诸 <span class="arithmatex">\(L_i\)</span> 属于同一个亏格，则 (III.243) 的左端是亏格 <span class="arithmatex">\(\mathcal{I}'\)</span> 的质量乘以一族局部密度之积，而这些密度只依赖于 <span class="arithmatex">\(L_i\)</span> 的亏格（C. L. Siegel，<em>Über die analytische Theorie der quadratischen Formen</em>，Ann. of Math. 36 (1935)；在阿代尔形式下，A. Weil，<em>Sur la formule de Siegel dans la théorie des groupes classiques</em>，Acta Math. 113 (1965)；二者皆凭记忆引用）。</p>
+<p><em>一个例子 (An example)。</em> 设 <span class="arithmatex">\(L_1\)</span>、<span class="arithmatex">\(L_2\)</span> 是 Gram 矩阵为 <span class="arithmatex">\(\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}\)</span> 与 <span class="arithmatex">\(\begin{pmatrix}1&amp;1\\1&amp;6\end{pmatrix}\)</span> 的二元格（即判别式为 <span class="arithmatex">\(-23\)</span> 的形式 <span class="arithmatex">\(X_1^2 + X_1X_2 + 6X_2^2\)</span> 与 <span class="arithmatex">\(2X_1^2 + X_1X_2 + 3X_2^2\)</span> 的两倍，它们构成一个亏格并在 <span class="arithmatex">\(\mathrm{GL}_2(\mathbb{Z})\)</span> 下代表两个类），自同构群的阶分别为 4 与 2；设 <span class="arithmatex">\(\mathcal{I}'\)</span> 由格 <span class="arithmatex">\(\mathbb{Z}^5\)</span> 组成，它在其亏格中孤立，<span class="arithmatex">\(\omega' = 1/(2^5 5!)\)</span>。一个计数给出 <span class="arithmatex">\(|\mathrm{Rep}(L_1, \mathbb{Z}^5)| = |\mathrm{Rep}(L_2, \mathbb{Z}^5)| = 1920\)</span>，故 (III.243) 以 <span class="arithmatex">\(\mathrm{m} = \tfrac{1}{24}\)</span> 成立；对 <span class="arithmatex">\(\mathbb{Z}^6\)</span> 两个数都是 19200。（对两个判别式为 60、处于不同亏格的形式 <span class="arithmatex">\(\begin{pmatrix}2&amp;0\\0&amp;30\end{pmatrix}\)</span> 与 <span class="arithmatex">\(\begin{pmatrix}6&amp;0\\0&amp;10\end{pmatrix}\)</span>，对 <span class="arithmatex">\(\mathbb{Z}^5\)</span> 的这两个数为 4480 与 13440。）设 <span class="arithmatex">\(\varsigma_0, \dots, \varsigma_9\)</span> 是按字典序排列的向量对 <span class="arithmatex">\(\rho\)</span> 的十个 <span class="arithmatex">\(2\times 2\)</span> 子式。取 <span class="arithmatex">\(\mathrm{inv}(\rho)\)</span> 为这 55 个乘积 <span class="arithmatex">\(\varsigma_i\varsigma_j\)</span> 模一个素数 <span class="arithmatex">\(\ell_0\)</span>；它们在 <span class="arithmatex">\(G_i\)</span> 下不变，且 <span class="arithmatex">\(A = (\mathbb{Z}/\ell_0)^{55}\)</span>。对 <span class="arithmatex">\(\ell_0 = 3\)</span> 得 <span class="arithmatex">\(\mathcal{N}^\circ = \begin{pmatrix}2&amp;0\\0&amp;3\end{pmatrix}\)</span>。则 <span class="arithmatex">\(\operatorname{tr}(Q^2)/|\mathcal{I}|/(\operatorname{tr} Q)^2 - 1\)</span> 的真值为 <span class="arithmatex">\(\tfrac16\)</span>，而界 (III.245) 给出 <span class="arithmatex">\(\eta = 5\)</span>。对 <span class="arithmatex">\(\ell_0 = 5\)</span> 与 <span class="arithmatex">\(\ell_0 = 11\)</span> 没有巧合，<span class="arithmatex">\(\mathcal{N}^\circ = 0\)</span>，且 <span class="arithmatex">\(\sum_\chi B_\chi^\dagger B_\chi = |A|\mathrm{m}\)</span> 精确成立。若改用单一不变量 <span class="arithmatex">\(\mathrm{inv}(\rho) = \varsigma_0^2 + 2\varsigma_0^2 + 3\varsigma_1\varsigma_4\)</span> 模 5（故 <span class="arithmatex">\(|A| = 5\)</span>），则巧合占主导：<span class="arithmatex">\(\mathcal{N}^\circ \approx \begin{pmatrix}172&amp;193\\193&amp;203\end{pmatrix}\)</span>。故扭的族必须相对于表示的个数足够大，<span class="arithmatex">\(\mathcal{N}^\circ\)</span> 才会小。恒等式 (III.244)、(III.245) 也在随机有限模型上作了数值核对。</p>
+<!-- p.140 -->
+
+<h2 id="4-源文献中-si-与-p-背后的陈述the-statements-behind-s-i-and-p-in-the-source">4. 源文献中 (S)、(I) 与 (P) 背后的陈述（The statements behind (S), (I) and (P) in the source）<a class="headerlink" href="#4-源文献中-si-与-p-背后的陈述the-statements-behind-s-i-and-p-in-the-source" title="Permanent link">&para;</a></h2>
+<p>这些在此被假定。对每一条我们给出所读到的陈述、其 Lean 名称、它所属的定理类型，以及产生节省的那个参数。文献引用皆凭记忆。</p>
+<p><strong>(R1) 一个块的展开及其四个部分 (The expansion of a block and its four parts)</strong>（ClKppOff、ClKppDiag、ClOff、ClDiag；它们经 linkS_concl 给出 (S)）。每个块是一个绝对收敛的和 <span class="arithmatex">\(K_{\mathrm{ww}'} = \sum_\tau K_{\mathrm{ww}'}^{(\tau)}\)</span>，求和遍及一个项集 <span class="arithmatex">\(\tau\)</span>（Term、aTerm）。一个项在全实域中有一个不变量（Gterm），并且可能是恒等项，或者是一般项。记 <span class="arithmatex">\(K_{\mathrm{ww}'}^{\mathrm{inv}}\)</span> 为不变量为 <span class="arithmatex">\(0\)</span> 的、除恒等项外各项之和。四条陈述是：对 <span class="arithmatex">\(\mathrm{w} \neq \mathrm{w}'\)</span> 有 <span class="arithmatex">\(K_{\mathrm{ww}'}^{\mathrm{inv}} = 0\)</span>；<span class="arithmatex">\(\|K_{\mathrm{ww}'}^{\mathrm{inv}}\|_{\mathrm{HS}}^2 \le d_{\mathrm{w}}\exp(-kf\log k)\)</span>；</p>
+<div class="arithmatex">\[
+\|K_{\mathrm{ww}'} - K_{\mathrm{ww}'}^{\mathrm{inv}}\|_{\mathrm{HS}}^2 \le (1+b^{-6})\frac{d_{\mathrm{w}}d_{\mathrm{w}'}}{D_*}\ (\mathrm{w}\neq\mathrm{w}'), \qquad \|K_{\mathrm{ww}} - K_{\mathrm{ww}}^{\mathrm{inv}} - 1\|_{\mathrm{HS}}^2 \le G\frac{d_{\mathrm{w}}^2}{D_*}. \tag{III.246}
+\]</div>
+<p>由 (III.217) 中的上界，<span class="arithmatex">\(G d_{\mathrm{w}}^2/D_* \le (C_0/G)d_{\mathrm{w}}\)</span>：这就是 (III.219)，它显示了 <span class="arithmatex">\(\varepsilon_0\)</span> 从何而来。<em>对角界之所以小，是因为每个 <span class="arithmatex">\(\mathcal{C}_{\mathrm{w}}\)</span> 都是 <span class="arithmatex">\(\mathcal{H}\)</span> 的一小部分</em>，相对维数约为 <span class="arithmatex">\(G^{-2}\)</span>，而 (III.246) 第二个界中的常数只是 <span class="arithmatex">\(G\)</span>。这是 Petersson 公式那类展开，这里针对的是一个 <span class="arithmatex">\(2(m/2-1)+k+1\)</span> 个变量的酉群沿着一个 <span class="arithmatex">\(k\)</span> 个变量的酉群的 Bessel 周期；这个数是 <span class="arithmatex">\(k+m-1\)</span>，即 §III.4 的 <span class="arithmatex">\(r\)</span>（W. T. Gan、B. Gross 与 D. Prasad 的工作，Astérisque 346 (2012)）；它是 Jacquet 意义下的相对迹公式。在源文献中，和的一部分的平方范数被表示为对这些项之配对的内积之和（pairSum；与 (III.242) 比较），而配对按一个秩 <span class="arithmatex">\(s_0 \ge 1\)</span> 以及是否“标量”来划分。<span class="arithmatex">\(s_0 = 1\)</span> 且标量且一般的配对给出主项。所读到的陈述是对于配对的类的界：RowNGP（非一般项：至多 <span class="arithmatex">\(2^{-(k-m-3)}\exp(Cm^5f\log b)d_{\mathrm{w}}d_{\mathrm{w}'}/D_*\)</span>）与 RowMainEqP（对角块的主配对：至多 <span class="arithmatex">\(\exp(Cm^5f\log b)d_{\mathrm{w}}^2/D_*\)</span>）。二者都在源文献中由 (R2) 推出。<span class="arithmatex">\(\eta_0 = b^{-6}\)</span> 中的节省来自 <span class="arithmatex">\(k\)</span> 以及各水平素数：非一般的配对与较高秩的配对带有因子 <span class="arithmatex">\(2^{-k}\)</span> 与 <span class="arithmatex">\(\exp(-ckf\log k)\)</span>，其中 <span class="arithmatex">\(k \ge C'm^5fx^\varepsilon\)</span>；而在 <span class="arithmatex">\(g_0\)</span>、<span class="arithmatex">\(g_1\)</span> 之上的各位处的因子 <span class="arithmatex">\(\prod_\ell(1 + 3/|\mathbb{F}_\ell|)\)</span>，当 <span class="arithmatex">\(g_0, g_1 \ge (kb)^8\)</span> 时为 <span class="arithmatex">\(1 + O(b^{-\tau})\)</span>（NumPrice）。(III.246) 第一个界的证明中这些是如何组合的，未被阅读。</p>
+<p><strong>(R2) 收敛范围内的 Siegel–Weil 公式 (The Siegel–Weil formula in the convergent range)</strong>（SiegelWeilUnitaryConvergent；定理 siegelWeilUnitaryConvergent 在最终定理所依赖的声明之列）。设 <span class="arithmatex">\(E/E^+\)</span> 是一个 CM 扩张，<span class="arithmatex">\(J\)</span> 是 <span class="arithmatex">\(E\)</span> 上一个大小为 <span class="arithmatex">\(M\)</span> 的非退化 Hermite 矩阵，<span class="arithmatex">\(\nu\)</span> 是一个满足 <span class="arithmatex">\(2\nu &lt; M\)</span> 的整数。<span class="arithmatex">\(J\)</span> 的酉群的阿代尔点按其有理点之商具有有限体积；并且对每个大小为 <span class="arithmatex">\(\nu\)</span> 的非退化 Hermite 矩阵 <span class="arithmatex">\(Z\)</span> 与每个可分解的 Schwartz 函数 <span class="arithmatex">\(\Phi = \Phi_\infty\otimes\bigotimes_v\Phi_v\)</span>，<span class="arithmatex">\(\sum_X\Phi(gX)\)</span> 在此商上的均值（求和遍及 Gram 矩阵为 <span class="arithmatex">\(Z\)</span> 的 <span class="arithmatex">\(\nu\)</span> 元有向量组 <span class="arithmatex">\(X\)</span>）等于 <span class="arithmatex">\(\varrho_\infty(Z)\prod_v\varrho_v(Z)\)</span>，其中 <span class="arithmatex">\(\varrho_v\)</span> 是测度 <span class="arithmatex">\(\Phi_v\,dX\)</span> 在 Gram 映射下的像在 <span class="arithmatex">\(Z\)</span> 处的密度。（关于 theta 和的描述是我们对各名称的解读；其定义未被阅读。）这是 Weil 形式的 Siegel 定理，针对酉群，处于绝对收敛的范围内；关于超出该范围的酉群，见 A. Ichino，<em>A regularized Siegel–Weil formula for unitary groups</em>，Math. Z. 247 (2004)，以及 S. Yamana，<em>On the Siegel–Weil formula: the case of singular forms</em>，Compos. Math. 147 (2011)。它扮演 (III.243) 的角色：它用局部密度计算表示的平均个数，从而计算主配对。它本身不含任何节省。</p>
+<p><strong>(R3) <span class="arithmatex">\(\mathcal{H}\)</span> 的计数 (The count of <span class="arithmatex">\(\mathcal{H}\)</span>)</strong>（CountAllPointsClass；它给出 (III.220)）。<span class="arithmatex">\(|D - D_*| \le \exp(-crf\log r)D_*\)</span>，其中 <span class="arithmatex">\(D\)</span> 是一个离散序列表示的（在固定水平上、在 <span class="arithmatex">\(r\)</span> 个变量的酉群的自守谱中的）重数，而 <span class="arithmatex">\(D_*\)</span> 是其</p>
+<!-- p.141 -->
+
+<p>形式次数、商之体积以及定义该水平的幂等元在 <span class="arithmatex">\(1\)</span> 处的取值（当 Harish-Chandra 参数的所有间隙至少为 <span class="arithmatex">\(Cr^{19}f^3\log(brdE)\)</span> 时，且在关于 <span class="arithmatex">\(f\)</span> 与 <span class="arithmatex">\(b\)</span> 的大小两个条件下）三者的乘积。（关于 <span class="arithmatex">\(D\)</span> 与 <span class="arithmatex">\(D_*\)</span> 的描述是我们对定义 Dcount 与 Dstar 的解读。）这是一个带速率的极限重数陈述（承 D. L. de George 与 N. R. Wallach，Ann. of Math. 107 (1978)，以及 L. Clozel，Invent. Math. 83 (1986) 的传统）；<span class="arithmatex">\(D_*\)</span> 是迹公式的恒等项。节省来自权重的间隙。<span class="arithmatex">\(D_*\)</span> 中的体积是一个质量。源文献的质量公式是 siegel_mass_ratio：秩 <span class="arithmatex">\(M\)</span> 与 <span class="arithmatex">\(M-1\)</span> 中质量之商为 <span class="arithmatex">\(((M-1)!/(v/\pi)^M)f(2v)^{-f/2}\)</span> 乘以一个进一步的因子（这里 <span class="arithmatex">\(v\)</span> 是一个正实数，不是一个位，<span class="arithmatex">\(\pi\)</span> 是那个数），这就是第二部分 §6.6 中 (6.4) 之前所列的递推（H. Braun，Abh. Math. Sem. Hamburg 14 (1941)；W. T. Gan、J. Hanke 与 J.-K. Yu，Duke Math. J. 107 (2001)）。这里我们把源文献的 vInv、fDeg、lValEta 读作 <span class="arithmatex">\(v\)</span>、<span class="arithmatex">\(f\)</span> 与那个因子；它们的定义，以及该公式被施加于 <span class="arithmatex">\(D_*\)</span> 之处，未被阅读。</p>
+<p><strong>(R4) (I) 背后的计数 (The count behind (I))</strong>（closed_linkIRR_of_join_count、delp_of_allRows）。空间 <span class="arithmatex">\(\mathcal{H}\)</span> 有一组基，其 <span class="arithmatex">\(D\)</span> 个元素中的每一个在 <span class="arithmatex">\(g_0\)</span> 之上与 <span class="arithmatex">\(g_1\)</span> 之上的每个位处都带一个标号 (label)：一个在 <span class="arithmatex">\(\mathbb{F}_{g_\ell}\)</span> 上次数为 <span class="arithmatex">\(r\)</span>、常数项非零的首一多项式（<span class="arithmatex">\(\ell = 0, 1\)</span>）。在一个 <span class="arithmatex">\(g_\ell\)</span> 之上的各位处的一族标号是<em>好的 (good)</em>，如果这些多项式是平方自由的、它们的根满足两个不重合条件、对每个 <span class="arithmatex">\(1 \le j \le r/2\)</span> 某个位处有一个不含 <span class="arithmatex">\(j\)</span> 次因子的标号、并且某个位处有一个标号带一个次数为素数 <span class="arithmatex">\(j'\)</span>、满足 <span class="arithmatex">\(r/2 &lt; j' \le r-3\)</span> 的不可约因子（IsGood）。<span class="arithmatex">\(D_t\)</span> 是在两个素数处标号族都是好的基元素的个数。delp_of_allRows 的证明包含这一步</p>
+<div class="arithmatex">\[
+\delta_p \le \frac{1+\varepsilon_C}{1-\varepsilon_C}\big(\mathrm{Wg}(g_0) + \mathrm{Wg}(g_1)\big), \qquad \varepsilon_C = \exp(-crf\log r), \tag{III.247}
+\]</div>
+<div class="arithmatex">\[
+\mathrm{Wg}(g) = \frac{3f}{g} + \frac{23f\log g}{\sqrt{g}} + 2fm\Big(\frac{1}{4\min(q,d)} + \frac{1+\log r}{g-1}\Big) + \frac{r}{2}\Big(\frac{7}{8}\Big)^f + \exp\Big(-\frac{f}{5\log r}\Big), \tag{III.248}
+\]</div>
+<p>其中 <span class="arithmatex">\(q\)</span>、<span class="arithmatex">\(d\)</span> 是 §III.1 的辅助素数。陈述 delp_of_allRows 以“(III.247) 的右端至多为源文献中的一个数（E7）”为假设，并以其为结论 <span class="arithmatex">\(0 \le \delta_p \le \exp(-x^{\varepsilon_z/7})\)</span>；(III.247) 本身并不是源文献中的一条陈述。该证明的两个输入：计数 (R3)，施加于 <span class="arithmatex">\(\mathcal{H}\)</span> 中带指定标号的那部分，其期望维数为 <span class="arithmatex">\(D_*\)</span> 乘以各位处局部权重之积；以及“一个平方自由标号的局部权重为 <span class="arithmatex">\(g^{-r}(1+O(r/g))\)</span>，而非平方自由的标号总权重至多 <span class="arithmatex">\(3/g\)</span>”（admLq、lawAt），于是各位处的标号在这些误差范围内，其分布如同次数为 <span class="arithmatex">\(r\)</span>、常数项非零的一致随机首一多项式。后者立足于 J. A. Green 对 <span class="arithmatex">\(\mathrm{GL}_r(\mathbb{F}_g)\)</span> 的不可约特征所给出的参数化，<em>The characters of the finite general linear groups</em>，Trans. Amer. Math. Soc. 80 (1955)，源文献把它作为假设 Green 取用（<span class="arithmatex">\(\mathrm{GL}_j(\mathbb{F}_g)\)</span> 的尖点 (cuspidal) 特征对应次数为 <span class="arithmatex">\(j\)</span>、常数项非零的首一不可约多项式，其次数为 <span class="arithmatex">\(|\prod_{i=1}^{j-1}(g^i - 1)|\)</span>；对 <span class="arithmatex">\(j = 1\)</span> 这些就是 <span class="arithmatex">\(g-1\)</span> 个多项式 <span class="arithmatex">\(X - a\)</span>（<span class="arithmatex">\(a \neq 0\)</span>），而多项式 <span class="arithmatex">\(X\)</span> 被排除；Lean：IsPrimeLab）。<span class="arithmatex">\(\mathrm{Wg}(g)\)</span> 的各项于是成为关于“次数为 <span class="arithmatex">\(r\)</span>、常数项非零的一致随机首一多项式的分解”的陈述，取在 <span class="arithmatex">\(f\)</span> 个独立位处。界 (III.221) 由 (III.247) 以及大小 <span class="arithmatex">\(g_0, g_1 \ge \exp(8x^\varepsilon)\)</span>、<span class="arithmatex">\(f \ge x^2\)</span>、<span class="arithmatex">\(f, m, r \le x^C\)</span> 与 <span class="arithmatex">\(\min(q,d) \ge \exp(x^{\varepsilon_z/6})\)</span>（SizesAt）推出。限制该界的项是 <span class="arithmatex">\(fm/(2\min(q,d))\)</span>；其他项小得多。好的标号族是那些源文献能证明所附的剩余伽罗瓦表示不可约的族；这一用途未被阅读。按依赖计算，最终定理依赖 delp_of_allRows 与 Green。</p>
+<p><strong>(R5) Bessel 模型的唯一性，以及衰减 (Uniqueness of Bessel models, and decay)</strong>（besselMapUniqGap、wuDecayOfGap、adm13_of_kernel_join）。对一个 <span class="arithmatex">\(r\)</span> 个变量的实酉群的离散序列表示，</p>
+<!-- p.142 -->
+
+<p>当其 Harish-Chandra 参数的所有间隙至少为 <span class="arithmatex">\(120r^3\)</span> 时，对一个给定类型的 <span class="arithmatex">\(k\)</span> 个变量的酉群的一个表示与一个一般特征，光滑向量上的任意两张 Bessel 映射成比例。（源文献对 <span class="arithmatex">\(k+2j+1\)</span> 个变量、任意 <span class="arithmatex">\(j \ge 0\)</span> 陈述此事；这里 <span class="arithmatex">\(j = m/2 - 1\)</span>，给出 <span class="arithmatex">\(r\)</span> 个变量。）与 D. Jiang、B. Sun 与 C.-B. Zhu 的定理 A 比较，<em>Uniqueness of Bessel models: the archimedean case</em>，Geom. Funct. Anal. 20 (2010)：它给出阿基米德位处 Bessel 模型的重数至多为一。源文献的陈述另外还有关于间隙的假设。定理 A 并不给出此处所用的定量衰减。衰减是源文献的一条进一步陈述：由唯一性，它推出附着于一个词的某个函数的一个可积性陈述（WuDecay；该名称指的就是这个函数），条件为 <span class="arithmatex">\(r \ge 1801\)</span> 且 §5 的相邻权重 <span class="arithmatex">\(\theta_j\)</span> 相差至少 <span class="arithmatex">\(16r^{19}\)</span>（GapHyp）；按我们的解读，这服务于 (R1) 中展开的收敛性。陈述 (P2) 由 adm13_of_kernel_join 证明，所用假设未被阅读。</p>
+<p><strong>指数的来源 (Where the exponents come from)。</strong></p>
+<table>
+<thead>
+<tr>
+<th>数</th>
+<th>源文献中的取值</th>
+<th>大参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\eta_0\)</span></td>
+<td><span class="arithmatex">\(b^{-6}\)</span></td>
+<td><span class="arithmatex">\(k\)</span>，以及 <span class="arithmatex">\(g_0, g_1 \ge (kb)^8\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\varepsilon_0\)</span></td>
+<td><span class="arithmatex">\(2C_0/G + 2\exp(-kf\log k)\)</span></td>
+<td><span class="arithmatex">\(G = \exp(C_Gm^5fx^\varepsilon)\)</span>；比值 <span class="arithmatex">\(D_*/d_{\mathrm{w}} \approx G^2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\eta_1\)</span></td>
+<td><span class="arithmatex">\(\exp(-crf\log r)\)</span></td>
+<td>秩 <span class="arithmatex">\(r \ge k\)</span> 与次数 <span class="arithmatex">\(f\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\alpha_{\mathrm{ram}}\)</span></td>
+<td><span class="arithmatex">\(2f/b\)</span></td>
+<td>水平素数 <span class="arithmatex">\(\mathcal{T}(\mathrm{w}) \ge b^{m/2}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\delta_p\)</span></td>
+<td><span class="arithmatex">\(fm/(2\min(q,d))\)</span>：上界中的首项</td>
+<td>辅助素数 <span class="arithmatex">\(q, d \ge \exp(x^{\varepsilon_z/6})\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\eta\)</span> 的界</td>
+<td><span class="arithmatex">\(5x^{-C_H} + 3\sqrt{\alpha_{\mathrm{ram}}}\)</span></td>
+<td>词的个数，<span class="arithmatex">\(\|\mathrm{W}\| = \lfloor 3G^2x^{C_H}\rfloor\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>(III.216) 中的指数 <span class="arithmatex">\(x^{\varepsilon/8}\)</span> 并不是这些数中任何一个的真实大小。它在源文献中被选得使一个界 <span class="arithmatex">\(\exp(-y)\)</span>（其中 <span class="arithmatex">\(y = x^{\varepsilon/8}\)</span>、<span class="arithmatex">\(x^\varepsilon = y^8\)</span>）同时覆盖 <span class="arithmatex">\(\eta_0\)</span>、<span class="arithmatex">\(\eta_1\)</span> 与 <span class="arithmatex">\(\sqrt{\varepsilon_0}\)</span>（eF_nonneg_and_le_exp_neg）。(III.221) 中的指数 <span class="arithmatex">\(\varepsilon_z/7\)</span> 略低于辅助素数的 <span class="arithmatex">\(\varepsilon_z/6\)</span>。最后一行是源文献中所证明的、第二部分 §6.9 的常数 <span class="arithmatex">\(\eta\)</span> 的界（frame_at_of）；关于它对 <span class="arithmatex">\(\eta\)</span> 说了什么、没说什么，见 §2 末尾关于误差项的段落。</p>
+<h2 id="5-权重的交织the-interlacing-of-the-weights">5. 权重的交织（The interlacing of the weights）<a class="headerlink" href="#5-权重的交织the-interlacing-of-the-weights" title="Permanent link">&para;</a></h2>
+<p>在每个权重位处，源文献固定一些有理数</p>
+<div class="arithmatex">\[
+\xi_0 &gt; \psi_0 &gt; \xi_1 &gt; \psi_1 &gt; \cdots &gt; \psi_{k-2} &gt; \xi_{k-1} &gt; -\theta_0, \qquad \theta_0 &lt; e_0' &lt; \theta_1 &lt; e_1' &lt; \cdots &lt; \theta_{m-1} &lt; e_{m-1}', \tag{III.249}
+\]</div>
+<p>其中 <span class="arithmatex">\(\xi_i \in \mathbb{Z} + \tfrac12\)</span>，而 <span class="arithmatex">\(\psi_i\)</span>、<span class="arithmatex">\(\theta_j\)</span>、<span class="arithmatex">\(e_j' \in \mathbb{Z}\)</span>（HCParam；该条件名为 Interlace；我们把那里称作 u、v、b、e 的数写作 <span class="arithmatex">\(\xi_i\)</span>、<span class="arithmatex">\(\psi_i\)</span>、<span class="arithmatex">\(\theta_j\)</span>、<span class="arithmatex">\(e_j'\)</span>；<span class="arithmatex">\(e_0'\)</span> 不是 (S) 的 <span class="arithmatex">\(\varepsilon_0\)</span>）。第一条链是如下条件：参数为 <span class="arithmatex">\(\psi\)</span> 的 <span class="arithmatex">\(k-1\)</span> 个变量的酉群的表示出现在参数为 <span class="arithmatex">\(\xi\)</span> 的 <span class="arithmatex">\(k\)</span> 个变量者的限制中——经典的 branching 规则，这里针对由正根之和之半平移过的参数。在本节中它只用在一处，即族的定义：<em>各词就是与一个固定 <span class="arithmatex">\(\psi\)</span> 交织的那些权重 <span class="arithmatex">\(\xi\)</span></em>。确切地说，相邻的 <span class="arithmatex">\(\psi_i\)</span> 相差一个固定的 <span class="arithmatex">\(4\Delta\)</span>，<span class="arithmatex">\(\xi_0\)</span> 与 <span class="arithmatex">\(\xi_{k-1}\)</span> 对所有词都相同，且对 <span class="arithmatex">\(0 \le l \le k-3\)</span></p>
+<div class="arithmatex">\[
+\xi_{l+1} = \psi_l - \tfrac12 - \Delta\cdot(\text{词的第 } l \text{ 个字母}), \tag{III.250}
+\]</div>
+<p>并且对字母的两个取值，这个数都介于 <span class="arithmatex">\(\psi_{l+1}\)</span> 与 <span class="arithmatex">\(\psi_l\)</span> 之间，因为 (III.249) 是每个词的数据的一部分（cloud_gap、u_letter、hcw_v、hcw_first、hcw_last）。于是两个词在</p>
+<!-- p.143 -->
+
+<p>其字母不同之处其权重 <span class="arithmatex">\(\xi\)</span> 也不同。<span class="arithmatex">\(\mathrm{w} \neq \mathrm{w}'\)</span> 时的界 (III.246) 是否用到这一点（经由各项的阿基米德因子），是我们的解读；其证明未被阅读。(III.249) 的第二条链，间隙至少为 <span class="arithmatex">\((t_0+3)/2\)</span>（gap_be、gap_eb），涉及沿提升链的权重，属于整除性与大小估计（§III.4、§III.5）。</p>
+<h2 id="6-此处从源文献假定的内容assumed-here-from-the-source">6. 此处从源文献假定的内容（Assumed here, from the source）<a class="headerlink" href="#6-此处从源文献假定的内容assumed-here-from-the-source" title="Permanent link">&para;</a></h2>
+<p>(i) 陈述 (S)：LinkS，取 <span class="arithmatex">\(C_0 = 3\)</span>，由 link_alt_alt_bis 从 theoremS_transport_link_zero 证明，适用于带 TuSize 的族。其输入，作为 link_alt_alt_bis 的假设：衰减 wuDecayOfGap；一条有限性陈述 RowsFinDim；诸界 TypeP、RowNGP、RowMainEqP、LoopRows；非对角界 TheoremSSelected；计数 CountAllPointsClass；以及一些相容性条件。只读了这些陈述，并对 RowNGP、RowMainEqP 按名称读了其由 (R2) 的推出。</p>
+<p>(ii) 陈述 (I)：LinkIRR，由 closed_linkIRR_of_join_count 从 Green 与一个计数假设（CountAllIRows）证明。</p>
+<p>(iii) 陈述 (P)：BesselId，即 BuRational 与 adm13 的合取；后者由 adm13_of_kernel_join 给出。</p>
+<p>(iv) 推论 T2 的附带条件：条件 (III.217)（ChProviso_at）与词的个数（ChCode_at），它们是关于族的条件；<span class="arithmatex">\(d_{\mathrm{w}}^{\mathrm{ram}}\)</span> 的公式（RamRank_at）与 <span class="arithmatex">\(\mathcal{T}(\mathrm{w}) \ge b^{m/2}\)</span>（TuGe）。<span class="arithmatex">\(c_0(\mathrm{w}) &gt; 0\)</span> 未被假定：它由 (S) 推出，见推论 T2 的证明。</p>
+<p>(v) §1 的数据与自守形式空间、与 Poincaré 级数、以及与提升链之配对的等同；以及从推论 T2 到平均斜率不等式的过渡（TheoremF、frame_at_of），后者用到第二部分 §6.10 的斜率滤链。关于最终定理对这两条声明的依赖的已知情况，见 §2 末尾。</p>
+<p>(vi) §4 的 (R1)–(R5)。</p>
+<p><strong>本节证明了什么，假定什么 (What this section proves, and what it assumes)。</strong> 本节由三条迹、秩与配对陈述 (S)、(I)、(P) 以及 T2 中的大小与子空间条件 (III.233)、(III.234) 推出维数界。<em>直接证明的 (Proved outright)</em>：引理 T1，包括那个多项式不等式 (III.230)；推论 T2（对任意子空间，作为上述推导）；引理 T3；以及 §3 例子的算术（用计算核对）。<em>取自源文献而未经证明的 (Quoted from the source without proof)</em>：(S)、(I)、(P)，以及 §4 与 §6 中的一切。故空间与映射的构造、算术输入与 (M) 的组装都是引用的。引理 T3 是一个模型。它不是源文献证明的一步：那里族是词的集合，各项附着于一个 Bessel 子群，而按我们的解读，较大的群不是定的（源文献的参数 sigY0 是签名 <span class="arithmatex">\((k + m/2 - 1, M/2)\)</span>；由字段 baseSpace_signature_eq，它对每个嵌入都是记录中空间 <span class="arithmatex">\(Y_0\)</span> 的签名）。档案中的陈述 FrameLA、frame_linear_algebra_bound、ThmSFree 与 KernelFree 不被最终定理使用；而声明 LinkS、LinkS_at、BesselId、blockReal_at_of、link_alt_alt_bis、theoremS_transport_link_zero、closed_linkIRR_of_join_count、rowNGP_of_siegelWeil、rowMainEqP_of_siegelWeil、siegelWeilUnitaryConvergent、adm13_of_kernel_join、wuDecayOfGap、besselMapUniqGap 与 siegel_mass_ratio 都被使用。同样被使用的（由同一计算后来的又一次运行）有：LinkIRR、TheoremF、FrameLA1、frame_linear_algebra_first、Frame_at、FrameF、frameF_of、frame_at_of、matRealF_of、matSF_of、ChCode_at、CodeUpF、RamRank_at、ramShare_at_of、delp_of_allRows。</p>
+<!-- p.144 -->
+
+<p>Green、matKf_of、unfolding_constant_pos_of_diagonal、TheoremFSharp、RRV_finrank、jEE_basis（D7 的域）以及 CompressTraceSquareBound。最终定理并不依赖 CorBounds、TraceSquareAndDiagBounds 或 MeanBoundSecondForm。档案里有若干声明名为 offDiag。与本节相关的那个是 GlobalTheorem.CarrierGap.offDiag，它从 Siegel–Weil 陈述与 LoopRowS 证明了 (i) 中的非对角界 TheoremSSelected。最终定理依赖它，也依赖 each_unit_bound_statement 以及 Data.SlopeIneq（§2）。</p>
+<p><strong>剩下的工作。</strong> (What remains.)</p>
+<p>(i) <span class="arithmatex">\(\mathcal{H}\)</span>、<span class="arithmatex">\(C_w\)</span> 与 <span class="arithmatex">\(P_w\)</span> 的经典定义（群、水平、离散级数、Poincaré 级数），以及展开式 (R1) 的各项。</p>
+<p>(ii) (III.246) 第一界的证明：带常数 1 的主项（来自 (R2)），以及其他对的界。这是 (S) 的核心。</p>
+<p>(iii) (P) 的证明：为什么该链的配对是与 <span class="arithmatex">\(P_w\varphi\)</span> 的内积。</p>
+<p>(iv) 计数 (R3) 及其速率，以及 (R4) 中标签的分布。</p>
+<p>(v) 对一批未被查询的名字运行一次依赖关系计算：Win_at、SizeKRel、SizeM、SizeN、SizeK、SizesAt、CompressDiagDefectBound。</p>
+<p>(vi) 数 <span class="arithmatex">\(\operatorname{tr}(Q^2)D/(\operatorname{tr}Q)^2-1\)</span> 对于源族而言是 <span class="arithmatex">\(x^{-Cn}\)</span> 量级还是更小；目前只知道上界（§2 末尾关于误差项的段落）。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

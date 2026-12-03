@@ -1,0 +1,6164 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/lectures/yt-Zen_9ld9lBI/lecture_notes/">
+      
+      
+        <link rel="prev" href="../../yt-3I9kQKmsijQ/lecture_notes/">
+      
+      
+        <link rel="next" href="../../yt-bfqAcaTjxjI/lecture_notes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第8讲 - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#自守形式的解析理论-第8讲" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第8讲
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 1：无穷范数猜想与特殊点上的改进目标
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 1：无穷范数猜想与特殊点上的改进目标">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一与-weyl-律的血缘关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、与 Weyl 律的血缘关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#二猜想必须带-z-的依赖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、猜想必须带 \(z\) 的依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三目前能证的幂次" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、目前能证的幂次
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#四本讲真正的目标定理特殊点-zi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、本讲真正的目标定理：特殊点 \(z=i\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 2：CM点的算术性质与放大法基本思想
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 2：CM点的算术性质与放大法基本思想">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#目标定理与-zi-的选取" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目标定理与 \(z=i\) 的选取
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#放大的-pre-trace-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        放大的 pre-trace formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#twisted-average-与-hecke-算子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Twisted average 与 Hecke 算子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 3：Hecke算子与扭曲预迹公式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 3：Hecke算子与扭曲预迹公式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本段要解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本段要解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-权-0-时-hecke-算子的具体形式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 权 0 时 Hecke 算子的具体形式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-对-pre-trace-formula-作用-t_n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 对 pre-trace formula 作用 \(T_n\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-扭曲的-pre-trace-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 扭曲的 pre-trace formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-剩下的两个问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 剩下的两个问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 4：几何侧固定点计数与非固定点计数引理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 4：几何侧固定点计数与非固定点计数引理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#退化项ugamma-zz0-iff-gamma-zz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        退化项：\(u(\gamma z,z)=0 \iff \gamma z=z\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一般项数点引理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般项：数点引理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 5：距离公式与除数函数整点计数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 5：距离公式与除数函数整点计数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#引理的陈述" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        引理的陈述
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#距离公式的计算zi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        距离公式的计算（\(z=i\)）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#转化为整点计数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转化为整点计数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#用除数函数计数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用除数函数计数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#附注" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附注
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 6：非固定点的距离下界与算术间隙
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 6：非固定点的距离下界与算术间隙">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#问题核函数在-uto0-处的奇性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        问题：核函数在 \(u\to0\) 处的奇性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remark距离的算术下界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remark：距离的算术下界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#对核函数估计的影响" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对核函数估计的影响
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一般点-z-的情形" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般点 \(z\) 的情形
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 7：扭曲均值的主项与余项估计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 7：扭曲均值的主项与余项估计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#命题zi-处的扭曲均值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命题（\(z=i\) 处的扭曲均值）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#证明非退化项的估计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        证明：非退化项的估计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#注记732-与-524-的差距" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注记：\(7/32\) 与 \(5/24\) 的差距
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 8：非负放大器构造与Hecke关系展开
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 8：非负放大器构造与Hecke关系展开">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-放大器的构造" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 放大器的构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hecke-关系字幕height-relation--可诚信应为-hecke-relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hecke 关系（字幕“height relation / 可诚信”应为 Hecke relation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-展开-s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 展开 \(S\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-代入命题主项与余项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 代入命题：主项与余项
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 9：最大公因子分解与主项的L²估计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 9：最大公因子分解与主项的L²估计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#难点在哪里" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        难点在哪里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第一步去掉-r_2取绝对值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步：去掉 \(r_2\)，取绝对值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第二步按最大公因子重新参数化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步：按最大公因子重新参数化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第三步amgm-交错拆分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步：AM–GM 交错拆分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第四步分别求和" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四步：分别求和
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#结论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结论
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 10：放大器系数选取与最终无穷范数上界
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 10：放大器系数选取与最终无穷范数上界">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#要解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        要解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#命题单个特征形式的放大不等式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命题：单个特征形式的放大不等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#放大器的选取利用-hecke-关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        放大器的选取：利用 Hecke 关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#范数上界与最终结果" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        范数上界与最终结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#附注_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附注
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 1：无穷范数猜想与特殊点上的改进目标
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 1：无穷范数猜想与特殊点上的改进目标">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一与-weyl-律的血缘关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、与 Weyl 律的血缘关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#二猜想必须带-z-的依赖" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、猜想必须带 \(z\) 的依赖
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三目前能证的幂次" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、目前能证的幂次
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#四本讲真正的目标定理特殊点-zi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、本讲真正的目标定理：特殊点 \(z=i\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 2：CM点的算术性质与放大法基本思想
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 2：CM点的算术性质与放大法基本思想">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#目标定理与-zi-的选取" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目标定理与 \(z=i\) 的选取
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#放大的-pre-trace-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        放大的 pre-trace formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#twisted-average-与-hecke-算子" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Twisted average 与 Hecke 算子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 3：Hecke算子与扭曲预迹公式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 3：Hecke算子与扭曲预迹公式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#本段要解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        本段要解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-权-0-时-hecke-算子的具体形式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 权 0 时 Hecke 算子的具体形式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-对-pre-trace-formula-作用-t_n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 对 pre-trace formula 作用 \(T_n\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-扭曲的-pre-trace-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 扭曲的 pre-trace formula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-剩下的两个问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 剩下的两个问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 4：几何侧固定点计数与非固定点计数引理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 4：几何侧固定点计数与非固定点计数引理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#退化项ugamma-zz0-iff-gamma-zz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        退化项：\(u(\gamma z,z)=0 \iff \gamma z=z\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一般项数点引理" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般项：数点引理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 5：距离公式与除数函数整点计数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 5：距离公式与除数函数整点计数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#引理的陈述" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        引理的陈述
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#距离公式的计算zi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        距离公式的计算（\(z=i\)）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#转化为整点计数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转化为整点计数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#用除数函数计数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用除数函数计数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#附注" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附注
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 6：非固定点的距离下界与算术间隙
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 6：非固定点的距离下界与算术间隙">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#问题核函数在-uto0-处的奇性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        问题：核函数在 \(u\to0\) 处的奇性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remark距离的算术下界" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remark：距离的算术下界
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#对核函数估计的影响" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对核函数估计的影响
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一般点-z-的情形" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般点 \(z\) 的情形
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 7：扭曲均值的主项与余项估计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 7：扭曲均值的主项与余项估计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#命题zi-处的扭曲均值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命题（\(z=i\) 处的扭曲均值）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#证明非退化项的估计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        证明：非退化项的估计
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#注记732-与-524-的差距" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注记：\(7/32\) 与 \(5/24\) 的差距
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 8：非负放大器构造与Hecke关系展开
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 8：非负放大器构造与Hecke关系展开">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-放大器的构造" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 放大器的构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hecke-关系字幕height-relation--可诚信应为-hecke-relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hecke 关系（字幕“height relation / 可诚信”应为 Hecke relation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-展开-s" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 展开 \(S\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-代入命题主项与余项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 代入命题：主项与余项
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 9：最大公因子分解与主项的L²估计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 9：最大公因子分解与主项的L²估计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#难点在哪里" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        难点在哪里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第一步去掉-r_2取绝对值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步：去掉 \(r_2\)，取绝对值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第二步按最大公因子重新参数化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步：按最大公因子重新参数化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第三步amgm-交错拆分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步：AM–GM 交错拆分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第四步分别求和" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第四步：分别求和
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#结论" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结论
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 10：放大器系数选取与最终无穷范数上界
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 10：放大器系数选取与最终无穷范数上界">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#要解决的问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        要解决的问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#命题单个特征形式的放大不等式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命题：单个特征形式的放大不等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#放大器的选取利用-hecke-关系" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        放大器的选取：利用 Hecke 关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#范数上界与最终结果" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        范数上界与最终结果
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#附注_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附注
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="自守形式的解析理论-第8讲">自守形式的解析理论 第8讲<a class="headerlink" href="#自守形式的解析理论-第8讲" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>自动生成的课程注解文档（共 10 段）</p>
+</blockquote>
+<h2 id="目录">目录<a class="headerlink" href="#目录" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#段落-1">00:00:00 无穷范数猜想与特殊点上的改进目标</a></li>
+<li><a href="#段落-2">00:05:17 CM点的算术性质与放大法基本思想</a></li>
+<li><a href="#段落-3">00:09:33 Hecke算子与扭曲预迹公式</a></li>
+<li><a href="#段落-4">00:15:58 几何侧固定点计数与非固定点计数引理</a></li>
+<li><a href="#段落-5">00:21:38 距离公式与除数函数整点计数</a></li>
+<li><a href="#段落-6">00:27:27 非固定点的距离下界与算术间隙</a></li>
+<li><a href="#段落-7">00:31:18 扭曲均值的主项与余项估计</a></li>
+<li><a href="#段落-8">00:38:12 非负放大器构造与Hecke关系展开</a></li>
+<li><a href="#段落-9">00:44:57 最大公因子分解与主项的L²估计</a></li>
+<li><a href="#段落-10">00:52:47 放大器系数选取与最终无穷范数上界</a></li>
+</ul>
+<hr />
+<h2 class="tutor-section" id="段落-1">段落 1：无穷范数猜想与特殊点上的改进目标<a class="headerlink" href="#段落-1" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:00:00 ~ 00:05:17</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+刚才都是在讲这一个一般的这个情况
+就是这里边可能树论的这个味道还不是很重
+就是说像这个wire law
+最早是这个希尔伯特23问题里面之一
+然后第二年就被他学生这个wire给挣出来了
+所以这个就相当于已经一百多年了
+然后这个就是说我们这个情形相当于是更复杂一点
+就是因为它有个cusp
+它不是一个compact service
+所以相对复杂一点
+所以这个wire-law是stylebook的
+但无论如何本质还是wire那里边的
+所以后续发展关于无穷放数问题
+很多都是用local-wire-law去做
+对 很好
+这里边就是说
+现在我们来说几个点
+第一个点是说这个东西一定是1代1Z的
+这个常数是一定1代1Z的
+不依赖于Z就是错的
+当然1⁴的时候还是对的
+我们更应该来说这么一个猜想
+Evanis Sanak做完这个事情以后其实是给了一些猜想
+对于这个M是等于S模似于γ的形式
+UJ最早说是无穷放数直接是小于λZ的y
+类似于这个running wave那种
+但实际上这个东西是不太对的
+所以他们后面改良版的
+就是说这个东西是小于小于
+这个lambda j的y
+但这个东西可以依赖于j
+这是改良版以后的猜想
+大家设定应该是对的
+就是说这个小于小于
+意思就是说
+都是随着这个j去无穷
+这是怎么说都有
+这个叫Sanak猜测也行
+Ivanis Sanak猜测也行
+因为后面Sanak写了好多自动数文章
+各种场合都提过这个东西
+所以我也不知道是谁的猜测
+写他们俩肯定没错
+所以这里边就是说
+猜测就是说
+对于这个取例式等于负一的
+或者说这个chaotic这种系统的话
+其实四分之一显然不应该是最优的
+就是说
+就是这个四分之一
+我们一般能证的这个四分之一
+对一般manifold都对
+一般的这个service都对
+但对于这个局势负一的话
+我们猜测是任何这一个
+就应该是lambda j的任何的一个y之分
+比如一分之一
+千分之一万分之一一分之一
+所以是这种非常小的
+但实际上它们能挣的
+刚才我们写过
+就是说这个u j
+它们能挣的是这个lambda j的
+其实它们可以挣的是更强一点
+就是这个无群范数
+就是可以不一来于z
+它有一个很好的一个上界
+是5⁴
+就是说甚至可以把这个
+对Z的这个一代性给抹掉
+然后也可以证明这一个
+也可以证明一个密次是小于1⁴的这个结果
+这是相当于这个
+这些都是以反定的三段方
+对
+简单要说一下
+就是说这个
+那个猜想里面一定要一代于Z
+因为原因是Z在大概是在这个
+区部是TZ这么大的左右
+这个它的值会相对比较大
+是λj的一个正方米
+大概是1 1 2方米
+所以相当于说
+你要那个猜想里面
+不一样于这的话
+那个猜想是错的
+所以这个
+这个是紧的空间
+跟不是紧的空间
+还是不太一样的
+然后我们真正要正的
+这个定理是这个样子
+我们接下来这一个小时
+我们想正的
+这个定理是这样
+我们考虑非常特殊的一个点
+这个点代表了所有
+这就等于i
+然后这一个
+我们也挣一个更弱一点的结果
+原因大概是这个数点那边
+我们刚插掉的这个数点
+可能会更差一点
+所以像这里边就说
+我们有的是什么
+Ujz3
+这个z
+这种应该叫小于小于
+我们用lambda z吧
+lambda z的
+那边是省掉一个1 2 4分之1
+我们这边可能大概只能省一个
+1 3 2分之1
+省的稍微少一点点
+这是我们真正可以证的一个结果
+我们的目标就是在接下来的时间里面
+简单介绍一下对一些特殊点
+当然其实对所有这些都是可以做的
+但是可能要的几何又更多一点
+我们这里面是用纯算术的一些东西
+就是更算术一些的东西
+去突破这个1%
+我们去看一下我们要的核心的思想是什么
+可以吧
+很好 我们目标就是这个事情
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:01:10] <img alt="frame_000070.1.jpg" src="../frames/frame_000070.1.jpg" /></p>
+<p>[00:02:54] <img alt="frame_000174.9.jpg" src="../frames/frame_000174.9.jpg" /></p>
+<p>[00:04:30] <img alt="frame_000270.2.jpg" src="../frames/frame_000270.2.jpg" /></p>
+<h3 id="注解">注解<a class="headerlink" href="#注解" title="Permanent link">&para;</a></h3>
+<p>前面处理的是紧流形上的一般性框架；本段开始把舞台固定到带尖点的算术曲面</p>
+<div class="arithmatex">\[M=\mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H},\]</div>
+<p>把「特征函数的无穷范数（sup-norm）能压到多小」写成一条精确的猜想，并交代本讲<strong>只在一个特殊点</strong> <span class="arithmatex">\(z=i\)</span> 上要证的定理——它比已知的最好结果略弱。本段的重点是猜想的正确形式（含 <span class="arithmatex">\(z\)</span> 依赖）和目标的定位，具体证明留给后文。</p>
+<h3 id="一与-weyl-律的血缘关系">一、与 Weyl 律的血缘关系<a class="headerlink" href="#一与-weyl-律的血缘关系" title="Permanent link">&para;</a></h3>
+<ul>
+<li>紧流形上的特征值计数即 Weyl 律，属于 Hilbert 23 个问题之一，次年由他的学生 Weyl 解决，至今一百多年。</li>
+<li>我们这里的 <span class="arithmatex">\(M\)</span> 有一个尖点，<strong>不是紧的</strong>，情形相对复杂；原话「这个 Weyl law 是 stylebook 的」（听音含混，应理解为「仍是标准/可用的」），但「本质还是 Weyl 那里的」。</li>
+<li>关键方法论：此后关于无穷范数问题的大量工作，都是<strong>用 local Weyl law 去做</strong>的。所以本段的讨论虽然「树论/数论的味道还不重」，技术上却完全落在 local Weyl law 的框架内。</li>
+</ul>
+<h3 id="二猜想必须带-z-的依赖">二、猜想必须带 <span class="arithmatex">\(z\)</span> 的依赖<a class="headerlink" href="#二猜想必须带-z-的依赖" title="Permanent link">&para;</a></h3>
+<p>记 <span class="arithmatex">\(u_j\)</span> 为相应的 Hecke–Maass 型特征函数（特征值 <span class="arithmatex">\(\lambda_j\)</span>，沿用上一段的记号）。最早的说法是</p>
+<div class="arithmatex">\[\|u_j\|_\infty \ll \lambda_j^{\varepsilon}\qquad(\text{对所有 }z\text{ 一致}),\]</div>
+<p>「类似于 Weyl 律那种」。</p>
+<p><strong>这个形式是不对的</strong>：常数一定依赖 <span class="arithmatex">\(z\)</span>，说它与 <span class="arithmatex">\(z\)</span> 无关就是错的。改良后的猜想（板书写法，截图 2，00:02:54）：</p>
+<div class="arithmatex">\[\boxed{\ \text{Conj:}\quad M=\Gamma\backslash\mathbb{H},\qquad |u_j(z)|\ll_z \lambda_j^{\varepsilon},\quad j\to\infty,\ \forall\varepsilon&gt;0\ }\]</div>
+<ul>
+<li>板书上的符号要紧的是 <span class="arithmatex">\(\ll\)</span> 右下角那个 <span class="arithmatex">\(z\)</span>：常数可以依赖 <span class="arithmatex">\(z\)</span>（以及 <span class="arithmatex">\(\varepsilon\)</span>）。老师口头上把它念作「小于小于」，意思就是「对任意 <span class="arithmatex">\(\varepsilon&gt;0\)</span> 都成立，<span class="arithmatex">\(j\to\infty\)</span> 时趋于无穷的阶被 <span class="arithmatex">\(\lambda_j^{\varepsilon}\)</span> 吃掉」。</li>
+<li>猜想的强度：<span class="arithmatex">\(\varepsilon\)</span> 可以小到 <span class="arithmatex">\(\frac1{100}\)</span>、<span class="arithmatex">\(\frac1{10000}\)</span> 这种量级——几乎就是 <span class="arithmatex">\(\lambda_j^{0}\)</span>。</li>
+<li>命名：Sarnak 猜想，或 Iwaniec–Sarnak 猜想（原话「Evanis Sanak」即 Iwaniec–Sarnak）。因为 Sarnak 后来在多篇文章、各种场合都提过，归属给他们两人不会错。</li>
+</ul>
+<p><strong>为什么 <span class="arithmatex">\(z\)</span> 依赖去不掉</strong>（00:03:27 起）：当 <span class="arithmatex">\(z\)</span> 走到尖点附近、高度与 <span class="arithmatex">\(T\)</span> 同阶时，函数取值会显著变大，量级可达 <span class="arithmatex">\(\lambda_j\)</span> 的 <span class="arithmatex">\(\tfrac12\)</span> 次方（原话「大概是 1 1 2 方米」＝「二分之一次方」）。若猜想里强行不依赖 <span class="arithmatex">\(z\)</span>，就不能成立。这也正是<strong>紧空间与非紧空间（带尖点）的本质差别</strong>。</p>
+<h3 id="三目前能证的幂次">三、目前能证的幂次<a class="headerlink" href="#三目前能证的幂次" title="Permanent link">&para;</a></h3>
+<ul>
+<li>一般的 local Weyl law 只给到 <span class="arithmatex">\(|u_j(z)|\ll\lambda_j^{1/4}\)</span>，这对<strong>一般的流形、一般的曲面</strong>都成立，所以 <span class="arithmatex">\(\frac14\)</span> 是「人人都有的台阶」。</li>
+<li>但对这类算术的、混沌（负曲率）的系统，<span class="arithmatex">\(\frac14\)</span> <strong>显然不应该是最优的</strong>——猜想要的是 <span class="arithmatex">\(\lambda_j^{\varepsilon}\)</span>。</li>
+<li>已证的最好结果：从 <span class="arithmatex">\(\frac14\)</span> 里<strong>削掉 <span class="arithmatex">\(\frac1{24}\)</span></strong>，即</li>
+</ul>
+<div class="arithmatex">\[\|u_j\|_\infty \ll_\varepsilon \lambda_j^{\frac14-\frac1{24}+\varepsilon}=\lambda_j^{\frac{5}{24}+\varepsilon}.\]</div>
+<p>更强的一点在于：这个上界可以取成<strong>对 <span class="arithmatex">\(z\)</span> 一致的</strong>，也就是把对 <span class="arithmatex">\(z\)</span> 的依赖整个抹掉，比逐点的 <span class="arithmatex">\(\ll_z\)</span> 更强。这是因为刚才算过，对 <span class="arithmatex">\(z\)</span> 的依赖只出现在尖点那种极端位置上，而那里由别的估计控制住了。
+- 板书位置：截图 2 中 <code>Conj</code> 下方刚写下 <code>Thm:</code> 和 <code>|u_j(z)| ≪</code>，指数尚未落笔，所以这一段的具体幂次只能从口述确认（原话作「5⁴」，应为 <span class="arithmatex">\(\frac{5}{24}\)</span>，与下文「省掉 <span class="arithmatex">\(\frac1{24}\)</span>」自洽）。</p>
+<h3 id="四本讲真正的目标定理特殊点-zi">四、本讲真正的目标定理：特殊点 <span class="arithmatex">\(z=i\)</span><a class="headerlink" href="#四本讲真正的目标定理特殊点-zi" title="Permanent link">&para;</a></h3>
+<p>接下来一小时只处理一个<strong>非常特殊的点</strong>（「这个点代表了所有」的那类典范点）：</p>
+<div class="arithmatex">\[\text{Thm:}\qquad z=i,\qquad |u_j(i)|\ll_\varepsilon \lambda_j^{\frac14-\frac1{32}+\varepsilon}.\]</div>
+<p>板书（截图 3，00:04:30）：<code>Thm:  For $z=i$,  we have  $|u_j(i)|\ll\cdots$</code>，右下角正在写估计式的右端。</p>
+<p>与一般情形的对照（这是本段最值得记住的一组数字）：</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>从 <span class="arithmatex">\(\frac14\)</span> 中省去的量</th>
+<th>得到的指数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般（已证）</td>
+<td><span class="arithmatex">\(\frac1{24}\)</span></td>
+<td><span class="arithmatex">\(\frac{5}{24}\)</span></td>
+</tr>
+<tr>
+<td>本讲 <span class="arithmatex">\(z=i\)</span>（待证）</td>
+<td><span class="arithmatex">\(\frac1{32}\)</span></td>
+<td><span class="arithmatex">\(\frac14-\frac1{32}=\frac{7}{32}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>「省的稍微少一点点」的原因：在尖点那一侧（原话「我们刚插掉的这个数点」）估计会差一些，被截掉的那部分贡献更难控制。</p>
+<p><strong>路线</strong>：对所有 <span class="arithmatex">\(z\)</span> 都能做，但需要更多几何；这里只用<strong>纯算术</strong>的工具，去把 <span class="arithmatex">\(\frac14\)</span> 这个指数打破（原话「突破这个 1%」，应为「突破 <span class="arithmatex">\(\frac14\)</span>」）。本段结尾把这一小时的任务定为：讲清这条路线的核心思想。</p>
+<h3 id="小结">小结<a class="headerlink" href="#小结" title="Permanent link">&para;</a></h3>
+<p>本段完成了两件事：一是把 sup-norm 问题写成正确的 Iwaniec–Sarnak 猜想 <span class="arithmatex">\(|u_j(z)|\ll_z\lambda_j^{\varepsilon}\)</span>，并说明 <span class="arithmatex">\(z\)</span> 依赖不可去除（尖点处值可达 <span class="arithmatex">\(\lambda_j^{1/2}\)</span>）；二是定下目标——已证的是 <span class="arithmatex">\(\lambda_j^{5/24}\)</span>，而本讲要在 <span class="arithmatex">\(z=i\)</span> 上用纯算术手段证到 <span class="arithmatex">\(\lambda_j^{1/4-1/32}\)</span>，弱一些，但方法上可推广。</p>
+<blockquote>
+<p>说明：截图 1 与截图 2 的左半块、截图 3 的顶部和右缘，仍是上一节 local Weyl law（<code>T&lt;t_j≤T_1</code>、含 <span class="arithmatex">\(T^{-1/4}\)</span> 的框式估计）的板书残余，与本段内容无关，故未纳入讲解。</p>
+</blockquote>
+<hr />
+<h2 class="tutor-section" id="段落-2">段落 2：CM点的算术性质与放大法基本思想<a class="headerlink" href="#段落-2" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:05:17 ~ 00:09:32</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+取Z这个点
+其实取Z等于I这个点
+其实是有一定的道理
+如果你想避免一些这种
+一般general argument
+就是你用一些算术
+比如说用二次形
+这种东西
+去辅助我们去得到一些
+更简单一点的证明的话
+其实取Z等于I这个点是非常好的
+如果你知道算术几何的话
+你肯定知道Z等于I是一个hegan point
+它是一个CM point
+所以它跟这个
+需要自愈的
+它这个背后
+underlying这个field
+应该是一个高自愈
+Qjoin的I这个愈
+所以就是说
+它的算术
+就是说真的
+你会面遇到很多东西
+都会跟这个Z
+把这个I
+扩进去以后
+那个黄的
+一些算术性息相关
+所以就是说
+原因就是
+这是我们取这点I的
+特殊点的性质
+所以为了证明
+这个事情的话
+我们需要一个所谓的
+其实我们最终要的是
+所谓的amplified pre-trace formula
+就是我们原来已经有
+这个pre-trace formula
+我们需要把它amplify一下
+这个东西的话
+我也可以先简单解释一下
+就是说这个amplify
+其实大概是
+这个Friuland Ivanich
+后面包括这个Sanag
+他们发展起来的一套理论
+大概就是在上世纪90年代
+发展起来的
+就是说更早之前
+就是昨天你们听那个
+吴亚胜老师做报告
+讲那个零点的时候
+你们听到这个
+所谓这个Modifier
+对吧
+就是说后面也是
+Cypher里边大家也都用
+就是说这一刻
+其实跟那个
+就是说
+最初的这个想法是一致的
+但是后面就是说
+选取是不一样
+就是说
+某种意义上就是说
+我这里面
+我也不光是对这个求和
+我里面再加一些东西
+就类似于昨天写的那种
+就是说那种求和
+类似于Modifier那种求和一样
+就加一些东西
+使得
+因为我不是想要UZ
+在Z这个点
+它的一个上界
+所以我的目标就是说
+跟那个Modifier不太一样
+Modifier是说
+我在一个君子里面
+我加上它的
+类似于它的need那种东西
+所以把每一个值都抹平一点
+抹平了以后
+大概就是对一求和
+所以你求和的主项
+大概就是
+就是这个family
+求和这个family的大小
+就是类似于Viro
+就是是多少就是多少
+会抹掉一些log那种东西
+log的方便那种东西
+但这里面就是说
+我们大概要用的是一个amplifier
+amplifier意思就是说
+我想要的只是一个点数的上节
+我想要这个ujz
+这一个点数的上节我要更好
+但是我现在做法是说
+我把uj塞到整个普分解里边
+对不对
+对所有这就是求和
+那这样的话
+我扔掉所有保留这一项
+我肯定损失会比较多
+所以这个基本思想就是说
+类似于用multifier那种东西
+类似的东西
+然后我去amplify这个地方
+amplify就是放大
+放大这一个点数的信息
+然后让别的地方的信息反而更小
+就是我现在有个聚光灯
+我就一照
+然后这个点我想有更好的信息
+就是说我利用这个东西
+我就可以把这个事情做得更好
+这是所谓amplification method
+它的一个基本思想
+为了做这个
+无论是做modifier或者amplifier
+我们最终要的都是
+就是所谓的twisted average
+这里面是正常的均值
+我们一般要twist一下
+这个twist的话我们用一下hegoperate
+现在我也不知道是4点几了
+4点5吧
+我们用heg算子
+去把这个
+像我们要做的amplifier基本的东西给弄成
+我们要在这个君子里面
+我们要怎么样让它twist一下
+就是让这边再多一些信息
+使得我们可以操作
+对不对
+这个操作就是我们用这个hack算子
+我们先简单回顾一下什么是hack算子
+大概我们之前已经写过
+tn就是说这个根号n
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:06:13] <img alt="frame_000373.8.jpg" src="../frames/frame_000373.8.jpg" /></p>
+<p>[00:07:37] <img alt="frame_000457.8.jpg" src="../frames/frame_000457.8.jpg" /></p>
+<p>[00:08:54] <img alt="frame_000534.2.jpg" src="../frames/frame_000534.2.jpg" /></p>
+<h3 id="注解_1">注解<a class="headerlink" href="#注解_1" title="Permanent link">&para;</a></h3>
+<p>本段承接 sup-norm 问题：对 <span class="arithmatex">\(\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H\)</span> 上的 Hecke–Maass 尖形式 <span class="arithmatex">\(u_j\)</span>（Laplace 特征值 <span class="arithmatex">\(\lambda_j\)</span>），要在一个固定点 <span class="arithmatex">\(z\)</span> 处改进局部界（local bound）<span class="arithmatex">\(|u_j(z)|\ll\lambda_j^{1/4}\)</span>。本段交代两件事：为什么取 <span class="arithmatex">\(z=i\)</span>，以及证明的核心工具，即放大法（amplification method）的思想。</p>
+<h3 id="目标定理与-zi-的选取">目标定理与 <span class="arithmatex">\(z=i\)</span> 的选取<a class="headerlink" href="#目标定理与-zi-的选取" title="Permanent link">&para;</a></h3>
+<p>截图 1（00:06:13）中板书的定理为：</p>
+<blockquote>
+<p><strong>Thm.</strong> For <span class="arithmatex">\(z=i\)</span>, we have
+<span class="arithmatex">\(|u_j(z)|\ll \lambda_j^{\frac{7}{32}+\varepsilon}.\)</span></p>
+</blockquote>
+<p>因为 <span class="arithmatex">\(\tfrac{7}{32}&lt;\tfrac14\)</span>，这确实改进了局部界。截图 2 中左侧板书还保留着上一部分的内容：局部界 <span class="arithmatex">\(|u_j(z)|\ll\lambda_j^{1/4}\)</span>，以及右侧的 pre-trace formula <span class="arithmatex">\(K(z,w)=\sum_{\gamma}k(u(\gamma z,w))=\sum_j h(t_j)u_j(z)\overline{u_j(w)}+(\text{连续谱})\)</span>。这些是本段讨论的背景，此处不再展开。</p>
+<p>取 <span class="arithmatex">\(z=i\)</span> 并非随意：</p>
+<ul>
+<li><span class="arithmatex">\(i\)</span> 是 <strong>CM 点</strong>，也称 <strong>Heegner 点</strong>（字幕“hegan point”）。它对应的格是 <span class="arithmatex">\(\mathbb Z[i]\)</span>，背后的域是虚二次域 <span class="arithmatex">\(\mathbb Q(i)\)</span>（字幕“高自愈”应为“虚二次域”，“Qjoin的I”即 <span class="arithmatex">\(\mathbb Q(i)\)</span>）。</li>
+<li>在这个点上，许多量都化为与 <span class="arithmatex">\(\mathbb Q(i)\)</span> 相关的算术问题，例如二元二次型 <span class="arithmatex">\(x^2+y^2\)</span> 的表示数。这样可以绕开一般点上的 general argument，借助算术给出更简单的证明。</li>
+</ul>
+<h3 id="放大的-pre-trace-formula">放大的 pre-trace formula<a class="headerlink" href="#放大的-pre-trace-formula" title="Permanent link">&para;</a></h3>
+<p>证明的关键是 <strong>amplified pre-trace formula</strong>：在已有的 pre-trace formula 上再做一次“放大”。这一套方法由 Friedlander、Iwaniec（字幕“Friuland Ivanich”）以及 Sarnak（字幕“Sanag”）等人在 1990 年代发展起来。</p>
+<p><strong>与 mollifier 对比</strong>（字幕“Modifier/multifier”应为 mollifier）：</p>
+<ul>
+<li><strong>Mollifier</strong>：在族求和中给每一项乘上近似“逆”的权重，把每个值抹平。抹平后的求和大致等于对 <span class="arithmatex">\(1\)</span> 求和，主项约等于族的大小，从而去掉 <span class="arithmatex">\(\log\)</span> 一类的损失。</li>
+<li><strong>Amplifier</strong>：目标不同。我们只要单个点值 <span class="arithmatex">\(|u_j(z)|\)</span> 的上界。如果直接利用 pre-trace formula 的谱分解，把除 <span class="arithmatex">\(u_j\)</span> 以外的项全部丢掉（利用正性），损失太大。</li>
+</ul>
+<p>放大的想法是在谱求和里额外加入权重 <span class="arithmatex">\(A_k\)</span>（通常取 <span class="arithmatex">\(A_k=\big|\sum_\ell x_\ell\lambda_k(\ell)\big|^2\ge 0\)</span>）。它的作用像一盏聚光灯：在目标 <span class="arithmatex">\(k=j\)</span> 处很大，在其他 <span class="arithmatex">\(k\)</span> 处相对较小。于是丢掉其他项时损失减少，点值的信息被放大。</p>
+<h3 id="twisted-average-与-hecke-算子">Twisted average 与 Hecke 算子<a class="headerlink" href="#twisted-average-与-hecke-算子" title="Permanent link">&para;</a></h3>
+<p>无论用 mollifier 还是 amplifier，需要的都是 <strong>twisted average</strong>：不是普通的平均 <span class="arithmatex">\(\sum_j h(t_j)|u_j(z)|^2\)</span>，而是带上谱系数扭曲的平均，形如</p>
+<div class="arithmatex">\[\sum_j h(t_j)\,\lambda_j(n)\,|u_j(z)|^2+(\text{连续谱}).\]</div>
+<p>实现这种扭曲的工具是 <strong>Hecke 算子</strong>（字幕“hegoperate/heg算子/hack算子”）。把 <span class="arithmatex">\(T_n\)</span> 作用到 pre-trace formula 上，就会在谱一侧引入 Hecke 特征值 <span class="arithmatex">\(\lambda_j(n)\)</span>。</p>
+<p>截图 3（00:08:54）中，新板书的标题为 <strong>§ Hecke operators</strong>，下面准备回顾其定义。字幕在段末提到 <span class="arithmatex">\(T_n\)</span> 带有 <span class="arithmatex">\(\frac{1}{\sqrt n}\)</span> 的归一化，具体定义留到下一段。</p>
+<h3 id="小结_1">小结<a class="headerlink" href="#小结_1" title="Permanent link">&para;</a></h3>
+<p>取 <span class="arithmatex">\(z=i\)</span> 是为了利用 CM 点背后 <span class="arithmatex">\(\mathbb Q(i)\)</span> 的算术。证明策略是用 Hecke 算子构造 twisted average，进而得到 amplified pre-trace formula，在目标形式 <span class="arithmatex">\(u_j\)</span> 处放大信息，以突破局部界 <span class="arithmatex">\(\lambda_j^{1/4}\)</span>，得到 <span class="arithmatex">\(\lambda_j^{7/32+\varepsilon}\)</span>。</p>
+<hr />
+<h2 class="tutor-section" id="段落-3">段落 3：Hecke算子与扭曲预迹公式<a class="headerlink" href="#段落-3" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:09:33 ~ 00:15:58</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+然后是这个
+Gamma是跑遍所有Gamma n
+磨掉Gamma
+然后是考虑这个
+比如说坐在F上面
+所以这个就是F
+slash这个Gamma
+没错吧
+这个slash operator
+然后我们这里面
+整个我们考虑这个mass bone的时候
+其实我也不想多说了
+就是说我们都是考虑
+这个weight是0的情况
+weight不是0的时候
+我们都是有一些提升
+有一些提升算子
+或者降weight的这些算子可以去做的
+所以实际上这个东西相当于是什么呢
+这个weight是0的话
+其实这个gamma相当于
+前面这个determine gamma的零次方还是1
+然后这个jgamma z它的零次方还是1
+所以相当于没有什么变化
+所以只是相当于把gamma重用上去
+所以这个东西相当于是这个东西
+有z吧
+其实就是根号n
+然后是Gamma
+落在Gamma N
+摸Gamma上面
+然后是F
+Gamma Z
+对不对
+这就是我们这个Hack算子
+我们这个先保留一下吧
+保留一下
+一会儿我们
+就是说
+Twist完了以后
+就是说Hack算子用完以后
+我们再把那一块给查了
+所以现在就是说
+我们能怎么做呢
+就是说我们在这个
+Pre-trace formula
+这个基础上
+我们左右两边
+同时作用这个hex算子
+可以吧
+就是说这个
+就是说那个黑板上下两板
+对吧
+所以我们相当于把这个t英
+作用在这上面
+比如说我们先以这个
+我现在这个z跟w要取成一样的
+不需要
+我们先作用在比如说先作用在z上面
+可以吧
+我们把整个东西当作一个z的这个函数
+我们w是一个固定的
+我们后面再把w再取成z
+可以不可以
+所以这个作用完了以后
+就相当于说会变成根号N
+然后原来γ求和是属于这个大γ
+大γ相当于γ1
+所以你可以做一个unfolding
+就跟上次讲的running cyborg一样
+做一个unfolding
+所以这里面就会落在γn里面
+因为骸骨算子相当于是
+落在γn模γ的代表人里面
+你在所有这个γ又跑遍所有这个大γ
+所以你相当于说
+这个γ其实跑遍整个γn
+对不对
+然后这里边
+这边是k
+对不对
+u
+γz
+w
+没错吧
+这是对坑的函数
+我们直接对z这个位置
+我们做一下这个hack算子
+做了算子以后
+就说那两重合就变成γ
+属于γn这一重合
+γn大家都还记得吧
+还记得吧
+就是determinant等于n的那些整系数矩阵
+对吧
+然后另外一方面我们有谱
+对不对
+有谱的话
+所以这里边就是说
+我们再加一个限制
+这里面就是说这个
+但实际上这个限制猜想是说
+这个东西自然对
+这个hackMathFont
+加个cast
+就是说这个我们再加上
+它是一个hack的
+意思就是说
+所有这个UJ
+我们不管起成这个
+拉布拉斯算子的特征函数
+我们还要求它是
+所有这个hack算子的特殊函数
+这个是可以做到
+因为lab-labs算子
+跟这个hack算子是交换的
+所以一堆可交换的算子
+我们可以做同时对角化
+所以相当于说
+这个事情就会变成
+这个j大于0
+然后是htj
+然后这一边
+就是说tn作用在uz上面
+那自然而然就出它的
+弗列系数
+或者说这个叫
+hack eigenvalue
+对不对
+没错吧
+然后再出这个UZZ
+然后UZW
+然后再加这个N算几乎部分
+没错吧
+所以就是说hack算子作用在
+这个右边那个黑板的上下两边
+相当于得到的就是两个式子
+所以这个东西也就相当于twist的一个N了
+N的1的时候相当于什么也没变
+但你N可以取得比较大
+所以这样的话就是说
+你相当于得到额外的这个信息
+就是说这里面我可以再加上这个
+相当于这个hack特能值
+或者说叫弗列系数
+所以这某种意义上
+这就叫一个
+所谓这个twisted
+像twisted一个
+hex特征值以后
+一个twisted average
+这就相当于我们
+找到了这个
+await这个信息
+这没有问题吧
+所以现在就是说
+如果我们知道
+这个特征值是正的
+那这样我就把n
+相当于取大一点就是了
+对不对
+那这样我们就
+很多事情都搞定了
+但事实上这个
+这个东西
+就是说我们最后面做的时候
+我们这一步就是说只是twist
+但实际上我们没做完
+就是说twist完了这个东西
+就原来你把这个z跟w取成一样的值的以后
+那这两个东西就变成绝子平方
+所以它是正的
+然后这个东西我们保证是正的
+但这个弗利希数我们不能保证它是正的
+对不对
+就是说这个东西我们只知道它是一个实的
+因为这个还有算子是自办的
+所以它相应是一个实的
+但是我们不知道它是一个非负的
+而且事实上它肯定不是非负的
+它是有正有负的
+所以相当于说这里面有两个问题
+一个是说你这个东西该怎么算
+这是第一个问题
+因为你原来是γ的时候
+我们大概算了一个
+但是现在是变成γn以后
+我们要更多一点数人信息要进去
+然后另外一个就是怎么把这一块
+变成正的
+变成非负的
+这样的话我们想算这个东西的上界的时候
+我们还可以扔掉所有项
+然后保留一项
+所以就是说现在我们还剩两个问题
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:10:58] <img alt="frame_000658.5.jpg" src="../frames/frame_000658.5.jpg" /></p>
+<p>[00:13:05] <img alt="frame_000785.4.jpg" src="../frames/frame_000785.4.jpg" /></p>
+<p>[00:15:00] <img alt="frame_000900.9.jpg" src="../frames/frame_000900.9.jpg" /></p>
+<h3 id="注解_2">注解<a class="headerlink" href="#注解_2" title="Permanent link">&para;</a></h3>
+<h3 id="本段要解决的问题">本段要解决的问题<a class="headerlink" href="#本段要解决的问题" title="Permanent link">&para;</a></h3>
+<p>上一段已有 pre-trace formula：几何边是对 <span class="arithmatex">\(\Gamma=SL_2(\mathbb Z)\)</span> 的求和 <span class="arithmatex">\(\sum_{\gamma\in\Gamma}k(u(\gamma z,w))\)</span>，谱边是 <span class="arithmatex">\(\sum_j h(t_j)u_j(z)\overline{u_j(w)}\)</span> 加连续谱。要实现放大，需要在谱边每一项前插入可调的权重。本段的做法是：把 Hecke 算子 <span class="arithmatex">\(T_n\)</span> 作用到 pre-trace formula 两边，得到“扭曲”版本，并指出这样做之后还剩下的两个困难。</p>
+<h3 id="1-权-0-时-hecke-算子的具体形式">1. 权 0 时 Hecke 算子的具体形式<a class="headerlink" href="#1-权-0-时-hecke-算子的具体形式" title="Permanent link">&para;</a></h3>
+<p>记 <span class="arithmatex">\(\Gamma_n=\{\gamma\in M_2(\mathbb Z):\det\gamma=n\}\)</span>，即行列式为 <span class="arithmatex">\(n\)</span> 的整系数矩阵。<span class="arithmatex">\(\Gamma\)</span> 从左边作用在 <span class="arithmatex">\(\Gamma_n\)</span> 上，商 <span class="arithmatex">\(\Gamma\backslash\Gamma_n\)</span> 是有限集。Hecke 算子写成</p>
+<div class="arithmatex">\[
+T_nf(z)=\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma\backslash\Gamma_n}(f|\gamma)(z).
+\]</div>
+<p>对一般权 <span class="arithmatex">\(k\)</span>，slash 算子定义为 <span class="arithmatex">\((f|_k\gamma)(z)=(\det\gamma)^{k/2}j(\gamma,z)^{-k}f(\gamma z)\)</span>。Maass 形式这里只考虑权 <span class="arithmatex">\(0\)</span>；非零权可以借助升权、降权算子化归到这一情形。权为 <span class="arithmatex">\(0\)</span> 时，因子 <span class="arithmatex">\((\det\gamma)^0\)</span> 和 <span class="arithmatex">\(j(\gamma,z)^0\)</span> 都等于 <span class="arithmatex">\(1\)</span>，slash 只剩下把 <span class="arithmatex">\(\gamma\)</span> 作用到变量上：</p>
+<div class="arithmatex">\[
+T_nf(z)=\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma\backslash\Gamma_n}f(\gamma z).
+\]</div>
+<p><strong>板书（截图 1）：</strong> 中间右下块写着 “Def (Hecke operator)”，内容是 <span class="arithmatex">\(T_nf=\sum f|\gamma\)</span> 以及化简后的 <span class="arithmatex">\(=\frac{1}{\sqrt n}\sum f(\gamma z)\)</span>。最右侧两块是上一段的 pre-trace formula：
+- <span class="arithmatex">\(u(z,w)=\dfrac{|z-w|^2}{4\,\mathrm{Im}z\,\mathrm{Im}w}\)</span>；
+- <span class="arithmatex">\(K(z,w)=\sum_{\gamma\in\Gamma}k(u(\gamma z,w))\)</span>；
+- 定理：<span class="arithmatex">\(K(z,w)=\sum_j h(t_j)u_j(z)\overline{u_j(w)}+\frac1{4\pi}\int h(t)E(z,\tfrac12+it)\overline{E(w,\tfrac12+it)}\,dt\)</span>。</p>
+<p>这个定义先留在黑板上，后面用完再擦。</p>
+<h3 id="2-对-pre-trace-formula-作用-t_n">2. 对 pre-trace formula 作用 <span class="arithmatex">\(T_n\)</span><a class="headerlink" href="#2-对-pre-trace-formula-作用-t_n" title="Permanent link">&para;</a></h3>
+<p><strong>作用的方式。</strong> 把 <span class="arithmatex">\(K(z,w)\)</span> 看成 <span class="arithmatex">\(z\)</span> 的函数，<span class="arithmatex">\(w\)</span> 先固定，只对变量 <span class="arithmatex">\(z\)</span> 作用 <span class="arithmatex">\(T_n\)</span>。最后再令 <span class="arithmatex">\(w=z\)</span>。</p>
+<p><strong>几何边：unfolding。</strong> 作用后得到</p>
+<div class="arithmatex">\[
+T_n^{(z)}K(z,w)=\frac1{\sqrt n}\sum_{\delta\in\Gamma\backslash\Gamma_n}\sum_{\gamma\in\Gamma}k(u(\gamma\delta z,w)).
+\]</div>
+<p>这里 <span class="arithmatex">\(\gamma\)</span> 跑遍 <span class="arithmatex">\(\Gamma\)</span>，<span class="arithmatex">\(\delta\)</span> 跑遍 <span class="arithmatex">\(\Gamma\backslash\Gamma_n\)</span> 的代表元，于是乘积 <span class="arithmatex">\(\gamma\delta\)</span> 不重不漏地跑遍整个 <span class="arithmatex">\(\Gamma_n\)</span>。两重求和因此合成一重（与上次讲的 unfolding 手法相同；字幕“running cyborg”应指 Rankin–Selberg）：</p>
+<div class="arithmatex">\[
+\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma_n}k\big(u(\gamma z,w)\big).
+\]</div>
+<p><strong>谱边：要求 <span class="arithmatex">\(u_j\)</span> 是 Hecke 特征形式。</strong> 此时需要加一个条件（字幕“限制猜想”应为“限制条件”）：<span class="arithmatex">\(u_j\)</span> 不仅是 Laplace 算子的特征函数，还要同时是所有 <span class="arithmatex">\(T_n\)</span> 的特征函数，即 Hecke–Maass 形式。这总能做到，理由如下：
+- <span class="arithmatex">\(\Delta\)</span> 与所有 <span class="arithmatex">\(T_n\)</span> 交换；
+- <span class="arithmatex">\(T_n\)</span> 彼此也交换；
+- 一族交换的（自伴）算子可以同时对角化。</p>
+<p><strong>板书（截图 2）：</strong> 此刻正在给主定理补这个条件。黑板上是 “Thm. For <span class="arithmatex">\(z=i\)</span>, we have <span class="arithmatex">\(|u_j(z)|\ll\lambda_j^{7/32+\varepsilon}\)</span>”，下方正在写 “<span class="arithmatex">\(u_j\)</span> is (Hecke) …”。</p>
+<p>记 <span class="arithmatex">\(T_nu_j=\lambda_j(n)u_j\)</span>。<span class="arithmatex">\(\lambda_j(n)\)</span> 就是 Hecke 特征值，在适当归一化下也就是 Fourier 系数。连续谱部分同样被 <span class="arithmatex">\(T_n\)</span> 作用（Eisenstein 级数也是 Hecke 特征函数），处理方式完全类似。</p>
+<h3 id="3-扭曲的-pre-trace-formula">3. 扭曲的 pre-trace formula<a class="headerlink" href="#3-扭曲的-pre-trace-formula" title="Permanent link">&para;</a></h3>
+<p>合起来得到</p>
+<div class="arithmatex">\[
+\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma_n}k\big(u(\gamma z,w)\big)=\sum_{j}h(t_j)\,\lambda_j(n)\,u_j(z)\overline{u_j(w)}+(\text{连续谱部分}).
+\]</div>
+<ul>
+<li><span class="arithmatex">\(n=1\)</span> 时 <span class="arithmatex">\(T_1\)</span> 是恒等算子，退回原来的 pre-trace formula。</li>
+<li><span class="arithmatex">\(n\)</span> 可以取得较大，这样谱边每一项多了一个权重 <span class="arithmatex">\(\lambda_j(n)\)</span>。</li>
+</ul>
+<p>这就是一个 <strong>twisted average</strong>：用 Hecke 特征值扭曲的谱平均。字幕“找到了这个 await 这个信息”应是“找到了这个权重（a weight）的信息”。</p>
+<h3 id="4-剩下的两个问题">4. 剩下的两个问题<a class="headerlink" href="#4-剩下的两个问题" title="Permanent link">&para;</a></h3>
+<p>设想 <span class="arithmatex">\(\lambda_j(n)\)</span> 都是正的。令 <span class="arithmatex">\(w=z\)</span> 后，<span class="arithmatex">\(u_j(z)\overline{u_j(z)}=|u_j(z)|^2\ge0\)</span>，<span class="arithmatex">\(h(t_j)\)</span> 也可以选成非负。那么谱边全是非负项，可以扔掉其余各项，只保留关心的那一项，从而得到上界。</p>
+<p>但实际上并非如此。因为 <span class="arithmatex">\(T_n\)</span> 自伴，<span class="arithmatex">\(\lambda_j(n)\)</span> 是实数，但它有正有负，不能保证非负。于是还剩两个问题：</p>
+<ol>
+<li><strong>几何边怎么算。</strong> 原来对 <span class="arithmatex">\(\Gamma\)</span> 求和时已经粗略估计过；现在要对 <span class="arithmatex">\(\Gamma_n\)</span> 求和，需要更多算术（数论）信息，比如计数 <span class="arithmatex">\(\Gamma_n\)</span> 中满足 <span class="arithmatex">\(u(\gamma z,z)\)</span> 较小的矩阵个数。</li>
+<li><strong>怎样让权重变成非负。</strong> 需要把 <span class="arithmatex">\(\lambda_j(n)\)</span> 组合成非负的量，才能做“丢掉其余项、只留一项”的正性论证。这正是后面构造 amplifier 要解决的问题。</li>
+</ol>
+<p><strong>截图 3</strong> 时正在擦黑板，与此处讲解无直接对应。</p>
+<h3 id="小结_2">小结<a class="headerlink" href="#小结_2" title="Permanent link">&para;</a></h3>
+<p>对 pre-trace formula 的变量 <span class="arithmatex">\(z\)</span> 作用 <span class="arithmatex">\(T_n\)</span>，几何边经 unfolding 变成对 <span class="arithmatex">\(\Gamma_n\)</span> 的求和，谱边多出 Hecke 特征值 <span class="arithmatex">\(\lambda_j(n)\)</span>，得到 twisted average。要由它推出放大的上界，还需解决两件事：估计 <span class="arithmatex">\(\Gamma_n\)</span> 上的几何和，以及让谱边权重非负。</p>
+<hr />
+<h2 class="tutor-section" id="段落-4">段落 4：几何侧固定点计数与非固定点计数引理<a class="headerlink" href="#段落-4" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:15:58 ~ 00:21:38</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+我们先考虑第一个问题
+就是上面这个东西
+就是这个几何部分我们该怎么算
+就是我们有这么一个东西以后
+几何这边到底是一个什么情况
+这是我们想考虑的第一个问题
+所以我们想把这个东西
+等于什么东西先转换一下
+可以吧
+所以这里边就是说
+所以相当于我们要研究清楚
+就是Z等于W
+然后我们要研究清楚
+UZ
+或者说
+Gamma Z跟Z之间
+原来我们考虑的是
+Gamma落在
+这一个S2Z里面
+它是怎么样的
+它有可能等于0
+有可能不等于0
+对不对
+那个时候
+所有信息只依赖于Gamma
+但Gamma是固定的
+所以我们没有关系
+但这里面
+我们这个信息
+不仅依赖于
+不是依赖于Gamma
+而是依赖于Gamma N
+对不对
+Gamma N
+这个N
+我们后面是要
+随着这个谱去无穷
+或者去无穷
+所以就是说
+我们一定要把这个
+怎么依赖于N的这个信息
+给搞清楚
+对不对
+所以相当于说,一个是说这个东西等于0,意思就是说这个γz要等于z
+就相当于这个k0处的这个信息,就是γz要等于z的时候它会怎么样
+然后γ是落在这个,这个东西是这个,我就不写了,我以后再写
+就相当于是,含量式等于n的这个二乘二矩阵
+所以这里面相当于说我们先取这个,我们进νn就等于它吧
+γ属于γn
+然后是γz等于z
+这种个数
+然后我们甚至就是说
+为了这个定理
+我们取得简单一点
+我们就都取成i这一个点
+可以吧
+然后这个相当于你说
+你这个就来算了
+相当于你这个γi会等于多少
+会等于ai加b
+ci加d
+要等于i
+所以推出来什么东西
+推出来a会等于d
+然后B会等于负C
+没事吧
+就直接算一下
+虚部对比一下
+然后你自然而然就得到这个
+它属于γn嘛
+所以是AD-BC
+是会等于这个A方加B方
+其实是会等于N的
+对吧
+一看到A方加B方
+大家应该是非常开心的
+就是这个需要之域
+最简单的这个norm
+A方加B方这个样子
+所以这个东西
+所以推出来
+这个东西其实就等于rn
+r2n
+就把n表成
+两个整数平方和的表法个数
+是不是
+这时候回到初等初认了
+OK
+所以相当于说
+这个东西显然是小于小于n的y
+对吧
+所以这个事情是知道的
+它其实本质上是
+需要之余
+它上面这个
+代入于这两行数
+它是对应第一个R级数的
+这个弗列系数
+第一个R系数
+所以相当于说
+而且它有表达式
+相当于是这个
+分等于1这个行数
+跟这个
+跟这个
+凯夫4
+它的一个卷积
+所以相当于说
+对于这个
+K0这一块
+它前面的这个系数
+我们搞清楚
+它就是这个Rn
+然后如果是不等于0的这一块
+我们怎么办呢
+不等于0的这一块
+我们也要搞清楚
+所以我们下一个是一个Lemma
+Lemma就是说
+我们所有这个东西
+就是说k不等于0的这一块
+u不等于0的这一块
+这块我们是要数点
+我们当时占四分之一的时候
+我给了两个引力
+一个是说h取定以后
+整个报告我们就取一个h
+然后k我们满足什么性质
+k0等于t加大欧1
+ku是小于小于t的二分之一次方
+u的负四分之一
+然后一加u的负四分之五
+所以这些上限我们都脑子里面有了
+然后上面就是说
+我们不管要有上限
+我们还需要数这个点
+数这个点就是说
+这个全相当于我们清楚的
+然后这个数点
+我们用分不积分的话
+那你肯定要先知道
+不加全之前这个数点
+up to x我们有多少点
+所以相当于说
+我让z等于i
+然后这个数这个点
+u
+我这么写
+Gamma是属于Gamma n的
+然后是这个u
+Gamma z
+比如说这里面
+我把它造成这个样子
+4n加2
+因为这本质上跟cores是相关的
+cores是相关的
+小于1等于大x
+所以这个大x是大于1等于2
+因为u是大于1等于0的
+这个东西会小于小于
+n乘以x的
+E加E不行
+这个Lemma我们可以正
+之前那个Lemma太复杂了
+实际上这个不好正
+因为它太一般了
+这个Lemma我们可以简单正一下
+我们来看看这个数论
+怎么放进来的
+我们可以甚至用到最简单的
+数点这个方式
+当然我们还用不到原法
+无论如何这里面
+我们会用到一些数的几何这种东西
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:17:13] <img alt="frame_001033.3.jpg" src="../frames/frame_001033.3.jpg" /></p>
+<p>[00:19:05] <img alt="frame_001145.5.jpg" src="../frames/frame_001145.5.jpg" /></p>
+<p>[00:20:47] <img alt="frame_001247.5.jpg" src="../frames/frame_001247.5.jpg" /></p>
+<h3 id="注解_3">注解<a class="headerlink" href="#注解_3" title="Permanent link">&para;</a></h3>
+<p>放大后的 pre-trace formula 的几何侧是 <span class="arithmatex">\(n^{-1/2}\sum_{\gamma\in\Gamma_n} k\big(u(\gamma z,w)\big)\)</span>。本段只处理它的几何部分：先问「这个几何和到底是什么量级」。这里出现了一个此前没有的困难——未放大时求和集合是固定的 <span class="arithmatex">\(\Gamma\)</span>，几何项只取决于「<span class="arithmatex">\(\gamma\)</span> 是否落在某个 <span class="arithmatex">\(S z\)</span> 里」，而 <span class="arithmatex">\(\Gamma\)</span> 不动，这些信息是常数，可以直接吸收进 <span class="arithmatex">\(\ll\)</span>；现在集合换成了 <span class="arithmatex">\(\Gamma_n\)</span>，而 <span class="arithmatex">\(n\)</span> 将来要随谱参数一起趋于无穷，所以「有多少个 <span class="arithmatex">\(\gamma\)</span> 把 <span class="arithmatex">\(z\)</span> 送进 <span class="arithmatex">\(w\)</span> 的小邻域」这件事本身就带 <span class="arithmatex">\(n\)</span> 的依赖，必须把这层依赖算清楚。按 <span class="arithmatex">\(u(\gamma z,z)\)</span> 是否为零分成两块。</p>
+<h3 id="退化项ugamma-zz0-iff-gamma-zz">退化项：<span class="arithmatex">\(u(\gamma z,z)=0 \iff \gamma z=z\)</span><a class="headerlink" href="#退化项ugamma-zz0-iff-gamma-zz" title="Permanent link">&para;</a></h3>
+<p>取 <span class="arithmatex">\(z=w\)</span>，并为定理的方便一律取 <span class="arithmatex">\(z=w=i\)</span>。此时几何项的「零距离」部分只剩一个纯组合问题：计数</p>
+<div class="arithmatex">\[\gamma_n:=\#\{\gamma\in\Gamma_n:\ \gamma z=z\},\]</div>
+<p>其中 <span class="arithmatex">\(\Gamma_n\)</span> 是行列式等于 <span class="arithmatex">\(n\)</span> 的 <span class="arithmatex">\(2\times2\)</span> 整系数矩阵之集（字幕「含量式等于 <span class="arithmatex">\(n\)</span>」即「行列式等于 <span class="arithmatex">\(n\)</span>」）。</p>
+<p>（截图 1，00:17:13：黑板上此时写着 <span class="arithmatex">\(z=w\)</span>，下一行是 <span class="arithmatex">\(u(\gamma z,z)=0\)</span>，右侧紧接 <span class="arithmatex">\(\gamma z=z,\ \gamma\in\Gamma_n\)</span>，被讲课人身体挡住一部分；<span class="arithmatex">\(\Gamma_n\)</span> 的定义他嘴上说「我就不写了，我以后再写」。）</p>
+<p>写成 <span class="arithmatex">\(\gamma=\begin{pmatrix}a&amp;b\\ c&amp;d\end{pmatrix}\)</span>，<span class="arithmatex">\(ad-bc=n\)</span>，直接代入：</p>
+<div class="arithmatex">\[\gamma i=\frac{ai+b}{ci+d}=i\iff ai+b=i(ci+d)=-c+di\iff a=d,\quad b=-c .\]</div>
+<p>比较实部与虚部即得（不是模长比较）。再把这两个条件回代到行列式里：</p>
+<div class="arithmatex">\[n=ad-bc=a^2+b^2 .\]</div>
+<p>（截图 2，00:19:05：板书四行，正是上述内容的完整版——第一行 <span class="arithmatex">\(z=w=i\)</span>；第二行 <span class="arithmatex">\(u(\gamma z,z)=0\implies\gamma z=z,\ \gamma\in\Gamma_n\)</span>；第三行 <span class="arithmatex">\(\gamma_n=\#\{\gamma\in\Gamma_n:\gamma z=z\}=r_2(n)\ll n^{\varepsilon}\)</span>，即前面说的「个数」定义与它的界；第四行 <span class="arithmatex">\(\gamma i=\frac{ai+b}{ci+d}=i\implies a=d,\ b=-c\)</span>，最下一行用向上箭头接 <span class="arithmatex">\(\implies ad-bc=a^2+b^2=n\)</span>。）</p>
+<p>于是固定点个数就是熟得不能再熟的对象：</p>
+<div class="arithmatex">\[\gamma_n=r_2(n)=\#\{(a,b)\in\mathbb{Z}^2: a^2+b^2=n\},\]</div>
+<p>即把 <span class="arithmatex">\(n\)</span> 表成两个整数平方和的表法个数——回到 <span class="arithmatex">\(\mathbb{Z}[i]\)</span>（Gauss 整数环）的范数计数，初等数论。它的增长远比 <span class="arithmatex">\(n^{1/2}\)</span> 小：<span class="arithmatex">\(r_2(n)\)</span> 是 theta 级数的 Fourier 系数，对应的 Dirichlet 级数是 <span class="arithmatex">\(\zeta\)</span> 与模 <span class="arithmatex">\(4\)</span> 实特征 <span class="arithmatex">\(L\)</span> 函数的卷积，</p>
+<div class="arithmatex">\[\sum_{n\ge1}\frac{r_2(n)}{n^s}=\zeta(s)L(s,\chi_{-4}),\qquad r_2(n)=4\sum_{d\mid n}\chi_{-4}(d),\]</div>
+<p>所以 <span class="arithmatex">\(r_2(n)\ll_\varepsilon n^{\varepsilon}\)</span>（字幕此处把 <span class="arithmatex">\(\zeta\)</span> 念成「分等于 1 这个函数」、把 <span class="arithmatex">\(\chi_{-4}\)</span> 识别成「凯夫 4」，说的就是这条卷积式）。总起来，退化项贡献 <span class="arithmatex">\(\ll_\varepsilon n^{-1/2}\cdot k(0)\cdot n^{\varepsilon}\)</span>，而 <span class="arithmatex">\(k(0)\asymp t\)</span>，这一块到此彻底清楚。</p>
+<h3 id="一般项数点引理">一般项：数点引理<a class="headerlink" href="#一般项数点引理" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(u\ne0\)</span> 的部分不能靠恒等式，只能数点。这里的逻辑顺序是：几何和带权 <span class="arithmatex">\(k(u)\)</span>，所以要先知道不加权时的计数函数，再用 <span class="arithmatex">\(k\)</span> 的衰减做 dyadic 切片（或 Stieltjes 分部积分）。<span class="arithmatex">\(k\)</span> 的性质沿用前面 <span class="arithmatex">\(1/4\)</span> 那一段给的两条：全讲取定一个 <span class="arithmatex">\(h\)</span>（bump 函数不再变），相应地</p>
+<div class="arithmatex">\[k(0)=t+O(1),\qquad k(u)\ll t^{1/2}\,u^{-1/4}(1+u)^{-5/4}.\]</div>
+<p>于是只需形如</p>
+<div class="arithmatex">\[N_n(X):=\#\{\gamma\in\Gamma_n:\ u(\gamma z,z)\le X\},\qquad X\ge2\]</div>
+<p>的计数（<span class="arithmatex">\(X\ge2\)</span> 只是因为 <span class="arithmatex">\(u\ge0\)</span>），并把 <span class="arithmatex">\(X\)</span> 按 dyadic 区间求和。</p>
+<p>（截图 3，00:20:47：板书标题写成 Lemma: <span class="arithmatex">\(z=i\)</span>，下面起手就是集合 <span class="arithmatex">\(\#\{\gamma\in\Gamma_n:\ u(\gamma z,z)\ \le\ X\}\)</span>，右端的时间轴文字正是他在写这个集合；右侧那块黑板上的 Conj. / Iwaniec–Sarnak / Thm. 是上一节的板书，与本段无关。）</p>
+<p>引理的内容是：<span class="arithmatex">\(z=i\)</span> 时</p>
+<div class="arithmatex">\[N_n(X)\;\ll_\varepsilon\; n\,X^{1+\varepsilon},\]</div>
+<p>即 <span class="arithmatex">\(n\)</span> 与 <span class="arithmatex">\(X\)</span> 都只以 <span class="arithmatex">\(1+\varepsilon\)</span> 次方进入，且对 <span class="arithmatex">\(X\)</span> 一致。这一步本质上是平面格点计数：把条件完全展开（<span class="arithmatex">\(\Im(\gamma i)=n/(c^2+d^2)\)</span> 给出分母里的 <span class="arithmatex">\(4n\)</span>，字幕「4n 加 2」「跟 cores 相关」应是范数型表达式的误识）可得等价形式</p>
+<div class="arithmatex">\[u(\gamma i,i)=\frac{(a-d)^2+(b+c)^2}{4n},\]</div>
+<p>于是计数变成「<span class="arithmatex">\(\gamma i\)</span> 落在 <span class="arithmatex">\(i\)</span> 的双曲球里」＝ 圆内整点问题，方法上只需最朴素的数点手段，配合几何数论（geometry of numbers）里的基本估计，用不到圆法；这也正是他说「这个引理可以简单证一下」「无论如何会用到一些数的几何」的意思。</p>
+<p>本段到这里只把问题拆清并陈述了引理，证明留到下一段。</p>
+<p><strong>小结</strong>：几何侧的零距离部分被完全算出——<span class="arithmatex">\(z=i\)</span> 时固定 <span class="arithmatex">\(\gamma\in\Gamma_n\)</span> 的点数恰是 <span class="arithmatex">\(r_2(n)\)</span>，满足 <span class="arithmatex">\(r_2(n)\ll n^{\varepsilon}\)</span>；非零距离部分归结为一个 <span class="arithmatex">\(N_n(X)\ll_\varepsilon nX^{1+\varepsilon}\)</span> 型的格点计数引理，它的证明是下一步的工作。</p>
+<hr />
+<h2 class="tutor-section" id="段落-5">段落 5：距离公式与除数函数整点计数<a class="headerlink" href="#段落-5" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:21:38 ~ 00:27:27</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+就这个东西
+实际上是什么呢
+实际上就是我们来
+这个
+简单计算一下
+就是说对于z就等于i的时候
+所以其实这个u我们已经说过了
+对吧
+uzw我们之前给过定义
+它会等于四倍的
+虚部
+虚部
+然后上面是z-w的这个平方
+所以所有东西都可以算清楚
+所以我们可以算出来
+推出来这个4n
+然后u
+Gamma z
+跟z
+会等于这个
+你就算一通
+利用上这个
+你把这个Gamma写成ABCD
+对吧
+然后你把这个
+AD-BC会等于N
+这个东西带进来
+所以你算一通以后
+你会得到这个等于A方加B方
+加C方
+加D方
+减2N
+就是说你做一些初等的计算就行
+所以算完以后你得到这个东西
+就得这个东西以后
+为什么我写成这个样子
+就比较漂亮
+就是因为这个原因
+所以4N
+U
+γZ
+就只对Z等于I的时候成立
+加这个2N
+这个东西会小于小于
+相当于是NX
+对吧
+所以我们就相当于要数这种γ
+使得这个东西
+小于小于NX的这种γ
+有多少个
+对不对
+数这个γ的话
+相当于数ABCD有多少个
+对不对
+没错吧
+所以相当于说
+这个就相当于等于说
+这个
+就是说这个
+我们怎么算
+这个n
+我们要counting这个n对不对
+花n
+这个花n就相当于
+counting这个东西对吧
+就gamma的个数对吧
+满足这个条件的gamma的个数
+所以就相当于是说
+这个counting这个
+ABCD
+属于Z
+然后满足两个条件
+一个是这个
+上面这个
+A方加B方
+加C方
+加D方
+小于等于
+Nx
+另外一个条件是什么
+AD-BC
+要等于N
+没什么问题
+所以整个computing就变成
+我们非常熟悉的这个数整理
+满足两个条件
+一个是在一个
+像四维的
+在一个非常大的一个bole里面
+这个bole的半径是根号Nx
+而且要接近一个曲面
+接近这个AB-BC等于N这个曲面
+可以吧
+所以我们来数这个点
+实际上我们不需要这个
+我们上面还有一个空白黑板
+蛮奇怪的
+我这个黑板为什么空出来
+我们接着算
+就是说数这个点的话
+其实我们现在已经会数了
+就是说你要算exactly有多少个点
+这个是非常困难的一件事情
+那Ivanis这个大佬就直接说
+用你的手指头数数就行
+你就可以给出一个上减
+我这个手指头不太够
+所以我们来简单数数
+就是说我们这么数
+就是说我们对除数凡数是非常理解的
+除数凡数一定有
+N的E的这么个点
+所以你想数这个东西的话
+就是说我们想充分利用相乘性
+就是说这里面我们先固定两个
+比如说我固定BC
+可不可以
+就算B的个数有多少呢
+我们条件里面
+像是B的个数肯定是小于根号NX
+没错吧
+然后这个C的个数也是这样
+小于等于根号NX
+但你如果把这个B跟C固定住
+就是说我这里面有这么多选取
+我都选一遍
+选完以后
+然后我去考虑这个AB AD
+AD就会等于这个BC加N
+这个东西显然是小于
+不是
+你甭管它小于多少
+我需要一个上解
+小于nx
+加n
+当无论如何BC固定以后
+这就是一个固定的数
+n也是一个固定的
+n我们不是在求和
+我们是固定一个n
+所以这个东西就定了
+定了以后
+那AD的个数最多有多少
+就是tau这个东西
+就divide的函数
+关于这个东西
+这个东西取之最多是
+这个值的y'
+所以这个东西就是nx的y'
+所以相当于是固定的bc
+我们ad的取法就只有
+这个nx的y'
+所以我们就推出来这个n
+就是小于小于
+而这个取法相当于是nx
+然后再e加y
+所以我们就得到这个引力里面
+但实际上我们也
+一般可以数得更好
+比如说数log什么
+lognlogx
+我也不会
+它手指头更多一点
+确实不太好数
+我只想到这一个比较简单一点的数法
+一般情况下
+就是说
+数在一个height里边
+然后接近一个manifold
+或者在一个
+相当于hypersurface上面
+它这个游离点或整点的个数
+这都是一个很困难的问题
+别的几个报告人都是专门讲这个东西
+我们这里面只需要非常简单的一个上界
+但是这个阶必须是对的
+非常好
+相当于我们现在有了这个
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:22:55] <img alt="frame_001375.2.jpg" src="../frames/frame_001375.2.jpg" /></p>
+<p>[00:24:50] <img alt="frame_001490.4.jpg" src="../frames/frame_001490.4.jpg" /></p>
+<p>[00:26:35] <img alt="frame_001595.1.jpg" src="../frames/frame_001595.1.jpg" /></p>
+<h3 id="注解_4">注解<a class="headerlink" href="#注解_4" title="Permanent link">&para;</a></h3>
+<p>这一段在 <span class="arithmatex">\(z=i\)</span> 处证明一个整点计数引理：放大的 pre-trace formula 的几何侧需要统计行列式为 <span class="arithmatex">\(n\)</span>、且 <span class="arithmatex">\(\gamma i\)</span> 与 <span class="arithmatex">\(i\)</span> 的距离受控的整矩阵 <span class="arithmatex">\(\gamma\)</span> 有多少个，而这里只需要一个阶正确的上界。</p>
+<h3 id="引理的陈述">引理的陈述<a class="headerlink" href="#引理的陈述" title="Permanent link">&para;</a></h3>
+<p>结合截图 1 左侧的板书，引理大致为：设 <span class="arithmatex">\(X\ge 2\)</span>，则</p>
+<div class="arithmatex">\[
+\#\Big\{\gamma=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\in M_2(\mathbb Z):\ \det\gamma=n,\ 4u(\gamma i,i)+2\le X\Big\}\ \ll\ (nX)^{1+\varepsilon}.
+\]</div>
+<p>板书左栏可见集合条件末尾的 “<span class="arithmatex">\((z,z)+2\le X\}\)</span>” 和右边的 “<span class="arithmatex">\(\ll (nX)^{1+\varepsilon}\)</span>”。这个集合就是上文计数函数（字幕“花 N”，即 <span class="arithmatex">\(\mathcal N\)</span>）所数的对象。</p>
+<h3 id="距离公式的计算zi">距离公式的计算（<span class="arithmatex">\(z=i\)</span>）<a class="headerlink" href="#距离公式的计算zi" title="Permanent link">&para;</a></h3>
+<p>沿用前文的点对不变量</p>
+<div class="arithmatex">\[
+u(z,w)=\frac{|z-w|^2}{4\,\operatorname{Im}z\,\operatorname{Im}w},
+\]</div>
+<p>它写在截图 1 的右上角。取 <span class="arithmatex">\(\gamma=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\)</span>，<span class="arithmatex">\(ad-bc=n\)</span>，计算如下。</p>
+<ul>
+<li>像点的虚部为 <span class="arithmatex">\(\operatorname{Im}\gamma i=\dfrac{n}{c^2+d^2}\)</span>。</li>
+<li>距离平方为</li>
+</ul>
+<div class="arithmatex">\[
+|\gamma i-i|^2=\frac{|(ai+b)-i(ci+d)|^2}{c^2+d^2}=\frac{(a-d)^2+(b+c)^2}{c^2+d^2}.
+\]</div>
+<ul>
+<li>代入得</li>
+</ul>
+<div class="arithmatex">\[
+4n\,u(\gamma i,i)=(a-d)^2+(b+c)^2=a^2+b^2+c^2+d^2-2n .
+\]</div>
+<p>截图 1 中央的板书正是 “<span class="arithmatex">\(\Rightarrow\ 4n\,u(\gamma z,z)=a^2+b^2+c^2+d^2-2n\)</span>”。这个等式只在 <span class="arithmatex">\(z=i\)</span> 时成立，这也是前面把条件写成 <span class="arithmatex">\(4u+2\le X\)</span> 这种形式的原因：两边乘以 <span class="arithmatex">\(n\)</span> 后，条件恰好变成</p>
+<div class="arithmatex">\[
+a^2+b^2+c^2+d^2=4n\,u(\gamma i,i)+2n\le nX .
+\]</div>
+<h3 id="转化为整点计数">转化为整点计数<a class="headerlink" href="#转化为整点计数" title="Permanent link">&para;</a></h3>
+<p>于是问题变为统计 <span class="arithmatex">\((a,b,c,d)\in\mathbb Z^4\)</span>，同时满足：</p>
+<div class="arithmatex">\[
+a^2+b^2+c^2+d^2\le nX,\qquad ad-bc=n .
+\]</div>
+<p>几何上，这是在半径为 <span class="arithmatex">\(\sqrt{nX}\)</span> 的四维球内，数落在二次超曲面 <span class="arithmatex">\(ad-bc=n\)</span> 上的整点（字幕 “bole” 即 ball，“AB−BC” 应为 <span class="arithmatex">\(ad-bc\)</span>）。精确计数很难；这里按 Iwaniec（字幕 “Ivanis”）的说法，“用手指头数”即可得到所需的上界（字幕“上减”即上界）。</p>
+<h3 id="用除数函数计数">用除数函数计数<a class="headerlink" href="#用除数函数计数" title="Permanent link">&para;</a></h3>
+<p>思路是利用乘法结构，即除数界 <span class="arithmatex">\(\tau(m)\ll m^{\varepsilon}\)</span>（字幕“除数凡数”即除数函数）。截图 3 的板书依次记录了以下几步。</p>
+<ol>
+<li><strong>先取 <span class="arithmatex">\((b,c)\)</span>。</strong> 由 <span class="arithmatex">\(|b|\le\sqrt{nX}\)</span>、<span class="arithmatex">\(|c|\le\sqrt{nX}\)</span>，这样的 <span class="arithmatex">\((b,c)\)</span> 共有 <span class="arithmatex">\(\ll nX\)</span> 种。</li>
+<li><strong>固定 <span class="arithmatex">\((b,c)\)</span>。</strong> 此时</li>
+</ol>
+<div class="arithmatex">\[
+ad=bc+n,\qquad |bc+n|\le nX+n .
+\]</div>
+<p>注意 <span class="arithmatex">\(n\)</span> 是固定的，不对 <span class="arithmatex">\(n\)</span> 求和，所以 <span class="arithmatex">\(bc+n\)</span> 是一个确定的整数。
+3. <strong>数 <span class="arithmatex">\((a,d)\)</span>。</strong> 若 <span class="arithmatex">\(bc+n\neq 0\)</span>，则 <span class="arithmatex">\((a,d)\)</span> 的个数至多为 <span class="arithmatex">\(2\tau(|bc+n|)\ll (nX)^{\varepsilon}\)</span>。若 <span class="arithmatex">\(bc+n=0\)</span>，则 <span class="arithmatex">\(a=0\)</span> 或 <span class="arithmatex">\(d=0\)</span>，另一个变量受 <span class="arithmatex">\(\le\sqrt{nX}\)</span> 约束。而满足 <span class="arithmatex">\(bc=-n\)</span> 的 <span class="arithmatex">\((b,c)\)</span> 只有 <span class="arithmatex">\(\ll n^{\varepsilon}\)</span> 组，所以这部分贡献可以忽略。（这一退化情形是补充说明，课上未提。）
+4. <strong>合起来</strong>得到</p>
+<div class="arithmatex">\[
+\#\{\gamma\}\ll nX\cdot (nX)^{\varepsilon}=(nX)^{1+\varepsilon}.
+\]</div>
+<p>字幕中的 “<span class="arithmatex">\(nx\)</span> 的 <span class="arithmatex">\(y'\)</span>”、“<span class="arithmatex">\(e\)</span> 加 <span class="arithmatex">\(y\)</span>” 分别是 <span class="arithmatex">\((nX)^{\varepsilon}\)</span> 和 <span class="arithmatex">\((nX)^{1+\varepsilon}\)</span> 的误听，“引力”即引理。截图 3 右侧的 “§4.5 Hecke” 与 “<span class="arithmatex">\(T_nf(z)=\)</span>” 是另一栏 Hecke 算子的板书，与本推导无关。截图 2 是远景，三块黑板的内容依次是：前文的定义与 <span class="arithmatex">\(T_n\)</span>、本引理及其证明、amplified pre-trace formula。</p>
+<h3 id="附注">附注<a class="headerlink" href="#附注" title="Permanent link">&para;</a></h3>
+<p>计数本可以做得更精细，例如把 <span class="arithmatex">\(\varepsilon\)</span> 换成 <span class="arithmatex">\(\log n\log X\)</span> 量级的因子。一般地，统计一定高度内、接近某个流形或落在超曲面上的有理点或整点个数，是困难的专门课题。这里只需要一个阶正确（<span class="arithmatex">\(nX\)</span> 次方为 <span class="arithmatex">\(1\)</span>）的粗糙上界。</p>
+<p><strong>小结：</strong> 在 <span class="arithmatex">\(z=i\)</span> 处，<span class="arithmatex">\(4n\,u(\gamma i,i)+2n=a^2+b^2+c^2+d^2\)</span> 把几何侧的距离条件化为四维球内的二次超曲面整点计数。先固定 <span class="arithmatex">\(b,c\)</span>，再用除数界数 <span class="arithmatex">\(a,d\)</span>，即得 <span class="arithmatex">\(\ll (nX)^{1+\varepsilon}\)</span>。</p>
+<hr />
+<h2 class="tutor-section" id="段落-6">段落 6：非固定点的距离下界与算术间隙<a class="headerlink" href="#段落-6" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:27:27 ~ 00:31:18</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+左边这个信息我们已经搞得差不多了
+一个是这个γ
+使得这个γi就等于i的这种点
+然后另外一些就是γi
+不等于i的这些点
+然后这些点我们有一个上界
+这里面其实还缺一点点
+缺的就是说这个ku
+其实我们给的三阶是t的二分之一
+然后u的负四分之一
+然后是1加u的负四分之五
+就u接近0的时候
+这个东西会很大
+是不是
+比如说u是等于t的负100次方的时候
+那这个东西是无穷大的
+是不是
+所以t的至少是25次方
+所以这个东西会变成很大的一个三阶
+但这个是不make sense的
+所以我们想象
+就是说这个东西应该影响要不较很大
+对不对
+没错吧
+是不是有这么一个意思
+所以就是说一方面我们要知道上界
+这个数出来有多少
+然后另外一方面
+其实我们还要知道一个下界有多少
+所以我们这个remark就是说这个事情
+就是说我们不管要知道这个u
+γi
+i
+就是说这个东西
+就是说你使得这个东西小一点
+某个数的γ有多少个
+实际上其实我只要
+我还要知道这个γi
+跟I之间如果不相等的话
+它至少有一个gap是多少
+就类似于我们刚才
+Cyborg的猜想那种
+四分之一这种gap
+我们至少要知道这个东西
+它有没有离一定距离
+这个距离是一个固定的
+而事实上这个是有的
+这个东西就来源于这里边
+就γI
+跟Iu以后
+其实乘以4n
+其实会等于这个东西
+而等于这个东西的话
+实际上其实我告诉我们这个事情
+所以4n这个东西
+其实会等于
+你其实这个时候
+你可以把n拆成这个
+ad-bc
+可以吧
+拆成ad-bc以后
+你就会变成什么东西
+2n就会变成
+a加d平方
+加上b-c的平方
+没错吧
+所以这就是这个
+z等于i这个点的一个好处
+所有东西都是
+跟这个qi上面的算数很相关
+这个东西一定是大于1的
+如果这个AD.BC等于N的话
+这个东西一定是大于1的
+它不可能等于0
+等于0的话就相当于B要等于C
+A要等于-D
+你一算的话都不可能
+对不对
+所以相当于说这个东西一定大于1
+所以这个推出来这个U
+γI
+γI跟I
+如果不相等
+就是说这个
+γI不等于I
+我们一定有大于1
+对吧
+然后这个东西
+一定会大于等于这个1⁴
+所以相当于说这个U也不是特别恐怖
+就是这里面U的1⁴
+其实本身最多就是N的1⁴
+所以就是说它不会贡献特别大
+如果我们N取的相对比较小
+是T的一个小方米的话
+这个事情其实是可以接受的
+所以相当于说我们观察了两个点
+一个是数点
+这上面我们有一个上界
+然后另外一个就是说它一致的有一个下界
+这边应该大家都非常熟悉了
+这个跟初等数还比较接近
+一般的Z其实所有结果都是类似的
+都是可以做的
+但就是说你不能用这么简单的算数直接得到
+你要用到更复杂一点的东西
+大概要用到数的几何
+用Minkowski数的几何
+你在一个凸体里边
+它这个Lattice有多少
+大概要用这么一些信息
+非常好
+相当于说这下我们是真的把这个
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:28:18] <img alt="frame_001698.3.jpg" src="../frames/frame_001698.3.jpg" /></p>
+<p>[00:29:34] <img alt="frame_001774.5.jpg" src="../frames/frame_001774.5.jpg" /></p>
+<p>[00:30:43] <img alt="frame_001843.7.jpg" src="../frames/frame_001843.7.jpg" /></p>
+<h3 id="注解_5">注解<a class="headerlink" href="#注解_5" title="Permanent link">&para;</a></h3>
+<p>前文已经把放大的 pre-trace formula 几何端的两类项分开处理：<span class="arithmatex">\(\gamma i=i\)</span> 的不动点项，以及 <span class="arithmatex">\(\gamma i\neq i\)</span> 的项（后者已有计数上界）。但仅有计数上界还不够，因为核函数在 <span class="arithmatex">\(u\to 0\)</span> 时会爆掉。本段补上缺失的一环：<strong>对 <span class="arithmatex">\(\gamma i\ne i\)</span> 的 <span class="arithmatex">\(\gamma\)</span>，<span class="arithmatex">\(u(\gamma i,i)\)</span> 有一个一致的正下界</strong>，而这个下界来自 <span class="arithmatex">\(\mathbb Q(i)\)</span> 上的初等算术。</p>
+<h3 id="问题核函数在-uto0-处的奇性">问题：核函数在 <span class="arithmatex">\(u\to0\)</span> 处的奇性<a class="headerlink" href="#问题核函数在-uto0-处的奇性" title="Permanent link">&para;</a></h3>
+<p>板书右上方（截图 1）写的是核函数的估计（字幕中“三阶”应为“上界”，“t”即谱参数 <span class="arithmatex">\(T\)</span>）：</p>
+<div class="arithmatex">\[k(u)\ll T^{1/2}\,u^{-1/4}\,(1+u)^{-5/4}.\]</div>
+<p>因子 <span class="arithmatex">\(u^{-1/4}\)</span> 在 <span class="arithmatex">\(u\to 0\)</span> 时趋于无穷。例如若某个 <span class="arithmatex">\(\gamma\)</span> 使 <span class="arithmatex">\(u(\gamma i,i)=T^{-100}\)</span>，则 <span class="arithmatex">\(u^{-1/4}=T^{25}\)</span>，单这一项就给出 <span class="arithmatex">\(T^{25.5}\)</span> 量级的贡献，整个估计失去意义。所以除了“满足 <span class="arithmatex">\(u(\gamma i,i)\le X\)</span> 的 <span class="arithmatex">\(\gamma\)</span> 有多少个”（上界，沿用前文计数引理；截图 1 左侧仍是该计数的板书：<span class="arithmatex">\(|c|\le\sqrt{nX}\)</span>，<span class="arithmatex">\(ad=bc+n\le nX+n\)</span>），还需要知道：只要 <span class="arithmatex">\(\gamma i\ne i\)</span>，<span class="arithmatex">\(\gamma i\)</span> 与 <span class="arithmatex">\(i\)</span> 之间就有一个<strong>固定的间隙</strong>。这类似于 Selberg 猜想（字幕“Cyborg的猜想”）中 <span class="arithmatex">\(\lambda_1\ge 1/4\)</span> 那种谱间隙，只不过这里是距离上的间隙。</p>
+<h3 id="remark距离的算术下界">Remark：距离的算术下界<a class="headerlink" href="#remark距离的算术下界" title="Permanent link">&para;</a></h3>
+<p>沿用前文的距离公式 <span class="arithmatex">\(4n\,u(\gamma i,i)=a^2+b^2+c^2+d^2-2n\)</span>，再把 <span class="arithmatex">\(n=ad-bc\)</span> 代回去，就得到两个平方之和。直接计算：<span class="arithmatex">\(\operatorname{Im}\gamma i=\dfrac{n}{c^2+d^2}\)</span>，<span class="arithmatex">\(|\gamma i-i|^2=\dfrac{(a-d)^2+(b+c)^2}{c^2+d^2}\)</span>，因此</p>
+<div class="arithmatex">\[4n\,u(\gamma i,i)=(a-d)^2+(b+c)^2 .\]</div>
+<p><strong>关于板书的符号</strong>：截图 2、3 中板书（以及字幕）写的是 <span class="arithmatex">\((a+d)^2+(b-c)^2\)</span>，口述理由是“等于 <span class="arithmatex">\(0\)</span> 需 <span class="arithmatex">\(b=c,\ a=-d\)</span>，此时 <span class="arithmatex">\(\det=-a^2-b^2&lt;0\)</span>，不可能”。这里符号有笔误。按上面的计算，正确形式是 <span class="arithmatex">\((a-d)^2+(b+c)^2\)</span>。它等于 <span class="arithmatex">\(0\)</span> 当且仅当 <span class="arithmatex">\(a=d,\ b=-c\)</span>，即 <span class="arithmatex">\(\gamma=\begin{pmatrix}a&amp;b\\-b&amp;a\end{pmatrix}\)</span>，这恰好是固定 <span class="arithmatex">\(i\)</span> 的矩阵（对应 <span class="arithmatex">\(\mathbb Q(i)\)</span> 中的元素 <span class="arithmatex">\(a+bi\)</span>）。所以“等于 <span class="arithmatex">\(0\)</span>”这种情形本身是可能发生的，它就是前文单独处理的不动点项，而不是“不可能”。</p>
+<p>论证的要点如下：
+- 右边是<strong>整数的平方和</strong>，因而是非负整数；
+- 当 <span class="arithmatex">\(\gamma i\neq i\)</span> 时右边不为 <span class="arithmatex">\(0\)</span>，于是它 <span class="arithmatex">\(\ge 1\)</span>。</p>
+<p>截图 3 的板书写法是：在 <span class="arithmatex">\(4n\,u(\gamma i,i)=(\cdots)^2+(\cdots)^2\)</span> 上方标注条件 <span class="arithmatex">\(\gamma i\ne i\)</span>，下方写“<span class="arithmatex">\(\ge 1\)</span>”，再用 <span class="arithmatex">\(\Rightarrow\)</span> 推出</p>
+<div class="arithmatex">\[u(\gamma i,i)\ \ge\ \frac{1}{4n}\qquad(\gamma i\ne i).\]</div>
+<h3 id="对核函数估计的影响">对核函数估计的影响<a class="headerlink" href="#对核函数估计的影响" title="Permanent link">&para;</a></h3>
+<p>由这个下界得到 <span class="arithmatex">\(u^{-1/4}\le (4n)^{1/4}\)</span>，所以非不动点项中每一项至多是</p>
+<div class="arithmatex">\[k(u)\ll T^{1/2}n^{1/4}.\]</div>
+<p>奇性因此被控制住：损失只有 <span class="arithmatex">\(n^{1/4}\)</span>。放大子的长度 <span class="arithmatex">\(n\)</span> 只取 <span class="arithmatex">\(T\)</span> 的一个小幂次（字幕“小方米”即“小幂次”），这样的损失完全可以接受。</p>
+<h3 id="一般点-z-的情形">一般点 <span class="arithmatex">\(z\)</span> 的情形<a class="headerlink" href="#一般点-z-的情形" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(z=i\)</span> 的好处在于，所有量都化为 <span class="arithmatex">\(\mathbb Q(i)\)</span> 上的初等算术（平方和、除数界）。对一般的 <span class="arithmatex">\(z\)</span>，上界（计数）和下界（间隙）都有类似的结果，但不能用这么简单的算术直接得到，需要借助 <strong>Minkowski 数的几何</strong>，即估计凸体中格点的个数。</p>
+<p><strong>小结</strong>：对 <span class="arithmatex">\(\gamma i\ne i\)</span> 的项，现在同时掌握了两方面信息：(1) <span class="arithmatex">\(u\le X\)</span> 的 <span class="arithmatex">\(\gamma\)</span> 的个数 <span class="arithmatex">\(\ll (nX)^{1+\varepsilon}\)</span>；(2) 一致的下界 <span class="arithmatex">\(u\ge 1/(4n)\)</span>。两者合起来，非不动点项可以被完整地估计。</p>
+<hr />
+<h2 class="tutor-section" id="段落-7">段落 7：扭曲均值的主项与余项估计<a class="headerlink" href="#段落-7" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:31:18 ~ 00:38:12</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+Tn作用在K上面以后
+它那个几何部分我们就真的搞清楚
+所以相当于我们最终得到的命题是什么呢
+是说这个lambda j
+htj
+lambda jn
+然后是这个uz
+z的平方
+其实只对j等于i
+所有事情都是类似的
+但是我们这边严格证的只是j等于i
+这个东西再加这个
+另外一部分是按上结束对应的这一部分
+是会等于
+等于这个东西
+我们可以算清楚的
+其实是根号n
+然后是R2
+n
+对不对
+然后是乘以t
+再加上大O
+t的
+二分之一次方
+对不对
+然后这里边就是说
+这个剩下的就是我们要捣鼓捣鼓
+把这个东西
+真的给做出来
+相当于是得到n的
+这是一个非常困难的事情
+有一个n
+然后这一边有一个n的四分之一
+所以得到的是n的四分之五
+然后再减掉一个n的二分之一
+除掉一个n的二分之一
+所以得到的是n的四分之三
+加个1不行吧
+事实上就是我们可以得到这么一个结果
+这个证明还给吗
+还是我们接着往下讲
+简单说一下吧
+这边就是说这个
+这个其实大概就是
+后面我们说的分不计分那一块
+我们直接跳过去
+刚才那个四分之一的时候
+所以这个主项就等于它
+这是没有问题的
+所以我们现在要考虑的就是
+γi不等于i的这个点
+它这个加全的平均会等于多少
+有这么一个上界
+所以其实我们本身就要考虑
+这个γ属于γn
+然后γi不等于i
+然后是这个
+相当于是t的二分之一次方
+然后是u的这个
+uγi
+i的负四分之一次半
+然后是这个1加1
+那么i的负四分之五次半
+所以你可以想象
+就是说这个求和
+就是说你落在这个
+就是说u这个东西
+落在d到d加1之间
+它的个数大概只有这个
+n乘以x
+相当于是n乘以d这么大
+而这边我们这边d是有这个
+OK 我们把它算吧
+所以这个东西就是说我们分两段
+一段是这个U
+γI
+这个东西小于这个
+比如说小于300
+然后大于它一定有个下界
+所以是4n对不对
+然后这边有个T的1 2分之1
+而这一块就像U的这个东西
+我们可以放成n的1 4分之1对不对
+所以其实外面我们还要再除一个根号n
+就是来源于这个hack operator
+然后是这个
+那这一块我们就不要了
+直接扔掉
+对不对
+然后再加这个后面这一块
+γ属于γn
+然后这里面就会变成u
+γi跟i这一个东西
+比如说是落在这个
+落在这个
+对地球和对吧
+我再写小一点
+n的四分之一
+再加根号n分之1
+这边是对d
+比如大于等于2吧
+落在d到d加2之间
+d加1之间
+这种
+然后是k的t的2分之1
+然后是这个
+现在这边就变成d的负
+2分之3的了
+没错吧
+没错哈
+数的不收敛
+对
+没错没错
+所以实际上
+其实实际上我也不需要这个东西
+对吧
+对OK
+我就数成这个样子吧
+数成这个样好像不太对
+所以我直接
+直接用一重合吧
+一重合用分不积分才行
+这个大于3吧
+所以这个东西
+这边就会变成u
+那么i
+i
+二十分之三
+对这样才行
+更差的这个界是来源于这里边
+就是说你落到这个范围的时候
+就是说u小于三对吧
+大概所以相当于x就取成一个常数
+所以它的上界是n的1加1比0次范
+所以像你这边得到的是t的1二分之1
+然后n的3四分之3加1比0
+所以这个上界相当于是那里面得到
+所以应该更适合的写成这个样子
+而后面这一个
+是因为这个圈是这个样子的
+所以其实我们分不积分一下
+所以后面这个其实会得到更好的一个上界
+1二分之1
+然后是n的1二分之1加1比0
+原因是这个密次是大于1的
+二分之三是大于一的
+所以它是收敛
+绝对收敛
+所以相当于贡献
+主要就来自于这个n的一加一平
+然后再除掉一个更好的
+就得到这个东西
+所以实际上就是说
+这一块是更差的一个三接
+但无论如何我们就用这一个三接
+OK
+后面这一块是分不计分
+直接可以算出来
+所以这里面更适合的
+可能是写成加一平
+所以现在我们就得到这么一个命题
+就是说
+这个均值我们取好这个t以后
+h这个函数以后
+然后在z等于i这个位置
+我们有一个主项
+再加一个非常好的这个余项
+可以吧
+可以啊
+所以这就相当于是我们把这个
+所谓这个twisted的这个均值
+我们相当于是算清楚
+就是我们给了一个上界
+可能后面我们也没时间说了
+所以我这边也remark一个吧
+就是说实际上这个
+我们为什么是5⁴跟7⁳之间的差距
+其实差距就差距在这一边
+我们做的不够细致
+就是这个四分之三
+其实是可以降掉
+直接降成这个二分之一
+所以降到二分之一以后
+你发现后面我们一样的算法的话
+得到就是二十四分之五
+可以吧
+所以像这个数的几颗这边
+我们算的不够细致
+我们只是简单的算了一个
+所以这是关于这个
+我们核心要的就是这个命题
+但这个命题里边就是说
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:32:49] <img alt="frame_001969.4.jpg" src="../frames/frame_001969.4.jpg" /></p>
+<p>[00:35:06] <img alt="frame_002106.0.jpg" src="../frames/frame_002106.0.jpg" /></p>
+<p>[00:37:10] <img alt="frame_002230.2.jpg" src="../frames/frame_002230.2.jpg" /></p>
+<h3 id="注解_6">注解<a class="headerlink" href="#注解_6" title="Permanent link">&para;</a></h3>
+<p>本段把上一段的几何计数（固定点个数 <span class="arithmatex">\(r_2(n)\)</span>、数点函数 <span class="arithmatex">\(N_n(X)\ll nX^{1+\varepsilon}\)</span>、距离下界 <span class="arithmatex">\(u(\gamma i,i)\ge\frac1{4n}\)</span>）代入扭曲 pre-trace formula 的几何侧，得到 <span class="arithmatex">\(z=i\)</span> 处扭曲均值的<strong>主项 + 余项</strong>估计。这个命题是后面放大法的核心输入。</p>
+<h3 id="命题zi-处的扭曲均值">命题（<span class="arithmatex">\(z=i\)</span> 处的扭曲均值）<a class="headerlink" href="#命题zi-处的扭曲均值" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+\sum_{j\ge 0} h(t_j)\,\lambda_j(n)\,|u_j(i)|^2+(\text{连续谱})
+=\frac{r_2(n)}{\sqrt n}\,T+O\!\left(T^{1/2}\,n^{3/4+\varepsilon}\right).
+\]</div>
+<ul>
+<li>只对 <span class="arithmatex">\(z=i\)</span> 严格证明（原话“只对 j 等于 i”，应为 <span class="arithmatex">\(z=i\)</span>）。一般点的论证思路相同，但计数要改用 Minkowski 的数的几何。</li>
+<li>板书（截图 1、3）：左边写 <span class="arithmatex">\(\sum_{j\ge0}h(t_j)\lambda_j(n)|u_j(z)|^2+\text{cont.}\)</span>，上方标注 <span class="arithmatex">\(z=i\)</span>。截图 1 中余项最初写成 <span class="arithmatex">\(O(T^{\frac12+\varepsilon}n^{3/4})\)</span>，截图 3 改为 <span class="arithmatex">\(O(T^{\frac12}n^{\frac34+\varepsilon})\)</span>。<span class="arithmatex">\(\varepsilon\)</span> 来自除数界，所以应落在 <span class="arithmatex">\(n\)</span> 的指数上。</li>
+<li>主项来自退化项 <span class="arithmatex">\(\gamma i=i\)</span>：共有 <span class="arithmatex">\(r_2(n)\)</span> 个这样的 <span class="arithmatex">\(\gamma\)</span>，每个贡献 <span class="arithmatex">\(k(0)\asymp T\)</span>，再乘以 Hecke 归一化因子 <span class="arithmatex">\(n^{-1/2}\)</span>。</li>
+</ul>
+<h3 id="证明非退化项的估计">证明：非退化项的估计<a class="headerlink" href="#证明非退化项的估计" title="Permanent link">&para;</a></h3>
+<p>由核函数估计 <span class="arithmatex">\(k(u)\ll T^{1/2}u^{-1/4}(1+u)^{-5/4}\)</span>，余项被下式控制（截图 3 中 “Pf” 一行）：</p>
+<div class="arithmatex">\[
+\frac{1}{\sqrt n}\sum_{\substack{\gamma\in\Gamma_n\\ \gamma i\ne i}} T^{1/2}\,u(\gamma i,i)^{-1/4}\bigl(1+u(\gamma i,i)\bigr)^{-5/4}.
+\]</div>
+<p>按 <span class="arithmatex">\(u=u(\gamma i,i)\)</span> 的大小分两段处理。</p>
+<p><strong>(1) 近距离段 <span class="arithmatex">\(\frac1{4n}\le u\le 3\)</span></strong>（截图 2 板书的求和条件即 <span class="arithmatex">\(\frac{1}{4n}\le u(\gamma i,i)\le 3\)</span>）：
+- 由距离下界 <span class="arithmatex">\(u\ge\frac1{4n}\)</span>，得 <span class="arithmatex">\(u^{-1/4}\le(4n)^{1/4}\)</span>；而 <span class="arithmatex">\((1+u)^{-5/4}\le1\)</span>，直接丢掉。
+- 项数为 <span class="arithmatex">\(N_n(3)\ll n^{1+\varepsilon}\)</span>（即取 <span class="arithmatex">\(X\)</span> 为常数）。
+- 合起来得</p>
+<div class="arithmatex">\[\frac{1}{\sqrt n}\,T^{1/2}\,n^{1/4}\,n^{1+\varepsilon}=T^{1/2}n^{3/4+\varepsilon}.\]</div>
+<ul>
+<li>指数账：<span class="arithmatex">\(n\cdot n^{1/4}=n^{5/4}\)</span>，除以 <span class="arithmatex">\(n^{1/2}\)</span> 得 <span class="arithmatex">\(n^{3/4}\)</span>。<strong>这一段决定了最终余项。</strong></li>
+</ul>
+<p><strong>(2) 远距离段 <span class="arithmatex">\(u&gt;3\)</span></strong>：
+- 此时被加项 <span class="arithmatex">\(\asymp T^{1/2}u^{-1/4-5/4}=T^{1/2}u^{-3/2}\)</span>。
+- 起初尝试按单位区间 <span class="arithmatex">\(d\le u&lt;d+1\)</span> 分块，每块用 <span class="arithmatex">\(N_n(d+1)\ll nd\)</span> 计数。但这样得到 <span class="arithmatex">\(\sum_d nd\cdot d^{-3/2}\)</span>，发散（课上“数的不收敛”）。原因是把累积计数当成了每块的个数，太粗。
+- 正确做法是对 <span class="arithmatex">\(N_n(X)\)</span> 作<strong>分部积分</strong>（原话“分不积分”）：</p>
+<div class="arithmatex">\[\sum_{u&gt;3}u^{-3/2}=\int_3^\infty X^{-3/2}\,dN_n(X)\ll \frac{3}{2}\int_3^\infty X^{-5/2}N_n(X)\,dX\ll n^{1+\varepsilon}.\]</div>
+<ul>
+<li>收敛的关键是幂次 <span class="arithmatex">\(3/2&gt;1\)</span>。</li>
+<li>再乘 <span class="arithmatex">\(T^{1/2}/\sqrt n\)</span>，得 <span class="arithmatex">\(T^{1/2}n^{1/2+\varepsilon}\)</span>，比第一段好。</li>
+</ul>
+<p>两段相加，余项为 <span class="arithmatex">\(O(T^{1/2}n^{3/4+\varepsilon})\)</span>，命题得证。</p>
+<h3 id="注记732-与-524-的差距">注记：<span class="arithmatex">\(7/32\)</span> 与 <span class="arithmatex">\(5/24\)</span> 的差距<a class="headerlink" href="#注记732-与-524-的差距" title="Permanent link">&para;</a></h3>
+<p>瓶颈在第 (1) 段，那里的格点计数做得很粗：只用了 <span class="arithmatex">\(u^{-1/4}\le(4n)^{1/4}\)</span>，再乘上全部项数。若把小 <span class="arithmatex">\(u\)</span> 处的计数做得更细致，<span class="arithmatex">\(n^{3/4}\)</span> 可以降到 <span class="arithmatex">\(n^{1/2}\)</span>。用同样的后续放大论证，就从 <span class="arithmatex">\(7/32\)</span> 改进为已知最好的指数 <span class="arithmatex">\(5/24=\frac14-\frac1{24}\)</span>。</p>
+<p><strong>小结</strong>：在 <span class="arithmatex">\(z=i\)</span> 处，扭曲均值等于主项 <span class="arithmatex">\(\frac{r_2(n)}{\sqrt n}T\)</span> 加余项 <span class="arithmatex">\(O(T^{1/2}n^{3/4+\varepsilon})\)</span>。余项的瓶颈来自距离 <span class="arithmatex">\(u\le3\)</span> 的近邻矩阵，远处的贡献靠分部积分即可收敛。</p>
+<hr />
+<h2 class="tutor-section" id="段落-8">段落 8：非负放大器构造与Hecke关系展开<a class="headerlink" href="#段落-8" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:38:12 ~ 00:44:57</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+刚才我们刚才插掉
+就是说还有一个缺失
+就是说这个
+谱方面
+它不是一个非负的一个求和
+我们原来是说
+几何方面我们搞清楚以后
+现在就是我们相当于给了一个建议公式
+几何方面我们就用这个建议公式
+然后这个
+谱方面就是对这个J求和这一方面
+谱方面这边我们有一个
+有一个λJn
+对吧
+这个λJn它是free的系数
+它不一定是非负的
+所以相当于说
+我们现在就是说
+要把这个amplifier的核心思想
+我们说一下
+就是我们要构造一个amplifier
+使得这个东西是一个飞复的
+然后相当于整个用的这个方法
+叫做amplification method
+所以就是我们放大这一个位置
+所以相当于说
+我们要飞复嘛
+要飞复的话
+最简单的就是
+其实本身这些思想
+可能都是来自于Cyborg这里面
+就是说这个
+我觉得这个
+Evanis跟Saha
+可能都是Cyborg的粉丝
+他们都是超级粉丝
+就是说这个
+本身上我也不多说了
+就是说这个Cyborg的筛法里面
+加的这个圈
+也是一个觉知平方
+所以相对来说
+我们核心的想法就是说
+这个东西啊
+我们要在这个Twisty的基础上
+我们要变成这个样子
+STJ
+然后是这个
+这里面放什么东西呢
+放这个
+一个绝子值
+这个一个a n
+lambda j n
+这个a n是小于等于一个大n的一个东西
+一个平方
+这样我们就保证这个东西是一个非负的
+对不对
+a n是任何的这个
+符数
+然后再加上这个u j
+z
+平方
+我们来考虑这个东西
+然后对应的暗示上的级数
+是跟它一样构造的
+就是说
+如果我们能考虑清楚这个东西
+那这一块就确实是非负的
+所以我们想得到某一个z
+这个uz在z处的取值的上界的话
+我们就可以利用均值的上界
+然后扔掉所有项保留那一项
+然后得到这一个非平方的上界
+所以相当于说我们模式理想
+就是要构造这么一个事情
+我们相当于要考虑这个东西
+它的一个上界是什么
+这个工具基本上就是用
+刚才算的那个twisted的均值
+那个命题
+然后再配合上这个height relation
+所以我们定义这个东西就叫S吧
+所以我们回顾一下这个height relation
+就是说height可诚信相当于是
+lambda j m
+lambda j n
+其实是会等于这个d
+整除这个mn
+然后是lambda j
+这个m乘以n除以d方
+我们有这个height可诚信
+就是对任何的mn都是成立的
+有这个还有可诚信以后
+我们就可以来
+就是说
+我们想构造这个S这个求和
+我们想用这个
+刚才算的那个命题的那个东西
+我们来做这个事情
+所以我们这里面
+我们这几节里面也都假设Z等于I
+有时候我写Z
+有时候我写I
+大家把它理解成一样的就行
+所以相当于说这个
+有这个可诚信
+我们就知道这个会等于什么
+会等于这个
+m1.1n
+然后是am
+n1.1n
+是an
+取吧
+对不对
+然后是这个
+然后再加上这个
+所有这个Uj
+我们其实都可以取成实质
+所以相当于这个λj
+其实是一个实数
+比如说你这个Hex算子
+也是一个
+叫什么
+自办算子对吧
+所以它是一个
+它不是正的
+但是它是一个自办
+所以相当于
+它一定是
+测量值都是十几
+所以这样的话就是说取不取吧
+我们都是一样的
+所以这里面我们再加上这个d
+整除这个mn
+然后这里面就会变成这一个
+对j求和
+stj
+然后lambda j这边就会变成mn
+除以d方
+然后再得到这个uz
+z的平方
+哎 这里边这个东西
+就恰好是命题里边那个东西
+是不是
+没发现
+所以用上这个
+还有可能性的话
+我们就把这一个
+所谓amplified以后的这一个
+求和
+就变成了这个
+转化成这个twisted以后的求和
+所以这个主项这边我们要算得更清楚一点
+就是这个m小于1.an
+an小于1.n
+这是两重合
+然后是am
+an
+然后是d
+整出这个mn
+这两个公约数
+然后这个主项就变成什么东西
+R2
+M乘N除以D翻
+然后再除以根号下
+M乘N除以D翻
+然后是这个T
+然后再加这个余项
+余项的话其实就是MN的求和
+然后是这个
+这个系数我们
+然后这个
+里边这个东西就是T的二分之一次翻
+然后是这个小N的四分之三次翻
+没错吧
+所以这个余项我们可以处理的很干净
+就是直接就是大欧
+这个东西就是
+AM AM对吧
+AM AM这个一把
+所以这个东西就变成什么东西呢
+就变成T的二分之一次方
+然后是这个N的四分之三次方
+然后
+我错了是吧
+就是二分之三对吧
+因为这个这里面N其实相当于是M乘N
+对不对
+所以那个四分之三就变成这个二分之三
+有没有搞错
+然后再加上这个
+A的这个
+L1放数的平方
+两个L1放数
+对不对
+我直接放大
+可以吧
+所以这个余项
+我就简单处理一下就行
+就是说这个T1保留住
+这个N
+这些都是依赖于N的
+只依赖于大N的一个东西
+所以我们大概可以想象成
+就是说这个A啊
+我大概也取得这个
+至少平均一下
+它的这个值是1
+就是这个
+大概就是对E求和
+可以理解成这个样子
+所以我们重点就是考虑这个主项
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:39:41] <img alt="frame_002381.4.jpg" src="../frames/frame_002381.4.jpg" /></p>
+<p>[00:41:55] <img alt="frame_002515.1.jpg" src="../frames/frame_002515.1.jpg" /></p>
+<p>[00:43:56] <img alt="frame_002636.7.jpg" src="../frames/frame_002636.7.jpg" /></p>
+<h3 id="注解_7">注解<a class="headerlink" href="#注解_7" title="Permanent link">&para;</a></h3>
+<p>本段解决的问题：上一节的 twisted average 在谱方面是 <span class="arithmatex">\(\sum_j h(t_j)\lambda_j(n)|u_j(i)|^2\)</span>。其中 Hecke 特征值 <span class="arithmatex">\(\lambda_j(n)\)</span> 可正可负，这个和不是非负的，所以不能像 pre-trace formula 那样“扔掉其余项、只留一项”来得到单个 <span class="arithmatex">\(|u_j(i)|\)</span> 的上界。解决办法是构造一个<strong>非负的放大器（amplifier）</strong>，再用 Hecke 关系把放大后的和还原成已经算好的 twisted average。</p>
+<h3 id="1-放大器的构造">1. 放大器的构造<a class="headerlink" href="#1-放大器的构造" title="Permanent link">&para;</a></h3>
+<p>截图 1 的板书标题是 <strong>§46. Amplification</strong>，下面刚开始写 <span class="arithmatex">\(\sum h(\)</span>。（黑板上沿露出的 <span class="arithmatex">\(ad-bc=\dots\)</span> 是上一节距离公式的残留，与本段无关。）</p>
+<p>思路来自 Selberg 筛法（字幕“Cyborg”应为 Selberg）：Selberg 筛里加的权重也是一个绝对值平方（字幕“觉知平方”），平方保证了非负性。字幕中提到的“Evanis 跟 Saha”应指 Iwaniec 与 Sarnak，放大法正是他们的方法。</p>
+<p>取任意复系数 <span class="arithmatex">\((a_n)_{n\le N}\)</span>，定义</p>
+<div class="arithmatex">\[
+S:=\sum_j h(t_j)\,\Big|\sum_{n\le N}a_n\lambda_j(n)\Big|^2\,|u_j(z)|^2 ,\qquad z=i .
+\]</div>
+<p>本节始终取 <span class="arithmatex">\(z=i\)</span>，板书上 <span class="arithmatex">\(z\)</span> 与 <span class="arithmatex">\(i\)</span> 混用，含义相同。只要 <span class="arithmatex">\(h(t_j)\ge 0\)</span>，每一项都非负。对应的几何方面（算术侧）级数也按同样方式构造。</p>
+<p><strong>用法：</strong> 对任意固定的 <span class="arithmatex">\(j_0\)</span>，丢掉其余所有项，得到</p>
+<div class="arithmatex">\[
+h(t_{j_0})\Big|\sum_{n\le N}a_n\lambda_{j_0}(n)\Big|^2|u_{j_0}(i)|^2\le S .
+\]</div>
+<p>如果选取 <span class="arithmatex">\(a_n\)</span> 使 <span class="arithmatex">\(\big|\sum a_n\lambda_{j_0}(n)\big|\)</span> 很大（即“放大” <span class="arithmatex">\(j_0\)</span> 这一项），再配合 <span class="arithmatex">\(S\)</span> 的上界，就能得到 <span class="arithmatex">\(|u_{j_0}(i)|\)</span> 的非平凡上界。所以任务归结为估计 <span class="arithmatex">\(S\)</span>，工具是上一节的 twisted average 命题加上 Hecke 关系。</p>
+<h3 id="2-hecke-关系字幕height-relation--可诚信应为-hecke-relation">2. Hecke 关系（字幕“height relation / 可诚信”应为 Hecke relation）<a class="headerlink" href="#2-hecke-关系字幕height-relation--可诚信应为-hecke-relation" title="Permanent link">&para;</a></h3>
+<p>对任意 <span class="arithmatex">\(m,n\ge1\)</span>：</p>
+<div class="arithmatex">\[
+\lambda_j(m)\lambda_j(n)=\sum_{d\mid (m,n)}\lambda_j\!\Big(\frac{mn}{d^2}\Big).
+\]</div>
+<p>字幕说“<span class="arithmatex">\(d\)</span> 整除 <span class="arithmatex">\(mn\)</span>”，板书上写的是 <span class="arithmatex">\(d\mid(m,n)\)</span>，即最大公约数。</p>
+<p>另外，<span class="arithmatex">\(u_j\)</span> 都可取为实值。Hecke 算子 <span class="arithmatex">\(T_n\)</span> 自伴（不一定正定），特征值都是实数，所以 <span class="arithmatex">\(\overline{\lambda_j(n)}=\lambda_j(n)\)</span>，展开时对 <span class="arithmatex">\(\lambda\)</span> 取不取共轭都一样。</p>
+<h3 id="3-展开-s">3. 展开 <span class="arithmatex">\(S\)</span><a class="headerlink" href="#3-展开-s" title="Permanent link">&para;</a></h3>
+<p>截图 2 中板书刚写到 <span class="arithmatex">\(S=\sum_{m\le}\)</span>。展开平方得到</p>
+<div class="arithmatex">\[
+\Big|\sum_{n\le N}a_n\lambda_j(n)\Big|^2=\sum_{m\le N}a_m\sum_{n\le N}\overline{a_n}\,\lambda_j(m)\lambda_j(n),
+\]</div>
+<p>再代入 Hecke 关系并交换求和次序。截图 3 第一行板书为</p>
+<div class="arithmatex">\[
+S=\sum_{m\le N}a_m\sum_{n\le N}\overline{a_n}\sum_{d\mid(m,n)}\ \sum_{j\ge0}h(t_j)\,\lambda_j\!\Big(\frac{mn}{d^2}\Big)|u_j(z)|^2 .
+\]</div>
+<p>最内层对 <span class="arithmatex">\(j\)</span> 的和恰好是 twisted average 命题中的量，只是 <span class="arithmatex">\(n\)</span> 换成了 <span class="arithmatex">\(mn/d^2\)</span>。于是放大后的和转化成了 twisted 和的线性组合。</p>
+<h3 id="4-代入命题主项与余项">4. 代入命题：主项与余项<a class="headerlink" href="#4-代入命题主项与余项" title="Permanent link">&para;</a></h3>
+<p>沿用上一节的 twisted average 命题：主项形如 <span class="arithmatex">\(\dfrac{r_2(n)}{\sqrt n}\,T\)</span>，余项为 <span class="arithmatex">\(O(T^{1/2}n^{3/4+\varepsilon})\)</span>。代入后，截图 3 第二行板书为</p>
+<div class="arithmatex">\[
+S=\sum_{\substack{m\le N\\ n\le N}}a_m\overline{a_n}\sum_{d\mid(m,n)}\frac{r_2(mn/d^2)}{\sqrt{mn/d^2}}\,T\;+\;O\Big(\sum_{m,n}|a_ma_n|\sum_{d\mid(m,n)}T^{1/2}\big(\tfrac{mn}{d^2}\big)^{3/4+\varepsilon}\Big).
+\]</div>
+<p>板书上余项简写为 <span class="arithmatex">\(O\big(\sum_{m,n}T^{1/2}n^{3/4}\big)\)</span>，其中的“<span class="arithmatex">\(n\)</span>”实指 <span class="arithmatex">\(mn/d^2\)</span>。</p>
+<p><strong>余项的粗略处理：</strong> 因为 <span class="arithmatex">\(mn/d^2\le mn\le N^2\)</span>，指数 <span class="arithmatex">\(3/4\)</span> 变成 <span class="arithmatex">\(3/2\)</span>。授课人一开始写成 <span class="arithmatex">\(N^{3/4}\)</span>，随后自己更正为 <span class="arithmatex">\(N^{3/2}\)</span>。对 <span class="arithmatex">\(d\)</span> 的求和由除数界只贡献 <span class="arithmatex">\(N^{\varepsilon}\)</span>。直接放大后得到</p>
+<div class="arithmatex">\[
+\text{余项}\ll T^{1/2}N^{3/2+\varepsilon}\Big(\sum_{n\le N}|a_n|\Big)^2=T^{1/2}N^{3/2+\varepsilon}\|a\|_1^2 .
+\]</div>
+<p>截图 3 底部正在写的 “<span class="arithmatex">\(+O(\)</span>” 即这一项。这里只保留 <span class="arithmatex">\(T^{1/2}\)</span>，其余因子只依赖于 <span class="arithmatex">\(N\)</span>。可以设想 <span class="arithmatex">\(a_n\)</span> 平均大小约为 <span class="arithmatex">\(1\)</span>，这样余项的量级就很清楚，余项至此处理完毕。</p>
+<p><strong>小结：</strong> 用平方构造非负放大器，再借助 Hecke 关系，<span class="arithmatex">\(S\)</span> 化成了 twisted average 的组合。余项已粗略界为 <span class="arithmatex">\(T^{1/2}N^{3/2+\varepsilon}\|a\|_1^2\)</span>，接下来的重点是精确分析主项 <span class="arithmatex">\(T\sum a_m\overline{a_n}\sum_{d\mid(m,n)}r_2(mn/d^2)\,(mn/d^2)^{-1/2}\)</span>。</p>
+<hr />
+<h2 class="tutor-section" id="段落-9">段落 9：最大公因子分解与主项的L²估计<a class="headerlink" href="#段落-9" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:44:57 ~ 00:52:47</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+这个主项怎么算
+主项这个算
+其实这个书里边写的很简单
+它直接咔啦咔啦就算出来的
+但实际上我想了半天
+我也没想明白它怎么算
+但这个后面
+我发现他们这个
+安诺斯的文章确实不一样
+就回忆方他们正式写的
+发表这个文章的话
+他还是算得非常清楚
+就是说这个写书还是比较
+有的时候比较偷懒
+所以我们简单给一个
+给介绍一下这个算
+主项这个算的很技巧
+就是说
+如果我们假设这个m跟n
+不光是小一点的n
+其实它就是等于n的话
+那这个事情是比较容易的
+因为就是等于n的话
+那这些东西你就mn
+我们也甭算什么东西
+直接放成它这个size就行了
+然后提到外边去就可以了
+但现在这个讨厌的就是说
+这个mn你还不能放成大m
+比如说这个小m小n
+它有可能等于1
+从1开始
+你这边你不能放成大N大N
+所以相对比较讨厌一点
+而且尤其是最后面我们应用的时候
+它的support大概是N
+就是小N
+它的support大概是N这么大
+和根号N这么大
+它不是说很等于一个size的这种区间里面去求和
+所以这个还是相对比较讨厌
+所以本质上就是说我们要算这一个常数
+也不叫常数
+就是说这一个东西
+这个AMN大N
+然后是AN一半
+然后是这个对D这个求和
+R2
+其实R2这个东西我们可以放掉了
+就是说这里面绝对值我们这个打进去
+所以其实本质上我们要算的是什么
+要算的是这个根号MN分之D
+就是说我们把这个东西整个打完绝对值的话
+其实就变成这个样子
+没错吧
+所以我们要算这个球核这个球核
+然后怎么跟A这个序列
+A就是A1 A2 A3一直到A大N这个东西
+这个序列
+就是这个序列的这个
+我们本身要跟它的L2分数去相关起来
+所以我们本身就要算这个东西
+要算这个东西的话
+就是说由于这里面没法放
+所以我们就说这个算的时候
+稍微有一点技巧
+而这个技巧
+我个人觉得还是挺漂亮的
+所以给你们展示一下
+就是说我把这个mn
+我把它改写一下
+我就另这个l是这个mn的最大公因子
+然后把m跟n重新写成这个l乘以m跟l乘以n
+所以相当于我就得到这个东西
+m
+这个n小于0大于n
+所以这里边就会变成这个
+你们可以尝试一下
+回去自己试一下这个上界
+然后这个就会变成什么东西
+A
+我对L也求一次和
+小一等于这个N除以M
+minimum
+跟N除以N
+可以吧
+然后这里面就会变成什么东西
+ALM
+ALN
+除掉这个
+根号下MN
+然后这个D就会整出L
+其实这里面一开始有个MN互数
+因为最大公因子是L
+所以剩下的东西是互数的
+然后这边会变成L除以D
+可以吧
+所以你引入一个L这个和
+然后你这边就变成这个东西
+原来是说
+因为这里面比较讨厌
+就有个D等于这个东西
+你就比较难搞定
+可能你没自己尝试过
+上面这个东西怎么化解
+你可能看不出来这里面妙数在哪
+我认为我先展示给你们
+因为我们时间也不多了
+就是说选这个样以后
+你会发现
+这个和式就是一个
+N的Epsilon
+所以就说这个东西
+我就直接扔了
+可以吧
+所以这个东西就变成N的Epsilon
+这个东西
+这个东西是不影响我们的
+然后后面这个和式
+就是MN
+这个东西
+我们先保留住
+然后这个
+还有一个L这个和式
+是吧
+然后是小于等于这个
+跟小的这个
+然后这里边这个东西
+我把这个
+用一个粗等的不等式
+就是a乘b会小于等于a方加b方
+这个粗等的不等式
+所以这个东西又变成这个
+alm平方除以n
+这是它妙处的一个地方
+我交错的来
+可以吧
+然后再加上这个alm平方除以m
+很漂亮吧
+所以就是说你这个东西直接扔了
+变成N的一笔总
+然后里边这个东西
+就是我交错了
+使得这三个变量
+就是说每一个都只出现在一个地方
+就是N啊
+我出现在这儿
+我这里面就没有N
+M出现在这儿
+这里面就没有M
+对不对
+这点不是一般人能想到的
+所以就是说这个很技巧
+就是说它不是什么很本质的东西
+当然它很技巧
+避免了一些东西
+所以这个东西我们就可以算了
+就是说
+如果这个系数
+我们代定这个系数a
+跟这个n没关
+那我就先算n这个和
+就是说把l跟m这个和
+放到外边去
+就是这两个我只算一个
+就是说
+这个ny这个肯定有了
+然后比如说m跟l
+我先放到这边
+那l我就只保留一个不等式就行了
+我只要保留是跟m相关的
+这个不等式就行了
+小于等于n除以m就行了
+然后这里面有这个alm
+这也是平方
+然后这个n这个和
+你有没有发现
+这个非常漂亮
+就变成n分之1这个球和
+所以它完全把这三个变量
+至少分成两组
+L跟M是一组
+N是一组
+然后另外一个是同样的算
+将来把M放到这里边
+而这个和式最多是一个log
+是个logN
+所以我们也被这个N的Ev
+吃掉就行
+然后就里边这个东西
+而里边这个东西
+你一开始看得很复杂
+怎么又有L又有M
+然后你再把它重新写一下
+你就变成这个东西
+N的Ev
+然后你把这个L乘N变成N
+变成m
+所以它就小一点的n
+然后这边就变成一个τn
+然后是这个an的平方
+对不对
+没错吧
+所以你把l乘m变成一个τn
+然后变成τn以后
+你τn又是n的y
+所以你又可以把它扔掉
+所以整个东西就会变成
+n的y
+乘上这个a这个东西的
+r2放数的平方
+是不是
+所以就是说它可以对任何一般的这个a
+我们都可以写出这个式子
+就是说如果说你可以可以简单check一下
+就是说你如果mn啊
+就限制到这个二分之n到
+二分之大n到大n之间
+你可以非常快地写出那个式子来
+但你说如果说这个小m小n啊
+它有可能从e开始这种求和的时候
+那你要写出这个式子来还是不容易的
+它这里面要搞到两个技巧
+一个是这个技巧一个是这个技巧
+都是很小的技巧
+但是还都挺漂亮的
+我们最后几分钟
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:46:40] <img alt="frame_002800.8.jpg" src="../frames/frame_002800.8.jpg" /></p>
+<p>[00:49:15] <img alt="frame_002955.9.jpg" src="../frames/frame_002955.9.jpg" /></p>
+<p>[00:51:36] <img alt="frame_003096.9.jpg" src="../frames/frame_003096.9.jpg" /></p>
+<h3 id="注解_8">注解<a class="headerlink" href="#注解_8" title="Permanent link">&para;</a></h3>
+<p>上一段把放大和 <span class="arithmatex">\(S\)</span> 展开后，得到了主项</p>
+<div class="arithmatex">\[T\sum_{m,n\le N}a_m\bar a_n\sum_{d\mid(m,n)}\frac{r_2(mn/d^2)}{\sqrt{mn/d^2}}.\]</div>
+<p>本段要证明：对任意系数 <span class="arithmatex">\(a=(a_1,\dots,a_N)\)</span>，这个主项被 <span class="arithmatex">\(T\,N^{\varepsilon}\,\|a\|_2^2\)</span> 控制。书上一笔带过，这里按原始论文的写法补全。证明用到两个小技巧：<strong>按最大公因子重新参数化</strong>，以及<strong>用 AM–GM 不等式拆开交叉项</strong>。</p>
+<h3 id="难点在哪里">难点在哪里<a class="headerlink" href="#难点在哪里" title="Permanent link">&para;</a></h3>
+<p>如果 <span class="arithmatex">\(m,n\)</span> 都在同一个二进区间 <span class="arithmatex">\([N/2,N]\)</span> 里，问题很容易：<span class="arithmatex">\(\sqrt{mn}\asymp N\)</span> 可以直接提到求和号外面。</p>
+<p>但这里 <span class="arithmatex">\(m,n\)</span> 从 <span class="arithmatex">\(1\)</span> 开始取值。而且在实际应用中，放大器的支撑大约分布在两种尺度上：一部分在 <span class="arithmatex">\(\sqrt N\)</span> 量级，一部分在 <span class="arithmatex">\(N\)</span> 量级（即典型选取中的 <span class="arithmatex">\(p\)</span> 与 <span class="arithmatex">\(p^2\)</span>）。因此不能把 <span class="arithmatex">\(m,n\)</span> 都当成 <span class="arithmatex">\(N\)</span> 来处理。</p>
+<h3 id="第一步去掉-r_2取绝对值">第一步：去掉 <span class="arithmatex">\(r_2\)</span>，取绝对值<a class="headerlink" href="#第一步去掉-r_2取绝对值" title="Permanent link">&para;</a></h3>
+<p>由 <span class="arithmatex">\(r_2(k)\ll k^{\varepsilon}\)</span>（前文已证），再把绝对值放进求和号内，主项（略去因子 <span class="arithmatex">\(T\)</span>）满足</p>
+<div class="arithmatex">\[\ll N^{\varepsilon}\sum_{m\le N}|a_m|\sum_{n\le N}|a_n|\sum_{d\mid(m,n)}\frac{d}{\sqrt{mn}}.\]</div>
+<p>截图 1（00:46:40）的板书正写到 <span class="arithmatex">\(\sum_{m\le N}a_m\sum_n\bar a_n\sum_{d\mid(m,n)}\)</span> 这一步；截图 2 顶部是取完绝对值后的式子，分子为 <span class="arithmatex">\(d\)</span>，分母为 <span class="arithmatex">\(\sqrt{mn}\)</span>。截图右侧竖线外的 <span class="arithmatex">\(4n\,u(\gamma\cdots)\)</span>、<span class="arithmatex">\(\#\{a\ldots\}\)</span> 仍是上一节计数引理的板书，与本段无关。</p>
+<h3 id="第二步按最大公因子重新参数化">第二步：按最大公因子重新参数化<a class="headerlink" href="#第二步按最大公因子重新参数化" title="Permanent link">&para;</a></h3>
+<p>令 <span class="arithmatex">\(l=(m,n)\)</span>，把 <span class="arithmatex">\(m,n\)</span> 分别写成 <span class="arithmatex">\(lm,\ ln\)</span>，其中新的 <span class="arithmatex">\(m,n\)</span> 满足 <span class="arithmatex">\((m,n)=1\)</span>，并且 <span class="arithmatex">\(l\le\min(N/m,N/n)\)</span>。条件 <span class="arithmatex">\(d\mid(m,n)\)</span> 变成 <span class="arithmatex">\(d\mid l\)</span>，且 <span class="arithmatex">\(\sqrt{lm\cdot ln}=l\sqrt{mn}\)</span>。于是</p>
+<div class="arithmatex">\[\ll N^{\varepsilon}\sum_{m\le N}\ \sum_{\substack{n\le N\\(m,n)=1}}\ \sum_{l\le\min(N/m,\,N/n)}\frac{|a_{lm}||a_{ln}|}{\sqrt{mn}}\sum_{d\mid l}\frac{d}{l}.\]</div>
+<p>这与截图 2 第二行的板书一致：<span class="arithmatex">\(l\)</span> 的求和上限写作 <span class="arithmatex">\(\min\big(\tfrac Nm,\tfrac Nn\big)\)</span>，最内层是 <span class="arithmatex">\(\sum_{d\mid l} d/l\)</span>。</p>
+<p>最内层是除数和：</p>
+<div class="arithmatex">\[\sum_{d\mid l}\frac dl=\sum_{d\mid l}\frac1d=\frac{\sigma(l)}{l}\ll N^{\varepsilon}.\]</div>
+<p>所以它可以直接并入 <span class="arithmatex">\(N^\varepsilon\)</span> 后舍去。</p>
+<p>这样做的好处是：原来 <span class="arithmatex">\(d\)</span> 与 <span class="arithmatex">\(m,n\)</span> 通过条件 <span class="arithmatex">\(d\mid(m,n)\)</span> 纠缠在一起；换元之后，<span class="arithmatex">\(d\)</span> 只和 <span class="arithmatex">\(l\)</span> 有关。</p>
+<h3 id="第三步amgm-交错拆分">第三步：AM–GM 交错拆分<a class="headerlink" href="#第三步amgm-交错拆分" title="Permanent link">&para;</a></h3>
+<p>对 <span class="arithmatex">\(x=|a_{lm}|/\sqrt n\)</span>、<span class="arithmatex">\(y=|a_{ln}|/\sqrt m\)</span> 使用 <span class="arithmatex">\(2xy\le x^2+y^2\)</span>：</p>
+<div class="arithmatex">\[\frac{|a_{lm}||a_{ln}|}{\sqrt{mn}}\le\frac12\Big(\frac{|a_{lm}|^2}{n}+\frac{|a_{ln}|^2}{m}\Big).\]</div>
+<p>关键在于<strong>交错配对</strong>：把 <span class="arithmatex">\(a_{lm}\)</span> 与 <span class="arithmatex">\(1/n\)</span> 放在一起，把 <span class="arithmatex">\(a_{ln}\)</span> 与 <span class="arithmatex">\(1/m\)</span> 放在一起。这样每一项里，<span class="arithmatex">\(n\)</span>（或 <span class="arithmatex">\(m\)</span>）只出现在一个位置，变量被分成 <span class="arithmatex">\(\{l,m\}\)</span> 与 <span class="arithmatex">\(\{n\}\)</span> 两组，互不干扰。截图 3 左下角可以看到括号 <span class="arithmatex">\(\big(\frac{|a_{lm}|^2}{n}+\frac{|a_{ln}|^2}{m}\big)\)</span>。</p>
+<h3 id="第四步分别求和">第四步：分别求和<a class="headerlink" href="#第四步分别求和" title="Permanent link">&para;</a></h3>
+<p>两项对称，只看第一项。由于各项非负，可以放宽求和条件：去掉 <span class="arithmatex">\((m,n)=1\)</span>，并且只保留 <span class="arithmatex">\(l\le N/m\)</span> 这一个限制。得到</p>
+<div class="arithmatex">\[\ll N^{\varepsilon}\sum_m\sum_{l\le N/m}|a_{lm}|^2\sum_{n\le N}\frac1n.\]</div>
+<p>这正是截图 3 右侧的板书，<span class="arithmatex">\(\sum_{n\le N}\frac1n\)</span> 下方画了标记。其中 <span class="arithmatex">\(\sum_{n\le N}1/n\ll\log N\)</span>，被 <span class="arithmatex">\(N^\varepsilon\)</span> 吸收。</p>
+<p>剩下的双重和中，令 <span class="arithmatex">\(k=lm\)</span>。每个 <span class="arithmatex">\(k\le N\)</span> 恰好被计入 <span class="arithmatex">\(\tau(k)\)</span> 次，因此</p>
+<div class="arithmatex">\[\sum_m\sum_{l\le N/m}|a_{lm}|^2=\sum_{k\le N}\tau(k)|a_k|^2\ll N^{\varepsilon}\|a\|_2^2,\]</div>
+<p>其中用到了除数界 <span class="arithmatex">\(\tau(k)\ll k^\varepsilon\)</span>。字幕中的「τn」即除数函数 <span class="arithmatex">\(\tau(n)\)</span>，「r2 放数」应为「<span class="arithmatex">\(\ell^2\)</span> 范数」。</p>
+<h3 id="结论">结论<a class="headerlink" href="#结论" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[\text{主项}\ \ll\ T\,N^{\varepsilon}\sum_{n\le N}|a_n|^2=T\,N^{\varepsilon}\|a\|_2^2,\]</div>
+<p>并且这对任意系数 <span class="arithmatex">\(a_n\)</span> 都成立。</p>
+<p><strong>小结</strong>：两个技巧分工明确。最大公因子换元把除数条件 <span class="arithmatex">\(d\mid(m,n)\)</span> 化成只依赖 <span class="arithmatex">\(l\)</span> 的 <span class="arithmatex">\(\sigma(l)/l\)</span>；AM–GM 的交错配对把 <span class="arithmatex">\(m,n\)</span> 解耦。之后只剩一个调和和与一个除数加权的 <span class="arithmatex">\(\ell^2\)</span> 和，各自贡献 <span class="arithmatex">\(N^{\varepsilon}\)</span>。</p>
+<hr />
+<h2 class="tutor-section" id="段落-10">段落 10：放大器系数选取与最终无穷范数上界<a class="headerlink" href="#段落-10" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:52:47 ~ 01:00:09</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+我们就把这个
+把这个amplify
+完了以后的这个式子
+我们直接拿来用一下
+就是我们得到这个命题
+然后我们直接就可以得到
+这个sipnone的一个号的一个上界了
+就是说我们回到这个s这边
+对吧
+就我们有这个东西
+然后我们算出来这个两个上界
+一个是这个上界
+一个是这个上界
+对不对
+所以相当于就得到这个东西
+我们定义这个l
+lj
+就等于这个东西
+就等于这个aj
+不是
+an
+然后是lambda jn
+然后an是小a等于大n
+就是这个an是一个代定的一个数
+然后我们用lj就等于这个东西
+那么我们就有这个东西
+lj
+就是平方
+uj
+z的平方
+都是对Z等于I
+这东西会小于小于
+因为这个东西都是正的
+这个东西就是LJ
+然后这个TZ跟T一样大的时候
+我们就有这么一个上界
+所以这个上界就是说
+你把这个T写成TZ
+所以我们得到的就是
+这个TZ的1加E比0次方
+然后是这个A的L2放数的平方
+再加上这个TZ的
+1加E比0次方
+就是这上面这一个
+在哪 在这
+然后是这个n的
+二分之三加一平方
+然后是这个a的
+l1方数
+它的平方
+所以这就是我们这个命题
+就是说
+你知道这个lj
+是这个弗里亚系数的一个
+一个线性组合对吧
+然后得到的这个东西就是
+这个东西平方
+常常这个东西平方
+会有一个上界
+就是这个东西
+其实就是从这里面
+保留一项扔掉剩下所有项
+由于这个东西每一项都是正的
+都是非负的
+所以相信我们得到这么一个命题
+可以吧
+所以剩下最后一点点
+这个东西就是我们怎么去选取
+怎么去选取这个A这个东西
+好吧
+所以这个东西也是很有技巧的
+就是说
+如果说你不用技巧
+那你只能证明说
+临摹假设下
+我能得到一个什么什么结果
+但是有这个技巧以后
+我们就可以把黎曼假设给去掉
+然后得到一个更弱一点
+但是无论如何
+还是非常有用的一个结果
+所以怎么在黎曼假设下
+或者说在假设一个条件下
+然后去得到一个更好的
+就是说比三十二分之七
+甚至比二十四分之五
+还好的那个结果
+这个我就不说了
+因为我们没时间
+所以这里面我们利用这个
+很巧妙的一个
+我们利用这个hack relation
+我们来选取这个
+来选取这个an
+所以这个时候我们这样来取
+这也是一个非常巧妙的地方
+后面做L-R-2压图界的
+如果用做level aspect
+做amplification的
+基本上都是用这个idea
+甚至到GO3到GOG
+基本上都是用这个idea
+所以这里面我们取这个东西
+我们观察到的是什么呢
+lambda jp
+就是说这个东西等不等于0
+它是上界下界的平均值
+我们都不知道
+如果这个lambda j
+就是说这个Tj
+它的谱趋无穷的时候
+很多信息我们都不清楚
+但是有一个初等不等式
+我们是永远都有的
+就是说这个Hegarelation
+告诉我们这个平方
+其实会等于这个Lambdaj的平方
+加1
+就是说这个初等不等式
+我们是一定有的
+是吧
+所以就是说
+这个初等不等式里边
+这就是Hegarelation对吧
+你就把mn都取成p就行
+p是一个数数
+这个初等不等式
+告诉我们一个什么东西呢
+我们无论如何
+我们可以通过弗里耶系数的先行组合得到1
+这是本质的
+而这个100是有一个natural gap
+就是大于1的gap
+这就是所有数论的
+我觉得做分析的
+做这种估计的数论的根源性的东西
+或者甚至做算术的也是
+就是整数你往下降
+你降到最后面
+最后面是到0的
+如果说只是正整数的话
+你降到最后面一定能降到1
+你就降不下去了
+无形下降法基本上也是到这边
+所以这个就是说
+正整数有一个gap是1
+这个是
+我觉得是很多这个数学问题的
+这个根源性的一个原因
+为什么我们能做
+所以有这个东西以后
+我们发现我们想造这个东西
+所以我们就取an就等于这个东西
+它等于多少呢
+就等于-1
+如果这个
+如果n就等于p方的话
+可以吧
+我就取成-1
+然后就等于λjp
+当然是落在四分之n到n之间
+可以吧
+其实可能也不需要
+就是小于等于n的时候
+n如果就等于p
+小于等于根号n的时候
+我就直接取成λjp
+然后否则我就取成0
+而我也是取成0
+那这个东西我就导致一个什么样的东西
+这个东西就导致什么
+导致我这个Lj我就有一个一致的这个下解
+这个东西我就推出来这个Lj
+它一定是会等于这个
+P小A等于根号N
+1 对不对
+没事吧
+就是我把这个性子带进去
+对不对
+所以本质上就是P小A等于根号N
+然后对1求和
+对不对
+因为我们有这个λjp
+就是lambda jp平方
+减掉lambda jp平方
+p平方在里边
+所以本账就等于它
+而这个东西是等于根号n
+除以log n
+log根号n
+所以相当于说这个lj
+我就有一个下界
+有一个下界以后
+这边有下界
+然后这边上界我们都是可以算的
+本账就是用ranking symbol的方法
+我们可以算出这两个东西的上界
+其实本账就是弗利亚系数的
+一字均值和二字均值的上界
+所以之前如果这个谱是固定的时候
+我们上节课已经算了
+所以这里面就是说
+谱是不固定的时候
+我们也可以算
+算完以后我们把这个LJ除过来
+所以最终我们得到的上节是这个UJ
+我说了10秒钟
+就是小于小于这个T的
+除以根号N
+再加上T的1%
+除以根号N的3%
+OK
+我们有这么一个上节
+所以你取最优的这个大N
+你就得到它的一个
+三十二分之七这种商品
+可以吧
+OK 我就讲到这
+谢谢大家
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:54:24] <img alt="frame_003264.6.jpg" src="../frames/frame_003264.6.jpg" /></p>
+<p>[00:56:50] <img alt="frame_003410.3.jpg" src="../frames/frame_003410.3.jpg" /></p>
+<p>[00:59:02] <img alt="frame_003542.9.jpg" src="../frames/frame_003542.9.jpg" /></p>
+<h3 id="注解_9">注解<a class="headerlink" href="#注解_9" title="Permanent link">&para;</a></h3>
+<h3 id="要解决的问题">要解决的问题<a class="headerlink" href="#要解决的问题" title="Permanent link">&para;</a></h3>
+<p>前面已经得到放大和 <span class="arithmatex">\(S\)</span> 的两个上界：主项 <span class="arithmatex">\(\ll T N^{\varepsilon}\|a\|_2^2\)</span>，余项 <span class="arithmatex">\(\ll T^{1/2}N^{3/2+\varepsilon}\|a\|_1^2\)</span>。本段先把它们整理成一个关于单个特征形式的命题，然后针对固定的 <span class="arithmatex">\(u_j\)</span> 选取放大器系数 <span class="arithmatex">\(a_n\)</span>，使线性组合 <span class="arithmatex">\(\sum a_n\lambda_j(n)\)</span> 有一个<strong>一致的下界</strong>。最后对 <span class="arithmatex">\(N\)</span> 优化，得到 <span class="arithmatex">\(7/32\)</span>。</p>
+<h3 id="命题单个特征形式的放大不等式">命题：单个特征形式的放大不等式<a class="headerlink" href="#命题单个特征形式的放大不等式" title="Permanent link">&para;</a></h3>
+<p><strong>命题.</strong> 对任意系数 <span class="arithmatex">\((a_n)_{n\le N}\)</span>，令</p>
+<div class="arithmatex">\[L_j=\sum_{n\le N}a_n\lambda_j(n),\]</div>
+<p>则</p>
+<div class="arithmatex">\[|L_j|^2\,|u_j(i)|^2\ \ll\ t_j^{1+\varepsilon}\,\|a\|_2^2\;+\;t_j^{\frac12+\varepsilon}\,N^{\frac32+\varepsilon}\,\|a\|_1^2 .\]</div>
+<ul>
+<li><strong>证明思路</strong>：这就是沿用上一段的丢项不等式。<span class="arithmatex">\(S\)</span> 中每一项都非负，只保留 <span class="arithmatex">\(j\)</span> 这一项，扔掉其余各项。取 <span class="arithmatex">\(T\asymp t_j\)</span>，这时 <span class="arithmatex">\(h(t_j)\gg1\)</span>。再把 <span class="arithmatex">\(S\)</span> 的两个上界里的 <span class="arithmatex">\(T\)</span> 换成 <span class="arithmatex">\(t_j\)</span> 即得。</li>
+<li><strong>板书</strong>：截图 1 中老师正在写这个命题，写法是 "Prop: Let <span class="arithmatex">\(L_j=\sum_{n\le N}a_n\lambda_j(n)\)</span>，<span class="arithmatex">\(|L_j|^2|u_j(z)|^2\ll\cdots\)</span>"，右侧另起一栏 "Rmk"。截图 2 中命题已写完整，右端为 <span class="arithmatex">\(t_j^{1+\varepsilon}\|a\|_2^2+t_j^{\frac12+\varepsilon}N^{\frac32+\varepsilon}\|a\|_1^2\)</span>。这里 <span class="arithmatex">\(z=i\)</span>。</li>
+<li><strong>要点</strong>：<span class="arithmatex">\(L_j\)</span> 是 Hecke 特征值（字幕说"傅里叶系数"）的线性组合。只要能让 <span class="arithmatex">\(|L_j|\)</span> 足够大，同时 <span class="arithmatex">\(\|a\|_1,\|a\|_2\)</span> 不太大，就能得到 <span class="arithmatex">\(|u_j(i)|\)</span> 的上界。</li>
+</ul>
+<h3 id="放大器的选取利用-hecke-关系">放大器的选取：利用 Hecke 关系<a class="headerlink" href="#放大器的选取利用-hecke-关系" title="Permanent link">&para;</a></h3>
+<p>困难在于：当 <span class="arithmatex">\(t_j\to\infty\)</span> 时，单个 <span class="arithmatex">\(\lambda_j(p)\)</span> 的信息几乎都不知道，它甚至可能很接近 <span class="arithmatex">\(0\)</span>。但 Hecke 关系 <span class="arithmatex">\(\lambda_j(m)\lambda_j(n)=\sum_{d\mid(m,n)}\lambda_j(mn/d^2)\)</span> 取 <span class="arithmatex">\(m=n=p\)</span>（<span class="arithmatex">\(p\)</span> 为素数，字幕"数数"应为"素数"）时给出一个<strong>恒等式</strong>：</p>
+<div class="arithmatex">\[\lambda_j(p)^2=\lambda_j(p^2)+1,\qquad\text{即}\qquad \lambda_j(p)^2-\lambda_j(p^2)=1 .\]</div>
+<p>截图 2 的板书写作 "Note that <span class="arithmatex">\(\lambda_j(p)^2=\lambda_j(p^2)+1\)</span>"。</p>
+<p>它的意义是：Hecke 特征值的某个（二次的）组合恒等于 <span class="arithmatex">\(1\)</span>，与 <span class="arithmatex">\(j\)</span> 无关。老师强调这是"本质的"：正整数有一个天然间隙 <span class="arithmatex">\(1\)</span>（字幕"100是有一个natural gap"应为"1是有一个 natural gap"），无穷下降法之类的论证也都依赖这一点。</p>
+<p><strong>选取.</strong> 对给定的 <span class="arithmatex">\(j\)</span>（系数可以依赖 <span class="arithmatex">\(j\)</span>，因为命题对任意 <span class="arithmatex">\(a_n\)</span> 成立），令</p>
+<div class="arithmatex">\[a_n=\begin{cases}\lambda_j(p), &amp; n=p\le\sqrt N,\\ -1, &amp; n=p^2,\ p\le\sqrt N,\\ 0, &amp; \text{其他}.\end{cases}\]</div>
+<ul>
+<li>老师一度说素数可以限制在一个二进区间里（字幕"落在四分之n到n之间"），随后说"可能也不需要"，最终取全部 <span class="arithmatex">\(p\le\sqrt N\)</span>。</li>
+<li>支撑恰好分布在 <span class="arithmatex">\(p\le\sqrt N\)</span> 与 <span class="arithmatex">\(p^2\le N\)</span> 两个尺度，这正是上一段所说"放大器支撑分布在 <span class="arithmatex">\(\sqrt N\)</span> 与 <span class="arithmatex">\(N\)</span> 两个尺度"。</li>
+<li>截图 3 是全景板书：中间一块写着 "Now take <span class="arithmatex">\(a_n=\{\cdots\}\)</span>"，右下写着 <span class="arithmatex">\(L_j=\sum_{p\le\sqrt N}1\)</span>。</li>
+</ul>
+<p>代入得到</p>
+<div class="arithmatex">\[L_j=\sum_{p\le\sqrt N}\bigl(\lambda_j(p)\cdot\lambda_j(p)-\lambda_j(p^2)\bigr)=\sum_{p\le\sqrt N}1=\pi(\sqrt N)\asymp\frac{\sqrt N}{\log N}.\]</div>
+<p>这就是对所有 <span class="arithmatex">\(j\)</span> 一致的下界。</p>
+<h3 id="范数上界与最终结果">范数上界与最终结果<a class="headerlink" href="#范数上界与最终结果" title="Permanent link">&para;</a></h3>
+<p>还需要上界 <span class="arithmatex">\(\|a\|_2^2=\sum_{p\le\sqrt N}(\lambda_j(p)^2+1)\)</span> 以及 <span class="arithmatex">\(\|a\|_1\)</span>。</p>
+<ul>
+<li>老师指出，这本质上是 Hecke 特征值的一次均值和二次均值，用 Rankin–Selberg 方法可以算出（字幕"ranking symbol"即 Rankin–Selberg）。谱固定的情形上节课已经算过，谱变动时同样可算。</li>
+<li>结果为 <span class="arithmatex">\(\|a\|_2^2\ll (t_jN)^{\varepsilon}\sqrt N\)</span>。</li>
+<li>再由 Cauchy–Schwarz（支撑大小 <span class="arithmatex">\(\ll\sqrt N\)</span>），得 <span class="arithmatex">\(\|a\|_1^2\ll(t_jN)^{\varepsilon}N\)</span>。</li>
+</ul>
+<p>代入命题并除以 <span class="arithmatex">\(|L_j|^2\gg N^{1-\varepsilon}\)</span>：</p>
+<div class="arithmatex">\[|u_j(i)|^2\ \ll\ (t_jN)^{\varepsilon}\Bigl(\frac{t_j}{\sqrt N}+t_j^{1/2}N^{3/2}\Bigr).\]</div>
+<p><strong>优化 <span class="arithmatex">\(N\)</span></strong>：令两项相等，<span class="arithmatex">\(t_jN^{-1/2}=t_j^{1/2}N^{3/2}\)</span>，解得 <span class="arithmatex">\(N=t_j^{1/4}\)</span>。于是</p>
+<div class="arithmatex">\[|u_j(i)|^2\ll t_j^{\frac78+\varepsilon},\qquad |u_j(i)|\ll t_j^{\frac7{16}+\varepsilon}=\lambda_j^{\frac7{32}+\varepsilon}\quad(\lambda_j\asymp t_j^2).\]</div>
+<p>这正是本讲目标定理中的 <span class="arithmatex">\(7/32=1/4-1/32\)</span>。</p>
+<h3 id="附注_1">附注<a class="headerlink" href="#附注_1" title="Permanent link">&para;</a></h3>
+<p>如果不用这个技巧，只能在黎曼假设（或某种附加假设）之下得到结果，那种结果甚至可以优于 <span class="arithmatex">\(7/32\)</span>、<span class="arithmatex">\(5/24\)</span>。利用 Hecke 关系构造放大器，则可以无条件地得到结论。这一思想后来在 <span class="arithmatex">\(L^2\)</span>/sup-norm 的 level aspect 放大法中，乃至 <span class="arithmatex">\(GL_3\)</span>、<span class="arithmatex">\(GL_n\)</span> 的情形，被普遍采用。</p>
+<p><strong>小结</strong>：放大法的最后一步，是用 Hecke 恒等式 <span class="arithmatex">\(\lambda_j(p)^2-\lambda_j(p^2)=1\)</span> 构造放大器，使 <span class="arithmatex">\(L_j\gg\sqrt N/\log N\)</span> 一致成立。再结合 Rankin–Selberg 给出的系数范数上界，并取 <span class="arithmatex">\(N=t_j^{1/4}\)</span>，即得 <span class="arithmatex">\(|u_j(i)|\ll\lambda_j^{7/32+\varepsilon}\)</span>。</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2513 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/visual-differential-geometry-and-forms-zh/chapter-01-euclidean-and-non-euclidean-geometry/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Chapter 01 euclidean and non euclidean geometry - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第-1-章-欧几里得几何与非欧几何" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chapter 01 euclidean and non euclidean geometry
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-欧几里得几何与双曲几何" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 欧几里得几何与双曲几何
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-球面几何" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 球面几何
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-球面三角形的角盈" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 球面三角形的角盈
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-曲面的内在几何与外在几何" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 曲面的内在几何与外在几何
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-依据直构造测地线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 依据“直”构造测地线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-空间的本性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 空间的本性
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- page 32 -->
+
+<p><img alt="page 32 image 0" src="../assets/page032_img00.jpg" /></p>
+<h1 id="第-1-章-欧几里得几何与非欧几何">第 1 章　欧几里得几何与非欧几何<a class="headerlink" href="#第-1-章-欧几里得几何与非欧几何" title="Permanent link">&para;</a></h1>
+<h2 id="11-欧几里得几何与双曲几何">1.1 欧几里得几何与双曲几何<a class="headerlink" href="#11-欧几里得几何与双曲几何" title="Permanent link">&para;</a></h2>
+<p><em><strong>微分几何</strong></em>（Differential Geometry）是把微积分应用于<em>弯曲</em>空间的几何。但要理解弯曲的空间，我们首先应试着理解<em>平坦</em>的空间。</p>
+<p>我们栖居的自然世界充满弯曲的物体；若一个孩子问我们“平坦”（flat）一词是什么意思，我们多半会从曲率的<em>缺失</em>来回答：一个没有任何凸起或凹陷的光滑曲面。然而，最早的数学家们似乎被平坦平面那种独特的简单性与均匀性所吸引，并因此得到了关于其中所构造几何图形的惊人优美的发现。以巨大的后见之明看，其中一些事实可以被视为<em>刻画</em>（characterize）了平面的平坦性。</p>
+<p>最早、也最深刻的这类事实之一，是毕达哥拉斯定理（Pythagoras's Theorem）。一个看似纯粹关于<em>数</em>的事实</p>
+<div class="arithmatex">\[3^2 + 4^2 = 5^2,\]</div>
+<p>竟然具有<em>几何</em>意义（如 [1.1] 所示），古人必定对此感到敬畏，正如任何敏感的人至今仍应如此。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p><em>［图 [1.1]：一个阴影直角三角形，两直角边长为 3 和 4，斜边长为 5；其三边上分别立有 3×3、4×4、5×5 的单位方格阵。］</em></p>
+<p><strong>[1.1]</strong> <em>毕达哥拉斯定理：<span class="arithmatex">\(3^2+4^2=5^2\)</span> 的几何。</em></p>
+<p>毕达哥拉斯本人生活在大约公元前 500 年的希腊，但以他命名的定理在世界各地被发现得要早得多。已知最早的这类知识，记录在 [1.2] 所示的巴比伦泥板（编目为“Plimpton 322”）上；该泥板出土于今伊拉克境内，年代约为公元前 1800 年。</p>
+<p><em>［图 [1.2]：Plimpton 322，一块刻有楔形文字列的古代泥板。］</em></p>
+<p><strong>[1.2]</strong> <em>Plimpton 322：一块来自公元前 1800 年、记载毕达哥拉斯三元组的泥板。</em></p>
+<p><img alt="page 33 image 0" src="../assets/page033_img00.jpg" /></p>
+<p>这块泥板列出了<em><strong>毕达哥拉斯三元组</strong></em>（Pythagorean triples）<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>：整数 <span class="arithmatex">\((a,b,h)\)</span>，其中 <span class="arithmatex">\(h\)</span> 是两直角边为 <span class="arithmatex">\(a\)</span> 和 <span class="arithmatex">\(b\)</span> 的直角三角形的斜边，因此 <span class="arithmatex">\(a^2+b^2=h^2\)</span>。其中一些古代例子大得惊人，而且显然他们并非偶然撞见，而是掌握了一种生成解的数学方法。例如，泥板第四行记录了下述事实：<span class="arithmatex">\(13500^2+12709^2=18541^2\)</span>。</p>
+<p>这些古代结果背后的更深知识已不得而知<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>；但要找到“现代”的逻辑演绎式数学方法的最早证据，我们必须从这块泥板再向前跳 1200 年。学者们认为，米利都的泰勒斯（Thales of Miletus，约公元前 600 年）最先开创了从先前已确立的结果推出新结果的思想，这条逻辑链始于少数几条表述清晰的假定，即<em>公理</em>（axiom）。</p>
+<p>再向前越过泰勒斯 300 年，我们在欧几里得（Euclid）的《几何原本》（Elements，约公元前 300 年）中找到了这种新方法最完美的典范之一。这部著作力图给几何带来秩序、清晰与严格，它从仅仅五条简单公理推出一切，其中第五条也是最后一条，处理的是平行线。</p>
+<!-- page 33 -->
+
+<p>若两条直线不相交，就定义它们为<em>平行</em>（parallel）；欧几里得第五公理<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 如图 [1.3] 所示：</p>
+<blockquote>
+<p><em><strong>平行公理（Parallel Axiom）。</strong></em> <em>过直线 <span class="arithmatex">\(L\)</span> 外任意一点 <span class="arithmatex">\(p\)</span>，恰有一条直线 <span class="arithmatex">\(P\)</span> 平行于 <span class="arithmatex">\(L\)</span>。</em></p>
+</blockquote>
+<p><em>［图 [1.3]：直线 <span class="arithmatex">\(L\)</span>、以 <span class="arithmatex">\(L\)</span> 为底边且对顶点为 <span class="arithmatex">\(p\)</span> 的阴影三角形，以及过 <span class="arithmatex">\(p\)</span> 平行于 <span class="arithmatex">\(L\)</span> 的直线 <span class="arithmatex">\(P\)</span>，图中标出相等的内错角。］</em></p>
+<p><strong>[1.3]</strong> <em>欧几里得平行公理：<span class="arithmatex">\(P\)</span> 是过 <span class="arithmatex">\(p\)</span> 的唯一直线平行于 <span class="arithmatex">\(L\)</span>，且三角形内角和为 <span class="arithmatex">\(\pi\)</span>。</em></p>
+<p>但这条公理的性质比前四条更复杂、更不直接，数学家们开始了一场漫长的斗争，想把它从假定中取消，转而证明它必定是前四条公理的逻辑<em>推论</em>。</p>
+<p>这一紧张持续了此后 <em>2000 年</em>。随着世纪流逝，人们为证明平行公理做过许多尝试，这些努力的数目与强度在 1700 年代达到高潮，但都以失败告终。</p>
+<p>不过，在此过程中出现了该公理的一些有用<em>等价物</em>（equivalents）。例如：<em>存在大小不同的相似三角形</em>（沃利斯 Wallis，1663；见 Stillwell (2010)）。但最早的等价物其实已见于欧几里得，而且至今仍教给每个学童：<em>三角形内角和等于两个直角</em>。见 [1.3]。</p>
+<p>对这些失败的解释直到 1830 年前后才出现。完成一段始于 4000 年前的旅程，尼古拉·罗巴切夫斯基（Nikolai Lobachevsky）与亚诺什·鲍耶（János Bolyai）各自独立地宣布：发现了一种全新的几何形式（今称<em><strong>双曲几何</strong></em>，Hyperbolic Geometry），它发生在一个新型的平面（今称<em><strong>双曲平面</strong></em>，hyperbolic plane）上。在这种几何中，前四条欧几里得公理成立，但平行公理<em>不</em>成立。取而代之的是：</p>
+<blockquote>
+<p><em><strong>双曲公理（Hyperbolic Axiom）。</strong></em> <em>过 <span class="arithmatex">\(p\)</span> 至少有两条平行线不与 <span class="arithmatex">\(L\)</span> 相交。</em> (1.1)</p>
+</blockquote>
+<p>这些先驱探索了这条公理的逻辑推论，并凭借纯粹抽象的推理，在一个与欧几里得几何怪异不同的丰富新几何中，得到了一大堆迷人的结果。</p>
+<p>在他们之前，许多人——也许最著名的是萨凯里（Saccheri，1733；见 Stillwell 2010）与兰伯特（Lambert，1766；见 Stillwell 2010）——已经发现了 (1.1) 的某些推论，但他们探索这些推论的目的是寻找<em>矛盾</em>，他们相信这最终会证明欧几里得几何是唯一真实的几何。</p>
+<p>萨凯里在发表《欧几里得摆脱一切瑕疵》时，确实相信自己找到了明确的矛盾。但兰伯特是一个更令人费解的例子，他也许是这个故事中一位未被歌颂的英雄。他的结果如此深入地渗透进这种新几何，以至于他似乎不可能不曾时不时相信自己所做之事的实在性。无论他的动机与信念如何<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>，兰伯特（见 [1.4]）无疑是第一个发现 (1.1) 之下三角形内角和一项惊人事实<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup>的人，而他的结果将在第二幕的诸多后续内容中居于核心。</p>
+<!-- page 34 -->
+
+<p><em>［图 [1.4]：约翰·海因里希·兰伯特的侧面肖像。］</em></p>
+<p><strong>[1.4]</strong> <em>约翰·海因里希·兰伯特（Johann Heinrich Lambert，1728–1777）。</em></p>
+<p><img alt="page 34 image 0" src="../assets/page034_img00.jpg" /></p>
+<p>尽管如此，罗巴切夫斯基与鲍耶完全配得上他们的盛名，因为他们是第一批认识到并完全接受下述观念的人：他们发现了一种全新的、相容的非欧几何。但这种新几何究竟<em>意味着</em>什么、可能有什么用，连他们也无法说出。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<p>值得注意的是，最终解决这些问题的，竟是<em>曲面的微分几何</em>。正如我们将要解释的，1868 年意大利数学家欧金尼奥·贝尔特拉米（Eugenio Beltrami）终于成功地给双曲几何一种具体解释，把它置于坚实而直观的基础之上；此后它便从这一基础生长繁茂。可悲的是，罗巴切夫斯基与鲍耶都没能活着看到这一天：他们分别于 1856 年和 1860 年去世。</p>
+<p>这种非欧几何其实早已在历史上以各种伪装出现在数学的多个分支中。亨利·庞加莱（Henri Poincaré，约始于 1882 年）第一个不仅剥去它的伪装，而且认识到并利用它在复分析、微分方程、数论与拓扑等领域的威力。</p>
+<!-- page 35 -->
+
+<p>它的持续活力与中心地位，体现在二十与二十一世纪数学中的瑟斯顿（Thurston）三维流形工作、怀尔斯（Wiles）对费马大定理的证明，以及佩雷尔曼（Perelman）对庞加莱猜想的证明（作为瑟斯顿几何化猜想的特例）——仅举三例。</p>
+<p>在第二幕中，我们将描述贝尔特拉米的突破以及双曲几何的本性；但现在我们想探索另一种更简单的非欧几何，一种古人已经知道的几何。</p>
+<h2 id="12-球面几何">1.2 球面几何<a class="headerlink" href="#12-球面几何" title="Permanent link">&para;</a></h2>
+<p>要构造一种非欧几何，我们必须否认唯一平行线的存在。双曲公理假定有两条或更多平行线，但还有一种逻辑可能性——没有平行线：</p>
+<blockquote>
+<p><em><strong>球面公理（Spherical Axiom）。</strong></em> <em>过 <span class="arithmatex">\(p\)</span> 没有直线平行于 <span class="arithmatex">\(L\)</span>：每条直线都与 <span class="arithmatex">\(L\)</span> 相交。</em> (1.2)</p>
+</blockquote>
+<p>因此实际上有两种非欧<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup>几何：球面的与双曲的。</p>
+<p>顾名思义，球面几何可以在球面上实现——单位球的情形记为 <span class="arithmatex">\(S^2\)</span>——我们可以把球面想象为地球表面。在这个球面上，连接两点的“直线”的类比物应当是什么？答案：它们之间的最短路线！但例如你希望从伦敦航行或飞往纽约，最短路线是什么？</p>
+<p>古人水手已知的答案是：最短路线是大圆的一段弧，例如赤道；大圆是用过球心的平面切割球面得到的。在 [1.5] 中我们取 <span class="arithmatex">\(L\)</span> 为赤道，显然 (1.2) 成立：过 <span class="arithmatex">\(p\)</span> 的每条直线都与 <span class="arithmatex">\(L\)</span> 交于一对对径点（antipodal point，即直径上相对的两点）。</p>
+<p><em>［图 [1.5]：<span class="arithmatex">\(S^2\)</span> 的大圆成对交于对径点。］</em></p>
+<p><strong>[1.5]</strong> <em><span class="arithmatex">\(S^2\)</span> 的大圆成对交于对径点。</em></p>
+<p>在平面中，最短路线也是<em>最直</em>的路线；事实上球面上也一样：在稍后将讨论的精确意义上，大圆轨迹在穿越球面时既不向右弯也不向左弯。</p>
+<p>还有其他构造地球大圆的方法，无需去想那完全无法到达的地心处的平面。例如，在地球仪上，你可以把一根绳子的一端按在伦敦，把绳子绷紧贴过球面，使另一端落在纽约，从而描出你的大圆旅程。绷紧的绳子自动找到了最短、最直的路线——即过这两座城市的那个大圆被它们分成的两段弧中较短<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup>的一段。</p>
+<!-- page 36 -->
+
+<p>既然找到了直线的类比物，我们就可以在这个球面内“做几何”了。例如，给定地球表面上的三个点，我们可以用大圆弧把它们连接起来，得到一个“三角形”。图 [1.6] 图示了一个顶点在北极、另两个顶点在赤道上的情形。</p>
+<p><em>［图 [1.6]：球面上一个特别简单的“三角形”，顶点为北极 <span class="arithmatex">\(A\)</span> 与赤道上的两点。］</em></p>
+<p><strong>[1.6]</strong> <em>球面上一个特别简单的“三角形”。</em></p>
+<p>但如果说这种非欧的球面几何早已被古代水手用于远洋导航、被天文学家用于绘制球形夜空，那么罗巴切夫斯基与鲍耶的非欧几何又有什么令人震惊的新东西呢？</p>
+<p>答案是：这种球面几何当时只被认为是继承自球面所居的三维欧几里得空间。那时人们从未想到球面<em>内在</em>的二维几何可以作为欧几里得平面的替代。它不仅违反欧几里得第五公理，还违反一条更基本的公理（欧几里得第一公理）——我们总能画出连接两点的唯一直线，而这在对径点处失效。</p>
+<p>另一方面，罗巴切夫斯基与鲍耶的双曲几何对欧几里得几何是更严重的冒犯：它含有熟悉的无限长直线，却炫耀着多条平行线、荒谬的内角和以及许多其他看似无意义的结果。然而，21 岁的鲍耶对自己的发现自信而兴奋，他写信给父亲说：“我从无中创造了另一个全新的世界。”</p>
+<p>我们以一个悲剧故事收尾。鲍耶的父亲是高斯的朋友，他把亚诺什的成就寄给了高斯。此时高斯本人已在这一领域做出一些重要发现，但一直秘而不宣。无论如何，亚诺什看得比高斯更远。世界上最有名的数学家高斯若在公开场合说一句好话，本可确保这位年轻数学家前途光明。但天性与教养有时会合谋，把非凡的数学天赋倾注进一个沾染着极普通人性缺陷的容器；高斯对鲍耶奇妙发现的反应，极端地刻薄而自私。</p>
+<p>首先，高斯让鲍耶悬着等了六个月，然后这样回复：</p>
+<blockquote>
+<p>关于你儿子的工作，现在说几句。当我一开始说我无法称赞它时，你大概会震惊；但我别无选择，因为称赞它就等于称赞我自己。论文的全部内容、你儿子所走的道路，以及他所得出的结果，几乎处处与我自己的沉思一致——这些沉思部分占据了我 30 到 35 年。</p>
+</blockquote>
+<p>不过高斯还是“感谢”了鲍耶的儿子，说他“省去了自己”<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> 写下那些他已知晓数十年的定理的麻烦。</p>
+<p>亚诺什·鲍耶始终未能从高斯这一外科手术般的打击中恢复，此后终生放弃了数学。<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup></p>
+<!-- page 37 -->
+
+<h2 id="13-球面三角形的角盈">1.3 球面三角形的角盈<a class="headerlink" href="#13-球面三角形的角盈" title="Permanent link">&para;</a></h2>
+<p>如我们所说，平行公理等价于三角形内角和为 <span class="arithmatex">\(\pi\)</span> 这一事实。由此推出，球面公理与双曲公理都必然导致内角和不为 <span class="arithmatex">\(\pi\)</span> 的几何。为量化这种对欧几里得几何的偏离，我们引入<em>角盈</em>（angular excess），定义为其内角和超过 <span class="arithmatex">\(\pi\)</span> 的量 <span class="arithmatex">\(\mathcal{E}\)</span>：</p>
+<div class="arithmatex">\[\mathcal{E} \equiv (\text{三角形内角和}) - \pi.\]</div>
+<p>例如，对 [1.6] 所示的三角形，<span class="arithmatex">\(\mathcal{E} = (\theta + \frac{\pi}{2} + \frac{\pi}{2}) - \pi = \theta\)</span>。</p>
+<p>现在，若把三角形的角盈与其面积 <span class="arithmatex">\(\mathcal{A}\)</span> 相比较，就会产生一个关键洞见。设球半径为 <span class="arithmatex">\(R\)</span>。由于该三角形占北半球的 <span class="arithmatex">\((\theta/2\pi)\)</span>，故 <span class="arithmatex">\(\mathcal{A} = (\theta/2\pi)\,2\pi R^2 = \theta R^2\)</span>。于是</p>
+<div class="arithmatex">\[\boxed{\mathcal{E} = \frac{1}{R^2}\mathcal{A}.} \tag{1.3}\]</div>
+<p>1603 年，英国数学家托马斯·哈里奥特（Thomas Harriot，见 [1.7]）做出了惊人发现<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup>：这一关系对球面上<em>任意</em>三角形 <span class="arithmatex">\(\Delta\)</span> 都成立；见 [1.8a]。哈里奥特初等却巧妙的论证<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> 如下。</p>
+<p>延长 <span class="arithmatex">\(\Delta\)</span> 的大圆边，把球面分成八个三角形；标为 <span class="arithmatex">\(\Delta,\Delta_\alpha,\Delta_\beta,\Delta_\gamma\)</span> 的四个三角形各自与一个全等的对径三角形配对。这在 [1.8b] 中更清楚。由于球面面积为 <span class="arithmatex">\(4\pi R^2\)</span>，我们推出</p>
+<div class="arithmatex">\[\mathcal{A}(\Delta) + \mathcal{A}(\Delta_\alpha) + \mathcal{A}(\Delta_\beta) + \mathcal{A}(\Delta_\gamma) = 2\pi R^2. \tag{1.4}\]</div>
+<p>另一方面，[1.8b] 中显然 <span class="arithmatex">\(\Delta\)</span> 与 <span class="arithmatex">\(\Delta_\alpha\)</span> 合起来形成一个楔形，其面积是球面面积的 <span class="arithmatex">\((\alpha/2\pi)\)</span>：</p>
+<div class="arithmatex">\[\mathcal{A}(\Delta) + \mathcal{A}(\Delta_\alpha) = 2\alpha R^2.\]</div>
+<p>类似地<span class="arithmatex">\(，\mathcal{A}(\Delta) + \mathcal{A}(\Delta_\beta) = 2\beta R^2,\)</span></p>
+<div class="arithmatex">\[\mathcal{A}(\Delta) + \mathcal{A}(\Delta_\gamma) = 2\gamma R^2.\]</div>
+<p><em>［图 [1.7]：托马斯·哈里奥特的肖像。］</em></p>
+<p><strong>[1.7]</strong> <em>托马斯·哈里奥特（Thomas Harriot，1560–1621）。</em></p>
+<p><img alt="page 37 image 0" src="../assets/page037_img00.jpg" /></p>
+<!-- page 38 -->
+
+<p><em>［图 [1.8a]：一个球面被大圆分成八个三角形，其中四个标为 <span class="arithmatex">\(\Delta,\Delta_\alpha,\Delta_\beta,\Delta_\gamma\)</span>，各自与对径位置的全等三角形配对。图 [1.8b]：突出显示 <span class="arithmatex">\(\Delta\)</span> 与 <span class="arithmatex">\(\Delta_\alpha\)</span> 合成的楔形，标出角 <span class="arithmatex">\(\alpha\)</span>。］</em></p>
+<p><em>［图 [1.8a]：一个球面被三条大圆分成八个三角形，其中四个标为 <span class="arithmatex">\(\Delta,\Delta_\alpha,\Delta_\beta,\Delta_\gamma\)</span>，各自与对径位置的全等三角形配对。图 [1.8b]：突出显示 <span class="arithmatex">\(\Delta\)</span> 与 <span class="arithmatex">\(\Delta_\alpha\)</span> 合成的楔形，并标出角 <span class="arithmatex">\(\alpha\)</span>。］</em></p>
+<p><strong>[1.8]</strong> <em>哈里奥特定理（1603）：<span class="arithmatex">\(\mathcal{E}(\Delta) = \mathcal{A}(\Delta)/R^2\)</span>。</em></p>
+<p>把上述最后三式相加，我们得到</p>
+<div class="arithmatex">\[3\mathcal{A}(\Delta) + \mathcal{A}(\Delta_\alpha) + \mathcal{A}(\Delta_\beta) + \mathcal{A}(\Delta_\gamma) = 2(\alpha + \beta + \gamma)R^2. \tag{1.5}\]</div>
+<p>最后，用 (1.5) 减去 (1.4)，得到</p>
+<div class="arithmatex">\[\mathcal{A}(\Delta) = R^2(\alpha + \beta + \gamma - \pi) = R^2\mathcal{E}(\Delta),\]</div>
+<p>从而证明了 (1.3)。</p>
+<h2 id="14-曲面的内在几何与外在几何">1.4 曲面的内在几何与外在几何<a class="headerlink" href="#14-曲面的内在几何与外在几何" title="Permanent link">&para;</a></h2>
+<p>与这种用绷紧的绳子构造“直线”相关的数学，将在本书后面深入探讨。眼下我们只注意：这一构造同样适用于非球面，例如 [1.9] 所示的长颈南瓜（crookneck squash）。</p>
+<p>就像在球面上一样，我们把绳子绷过曲面，从而找到两点（例如 <span class="arithmatex">\(a\)</span> 与 <span class="arithmatex">\(b\)</span>）之间最短、最直的路线。只要绳子能在曲面上轻易滑动，绳中的张力就保证所得路径尽可能短。注意在 <span class="arithmatex">\(cd\)</span> 的情形，我们必须想象绳子沿着曲面<em>内侧</em>走。</p>
+<p>为了以统一方式处理所有可能的点对，最好把曲面想象成由两层薄薄分开的层构成，绳子夹在二者之间。不过，这只适用于思想实验，而非真实实验。我们很快就会通过提供一种在物理物体表面实际构造这些最直曲线的实用方法来克服这一障碍——即使那块曲面弯曲的方向不对，以致无法把绳子紧紧绷在物体外侧。</p>
+<p>这些曲面上的最短路径，就是平面中直线的等价物，它们将在全书中扮演关键角色——它们被称为<em>测地线</em>（geodesic）。于是，用这个新词来说：平面中的测地线是直线，球面上的测地线是大圆。</p>
+<p>但即使在球面上，“测地线”的长度最小化定义也只是暂定的，因为我们看到非对径点由过它们的大圆的两段弧连接：短的一段（即最短路线）与长的一段。然而长弧和短弧一样是测地线。球面上还有一个额外的复杂性：对径点由多条测地线连接，这种不唯一性在更一般的曲面上也会出现。正确的是：任意两个足够接近的点都可由唯一一段测地线段连接，且该线段是它们之间的最短路线。</p>
+<p>正如平面中的线段可以通过叠放重叠线段向两端无限延伸，测地线段也可以在曲面上延伸，且这种延伸是唯一的。例如，在 [1.9] 中，我们通过在白点之间铺下重叠的虚线线段，延伸了连接黑点的虚线测地线段。</p>
+<p>由于测地线的长度最小化刻画带有微妙之处，不久我们将提供一种替代的、纯局部的测地线刻画，它基于测地线的“直”。</p>
+<p>有了这些保留，现在很清楚应如何在 [1.9] 这样的曲面内定义距离：两个足够接近的点 <span class="arithmatex">\(a\)</span> 与 <span class="arithmatex">\(b\)</span> 之间的距离，就是连接它们的测地线段的长度。</p>
+<p>图 [1.9] 显示了我们可以如何定义例如“半径为 <span class="arithmatex">\(r\)</span>、圆心为 <span class="arithmatex">\(c\)</span> 的圆”，即到 <span class="arithmatex">\(c\)</span> 的距离为 <span class="arithmatex">\(r\)</span> 的点的轨迹。为构造这个测地圆，我们可以取一根长为 <span class="arithmatex">\(r\)</span> 的绳子，把一端固定在 <span class="arithmatex">\(c\)</span>，然后（保持绳子绷紧）让另一端在曲面上绕行。但正如三角形内角不再等于 <span class="arithmatex">\(\pi\)</span>，圆的周长也不再等于 <span class="arithmatex">\(2\pi r\)</span>。事实上你应当能说服自己：对图示的圆，其周长小于 <span class="arithmatex">\(2\pi r\)</span>。</p>
+<p>给定曲面上的三个点，我们可以用测地线把它们连成一个测地三角形；[1.9] 显示了两个这样的三角形 <span class="arithmatex">\(\Delta_1\)</span> 与 <span class="arithmatex">\(\Delta_2\)</span>：</p>
+<ul>
+<li>看 <span class="arithmatex">\(\Delta_1\)</span> 中的角，它们之和显然大于 <span class="arithmatex">\(\pi\)</span>，所以 <span class="arithmatex">\(\mathcal{E}(\Delta_1) &gt; 0\)</span>，像球面几何中的三角形。</li>
+<li>另一方面，<span class="arithmatex">\(\Delta_2\)</span> 的角之和显然小于 <span class="arithmatex">\(\pi\)</span>：<span class="arithmatex">\(\mathcal{E}(\Delta_2) &lt; 0\)</span>。</li>
+</ul>
+<!-- page 39 -->
+
+<p><em>［图 [1.9]：长颈南瓜表面的内在几何。测地线是直线的等价物；由测地线构成的三角形可以具有正或负的角盈，取决于曲面如何弯曲：<span class="arithmatex">\(\mathcal{E}(\Delta_1) &gt; 0\)</span>，<span class="arithmatex">\(\mathcal{E}(\Delta_2) &lt; 0\)</span>。图中还画出以 <span class="arithmatex">\(c\)</span> 为心、半径 <span class="arithmatex">\(r\)</span> 的测地圆与点 <span class="arithmatex">\(a,b,d\)</span>。］</em></p>
+<p><strong>[1.9]</strong> <em>长颈南瓜表面的内在几何：测地线是直线的等价物，由它们构成的三角形可以具有正或负的角盈，取决于曲面如何弯曲：<span class="arithmatex">\(\mathcal{E}(\Delta_1) &gt; 0\)</span>，<span class="arithmatex">\(\mathcal{E}(\Delta_2) &lt; 0\)</span>。</em></p>
+<p>（正如我们将要解释的）这种相反的行为，其实正是双曲几何中三角形所表现出的。还要注意：若我们在曲面的这个鞍形部分构造一个圆，其周长现在<em>大于</em> <span class="arithmatex">\(2\pi r\)</span>。</p>
+<p>测地线的概念属于曲面的所谓<em>内在几何</em>（intrinsic geometry）——这是高斯（1827）引入的一种关于几何的全新观点。它指的是生活在曲面内部的微小、蚂蚁般、有智能（但仍是二维的！）的生物所能知晓的几何。如我们所说，这些生物可以例如把两个邻近点之间的测地“直线”定义为其世界（曲面）内连接两点的最短路线。由此出发，它们可以继续定义三角形等等。这样定义后，显然当曲面像一张纸那样被弯成空间中相当不同的形状时，只要曲面内的距离没有被拉伸或扭曲，内在几何就保持不变。对曲面内部的蚂蚁状生物而言，这种变化完全无法察觉。</p>
+<p>在这种弯曲之下，所谓<em>外在几何</em>（extrinsic geometry，即曲面如何置于空间中）当然会改变。见 [1.10]。左边是一张平纸，上面画着角为 <span class="arithmatex">\((\pi/2)\)</span>、<span class="arithmatex">\((\pi/6)\)</span>、<span class="arithmatex">\((\pi/3)\)</span> 的三角形 <span class="arithmatex">\(\Delta\)</span>。当然 <span class="arithmatex">\(\mathcal{E}(\Delta) = 0\)</span>。显然我们可以把这样一张平纸弯成右边两个（在外在意义上）弯曲的曲面中的任一个<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup>。然而，<em>内在</em>地看，这些曲面丝毫未变——它们都像煎饼一样平！这些曲面上图示的三角形（由我们无拉伸地弯折纸张把 <span class="arithmatex">\(\Delta\)</span> 带过去）与聪明蚂蚁用测地线构造的三角形相同，且两种情形都有 <span class="arithmatex">\(\mathcal{E} = 0\)</span>：这些曲面上的几何是欧几里得的。</p>
+<p>即使取一块内在弯曲的曲面片，使其中的三角形满足 <span class="arithmatex">\(\mathcal{E} \neq 0\)</span>，它通常也能在不拉伸、不撕裂的情况下被稍稍弯曲，从而改变其外在几何而保持内在几何不变。例如，把一个乒乓球切成两半，轻轻挤压其中一个半球的边缘，把那个圆形边缘扭成椭圆形（但不是位于单一平面内的椭圆）。</p>
+<p><em>［图 [1.10]：把一张纸弯折会改变外在几何，但不改变内在几何。左边是一张平纸，上有角为 <span class="arithmatex">\(\pi/2,\pi/6,\pi/3\)</span> 的三角形；右边是两种弯曲后的形状，三角形随之被带走，但其内在几何不变。］</em></p>
+<p><strong>[1.10]</strong> <em>把一张纸弯折会改变外在几何，但不改变内在几何。</em></p>
+<!-- page 40 -->
+
+<h2 id="15-依据直构造测地线">1.5 依据“直”构造测地线<a class="headerlink" href="#15-依据直构造测地线" title="Permanent link">&para;</a></h2>
+<p>我们已经暗示，曲面上的测地线与平面中的直线至少有两个共同特征：(1) 它们给出不太远的两个点之间的最短路线；(2) 它们给出这些点之间的“最直”路线。本节我们要澄清“直”（straightness）的含义，并由此得到一种在物理曲面上构造测地线的非常简单而实用的方法。</p>
+<!-- page 41 -->
+
+<p><em>［图 [1.11]：在一个水果或蔬菜的弯曲表面上，沿一条测地线剥下一窄条皮，然后把它平放在桌上，你会得到平面中的一条直线！图中以四步图示整个过程。］</em></p>
+<p><strong>[1.11]</strong> <em>在水果或蔬菜的弯曲表面上，沿一条测地线剥下一窄条皮，然后平放在桌上。你会得到平面中的一条直线！</em></p>
+<p><img alt="page 41 image 0" src="../assets/page041_img00.jpg" /></p>
+<p>多数微分几何教材很少注意这类实际事务，也许正因如此，我们将要描述的构造在文献中出人意料地鲜为人知<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup>。与之形成鲜明对照，本书敦促你以一切可能的方式探索这些思想：理论沉思、绘图、计算机实验，以及（尤其是！）在真实曲面上的物理实验。你当地的果蔬店可以为你的实验室提供许多有趣的形状，例如 [1.11] 所示的黄色西葫芦。</p>
+<p>现在我们可以用这个蔬菜，通过一个实验来揭示测地线隐藏的“直”，希望你亲自重复这个实验：</p>
+<ol>
+<li>在一个水果或蔬菜上，把一根绳子绷过其弯曲表面，构造一条测地线。</li>
+<li>用笔描出绳子的路径，然后取下绳子。</li>
+<li>在墨迹路径两侧（并靠近它）做浅浅的切口，然后用削皮刀或小刀去掉两道切口之间的窄条果皮。</li>
+<li>把这条果皮平放在桌上，见证这个奇妙的事实：果皮条内的测地线变成了平面中的一条直线！</li>
+</ol>
+<p>但为什么？！</p>
+<p>要理解这一点，首先让我们明确：虽然这条果皮条可以沿垂直于曲面的方向（即垂直于自身）自由弯曲，但若试图沿侧向、切于曲面地弯它，它却是刚性的。现在让我们用反证法，想象若这样剥下的测地线在平放桌上时不能成为直线，会发生什么。</p>
+<!-- page 42 -->
+
+<p><em>［图 [1.12]：三张葫芦照片，以弯曲箭头相连，用来说明一个反证法。左上：葫芦表面上一条带虚曲线的窄白条。右：剥下的白条平放在切出的浅槽旁，显示三条路径，分别标为“最短”（直线）、“较短”（实曲线）与“较长”（虚曲线）。左下：把带有实曲线与虚曲线的白条重新贴回葫芦。］</em></p>
+<p><strong>[1.12]</strong> <em>假设图中虚线路径是一条测地线，围绕它的窄（白色）条在平面中平放时并不成为直线。但若如此，我们就可以在平面中把虚线路径缩短（朝平面中最短的直线路径靠拢），从而得到实线路径。但若再把该条贴回曲面，这条实线路径仍然短于原来的虚线路径，而后者本应是曲面内的最短路径——矛盾！</em></p>
+<p><img alt="page 42 image 0" src="../assets/page042_img00.jpg" /></p>
+<p><img alt="page 42 image 1" src="../assets/page042_img01.jpg" /></p>
+<p>这既是进行这类物理实验的一个缺点，也是一个优点：它们根本不允许我们构造不可能的东西，而这正是我们所需数学反证法所要求的。不过，让我们假定存在一条测地线路径，例如 [1.12] 左上所示的虚线路径，它被剥下并平放在桌上（右侧）后不成直线。</p>
+<p>这条虚线（非直）平面曲线两端之间的最短路线，是连接它们的直线。（如图所示，这就是我们已用绳子找到的真正测地线的路径——但现在请假装你不知道！）于是我们可以把虚线曲线略微变形、朝这条最短的直线靠拢，从而缩短它，得到沿果皮条边缘的实线路径。因此，把果皮条重新贴回曲面（左下）后，实线曲线在曲面上提供的路线比虚线更短，而我们原假设虚线是最短的：矛盾！于是我们证明了先前的断言：</p>
+<blockquote>
+<p>若从曲面中切出围绕测地线段 <span class="arithmatex">\(G\)</span> 的窄条并平放于平面，则 <span class="arithmatex">\(G\)</span> 成为一段直线。 (1.6)</p>
+</blockquote>
+<!-- page 43 -->
+
+<p>我们现在非常接近所承诺的简单而实用的测地线构造了。再看 [1.11] 的第 3 步，我们在那里剥下了曲面条。但现在请想象我们是在把这条果皮条重新贴回曲面。忽略我们如何走到这一步的历史：在这个重贴过程中，我们实际上在做什么？我们拿起一条窄直条（三维果皮条——但数学上理想化为二维条），把它重新卷回我们切下它的浅槽中。但这里有一个关键观察：这个浅槽不必存在——当我们把条卷回去时，是<em>曲面</em>决定条必须走向哪里！</p>
+<p>于是，作为 (1.6) 的一种时间反演式逆命题，我们得到一种在物理曲面上构造测地线的极其简单而实用的方法<sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup>：</p>
+<blockquote>
+<p>要在曲面上构造从点 <span class="arithmatex">\(p\)</span> 沿方向 <span class="arithmatex">\(v\)</span> 出发的测地线，把一段窄胶带的一端粘在 <span class="arithmatex">\(p\)</span> 处，并从方向 <span class="arithmatex">\(v\)</span> 开始把它展开到曲面上。 (1.7)</p>
+</blockquote>
+<p>（但请注意，这并未提供连接 <span class="arithmatex">\(p\)</span> 到指定目标点 <span class="arithmatex">\(q\)</span> 的测地线构造。）</p>
+<p>如果这个构造简单得令人难以置信，请在你手边任何弯曲曲面上试一试。你可以通过在胶带上两点之间把绳子绷过曲面来检验胶带<sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> 确实描出了测地线：绳子会沿与胶带相同的路径走。但请注意一个承诺过的额外好处：这种新的胶带构造在曲面的任何部分都有效，即使在曲面朝你凹陷、绷绳构造失效的地方也有效。</p>
+<p>当然，这一切都是某种数学理想化的具体体现。一条宽度非零的完全平直窄胶带<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup> 不可能完美贴合真正弯曲的曲面，但可以让它的中心线贴在曲面上，而胶带其余部分与曲面相切。</p>
+<h2 id="16-空间的本性">1.6 空间的本性<a class="headerlink" href="#16-空间的本性" title="Permanent link">&para;</a></h2>
+<p>让我们回到非欧几何发现的历史，并首次看看这两种新几何与欧几里得几何有何不同。</p>
+<p>如我们所说，欧几里得几何的特征是 <span class="arithmatex">\(\mathcal{E}(\Delta)\)</span> 为零。注意，与平行公理的原初表述不同，这一陈述可以用实验检验：构造一个三角形，测量它的角，看它们之和是否为 <span class="arithmatex">\(\pi\)</span>。高斯也许是有史以来第一个想到物理空间可能不是欧几里得的人，他甚至尝试了上述实验，用三座山峰作为三角形的顶点，用光线作为它的边。</p>
+<p>在他仪器的精度范围内，他发现 <span class="arithmatex">\(\mathcal{E} = 0\)</span>。高斯相当正确地没有断言物理空间在结构上肯定是欧几里得的，而是说：若它不是欧几里得的，则其对欧几里得几何的偏离极其微小。但他确实进而说（见 Rosenfeld 1988, p. 215），他希望这种非欧几何能适用于真实世界。在第四幕中我们将看到，这是一个预言性的陈述。</p>
+<!-- page 44 -->
+
+<p>尽管高斯曾向朋友夸口说，他比罗巴切夫斯基和鲍耶早几十年就预见了双曲几何，但就连他也在不知不觉中被人抢先得到了它的一些中心结果。</p>
+<p>1766 年（高斯出生前 11 年），兰伯特重新发现了哈里奥特的球面结果，然后通过追寻双曲公理 (1.1) 的类似推论，开辟了全新的领域。首先，他发现双曲几何中的三角形（如果真有这种东西的话）会与球面几何中的三角形表现相反：</p>
+<ul>
+<li>在球面几何中，三角形内角和大于 <span class="arithmatex">\(\pi\)</span>：<span class="arithmatex">\(\mathcal{E} &gt; 0\)</span>。</li>
+<li>在双曲几何中，三角形内角和小于 <span class="arithmatex">\(\pi\)</span>：<span class="arithmatex">\(\mathcal{E} &lt; 0\)</span>。</li>
+</ul>
+<p>于是双曲三角形表现得像画在马鞍形曲面片上的三角形，如同 [1.9] 中的 <span class="arithmatex">\(\Delta_2\)</span>。稍后我们将看到，这绝非偶然。</p>
+<p>此外，兰伯特发现了关键事实：<span class="arithmatex">\(\mathcal{E}(\Delta)\)</span> 同样简单地正比于 <span class="arithmatex">\(\mathcal{A}(\Delta)\)</span>：</p>
+<blockquote>
+<p>在球面几何与双曲几何中都有
+<span class="arithmatex">\(\mathcal{E}(\Delta) = \mathcal{K}\,\mathcal{A}(\Delta), \tag{1.8}\)</span>
+其中 <span class="arithmatex">\(\mathcal{K}\)</span> 是常数，在球面几何中为正，在双曲几何中为负。</p>
+</blockquote>
+<p>关于这一结果，可以作出几点有趣的观察：</p>
+<ul>
+<li>尽管它们之间没有定性差别，但根据正常数 <span class="arithmatex">\(\mathcal{K}\)</span> 的取值，存在无穷多种不同的球面几何。同样，每个负的 <span class="arithmatex">\(\mathcal{K}\)</span> 值都给出一种不同的双曲几何。</li>
+<li>由于三角形内角和不能为负，<span class="arithmatex">\(\mathcal{E} \ge -\pi\)</span>。因此在双曲几何（<span class="arithmatex">\(\mathcal{K}&lt;0\)</span>）中，我们得到一个奇怪而惊人的结果：任何三角形的面积都不能超过 <span class="arithmatex">\(|\pi/\mathcal{K}|\)</span>。</li>
+<li>由 (1.8) 推出，大小不同的两个三角形不可能有相同的角。换言之，在非欧几何中，不存在大小不同的相似三角形！（这与沃利斯 1663 年的发现一致：相似三角形的存在性等价于平行公理。）</li>
+<li>与上一点密切相关的是：非欧几何中存在一个绝对长度单位。（高斯本人觉得，这个纯数学事实也许能在物理世界中实现，是一种激动人心的可能性。）例如，在球面几何中，我们可以把这个绝对长度单位定义为内角和为例如 <span class="arithmatex">\(1.01\pi\)</span> 的等边三角形的边长。同样，在双曲几何中，我们可以把它定义为内角和为 <span class="arithmatex">\(0.99\pi\)</span> 的等边三角形的边长。</li>
+<li>定义绝对长度单位的一个更自然的方式，是用常数 <span class="arithmatex">\(\mathcal{K}\)</span>。由于角的弧度制定义是长度之比，<span class="arithmatex">\(\mathcal{E}\)</span> 是纯数。另一方面，面积 <span class="arithmatex">\(\mathcal{A}\)</span> 的量纲是 <span class="arithmatex">\((\text{长度})^2\)</span>。由此推出 <span class="arithmatex">\(\mathcal{K}\)</span> 的量纲必为 <span class="arithmatex">\(1/(\text{长度})^2\)</span>，于是存在一个长度 <span class="arithmatex">\(R\)</span>，使 <span class="arithmatex">\(\mathcal{K}\)</span> 可写成：球面几何中 <span class="arithmatex">\(\mathcal{K} = +1/R^2\)</span>；双曲几何中 <span class="arithmatex">\(\mathcal{K} = -1/R^2\)</span>。当然，在球面几何中我们已知道，公式 <span class="arithmatex">\(\mathcal{K} = +1/R^2\)</span> 中的长度 <span class="arithmatex">\(R\)</span> 就是球半径。</li>
+</ul>
+<!-- page 45 -->
+<p>稍后我们将看到，公式 <span class="arithmatex">\(\mathcal{K} = -1/R^2\)</span> 中的长度 <span class="arithmatex">\(R\)</span> 可以在双曲几何中得到同样直观而具体的解释。
+- 三角形越小，越难把它与欧几里得三角形区分开：只有当线度是 <span class="arithmatex">\(R\)</span> 的显著分数时，差异才变得可辨。例如，我们人类相对于地球半径很小，所以若我们坐在湖中央的船上，湖面看起来像欧几里得平面，而实际上它是球面的一部分。小图形的这种欧几里得错觉，正是高斯选择尽可能大的三角形来做光线实验的原因，从而增加探测光所穿过的空间中任何微小曲率的机会。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>我们重复序言中说过的话：<em>公式</em>用（圆）括号编号——(...)，而<em>图形</em>用［方］括号编号——[...]。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>事实上，泥板只记录了三元组 <span class="arithmatex">\((a,b,h)\)</span> 中的<em>两个</em>成员 <span class="arithmatex">\((a,h)\)</span>。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>十七世纪，费马与牛顿重建并推广了丢番图（Diophantus）的一种生成通解的<em>几何</em>方法。见习题 5。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>欧几里得并未以这种形式陈述他的公理，但它在逻辑上等价。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>我感谢罗杰·彭罗斯让我看到兰伯特应当得到比通常所给予的更大荣誉。彭罗斯借下述类比说明这一点：“即使爱因斯坦引入宇宙学常数是出于错误的理由，我们难道不该把功劳归于他吗？而他后来撤回它、称之为‘我一生中最大的错误’，我们难道该责怪他吗？或者广义相对论本身呢——随着时间推移，爱因斯坦似乎越来越不相信它是正确的理论（需要被某种非奇异的统一场论取代）？”[私人通信。]&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>你若等不及，它是 (1.8)。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>罗巴切夫斯基确实曾用这种几何计算此前未知的积分，但（至少事后看来）这一具体应用应视为相对次要。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>不过读者应当知道，现代用法中“非欧几何”（non-Euclidean Geometry）通常与“双曲几何”同义。&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>若两点是对径点，例如北极与南极，则两段弧等长。此外，大圆本身也不再唯一：每条经线都是连接两极的大圆。&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>高斯此前也曾以完全相同的方式贬低阿贝尔（Abel）对椭圆函数的发现；见 Stillwell (2010, p. 236)。&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>若这让你沮丧，请想想莱昂哈德·欧拉（Leonhard Euler）这个令人振奋的反例。他是一座喷发着狂野原创思想的智识火山（其中一些我们稍后会遇到），同时也是一个善良慷慨的灵魂。这里举一个平行的例子。当时默默无闻的 19 岁拉格朗日写信给他，提到变分法中彼此重叠的发现，欧拉回信说：“……这是我自己推导出来的。但我决定在你发表结果之前隐瞒此事，因为我绝不想夺走任何你应得的荣耀。”见 Gindikin (2007, p. 216)。顺带一提，欧拉还亲自出面挽救了兰伯特的职业生涯！&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
+<p>这一发现最常被归功于吉拉尔（Girard），他在约 25 年后重新发现了它。&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:13">
+<p>这一论证后来由欧拉于 1781 年重新发现。&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:14">
+<p>但注意，我们必须先修剪矩形的边缘，才能把它弯成最右边那个形状。&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:15">
+<p>罕见的例外之一是 Henderson (2013)，我们强烈推荐；更多细节见本书末尾的“延伸阅读”。&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:16">
+<p>这一重要事实在文献中出人意料地难以找到。三十多年前我们（重新）发现它之后便开始搜寻，当时能找到的最早提及这一基本思想的是 Aleksandrov (1969, p. 99)，不过形式不那么实用：他想象把一把柔性金属尺压到曲面上。后来，这一基本思想也出现在 Koenderink (1990)、Casey (1996) 与 Henderson (2013) 中。然而，我们后来得知，这一本质思想（尽管不是我们目前这种实用形式）可以一直追溯到一百多年前的列维-奇维塔！见第 236 页的脚注。&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:17">
+<p>我们建议使用美纹纸胶带（又称油漆工胶带），因为它颜色鲜亮，而且一条窄带做好后可以反复揭下、重贴，十分方便。从通常较宽的整卷胶带上制作窄条的一个简单办法是：把一段胶带粘在厨房砧板上，然后用快刀沿长度方向切开，想多窄就多窄。&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:18">
+<p>这是我们将要遇到的一个基本定理——绝妙定理（Theorema Egregium）——的推论。&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

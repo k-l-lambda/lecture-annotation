@@ -1,0 +1,2423 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/alpoge%E2%80%93claude-proof-explained/part_i_04/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>I.4 修复这三个缺陷（Repairing the three defects） - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i4-修复这三个缺陷repairing-the-three-defects" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              I.4 修复这三个缺陷（Repairing the three defects）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i41-被求导的是什么带变量的-theta-级数what-is-differentiated-theta-series-with-a-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4.1 被求导的是什么：带变量的 Theta 级数（What is differentiated: theta series with a variable）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i42-修复-d3高斯的平方范数repair-of-d3-squared-gaussian-norms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4.2 修复 (D3)：高斯的平方范数（Repair of (D3): squared Gaussian norms）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i43-修复-d1一个巨大的阶以及一个权重repair-of-d1-a-huge-order-and-a-weight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4.3 修复 (D1)：一个巨大的阶，以及一个权重（Repair of (D1): a huge order, and a weight）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i44-修复-d2特征以及一张表repair-of-d2-characters-and-a-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4.4 修复 (D2)：特征，以及一张表（Repair of (D2): characters, and a table）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i45-读者能核对什么什么是被引用的what-the-reader-can-check-and-what-is-quoted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4.5 读者能核对什么，什么是被引用的（What the reader can check, and what is quoted）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="i4-修复这三个缺陷repairing-the-three-defects">I.4 修复这三个缺陷（Repairing the three defects）<a class="headerlink" href="#i4-修复这三个缺陷repairing-the-three-defects" title="Permanent link">&para;</a></h1>
+<!-- p.7 -->
+
+<p>双纽线数 <span class="arithmatex">\(A_n\)</span> 是附属于一条椭圆曲线的函数的导数。真实证明保留了这一想法——<em>对一个算术来源的函数求导，并考察什么整除结果</em>——但更换了函数。本节说明对哪些函数求导，对它们而言"求导"</p>
+<!-- p.8 -->
+
+<p>意味着什么，以及每种选择做到了什么。它分四部分：函数（§I.4.1），然后依次修复 (D3)、(D1) 与 (D2)（§I.4.2–I.4.4），最后是一份清单，列出读者能直接核对什么、不能核对什么（§I.4.5）。</p>
+<h2 id="i41-被求导的是什么带变量的-theta-级数what-is-differentiated-theta-series-with-a-variable">I.4.1 被求导的是什么：带变量的 Theta 级数（What is differentiated: theta series with a variable）<a class="headerlink" href="#i41-被求导的是什么带变量的-theta-级数what-is-differentiated-theta-series-with-a-variable" title="Permanent link">&para;</a></h2>
+<p><strong>最简单的情形 (The simplest case).</strong> 令 <span class="arithmatex">\(\Lambda = \mathbb{Z}[i] \subset \mathbb{C}\)</span>，即高斯整数构成的格，并置</p>
+<div class="arithmatex">\[\Theta(z) = \sum_{\lambda\in\Lambda}\exp\left(-\pi|\lambda|^2 + \lambda z\right)\qquad (z\in\mathbb{C}). \tag{I.12}\]</div>
+<p>高斯因子使级数对每个 <span class="arithmatex">\(z\)</span> 收敛，所以 <span class="arithmatex">\(\Theta\)</span> 是整函数。它在原点的第 <span class="arithmatex">\(n\)</span> 阶导数是</p>
+<div class="arithmatex">\[T_n = \Theta^{(n)}(0) = \sum_{\lambda\in\Lambda}\lambda^n e^{-\pi|\lambda|^2}. \tag{I.13}\]</div>
+<p><em>于是在原点求导 <span class="arithmatex">\(n\)</span> 次，意味着把权重 <span class="arithmatex">\(\lambda^n\)</span> 插入到对格的求和之中。</em> 更一般地，对多项式 <span class="arithmatex">\(P\)</span> 有 <span class="arithmatex">\(P\left(\frac{d}{dz}\right)\Theta(0) = \sum_\lambda P(\lambda)e^{-\pi|\lambda|^2}\)</span>：一个对格点的加权计数。因为 <span class="arithmatex">\(\Lambda\)</span> 在乘以 <span class="arithmatex">\(i\)</span> 下不变，除非 <span class="arithmatex">\(4\mid n\)</span>，和 <span class="arithmatex">\(T_n\)</span> 为零。</p>
+<p><strong>本例中可见的三件事 (Three things visible in this example).</strong> 它们都可以由直接计算核验（脚本 <code>e6_hecke_theta.py</code>）。</p>
+<ol>
+<li>
+<p><em>一个周期 (A period).</em> <span class="arithmatex">\(T_0 = 1.18034\dots = \sqrt{2}\,\varpi/\pi\)</span>（一个古典求值），其中 <span class="arithmatex">\(\varpi = 2\int_0^1 dt/\sqrt{1-t^4} = 2.62205\dots\)</span> 是双纽线常数；这是曲线 <span class="arithmatex">\(y^2 = 1-x^4\)</span> 的<em>周期 (period)</em>。又 <span class="arithmatex">\(T_4/T_0 = 0.12131\dots = \frac{1}{4}(\varpi/\pi)^4\)</span>。</p>
+</li>
+<li>
+<p><em>有理性 (Rationality).</em> 除以 <span class="arithmatex">\(T_0\)</span> 并除以 <span class="arithmatex">\((\varpi/\pi)^n\)</span> 之后，其值是有理数：</p>
+</li>
+</ol>
+<div class="arithmatex">\[r_k = \frac{T_{4k}}{T_0(\varpi/\pi)^{4k}}:\qquad r_1 = \tfrac{1}{4},\quad r_2 = \tfrac{17}{16},\quad r_3 = -\tfrac{111}{64},\quad r_4 = \tfrac{12513}{256},\quad r_5 = -\tfrac{146079}{1024},\ \dots \tag{I.14}\]</div>
+<p>这些 <span class="arithmatex">\(r_k\)</span> 是用数值方法辨认出来的：对 <span class="arithmatex">\(k \le 30\)</span>，该值与一个分母很小的有理数相符到 250 位。原因在于恒等式 <span class="arithmatex">\(\Theta(z)/T_0 = \sigma(u)^2\wp(u)\)</span>，其中 <span class="arithmatex">\(u = \varpi z/2\pi\)</span>，<span class="arithmatex">\(\sigma\)</span> 与 <span class="arithmatex">\(\wp\)</span> 是满足 <span class="arithmatex">\(g_2 = 4\)</span>、<span class="arithmatex">\(g_3 = 0\)</span> 的格的 Weierstrass 函数，其 Taylor 系数是有理的；这一恒等式是用数值方法观察到、精确到 400 位以上，我们并未写出它的证明。它给出分母为 <span class="arithmatex">\(4^k\)</span> 的 <span class="arithmatex">\(r_k\)</span>。此类格和是一个周期之幂的代数倍，这是一个古典定理；比较 Damerell [Dam70]。所以一旦去掉周期，<span class="arithmatex">\(\Theta\)</span> 的导数就是<em>算术</em>对象。每个导数花费一个因子 <span class="arithmatex">\(\varpi/\pi\)</span>：这就是为何在 §I.7 的大小估计中出现一个关于求导阶数线性的项 <span class="arithmatex">\(-a\log\varpi\)</span>。</p>
+<ol>
+<li><em>高斯大小 (Gaussian size).</em> 由 Cauchy–Schwarz 不等式，<span class="arithmatex">\(|T_n|^2 \le \left(\sum_\lambda |\lambda|^{2n}e^{-\pi|\lambda|^2}\right)T_0\)</span>，而第一个因子与 <span class="arithmatex">\(\int_\mathbb{C} |z|^{2n}e^{-\pi|z|^2}\,dz = n!/\pi^n\)</span> 相当。所以 <span class="arithmatex">\(|T_n|\)</span> 至多约为 <span class="arithmatex">\(\sqrt{n!/\pi^n}\)</span>：一个阶乘的平方根，而不是一个阶乘。数值上，<span class="arithmatex">\(\log|T_{120}| = 119.0\)</span>，而 <span class="arithmatex">\(\frac12\log(120!/\pi^{120}) = 160.2\)</span>、<span class="arithmatex">\(\log(120!) = 457.8\)</span>。</li>
+</ol>
+<p><strong>一般情形 (The general case).</strong> 在证明中，<span class="arithmatex">\(\Lambda\)</span> 被替换为如下的一种格。令 <span class="arithmatex">\(E\)</span> 是一个带复乘的数域（它在 §I.4.4 与第二部分 §6.1 中给出），并令 <span class="arithmatex">\(L\)</span>、<span class="arithmatex">\(L'\)</span> 是其整数环上的格，秩分别为 <span class="arithmatex">\(r\)</span> 与 <span class="arithmatex">\(r'\)</span>，各带一个正定 Hermite 型。<span class="arithmatex">\(\Lambda\)</span> 的角色由从 <span class="arithmatex">\(L\)</span> 到 <span class="arithmatex">\(L'\)</span> 的线性映射所成的格扮演。变量 <span class="arithmatex">\(z\)</span> 变成一个复 <span class="arithmatex">\(r\times r'\)</span> 矩阵，对来自固定的 <span class="arithmatex">\(2n\)</span> 个嵌入集合的、<span class="arithmatex">\(E\)</span> 在 <span class="arithmatex">\(\mathbb{C}\)</span> 中的每个嵌入各取一个（一个<em>CM 型 (CM type)</em>；<span class="arithmatex">\(2n\)</span> 是 <span class="arithmatex">\(E\)</span> 的次数的一半，<span class="arithmatex">\(n\)</span> 是 §I.5 中表格的列数）。该</p>
+<!-- p.9 -->
+
+<p>Theta 级数 <span class="arithmatex">\(\Theta_{L,L'}(z)\)</span> 是所有这些矩阵元的一个全纯函数，人们对它施加一个微分算子 <span class="arithmatex">\(P(\partial)\)</span>，其中 <span class="arithmatex">\(P\)</span> 是各矩阵元的多项式：</p>
+<div class="arithmatex">\[P(\partial)\,\Theta_{L,L'}(0) = \sum_\nu P_\nu\,\nu!\,c_\nu,\qquad \Theta_{L,L'}(z) = \sum_\nu c_\nu z^\nu,\qquad P(z) = \sum_\nu P_\nu z^\nu. \tag{I.15}\]</div>
+<p>这里 <span class="arithmatex">\(\nu\)</span> 跑过指数向量，<span class="arithmatex">\(\nu!\)</span> 是其各分量的阶乘之积。如上面第 2 条那样，这些数只有在去掉周期之后才成为代数的；在此证明中，这是通过从一开始就在代数坐标中书写 Theta 级数来做到的。<em>（I.15）中如此归一化后的数，就是证明中的可除对象</em> [quoted]。</p>
+<p><strong>究竟为什么要微分 (Why differentiate at all)?</strong> 有三个彼此独立的理由。</p>
+<ul>
+<li>
+<p><em>它由构造所强制.</em> 对适当的 <span class="arithmatex">\(P\)</span>，（I.15）中的数恰是在规定<em>权重 (weights)</em> 的型空间之间的一个 Theta 提升（§I.7）的矩阵的各个元。<span class="arithmatex">\(P\)</span> 在给定嵌入处的次数是这些空间参数（权重）之一。我们称它为<em>阶 (order)</em> <span class="arithmatex">\(a\)</span>，而把"权重"一词保留给 §I.4.3 的参数 <span class="arithmatex">\(w\)</span>。它可以自由选取，而且将被选得很大。</p>
+</li>
+<li>
+<p><em>微分创造整除性.</em> 这是 §I.3 的机制：在适当的代数坐标中函数具有 <span class="arithmatex">\(p\)</span> 整的 Taylor 系数，第 <span class="arithmatex">\(a\)</span> 阶导数把一个系数乘以 <span class="arithmatex">\(a!\)</span>，而在惰性素数处净收益为 <span class="arithmatex">\(a(1/p + 1/p^3 + \cdots)\)</span>。</p>
+</li>
+<li>
+<p><em>微分在大小上代价很小.</em> 由上面第 3 条的高斯计算，第 <span class="arithmatex">\(a\)</span> 阶导数的平方大小约为 <span class="arithmatex">\(a!\)</span>。</p>
+</li>
+</ul>
+<p><strong>一个带数字的警告 (A warning, with numbers).</strong> 上面最简单的 Theta 函数<em>并不</em>具有完整的整除性。在 <span class="arithmatex">\(n = 120\)</span> 时，<span class="arithmatex">\(3\)</span> 在 <span class="arithmatex">\(r_{30}\)</span> 中的指数，如上所辨认，是 <span class="arithmatex">\(14\)</span>，而 <span class="arithmatex">\(n\cdot\frac{3}{8} = 45\)</span>。（对 §I.3 的双纽线正弦来说那是完整的分量；对那个函数而言大小太大了。）同时具备两个性质——在惰性素数处的完整整除性<em>与</em>高斯大小——是关于证明中所用的、写在特定坐标中的特定 Theta 级数的一个定理。它是论证中最深的局部陈述，而在这里它是被引用的，并未被重新证明 [quoted]。（关于所证明的内容见 §II.5：在惰性素数处的整除性写在 §III.5，以 Theta 核在高度二对数的坐标中的整性为条件（假设 (B)），而后者取自 Lean 开发。）</p>
+<h2 id="i42-修复-d3高斯的平方范数repair-of-d3-squared-gaussian-norms">I.4.2 修复 (D3)：高斯的平方范数（Repair of (D3): squared Gaussian norms）<a class="headerlink" href="#i42-修复-d3高斯的平方范数repair-of-d3-squared-gaussian-norms" title="Permanent link">&para;</a></h2>
+<p>回顾该缺陷：对双纽线数而言，惰性素数处的整除性只解释了 <span class="arithmatex">\(\log|A_n|\)</span> 的一半。修复是第 (i) 点：大小变为约 <span class="arithmatex">\(\sqrt{a!}\)</span>，取代 <span class="arithmatex">\(a!\)</span>。第 (ii) 点则固定随后比较两边时所用的单位。</p>
+<p>(i) <em>大小由一个平方范数度量，而它是高斯的 (Size is measured by a squared norm, and it is Gaussian).</em> 给单复变量 <span class="arithmatex">\(z\)</span> 的多项式配以带权 <span class="arithmatex">\(\pi^{-1}e^{-|z|^2}\)</span> 的内积。那么各单项式两两正交，且</p>
+<div class="arithmatex">\[\|z^a\|^2 = \int_\mathbb{C}|z|^{2a}\pi^{-1}e^{-|z|^2}\,dz = \int_0^\infty t^a e^{-t}\,dt = a!. \tag{I.16}\]</div>
+<p>对多个变量，范数相乘：<span class="arithmatex">\(\|z^\nu\|^2 = \nu!\)</span>。置 <span class="arithmatex">\(\|P\|^2 = \sum_\nu |P_\nu|^2\nu!\)</span>。把 Cauchy–Schwarz 不等式应用于写成 <span class="arithmatex">\(\sum_\nu (P_\nu\sqrt{\nu!})(c_\nu\sqrt{\nu!})\)</span> 的（I.15），得到</p>
+<div class="arithmatex">\[|P(\partial)\Theta(0)|^2 \le \|P\|^2\sum_\nu \nu!\,|c_\nu|^2, \tag{I.17}\]</div>
+<!-- p.10 -->
+
+<p>第二个和跑过出现在 <span class="arithmatex">\(P\)</span> 中的各单项式。对 <span class="arithmatex">\(P = z^a\)</span>，第一个因子是 <span class="arithmatex">\(a!\)</span>。第二个因子是 Theta 函数的一个高斯加权范数；对它作出界是大小估计的解析部分。所以一个元的<em>平方</em>大小约为 <span class="arithmatex">\(a!\)</span> 乘以低阶因子：它的对数是 <span class="arithmatex">\(a\log a + O(a)\)</span>，其中 <span class="arithmatex">\(a\)</span> 阶的项在 §I.7 中被精确计算。</p>
+<p>(ii) <em>两边都按平方范数度量 (Both sides are measured for the squared norm).</em> 此处及以下 <span class="arithmatex">\(d\)</span> 是一个辅助素数，<span class="arithmatex">\(d \equiv 3 \bmod 4\)</span>，而"惰性素数"指的是在 <span class="arithmatex">\(\mathbb{Q}(\sqrt{-d})\)</span> 中惰性的那些；见 §I.4.4。在周期归一化之后，各元（I.15）是代数数，位于一个包含 <span class="arithmatex">\(\mathbb{Q}(\sqrt{-d})\)</span> 的域中。若这样的数 <span class="arithmatex">\(\beta\)</span> 是一个被 <span class="arithmatex">\(p^e\)</span> 整除的非零代数整数（对任意素数 <span class="arithmatex">\(p\)</span>），则 <span class="arithmatex">\(\log|\sigma(\beta)|^2\)</span> 在该域的复嵌入 <span class="arithmatex">\(\sigma\)</span> 上的<em>平均</em>至少为 <span class="arithmatex">\(2e\log p\)</span>。这就是乘积公式（product formula）。（在单个嵌入处它可能失效，因为单位；只有平均被控制。）在虚二次域中只有一对嵌入，陈述是初等的：若 <span class="arithmatex">\(\beta = p^e\beta_0\)</span>，其中 <span class="arithmatex">\(\beta_0\)</span> 是该域的一个非零整数，则 <span class="arithmatex">\(|\beta|^2 = p^{2e}|\beta_0|^2 \ge p^{2e}\)</span>。所以被 <span class="arithmatex">\(p^e\)</span> 整除对平方大小的对数贡献 <span class="arithmatex">\(2e\log p\)</span>。</p>
+<p><strong>结果 (Result).</strong> 在每个惰性素数 <span class="arithmatex">\(p \le a\)</span> 处取 <span class="arithmatex">\(e \approx a/p\)</span>，则整除性一侧为</p>
+<div class="arithmatex">\[\sum_{p\ \text{inert}} 2\cdot\frac{a}{p}\log p = a\log a + O(a), \tag{I.18}\]</div>
+<p>因为惰性素数占全部素数的一半，且 <span class="arithmatex">\(\sum_{p\le a}\frac{\log p}{p} = \log a + O(1)\)</span>（对模 <span class="arithmatex">\(d\)</span> 的剩余类的 Mertens 定理；<span class="arithmatex">\(O(a)\)</span> 依赖于 <span class="arithmatex">\(d\)</span>）。大小一侧是 <span class="arithmatex">\(a\log a + O(a)\)</span>，其中 <span class="arithmatex">\(a\)</span> 阶的项在 §I.7 中被精确计算。<em>主项现在一致了</em>，比较变成了关于 <span class="arithmatex">\(a\)</span> 阶各项的一个陈述。与 (D3) 比较：那里大小是 <span class="arithmatex">\(\log|A_n|^2 \approx 2n\log n\)</span>，而对来自整除性的同一个 <span class="arithmatex">\(n\log n\)</span>。</p>
+<h2 id="i43-修复-d1一个巨大的阶以及一个权重repair-of-d1-a-huge-order-and-a-weight">I.4.3 修复 (D1)：一个巨大的阶，以及一个权重（Repair of (D1): a huge order, and a weight）<a class="headerlink" href="#i43-修复-d1一个巨大的阶以及一个权重repair-of-d1-a-huge-order-and-a-weight" title="Permanent link">&para;</a></h2>
+<p><strong>指数究竟是什么 (What the exponent really is).</strong> 对（I.15）中的各元，惰性素数的指数不是 <span class="arithmatex">\(a(1/p + 1/p^3 + \cdots)\)</span>，而是它的一个修正。固定这 <span class="arithmatex">\(2n\)</span> 个嵌入之一；称它为<em>位 (place)</em>。令 <span class="arithmatex">\(a\)</span> 为该位处的阶（<span class="arithmatex">\(P\)</span> 的次数）。那么，示意地，</p>
+<div class="arithmatex">\[\text{exponent of an inert prime } p \ \ge\ \sum_{h\ \text{odd}}\left(\frac{a}{p^h} - w_h\right)_+ - (\text{small losses}), \tag{I.19}\]</div>
+<p>其中 <span class="arithmatex">\(w_h &gt; 0\)</span> 是附属于另一个位的<em>权重 (weight)</em>：该位是由给定位于 <span class="arithmatex">\(p^h\)</span> 的 Frobenius 自同构后再经复共轭所到达的那个位。此式只保留主项。源中证明的陈述，是关于这样的指数在 <span class="arithmatex">\(m\)</span> 个提升上以及在各个位上求和的一个不等式，带有若干损失项：来自所涉整数的各位数字、来自 Frobenius 轨道对同一位的重复访问、以及来自格的指数（第二部分 §6.4）[quoted]（关于所证明的内容见 §III.5）。</p>
+<p><strong>Frobenius 与各位置 (The Frobenius and the places).</strong> 域 <span class="arithmatex">\(E\)</span> 位于一个由单位根生成的域之中。<span class="arithmatex">\(p\)</span> 的 Frobenius 是由把那些单位根提升到 <span class="arithmatex">\(p\)</span> 次幂所诱导的 <span class="arithmatex">\(E\)</span> 的自同构。它置换 <span class="arithmatex">\(E\)</span> 的 <span class="arithmatex">\(4n\)</span> 个嵌入，并且只依赖于 <span class="arithmatex">\(p\)</span> 的剩余类。这 <span class="arithmatex">\(2n\)</span> 个位是被选定的嵌入，每对复共轭中各取一个。在 <span class="arithmatex">\(\mathbb{Q}(\sqrt{-d})\)</span> 中惰性的素数处，Frobenius 的奇数次幂把每个被选定的嵌入送到一个未被选定的嵌入；与复共轭复合就把它带回来。这就是上面那个共轭的来由。由于 Frobenius 只依赖于 <span class="arithmatex">\(p^h\)</span> 的一个剩余类，素数幂的剩余类将出现在 §I.5 中。</p>
+<p><strong>减去 <span class="arithmatex">\(w\)</span> 从何而来 (Where the subtraction of <span class="arithmatex">\(w\)</span> comes from).</strong> 多项式 <span class="arithmatex">\(P\)</span> 是在这 <span class="arithmatex">\(2n\)</span> 个位上、每个位处矩阵变量的子式（子矩阵的行列式）的乘积。它在</p>
+<!-- p.11 -->
+
+<p>每个位处的形状由一个方框图形描述。在被选定的位处，图形有一行长度约 <span class="arithmatex">\(a\)</span>。在另一个位 <span class="arithmatex">\(\tau'\)</span> 处，多项式含有约 <span class="arithmatex">\(w_{\tau'}\)</span> 个子式，其中 <span class="arithmatex">\(w_{\tau'}\)</span> 是 <span class="arithmatex">\(\tau'\)</span> 处的权重参数。在尺度 <span class="arithmatex">\(p^h\)</span> 上，Frobenius 把被选定的位与位 <span class="arithmatex">\(\tau_h\)</span> 联系起来，那里的每个子式在联系方向上只能吸收一个导数：在 <span class="arithmatex">\(\det(X + sb,\, Y + tb)\)</span> 中不含 <span class="arithmatex">\(st\)</span>、<span class="arithmatex">\(s^2\)</span> 或 <span class="arithmatex">\(t^2\)</span> 的项。在 <span class="arithmatex">\(\tau_h\)</span> 处吸收的每个导数都要花掉尺度 <span class="arithmatex">\(p^h\)</span> 上一个单位的收益。在 <span class="arithmatex">\(\tau_h\)</span> 处约有 <span class="arithmatex">\(w_h\)</span> 个子式，每个至多吸收一个，而可用的至多有 <span class="arithmatex">\(a/p^h\)</span> 个单位；所以该尺度上的损失至多为 <span class="arithmatex">\(\min(a/p^h, w_h)\)</span>，存活下来的是 <span class="arithmatex">\((a/p^h - w_h)_+\)</span>（第二部分 (6.1)）。在最简单的情形（单指标：第二部分 (6.1a)）中，损失来自所涉整数的各位数字，由 Legendre 公式给出，并且对每个素数的大小为 <span class="arithmatex">\(O((\log a)^2)\)</span>（第二部分 §6.4）。源所证明的陈述中的损失更大，而且有若干种，如上所述。</p>
+<p><strong>例子 (Example).</strong> 取 <span class="arithmatex">\(a = 81\)</span>、<span class="arithmatex">\(p = 3\)</span>，并对所有 <span class="arithmatex">\(h\)</span> 取 <span class="arithmatex">\(w_h = 2\)</span>。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(h\)</span></th>
+<th>1</th>
+<th>3</th>
+<th>5</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(p^h\)</span></td>
+<td>3</td>
+<td>27</td>
+<td>243</td>
+<td>2187</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a/p^h\)</span></td>
+<td>27</td>
+<td>3</td>
+<td>0.33</td>
+<td>0.04</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a/p^h - w\)</span></td>
+<td>25</td>
+<td>1</td>
+<td>−1.67</td>
+<td>−1.96</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((a/p^h - w)_+\)</span></td>
+<td>25</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>指数至少为 <span class="arithmatex">\(25 + 1 = 26\)</span>，直到损失为止。每个满足 <span class="arithmatex">\(p^h &gt; a/w = 40.5\)</span> 的项都是零。</p>
+<p><strong><span class="arithmatex">\(a\)</span> 与 <span class="arithmatex">\(w\)</span> 的选取，以及它做到了什么 (The choice of <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(w\)</span>, and what it achieves).</strong> 令 <span class="arithmatex">\(x\)</span> 是我们想要获得素数信息时所用的尺度。置</p>
+<div class="arithmatex">\[b = \exp(x^{\varepsilon}),\qquad w \approx b,\qquad a \approx xb. \tag{I.20}\]</div>
+<p>于是 <span class="arithmatex">\(a/w \approx x\)</span>，而初等恒等式</p>
+<div class="arithmatex">\[\left(\frac{a}{p^h} - w\right)_+ = w\left(\frac{x}{p^h} - 1\right)_+\qquad (x = a/w) \tag{I.21}\]</div>
+<p>显示了获得了什么。（在例子中 <span class="arithmatex">\(x = 40.5\)</span>，对 <span class="arithmatex">\(p^h = 3\)</span> 右边为 <span class="arithmatex">\(2\cdot(40.5/3 - 1) = 25\)</span>。）</p>
+<ul>
+<li>
+<p><em>只涉及直到 <span class="arithmatex">\(x\)</span> 的素数幂</em>，在那些承载权重 <span class="arithmatex">\(b\)</span> 的位处。（I.21）的右边对 <span class="arithmatex">\(p^h \ge x\)</span> 为零。尽管我们求导约 <span class="arithmatex">\(xb\)</span> 次，那些位处起作用的素数仍是 <span class="arithmatex">\(x\)</span> 以下的素数。（在权重很小的位处，截断要大得多；见下。）</p>
+</li>
+<li>
+<p><em>核就是 §I.1 的斜坡.</em> 因子 <span class="arithmatex">\((x/p^h - 1)_+\)</span> 恰是素数幂进入 <span class="arithmatex">\(G(x)\)</span> 时的权重。<span class="arithmatex">\(G\)</span> 定义中的光滑化正来源于此。</p>
+</li>
+<li>
+<p><em>舍入变得不可见.</em> <span class="arithmatex">\(x\)</span> 以下的每个素数幂现在贡献约 <span class="arithmatex">\(b\)</span> 乘以其斜坡值。界（I.19）只在它的主项为正时才被使用；在别处只用到指数非负这一点，而这就是各元的整性。损失项是低阶的，在把整个不等式除以 <span class="arithmatex">\(b\)</span> 之后它们被 (M) 的误差吸收。精确的账目是被引用陈述的一部分。这消除了缺陷 (D1)，并随之消除了 §I.2 的下取整函数问题。</p>
+</li>
+</ul>
+<p><strong>为何 <span class="arithmatex">\(b\)</span> 必须指数级大 (Why <span class="arithmatex">\(b\)</span> must be exponentially large).</strong> 要击败舍入，<span class="arithmatex">\(x\)</span> 的一个幂就够用了。还有另一步需要更多。共有 <span class="arithmatex">\(2n\)</span> 个位，每个都需要一个权重，但只有其中一部分能获得权重 <span class="arithmatex">\(b\)</span>（承载它的那些列构成在 §III.3 中构造的集合 <span class="arithmatex">\(T_2\)</span>）。其余的获得很小的权重 <span class="arithmatex">\(w'\)</span>，使它们在尺度 <span class="arithmatex">\(a/w' \ge \frac13\exp(x^{\varepsilon/3})\)</span> 上检验素数；只有在这个</p>
+<!-- p.12 -->
+
+<p>尺度上，相关等差数列中素数的分布才被无条件地以良好的误差项所知（§I.6(b)）。构造中的权重是正整数，所以 <span class="arithmatex">\(w' \ge 1\)</span>；这迫使 <span class="arithmatex">\(a \ge \frac12\exp(x^{\varepsilon/3})\)</span>，从而 <span class="arithmatex">\(b\)</span> 是指数于 <span class="arithmatex">\(x\)</span> 的某个幂的。<span class="arithmatex">\(b\)</span> 的大小也进入分母的控制（§I.7）。那里被界定的是阶数对数的一个加权和，即第二部分 §6.8 记号下的 <span class="arithmatex">\(\sum_\ell \log\ell\sum_a h_{\ell,a}\)</span>，而 <span class="arithmatex">\(b\)</span> 被选得使可用的界至多为 <span class="arithmatex">\(\sqrt{b}\)</span>。除以 <span class="arithmatex">\(b\)</span> 之后这是可忽略的。</p>
+<h2 id="i44-修复-d2特征以及一张表repair-of-d2-characters-and-a-table">I.4.4 修复 (D2)：特征，以及一张表（Repair of (D2): characters, and a table）<a class="headerlink" href="#i44-修复-d2特征以及一张表repair-of-d2-characters-and-a-table" title="Permanent link">&para;</a></h2>
+<p><strong>只有惰性素数：用一个特征 (Only inert primes: use a character).</strong> 令 <span class="arithmatex">\(d\)</span> 是一个满足 <span class="arithmatex">\(d \equiv 3 \bmod 4\)</span> 的素数，并令 <span class="arithmatex">\(\chi_d(r) = (r/d)\)</span> 为 Legendre 符号。在 <span class="arithmatex">\(\mathbb{Q}(\sqrt{-d})\)</span> 中惰性的素数是那些 <span class="arithmatex">\(\chi_d(p) = -1\)</span> 的素数。惰性素数奇数次幂上的和，就是带系数 <span class="arithmatex">\(1 - \chi_d(r)\)</span> 的全部素数幂上的和：</p>
+<div class="arithmatex">\[1 - \chi_d(p^h) = \begin{cases} 2, &amp; p\ \text{inert},\ h\ \text{odd},\\ 0, &amp; \text{all other prime powers with } p \ne d. \end{cases} \tag{I.22}\]</div>
+<p>（有了这个系数 <span class="arithmatex">\(2\)</span>，和就与 §I.4.2(ii) 中 <span class="arithmatex">\(2e\log p\)</span> 里的因子 <span class="arithmatex">\(2\)</span> 相匹配。）所以整除性一侧是 <span class="arithmatex">\(\sum_r \Lambda(r)\,(1 - \chi_d(r))(\cdots)\)</span>：<span class="arithmatex">\(\zeta\)</span> 的和<em>减去</em> <span class="arithmatex">\(L(s, \chi_d)\)</span> 的和。要分离出 <span class="arithmatex">\(\zeta\)</span>，必须知道 <span class="arithmatex">\(\chi_d\)</span>-和是小的。这通过把 <span class="arithmatex">\(d\)</span> 选好来安排（§I.6(e)），而且不是循环论证。</p>
+<p><strong>许多位置：一张表 (Many places: a table).</strong> 由（I.19），素数幂 <span class="arithmatex">\(r = p^h\)</span> 所遇到的权重依赖于 <span class="arithmatex">\(r\)</span> 的 Frobenius 所到达的位。证明中所用的域是</p>
+<div class="arithmatex">\[E = \mathbb{Q}(\zeta_N + \zeta_N^{-1},\ \sqrt{-q},\ \sqrt{-d}),\qquad \zeta_N = e^{2\pi i/N},\quad N = 4n, \tag{I.23}\]</div>
+<p>其中 <span class="arithmatex">\(n\)</span> 是 <span class="arithmatex">\(2\)</span> 的一个大幂，<span class="arithmatex">\(q \equiv 3 \bmod 4\)</span> 是第二个辅助素数。从固定的位出发，素数幂 <span class="arithmatex">\(r\)</span> 所到达的位由两件事决定：<span class="arithmatex">\(r\)</span> 模 <span class="arithmatex">\(N\)</span> 的剩余类（相差一个符号；Frobenius 把 <span class="arithmatex">\(\zeta_N + \zeta_N^{-1}\)</span> 送到 <span class="arithmatex">\(\zeta_N^r + \zeta_N^{-r}\)</span>），以及二次符号 <span class="arithmatex">\(\chi_q(r)\)</span>（Frobenius 把 <span class="arithmatex">\(\sqrt{-q}\)</span> 乘以 <span class="arithmatex">\(\chi_q(r)\)</span>；在此处对惰性素数奇数次幂起作用的复共轭随后改变它的符号，这只交换两行的名称）。对于与 <span class="arithmatex">\(2q\)</span> 互素的 <span class="arithmatex">\(r\)</span>，这是对剩余类的一种标号；素数 <span class="arithmatex">\(d\)</span> 本身单独处理，系数为 <span class="arithmatex">\(\log d\)</span>（第二部分 §4.1）。于是各位置可以排成一张<em>表 (table)</em>，有两行（<span class="arithmatex">\(\chi_q\)</span> 的值）和 <span class="arithmatex">\(n\)</span> 列（剩余类），每个素数幂被分配到表的一个格中。由该构造产生、在 §I.5 中陈述的不等式，是一个素数幂之和的界，其中每个素数幂承载其所在格的权重。§I.6 随后通过对平均来消除对格的依赖。</p>
+<!-- p.13 -->
+
+<h2 id="i45-读者能核对什么什么是被引用的what-the-reader-can-check-and-what-is-quoted">I.4.5 读者能核对什么，什么是被引用的（What the reader can check, and what is quoted）<a class="headerlink" href="#i45-读者能核对什么什么是被引用的what-the-reader-can-check-and-what-is-quoted" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>本节的陈述</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(T_n\)</span>、周期 <span class="arithmatex">\(\varpi\)</span>、有理数 <span class="arithmatex">\(r_k\)</span>、<span class="arithmatex">\(T_n\)</span> 的大小</td>
+<td>已计算；脚本 <code>e6_hecke_theta.py</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\|z^a\|^2 = a!\)</span> 与不等式 (I.17)</td>
+<td>上文已证</td>
+</tr>
+<tr>
+<td>恒等式 (I.21) 与例子 <span class="arithmatex">\(a = 81\)</span></td>
+<td>初等</td>
+</tr>
+<tr>
+<td>主项一致：<span class="arithmatex">\(\sum_{p\ \text{inert}} \frac{a}{p}\log p = a\log a + O(a)\)</span></td>
+<td>等差数列中的 Mertens 定理</td>
+</tr>
+<tr>
+<td>一个行列式在每个方向上吸收一个导数；阶乘计数</td>
+<td>在第二部分 §6.4 中证明</td>
+</tr>
+<tr>
+<td>提升的各元是（I.15）中的数</td>
+<td>引用</td>
+</tr>
+<tr>
+<td>对证明中的 Theta 级数的指数界（I.19）</td>
+<td>写在 §III.5，以 Theta 核在高度二对数的坐标中的整性为条件（假设 (B)），而后者取自 Lean 开发</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

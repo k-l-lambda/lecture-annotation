@@ -1,0 +1,2230 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/ebooks/alpoge%E2%80%93claude-proof-explained/part_iii_02/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>III.2 大尺度：Estimate C 的证明（The large scale: proof of Estimate C） - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#iii2-大尺度estimate-c-的证明the-large-scale-proof-of-estimate-c" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              III.2 大尺度：Estimate C 的证明（The large scale: proof of Estimate C）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-l-DCawLQ_xc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../lectures/yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="iii2-大尺度estimate-c-的证明the-large-scale-proof-of-estimate-c">III.2 大尺度：Estimate C 的证明（The large scale: proof of Estimate C）<a class="headerlink" href="#iii2-大尺度estimate-c-的证明the-large-scale-proof-of-estimate-c" title="Permanent link">&para;</a></h1>
+<!-- p.61 -->
+
+<p>本节从三个关于 Dirichlet <span class="arithmatex">\(L\)</span>-函数的标准定理（我们引用它们）以及定理 III.1.1 的 (e) 部分证明 Estimate C。此处既不使用零点密度估计，也不使用对特征标的均值。在 Lean 开发中，这就是定理 QH.thinH 以及它所调用的引理。</p>
+<p><em>记号。</em> 对模 <span class="arithmatex">\(N\)</span> 的本原特征标 <span class="arithmatex">\(\chi\)</span>（包含 <span class="arithmatex">\(N = 1\)</span>、<span class="arithmatex">\(\chi = 1\)</span> 的情形），置</p>
+<div class="arithmatex">\[\psi_0(u,\chi) = \sum_{n \le u}\Lambda(n)\chi(n) - \begin{cases} u &amp; \chi = 1 \\ 0 &amp; \chi \neq 1. \end{cases} \tag{III.20}\]</div>
+<p>对 <span class="arithmatex">\(\chi \neq 1\)</span> 令 <span class="arithmatex">\(G_\chi\)</span> 如 §III.1，并令 <span class="arithmatex">\(G_1 = G\)</span>。零点 <span class="arithmatex">\(\rho = \beta + i\gamma\)</span> 按重数计。</p>
+<p><strong>定理 III.2.1 (Theorem III.2.1)</strong>（Estimate C；QH.thinH）。设 <span class="arithmatex">\(B \ge 1\)</span>，<span class="arithmatex">\(0 &lt; \varepsilon &lt; \frac{1}{52}\)</span>，<span class="arithmatex">\(c' &gt; 0\)</span>。存在 <span class="arithmatex">\(x_0 = x_0(B,\varepsilon,c')\)</span>，使得对 <span class="arithmatex">\(x \ge x_0\)</span> 下述成立。设 <span class="arithmatex">\(q \neq d\)</span> 为奇素数，<span class="arithmatex">\(Q\)</span> 为与 <span class="arithmatex">\(qd\)</span> 互素、被 <span class="arithmatex">\(8\)</span> 整除、奇部至多为 <span class="arithmatex">\(B\)</span> 的正整数，且 <span class="arithmatex">\(\log(Qqd) \le 2x^{\varepsilon/5}(\log x)^2\)</span>。假设对每个实本原特征标 <span class="arithmatex">\(\chi \neq 1\)</span>，只要其导子整除 <span class="arithmatex">\(Qqd\)</span> 且被 <span class="arithmatex">\(q\)</span> 或 <span class="arithmatex">\(d\)</span> 整除，就有 <span class="arithmatex">\(L(\beta,\chi) \neq 0\)</span> 对实 <span class="arithmatex">\(\beta &gt; 1 - \frac{1}{400}\)</span> 成立。则对每个导子整除 <span class="arithmatex">\(Qqd\)</span> 的本原特征标 <span class="arithmatex">\(\chi\)</span>，</p>
+<div class="arithmatex">\[|G_\chi(y)| \le y\exp\left(-c'x^{\varepsilon/8}\right) \qquad \text{对所有 } y \ge \tfrac{1}{3}\exp\left(x^{\varepsilon/3}\right). \tag{III.21}\]</div>
+<p>在应用中，<span class="arithmatex">\(Q\)</span> 是等于 <span class="arithmatex">\(4n\)</span> 的 <span class="arithmatex">\(2\)</span> 的幂（对 <span class="arithmatex">\(\zeta\)</span>），特征标是域 <span class="arithmatex">\(E\)</span> 的特征标，而 <span class="arithmatex">\(q\)</span>、<span class="arithmatex">\(d\)</span> 是定理 III.1.1 中满足 <span class="arithmatex">\(Y \le x \le Y^{3/2}\)</span> 的素数；此时由该定理的 (a)、(b) 部分得 <span class="arithmatex">\(\log(Qqd) \le 2x^{\varepsilon/5}(\log x)^2\)</span>，而关于实零点的假设则是它的 (e) 部分取 <span class="arithmatex">\(M = 1\)</span>（见第 6 步；对一般的 <span class="arithmatex">\(Q\)</span> 取 <span class="arithmatex">\(M\)</span> 被 <span class="arithmatex">\(Q\)</span> 的奇部整除）。在第一部分以及第二部分的公式 (5.6) 中，常数 <span class="arithmatex">\(c'\)</span> 称为 <span class="arithmatex">\(\kappa\)</span>。</p>
+<p><em>三个引用的定理。</em> 证明见 Davenport [Dav00, 第 14、16、19 章] 与 Montgomery–Vaughan [MV07]：(Z1) 见定理 11.3，(Z2) 见定理 10.17，而 (Z3) 见定理 12.5 与 12.10 连同推论 12.11 之后的讨论（那里以略有不同的形式陈述）。Lean 开发把这三者全部证明。</p>
+<p>(Z1) 无零点区域（de la Vallée Poussin、Gronwall、Landau、Titchmarsh）。存在绝对常数 <span class="arithmatex">\(c_1 &gt; 0\)</span>，使得对每个 <span class="arithmatex">\(N \ge 1\)</span> 与每个模 <span class="arithmatex">\(N\)</span> 的特征标 <span class="arithmatex">\(\chi\)</span>，若 <span class="arithmatex">\(L(\rho,\chi) = 0\)</span> 且 <span class="arithmatex">\(\beta \ge 1 - c_1/\log(N(|\gamma|+2))\)</span>，则 <span class="arithmatex">\(\chi\)</span> 为实且非主，且 <span class="arithmatex">\(\rho\)</span> 为实。（对 <span class="arithmatex">\(N = 1\)</span>，这就是说 <span class="arithmatex">\(\zeta\)</span> 在该区域中无零点。）</p>
+<p>(Z2) 窗口中的零点。存在绝对常数 <span class="arithmatex">\(C_1\)</span>，使得对每个模 <span class="arithmatex">\(N\)</span> 的本原 <span class="arithmatex">\(\chi\)</span> 与每个实数 <span class="arithmatex">\(t\)</span>，满足 <span class="arithmatex">\(0 &lt; \beta &lt; 1\)</span> 且 <span class="arithmatex">\(|\gamma - t| \le 1\)</span> 的零点个数至多为 <span class="arithmatex">\(C_1\log(N(|t|+2))\)</span>。</p>
+<!-- p.62 -->
+
+<p>(Z3) 截断的显式公式。存在绝对常数 <span class="arithmatex">\(C_2\)</span>，使得对每个模 <span class="arithmatex">\(N\)</span> 的本原 <span class="arithmatex">\(\chi\)</span> 与 <span class="arithmatex">\(2 \le T \le u\)</span>，</p>
+<div class="arithmatex">\[\left|\psi_0(u,\chi) + \sum_{|\gamma| &lt; T}\frac{u^\rho}{\rho}\right| \le C_2\left(\frac{u\log^2(NuT)}{T} + \log(Nu) + \sum_{|\gamma|&lt;1}\frac{1}{|\rho|}\right), \tag{III.22}\]</div>
+<p>其中的和取遍满足 <span class="arithmatex">\(0 &lt; \beta &lt; 1\)</span> 的零点。</p>
+<p>我们还用到函数方程，形式为：若 <span class="arithmatex">\(\chi\)</span> 本原且 <span class="arithmatex">\(0 &lt; \beta &lt; 1\)</span>，则 <span class="arithmatex">\(1-\rho\)</span> 是 <span class="arithmatex">\(L(s,\bar\chi)\)</span> 的零点；并用到 Dirichlet 定理 <span class="arithmatex">\(L(1,\chi) \neq 0\)</span>。</p>
+<p><em>第 1 步：<span class="arithmatex">\(G_\chi\)</span> 的一个积分表示。</em> 对本原 <span class="arithmatex">\(\chi\)</span> 与 <span class="arithmatex">\(y \ge 1\)</span>，</p>
+<div class="arithmatex">\[G_\chi(y) = -y\int_y^\infty \psi_0(u,\chi)\frac{du}{u^2}. \tag{III.23}\]</div>
+<p><em>证明。</em> 令 <span class="arithmatex">\(\delta = 1\)</span>（若 <span class="arithmatex">\(\chi = 1\)</span>）、<span class="arithmatex">\(\delta = 0\)</span>（否则），于是 <span class="arithmatex">\(\psi_0(u,\chi) = \psi(u,\chi) - \delta u\)</span>，其中 <span class="arithmatex">\(\psi(u,\chi) = \sum_{n\le u}\Lambda(n)\chi(n)\)</span>。对实 <span class="arithmatex">\(s &gt; 1\)</span>，逐项积分 Dirichlet 级数得</p>
+<div class="arithmatex">\[H(s) = \int_1^\infty \psi_0(u,\chi)u^{-s-1}du = -\frac{1}{s}\frac{L'}{L}(s,\chi) - \frac{\delta}{s-1}. \tag{III.24}\]</div>
+<p>由下面的第 4 步（它不使用本步），<span class="arithmatex">\(|\psi_0(u,\chi)|u^{-2}\)</span> 可积；为此，对实 <span class="arithmatex">\(\chi\)</span> 只需某个无零点的区间 <span class="arithmatex">\((1-c_\chi,1)\)</span>，而它因 <span class="arithmatex">\(L(1,\chi) \neq 0\)</span> 而存在。故可在积分号下取 <span class="arithmatex">\(s \to 1^+\)</span>。对 <span class="arithmatex">\(\chi \neq 1\)</span> 这给出 <span class="arithmatex">\(H(1) = -\frac{L'}{L}(1,\chi)\)</span>，对 <span class="arithmatex">\(\chi = 1\)</span> 则给出 <span class="arithmatex">\(H(1) = -1-\gamma\)</span>，后者来自展开 <span class="arithmatex">\(-\frac{\zeta'}{\zeta}(s) = \frac{1}{s-1} - \gamma + O(s-1)\)</span>。另一方面，由部分求和，</p>
+<div class="arithmatex">\[y\int_1^y \psi(u,\chi)\frac{du}{u^2} = \sum_{n\le y}\Lambda(n)\chi(n)\left(\frac{y}{n}-1\right). \tag{III.25}\]</div>
+<p>于是 <span class="arithmatex">\(y\int_1^y \psi_0 u^{-2}du\)</span> 等于此和减去 <span class="arithmatex">\(\delta y\log y\)</span>。减去 <span class="arithmatex">\(yH(1)\)</span> 得 <span class="arithmatex">\(-y\int_y^\infty \psi_0 u^{-2}du = \sum_{n\le y}\Lambda(n)\chi(n)(y/n-1) - \delta y\log y - yH(1)\)</span>，它在两种情形下都是 <span class="arithmatex">\(G_\chi(y)\)</span>。<span class="arithmatex">\(G\)</span> 的定义中的常数 <span class="arithmatex">\(1+\gamma\)</span> 也正源于此。<span class="arithmatex">\(\square\)</span></p>
+<p><em>第 2 步：如所用形式的无零点区域。</em> 设 <span class="arithmatex">\(c_0 &gt; 0\)</span>，<span class="arithmatex">\(c = \min(c_1,c_0)\)</span>。设 <span class="arithmatex">\(\chi\)</span> 为模 <span class="arithmatex">\(N\)</span> 的特征标，<span class="arithmatex">\(\lambda \ge \max(1,\log N)\)</span>。若 <span class="arithmatex">\(\chi\)</span> 为实且非主，再假设 <span class="arithmatex">\(L(\beta,\chi) \neq 0\)</span> 对 <span class="arithmatex">\(1-c_0 &lt; \beta &lt; 1\)</span> 成立。则每个满足 <span class="arithmatex">\(\beta &lt; 1\)</span> 的零点 <span class="arithmatex">\(\rho\)</span> 都有</p>
+<div class="arithmatex">\[\beta \le 1 - \frac{c}{\lambda + \log(|\gamma|+3)}. \tag{III.26}\]</div>
+<p><em>证明。</em> 否则 <span class="arithmatex">\(\beta &gt; 1 - c_1/\log(N(|\gamma|+2))\)</span>，故由 (Z1)，<span class="arithmatex">\(\chi\)</span> 为实且非主，<span class="arithmatex">\(\rho = \beta\)</span> 为实。但此时 <span class="arithmatex">\(\beta &gt; 1 - c/(\lambda+\log 3) \ge 1 - c_0\)</span>，因为 <span class="arithmatex">\(c \le c_0\)</span> 且 <span class="arithmatex">\(\lambda \ge 1\)</span>；这与假设矛盾。<span class="arithmatex">\(\square\)</span></p>
+<p><em>零点不靠近 <span class="arithmatex">\(0\)</span>。</em> 若还有 <span class="arithmatex">\(\chi\)</span> 本原，则满足 <span class="arithmatex">\(0 &lt; \beta &lt; 1\)</span> 且 <span class="arithmatex">\(|\gamma| \le 2\)</span> 的零点有 <span class="arithmatex">\(\beta \ge c/(3\lambda)\)</span>。事实上 <span class="arithmatex">\(1-\rho\)</span> 是 <span class="arithmatex">\(L(s,\bar\chi)\)</span> 的零点，而 (III.26) 适用于 <span class="arithmatex">\(\bar\chi\)</span>（若 <span class="arithmatex">\(\bar\chi\)</span> 为实则它等于 <span class="arithmatex">\(\chi\)</span>）；故 <span class="arithmatex">\(1-\beta \le 1 - c/(\lambda+\log 5)\)</span>，而 <span class="arithmatex">\(\log 5 \le 2\lambda\)</span>。</p>
+<p><em>第 3 步：<span class="arithmatex">\(1/|\rho|\)</span> 之和。</em> 在第 2 步的假设下（<span class="arithmatex">\(\chi\)</span> 本原），对 <span class="arithmatex">\(T \ge 1\)</span>，</p>
+<div class="arithmatex">\[\sum_{|\gamma|&lt;T}\frac{1}{|\rho|} \le C_3(\lambda + \log T)^2, \qquad C_3 = 6C_1\left(\frac{9}{c}+4\right). \tag{III.27}\]</div>
+<p><em>证明。</em> 按 <span class="arithmatex">\(i = \lfloor|\gamma|\rfloor\)</span>、<span class="arithmatex">\(0 \le i \le T\)</span> 把零点分组。对以 <span class="arithmatex">\(\pm i\)</span> 为中心的两个窗口应用 (Z2)，每组至多有 <span class="arithmatex">\(2C_1\log(N(i+2)) \le 6C_1(\lambda+\log T)\)</span> 个零点。对 <span class="arithmatex">\(i \le 1\)</span>（即 <span class="arithmatex">\(|\gamma| &lt; 2\)</span>）用</p>
+<!-- p.63 -->
+<p><span class="arithmatex">\(1/|\rho| \le 1/\beta \le 3\lambda/c\)</span>；对 <span class="arithmatex">\(i \ge 2\)</span> 用 <span class="arithmatex">\(1/|\rho| \le 1/i\)</span>。因 <span class="arithmatex">\(\sum_{i \le T} 1/i \le 1 + \log T\)</span>，该和至多为 <span class="arithmatex">\(6C_1(\lambda+\log T)(6\lambda/c + 1 + \log T)\)</span>。<span class="arithmatex">\(\square\)</span></p>
+<p><em>第 4 步：<span class="arithmatex">\(\psi_0\)</span> 的界。</em> 在同样的假设下，存在仅依赖于 <span class="arithmatex">\(c_0\)</span> 的 <span class="arithmatex">\(C_4\)</span> 与 <span class="arithmatex">\(c_2 &gt; 0\)</span>，使得对 <span class="arithmatex">\(u \ge e\)</span>（记 <span class="arithmatex">\(v = \log u\)</span>），</p>
+<div class="arithmatex">\[|\psi_0(u,\chi)| \le C_4\,u\,(v+\lambda)^2\exp\left(-\frac{c_2 v}{\lambda + \sqrt{v}}\right). \tag{III.28}\]</div>
+<p><em>证明。</em> 在 (Z3) 中取 <span class="arithmatex">\(T = \exp(\sqrt{v})\)</span>；则 <span class="arithmatex">\(2 \le T \le u\)</span>。取 <span class="arithmatex">\(c_2 = \min(c/3,1)\)</span>，并令 <span class="arithmatex">\(\mathcal{E} = \exp(-c_2 v/(\lambda+\sqrt{v}))\)</span>。对 <span class="arithmatex">\(|\gamma| &lt; T\)</span> 有 <span class="arithmatex">\(\log(|\gamma|+3) \le \sqrt{v}+2\)</span>，故由 (III.26)，<span class="arithmatex">\(\beta \le 1 - c/(\lambda+\sqrt{v}+2) \le 1 - c_2/(\lambda+\sqrt{v})\)</span>，且 <span class="arithmatex">\(|u^\rho| \le u\mathcal{E}\)</span>。由第 3 步，<span class="arithmatex">\(\sum_{|\gamma|&lt;T}|u^\rho/\rho| \le C_3(\lambda+\sqrt{v})^2u\mathcal{E}\)</span>。(Z3) 的误差项：<span class="arithmatex">\(1/T = e^{-\sqrt{v}} \le \mathcal{E}\)</span>，因为 <span class="arithmatex">\(c_2 v/(\lambda+\sqrt{v}) \le \sqrt{v}\)</span>；且 <span class="arithmatex">\(\log(NuT) \le 2(v+\lambda)\)</span>，故第一项至多为 <span class="arithmatex">\(4(v+\lambda)^2u\mathcal{E}\)</span>。因 <span class="arithmatex">\(u\mathcal{E} \ge 1\)</span>，第二项至多为 <span class="arithmatex">\((v+\lambda)^2u\mathcal{E}\)</span>，第三项至多为 <span class="arithmatex">\(C_3\lambda^2u\mathcal{E}\)</span>。<span class="arithmatex">\(\square\)</span></p>
+<p><em>第 5 步：积分。</em> 设 <span class="arithmatex">\(A &gt; 0\)</span>，<span class="arithmatex">\(c' &gt; 0\)</span>。对充分大的 <span class="arithmatex">\(x\)</span>，若 <span class="arithmatex">\(y \ge \frac{1}{3}\exp(x^{\varepsilon/3})\)</span>，<span class="arithmatex">\(1 \le \lambda \le Ax^{\varepsilon/5}(\log x)^2\)</span>，且 (III.28) 对 <span class="arithmatex">\(u \ge y\)</span> 成立，则 <span class="arithmatex">\(y\int_y^\infty|\psi_0(u,\chi)|u^{-2}du \le y\exp(-c'x^{\varepsilon/8})\)</span>。</p>
+<p><em>证明。</em> 作代换 <span class="arithmatex">\(u = e^v\)</span>。该积分至多为 <span class="arithmatex">\(C_4\int_V^\infty (v+\lambda)^2\exp(-c_2 v/(\lambda+\sqrt{v}))\,dv\)</span>，其中 <span class="arithmatex">\(V = \log y \ge \frac{1}{2}x^{\varepsilon/3}\)</span>。对 <span class="arithmatex">\(v \ge \frac{1}{2}x^{\varepsilon/3}\)</span> 与充分大的 <span class="arithmatex">\(x\)</span> 有 <span class="arithmatex">\(\lambda \le v^{61/100}\)</span>，因为 <span class="arithmatex">\(v^{61/100} \ge 2^{-1}x^{\varepsilon/5}x^{\varepsilon/300}\)</span>，而 <span class="arithmatex">\(2A(\log x)^2 \le x^{\varepsilon/300}\)</span>。又有 <span class="arithmatex">\(\sqrt{v} \le v^{61/100}\)</span> 且 <span class="arithmatex">\(\lambda \le v\)</span>。因此指数至少为 <span class="arithmatex">\(\frac{c_2}{2}v^{39/100}\)</span>，且 <span class="arithmatex">\((v+\lambda)^2 \le 4v^2\)</span>。现在 <span class="arithmatex">\(v^{39/100} \ge \frac{1}{2}x^{13\varepsilon/100}\)</span>，故</p>
+<div class="arithmatex">\[\exp\left(-\frac{c_2}{2}v^{39/100}\right) \le \exp\left(-\frac{c_2}{8}x^{13\varepsilon/100}\right)\exp\left(-\frac{c_2}{4}v^{39/100}\right), \tag{III.29}\]</div>
+<p>而 <span class="arithmatex">\(\int_0^\infty v^2\exp\left(-\frac{c_2}{4}v^{39/100}\right)dv\)</span> 是有限常数。所以该积分至多是一个常数乘 <span class="arithmatex">\(\exp\left(-\frac{c_2}{8}x^{13\varepsilon/100}\right)\)</span>。因 <span class="arithmatex">\(\frac{13}{100} &gt; \frac{1}{8}\)</span>，对充分大的 <span class="arithmatex">\(x\)</span> 它至多为 <span class="arithmatex">\(\exp(-c'x^{\varepsilon/8})\)</span>。<span class="arithmatex">\(\square\)</span></p>
+<p><em>指数从哪里来。</em> 经典的节省是 <span class="arithmatex">\(\exp(-c\log y/(\log N + \sqrt{\log y}))\)</span>。此处 <span class="arithmatex">\(\log N\)</span> 约为 <span class="arithmatex">\(x^{\varepsilon/5}\)</span>，<span class="arithmatex">\(\log y\)</span> 约为 <span class="arithmatex">\(x^{\varepsilon/3}\)</span>，故节省为 <span class="arithmatex">\(\exp(-x^{\varepsilon/3-\varepsilon/5-o(1)})\)</span>，而 <span class="arithmatex">\(\frac{1}{3}-\frac{1}{5} = \frac{2}{15} &gt; \frac{1}{8}\)</span>。</p>
+<p><em>第 6 步：例外零点。</em> 剩下要给出仅依赖于 <span class="arithmatex">\(B\)</span> 的 <span class="arithmatex">\(c_0 &gt; 0\)</span>，使得每个导子 <span class="arithmatex">\(N \mid Qqd\)</span> 的实本原特征标 <span class="arithmatex">\(\chi \neq 1\)</span> 在 <span class="arithmatex">\((1-c_0,1)\)</span> 中无零点。</p>
+<p>(i) <span class="arithmatex">\(N\)</span> 被 <span class="arithmatex">\(q\)</span> 或 <span class="arithmatex">\(d\)</span> 整除。这就是定理的假设，其中常数为 <span class="arithmatex">\(\frac{1}{400}\)</span>。</p>
+<p>(ii) <span class="arithmatex">\(N\)</span> 与 <span class="arithmatex">\(qd\)</span> 互素。此时 <span class="arithmatex">\(N \mid Q\)</span>。实本原特征标的导子不被 <span class="arithmatex">\(16\)</span> 整除，也不被奇素数的平方整除。（若 <span class="arithmatex">\(p^2 \mid N\)</span> 而 <span class="arithmatex">\(p\)</span> 为奇，则每个 <span class="arithmatex">\(u \equiv 1 \bmod N/p\)</span> 都是模 <span class="arithmatex">\(N\)</span> 的平方：<span class="arithmatex">\(1 + \frac{N}{p}t \equiv \left(1 + \frac{N}{p}\cdot\frac{t(p+1)}{2}\right)^2\)</span>。于是 <span class="arithmatex">\(\chi(u) = 1\)</span>，<span class="arithmatex">\(\chi\)</span> 可定义于模 <span class="arithmatex">\(N/p\)</span>。类似地，当 <span class="arithmatex">\(16 \mid N\)</span> 时 <span class="arithmatex">\(1 + \frac{N}{2}t \equiv \left(1+\frac{N}{4}t\right)^2\)</span>。）所以 <span class="arithmatex">\(N\)</span> 整除 <span class="arithmatex">\(8\)</span> 乘以 <span class="arithmatex">\(Q\)</span> 的奇部，且 <span class="arithmatex">\(N \le 8B\)</span>。导子至多为 <span class="arithmatex">\(8B\)</span> 的特征标只有有限个。对每一个，<span class="arithmatex">\(L(1,\chi) \neq 0\)</span> 且 <span class="arithmatex">\(L(s,\chi)\)</span> 连续，故 <span class="arithmatex">\(L(\beta,\chi) \neq 0\)</span> 于某个区间 <span class="arithmatex">\((1-c_\chi,1]\)</span> 上。令 <span class="arithmatex">\(c_0\)</span> 为这些 <span class="arithmatex">\(c_\chi\)</span> 与 <span class="arithmatex">\(\frac{1}{400}\)</span> 中的最小者。（对 <span class="arithmatex">\(\zeta\)</span> 只出现导子为 <span class="arithmatex">\(4\)</span> 与 <span class="arithmatex">\(8\)</span> 的实特征标。该常数可用 §III.1 的 (Q1) 显式地表为 <span class="arithmatex">\(B\)</span> 的函数：导子 <span class="arithmatex">\(N \le 8B\)</span> 的特征标的实零点 <span class="arithmatex">\(\beta\)</span> 满足 <span class="arithmatex">\(1-\beta \ge \min(c_1/\log(3N), c/N)\)</span>。）</p>
+<p><em>定理 III.1.1 的 (e) 部分如何给出 (i)。</em> 导子 <span class="arithmatex">\(N \mid Qqd\)</span> 且被 <span class="arithmatex">\(q\)</span> 或 <span class="arithmatex">\(d\)</span> 整除的实本原特征标 <span class="arithmatex">\(\chi\)</span> 分解为 <span class="arithmatex">\(\rho\chi_q^i\chi_d^j\)</span>，其中 <span class="arithmatex">\((i,j) \neq (0,0)\)</span>，<span class="arithmatex">\(\rho\)</span> 是导子整除 <span class="arithmatex">\(8\)</span> 乘以 <span class="arithmatex">\(Q\)</span> 的奇部的实本原特征标。(e) 部分在实轴上说 <span class="arithmatex">\(L(\beta,\chi) \neq 0\)</span> 对 <span class="arithmatex">\(\beta &gt; 1 - \frac{1}{400}\)</span> 成立。</p>
+<p><em>结论。</em> 设 <span class="arithmatex">\(\chi\)</span> 为本原特征标、导子 <span class="arithmatex">\(N \mid Qqd\)</span>，且 <span class="arithmatex">\(\lambda = \max(1,\log N) \le 3x^{\varepsilon/5}(\log x)^2\)</span>。由第 6 步，第 2 步的假设以 <span class="arithmatex">\(c_0\)</span> 成立。故 (III.28) 对所有 <span class="arithmatex">\(u \ge e\)</span> 成立，而第 1 步与第 5 步给出定理。<span class="arithmatex">\(\square\)</span></p>
+<p><em>评注。</em> Lean 证明从 Siegel–Walfisz 定理获得第 1 步中的极限以及积分的收敛性。上面的论证对所说的那一个特征标只用到 (III.28)。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>

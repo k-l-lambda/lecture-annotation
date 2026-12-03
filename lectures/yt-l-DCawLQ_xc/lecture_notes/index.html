@@ -1,0 +1,5980 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="课程注解 - 自动生成的课程笔记与深度解析">
+      
+      
+      
+        <link rel="canonical" href="https://k-l-lambda.github.io/lecture-annotation/lectures/yt-l-DCawLQ_xc/lecture_notes/">
+      
+      
+        <link rel="prev" href="../../yt-1Q9OEbnT7Jk/lecture_notes/">
+      
+      
+        <link rel="next" href="../../yt-3I9kQKmsijQ/lecture_notes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第6讲 - Lecture Annotation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/ebooks-section.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/tutor.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/lilylet.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/trinket.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#自守形式的解析理论-第6讲" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Lecture Annotation" class="md-header__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lecture Annotation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第6讲
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到暗色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到暗色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到亮色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到亮色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lecture Annotation" class="md-nav__button md-logo" aria-label="Lecture Annotation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lecture Annotation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于对称性的物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基于对称性的物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-GsHnm-Q7wHQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 对称性：物理学的终极秘密
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-02NJOnDcSpM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 狭义相对论核心思想
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-yqzjq6goYWQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 理解闵可夫斯基时空
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-xiEGTlJDStw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 群论：对称性的语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-FdgRvHwxQ3o/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 二维旋转的两种数学表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-Ec8TA0r5I20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 旋转矩阵和四元数：解构三维空间旋转
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-AbzcH_RIfkU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 从李群到李代数：连续对称性的生成元
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-dY8XXo0r4Es/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 李代数李群的抽象定义及其表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-V3bRPmsJ-Ik/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 SU2李代数有限维不可约表示：通向量子力学的隐秘通道
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-JRZfJJi6YuA/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 洛伦兹群O1,3：揭示时空对称性的数学结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-yIiK6C0CqJQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 洛伦兹群表示论：从生成元到外尔旋量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-tG4rh6bvmT4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 旋量形式体系和范德瓦尔登记号
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-r_iCQ3U8KJ4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 旋量对称性与场表示：从微观粒子到时空场论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-MCmp3QUStKE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 庞加莱群：基本粒子的数学指纹
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-T8Zxp9Nr34Y/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 物理学的万能框架：拉格朗日形式体系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-se56XiBhic4/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 物理学深层逻辑：对称性和守恒律的纽带
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-myVqll47vZI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第17课 诺特定理：粒子伽利略Boost和场论平移对称性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    李群李代数-梁灿彬
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    李群李代数-梁灿彬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-mG3KzhwXS1k/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第24讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-LJQo6MWklDo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第25讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-0T4wKkyWVeM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第26讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-GyD0_xA0fyU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第27讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-PE5KYG9U4LM/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第28讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-zYIIy2y-OnQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第29讲 酉群（续）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自守形式的解析理论-黄炳荣
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    自守形式的解析理论-黄炳荣
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-ZyvNoLxIt0M/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-538ao8W4wNo/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-r4wZlmXq-xQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-ezdcKh9PAsI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-1Q9OEbnT7Jk/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 1：Rankin–Selberg方法的展开技巧与历史动机
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 1：Rankin–Selberg方法的展开技巧与历史动机">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-方法的精髓unfolding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 方法的精髓：unfolding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-历史动机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 历史动机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-设定与问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 设定与问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-具体的选取varphi--yk-fbar-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 具体的选取：\(\varphi = y^k f\bar g\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 2：常数项的Mellin变换与傅里叶正交性计算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 2：常数项的Mellin变换与傅里叶正交性计算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一出发点对常数项而非-φ-做-mellin-变换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、出发点：对常数项而非 φ 做 Mellin 变换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#二代入-fourier-展开对-x-的积分就是正交性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、代入 Fourier 展开，对 \(x\) 的积分就是正交性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三对-y-积分又是指数函数的-mellin-变换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、对 \(y\) 积分：又是指数函数的 Mellin 变换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#四并入-xi2s-后的最终形式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、并入 \(\xi(2s)\) 后的最终形式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 3：Rankin–Selberg L函数的定义与解析性质
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 3：Rankin–Selberg L函数的定义与解析性质">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-拆成无穷-place与算术两部分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 拆成「无穷 place」与「算术」两部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-定理完备-l-函数的解析性质" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 定理：完备 \(L\) 函数的解析性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-留数极点只在-fg-不正交时出现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 留数：极点只在 \(f,g\) 不正交时出现
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-两套记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 两套记号
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 4：不同权重、高阶群推广与极点判据
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 4：不同权重、高阶群推广与极点判据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一f-与-g-权不同时l-函数照样存在" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、\(f\) 与 \(g\) 权不同时，\(L\) 函数照样存在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#二s1-的极点判据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、\(s=1\) 的极点判据
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三推广到高阶群" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、推广到高阶群
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#板书说明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        板书说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 5：傅里叶系数二阶矩与卷积系数求和的转化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 5：傅里叶系数二阶矩与卷积系数求和的转化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#定理-1二阶矩" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理 1（二阶矩）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#卷积系数-lambda_ftimesbar-f-及其反演练习" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积系数 \(\lambda_{f\times\bar f}\) 及其反演（练习）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#定理-2-与定理-2--定理-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理 2 与“定理 2 ⇒ 定理 1”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么先证定理-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么先证定理 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 6：利用莫比乌斯反演还原二阶矩渐近公式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 6：利用莫比乌斯反演还原二阶矩渐近公式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第一步把部分和写成两重和" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步：把部分和写成两重和
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第二步对内层和套用定理2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步：对内层和套用定理2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第三步主项补全级数再减尾巴" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步：主项——补全级数再减尾巴
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 7：二分区间分解、光滑截断与逼近误差
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 7：二分区间分解、光滑截断与逼近误差">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-二分区间分解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 二分区间分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-光滑化smoothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 光滑化（smoothing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-替换的误差控制两种办法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 替换的误差控制：两种办法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 8：Mellin逆变换、积分移线与留数主项
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 8：Mellin逆变换、积分移线与留数主项">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-mellin-变换与逆变换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Mellin 变换与逆变换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-把光滑和写成-l-函数的积分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 把光滑和写成 \(L\) 函数的积分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-积分移线operatornameres2tooperatornameres-tfrac12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 积分移线：\(\operatorname{Re}s=2\to\operatorname{Re}s=-\tfrac12\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-目标" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 目标
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 9：光滑权函数的导数界与有效积分范围
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 9：光滑权函数的导数界与有效积分范围">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么移到-re-s0-而不是-re-s12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么移到 Re \(s&lt;0\) 而不是 Re \(s=1/2\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#余项积分的定义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        余项积分的定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#权函数-w-的解析性质" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        权函数 \(W\) 的解析性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#反复分部积分widetilde-ws-的衰减" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        反复分部积分：\(\widetilde W(s)\) 的衰减
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#推论有效积分范围" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推论：有效积分范围
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 10：函数方程、振荡积分与三分之五误差指数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 10：函数方程、振荡积分与三分之五误差指数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-函数方程从-operatornameres-varepsilon-到-operatornameres1varepsilon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 函数方程：从 \(\operatorname{Re}s=-\varepsilon\) 到 \(\operatorname{Re}s=1+\varepsilon\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-stirling-公式大小--振荡" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Stirling 公式：大小 + 振荡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-对-t-做光滑二进分解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 对 \(t\) 做光滑二进分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-二阶导数判别法archimedean-的平方根相消" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 二阶导数判别法（Archimedean 的平方根相消）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-优化-y得到指数-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 优化 \(Y\)：得到指数 \(3/5\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-3I9kQKmsijQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-Zen_9ld9lBI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    量子场论-贾宇
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    量子场论-贾宇
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-bfqAcaTjxjI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第64讲【相互作用量子化】Gell Mann Low公式的应用及 真空泡泡图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-1i__ZnZHXV0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第65讲【相互作用量子化】两点关联函数 Kallen Lehmann谱表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-9fTHodxfvm0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第66讲【相互作用量子化】场强重整化常数 LSZ约化公式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-_2G-v6mio3g/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第67讲【相互作用量子化】Z2的定义 振幅的软光子极限 eikonal近似 软定理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-Yln20-XZcbU/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第68讲
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-W22-Yy0UFP0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第69讲【重整化理论】紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    现代经典物理学
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    现代经典物理学
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-BYKhAbcMMg8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1课 物理定律的几何剧本
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-XT8CoS4083U/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2课 张量的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-cssdpuXtJsg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3课 张量的分量表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-RYaLL-k_T64/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4课 张量微积分的几何视角
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-VQLgViI2p20/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5课 解读应力张量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-qwCgsYJ5MRE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6课 狭义相对论的几何观
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-h-cGRfMg0o0/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7课 时空中的粒子动力学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-WrFbRjuOdNw/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8课 掌握时空语言：张量和指标体操
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-vb7k2MXbLGE/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9课 洛伦兹变换：重塑时空认知
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-YWU5tM5-4RI/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10课 闵氏时空上微分和电动力学几何本质
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-wRx8DncELqc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11课 闵氏时空的体积、积分与守恒律
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-xh4YtPDDEK8/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12课 应力 能量张量和4 动量守恒
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-c5LLj0IMkmQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13课 统计物理学与动理学理论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-YsO39CIizQQ/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14课 相空间中的相对论分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-NLFv1ZeAvkg/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第15课 等离子体、光子和量子态三种不同粒子系统的分布函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../yt-ggNqDCZwJuc/lecture_notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第16课 热平衡分布函数：从理论到宇宙观测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#目录" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 1：Rankin–Selberg方法的展开技巧与历史动机
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 1：Rankin–Selberg方法的展开技巧与历史动机">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-方法的精髓unfolding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 方法的精髓：unfolding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-历史动机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 历史动机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-设定与问题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 设定与问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-具体的选取varphi--yk-fbar-g" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 具体的选取：\(\varphi = y^k f\bar g\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 2：常数项的Mellin变换与傅里叶正交性计算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 2：常数项的Mellin变换与傅里叶正交性计算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一出发点对常数项而非-φ-做-mellin-变换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、出发点：对常数项而非 φ 做 Mellin 变换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#二代入-fourier-展开对-x-的积分就是正交性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、代入 Fourier 展开，对 \(x\) 的积分就是正交性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三对-y-积分又是指数函数的-mellin-变换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、对 \(y\) 积分：又是指数函数的 Mellin 变换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#四并入-xi2s-后的最终形式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、并入 \(\xi(2s)\) 后的最终形式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 3：Rankin–Selberg L函数的定义与解析性质
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 3：Rankin–Selberg L函数的定义与解析性质">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-拆成无穷-place与算术两部分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 拆成「无穷 place」与「算术」两部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-定理完备-l-函数的解析性质" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 定理：完备 \(L\) 函数的解析性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-留数极点只在-fg-不正交时出现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 留数：极点只在 \(f,g\) 不正交时出现
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-两套记号" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 两套记号
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 4：不同权重、高阶群推广与极点判据
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 4：不同权重、高阶群推广与极点判据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#一f-与-g-权不同时l-函数照样存在" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、\(f\) 与 \(g\) 权不同时，\(L\) 函数照样存在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#二s1-的极点判据" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、\(s=1\) 的极点判据
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#三推广到高阶群" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、推广到高阶群
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#板书说明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        板书说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 5：傅里叶系数二阶矩与卷积系数求和的转化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 5：傅里叶系数二阶矩与卷积系数求和的转化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#定理-1二阶矩" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理 1（二阶矩）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#卷积系数-lambda_ftimesbar-f-及其反演练习" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卷积系数 \(\lambda_{f\times\bar f}\) 及其反演（练习）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#定理-2-与定理-2--定理-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理 2 与“定理 2 ⇒ 定理 1”
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么先证定理-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么先证定理 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 6：利用莫比乌斯反演还原二阶矩渐近公式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 6：利用莫比乌斯反演还原二阶矩渐近公式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第一步把部分和写成两重和" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第一步：把部分和写成两重和
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第二步对内层和套用定理2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第二步：对内层和套用定理2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#第三步主项补全级数再减尾巴" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三步：主项——补全级数再减尾巴
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 7：二分区间分解、光滑截断与逼近误差
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 7：二分区间分解、光滑截断与逼近误差">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-二分区间分解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 二分区间分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-光滑化smoothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 光滑化（smoothing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-替换的误差控制两种办法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 替换的误差控制：两种办法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#小结_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        小结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 8：Mellin逆变换、积分移线与留数主项
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 8：Mellin逆变换、积分移线与留数主项">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-mellin-变换与逆变换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Mellin 变换与逆变换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-把光滑和写成-l-函数的积分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 把光滑和写成 \(L\) 函数的积分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-积分移线operatornameres2tooperatornameres-tfrac12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 积分移线：\(\operatorname{Re}s=2\to\operatorname{Re}s=-\tfrac12\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-目标" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 目标
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 9：光滑权函数的导数界与有效积分范围
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 9：光滑权函数的导数界与有效积分范围">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#为什么移到-re-s0-而不是-re-s12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        为什么移到 Re \(s&lt;0\) 而不是 Re \(s=1/2\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#余项积分的定义" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        余项积分的定义
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#权函数-w-的解析性质" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        权函数 \(W\) 的解析性质
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#反复分部积分widetilde-ws-的衰减" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        反复分部积分：\(\widetilde W(s)\) 的衰减
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#推论有效积分范围" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推论：有效积分范围
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#段落-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        段落 10：函数方程、振荡积分与三分之五误差指数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段落 10：函数方程、振荡积分与三分之五误差指数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#注解_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        注解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-函数方程从-operatornameres-varepsilon-到-operatornameres1varepsilon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 函数方程：从 \(\operatorname{Re}s=-\varepsilon\) 到 \(\operatorname{Re}s=1+\varepsilon\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-stirling-公式大小--振荡" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Stirling 公式：大小 + 振荡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-对-t-做光滑二进分解" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 对 \(t\) 做光滑二进分解
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-二阶导数判别法archimedean-的平方根相消" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 二阶导数判别法（Archimedean 的平方根相消）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-优化-y得到指数-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 优化 \(Y\)：得到指数 \(3/5\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="自守形式的解析理论-第6讲">自守形式的解析理论 第6讲<a class="headerlink" href="#自守形式的解析理论-第6讲" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>自动生成的课程注解文档（共 10 段）</p>
+</blockquote>
+<h2 id="目录">目录<a class="headerlink" href="#目录" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#段落-1">00:00:02 Rankin–Selberg方法的展开技巧与历史动机</a></li>
+<li><a href="#段落-2">00:05:46 常数项的Mellin变换与傅里叶正交性计算</a></li>
+<li><a href="#段落-3">00:12:59 Rankin–Selberg L函数的定义与解析性质</a></li>
+<li><a href="#段落-4">00:19:32 不同权重、高阶群推广与极点判据</a></li>
+<li><a href="#段落-5">00:23:38 傅里叶系数二阶矩与卷积系数求和的转化</a></li>
+<li><a href="#段落-6">00:30:52 利用莫比乌斯反演还原二阶矩渐近公式</a></li>
+<li><a href="#段落-7">00:34:16 二分区间分解、光滑截断与逼近误差</a></li>
+<li><a href="#段落-8">00:42:01 Mellin逆变换、积分移线与留数主项</a></li>
+<li><a href="#段落-9">00:47:20 光滑权函数的导数界与有效积分范围</a></li>
+<li><a href="#段落-10">00:55:02 函数方程、振荡积分与三分之五误差指数</a></li>
+</ul>
+<hr />
+<h2 class="tutor-section" id="段落-1">段落 1：Rankin–Selberg方法的展开技巧与历史动机<a class="headerlink" href="#段落-1" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:00:02 ~ 00:05:46</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+我先说一下
+就说
+什么叫Running Cycle方法
+所以
+其实所谓的
+Running Cycle方法可能
+现在大大历史也就是所谓的unfolding
+就说
+本来就是证明了这一步技巧
+就说你把这个球核
+跟这个不同FMD
+拼到一块儿
+变成一个新的
+更小的一个群
+这个Fundament Domain最终你给出来以后
+其实XY这两个变量就完全分离了
+对不对
+你分离以后
+就是说你这一个二重的就变一重了
+所以就是说你单独做就行
+所以大概就是这一步技巧
+所以就是说
+这个英语里面叫所谓 Unfolding
+把这个不同的东西叠到一块
+构造一个更好的一个Fundament Domain
+更容易的这个Fundament Domain
+这一步应该就是
+Running Cycle方法的精髓
+你从积分的角度来看的话
+你就理解unfolding这一块
+就是RankingCyborg的方法
+一会儿我们会讲
+我们现在就讲
+它的一个最核心的应用
+就是说Ranking跟Cyborg
+它们俩是独立做的
+那个时候是在二战
+就是说Ranking是在1939年
+做这个事
+至少发表是这个时候
+然后Cyborg是在1940年发表的
+就说这个
+那个时候还在二战
+就说他们都是独立的
+就说这个
+他们实际上真正关心的问题是什么呢
+就说这个
+他们真正关心的
+其实就是弗列系数的这个君子
+因为那个时候
+这个Ramann-Nugent猜想没有被证出来
+就是独立那个结果
+那个时候是还没有
+对
+而且这个
+甚至连这个
+昨天讲的这个
+Kowalski讲的这个
+克罗斯曼河的这个
+最优的这个上界
+也是不知道的
+那个是唯一
+在这个1948年左右挣出来的
+所以就说在那个之前
+就是说所有工具
+代入解核的工具
+都没有发展到这个
+比解析的方法更好的程度
+所以就是说
+这个解析的方法
+去挣这个弗里亚系数的上界
+就是说是他们那个年代的
+这个核心问题之一
+那个时候Cyborg应该也是刚出道了
+基本上就是他最早的几篇文章之一
+所以这里面就是说
+他们最早关心的其实就是说
+如果我F1
+是一个全是k的模型式
+就是n
+就是间形式吧
+比如说
+然后我用这个rho
+做伏地线系数
+然后我这个做一个nomalize
+然后是enz
+所以这个rho f
+就是这个f的伏地线系数
+如果这个f跟g
+都是这个sk里边
+对
+然后就是说
+我们知道l行数
+邦格尔这个l行数
+我们是非常清楚的
+所以就是N大于1对吧
+然后是ns
+我们用row对吧
+row fn这个样子
+就是说我们拿这个
+弗利尔系数出来
+可以构造这个L行数
+这个大家非常熟悉了已经
+就是说Hack就已经
+把它研究清楚了
+但是就是说一个
+很自然的一个问题就是
+比如说这个
+对于当时来讲
+一个很自然的一个问题
+就是说这个
+咱现在大家都已经知道了
+就是N大于1
+ns
+如果我把这个row f
+一种是比如说做平方
+或者说我再跟这个肉G
+或者说加8不加8都无所谓的
+就是说这个乘到一块以后
+就是你单个拿出来都是一个二行数
+就是说我把它乘到一块以后
+去生成这个第一块级数
+它会是什么样的
+就是它有没有很好的解析性子
+就是说这个东西
+关于S是个变量的时候
+就是说它有怎么样的一个解析性子
+这是人们关心的
+为什么呢
+就是说这个
+因为我们也没讲这个数字定理证明
+所以就是说很核心的就是说
+你研究清楚这个东西以后
+你自然而然就会对它的这个
+这个系数的这个均值就有一定的结果
+就是说你用拍人公式你很自然就知道
+你如果知道数字定理的话
+就是你用拍人公式的话这个东西
+一个均值的话其实就跟这个
+它的解析性是完全挂钩的
+所以相当于说这个
+其实这个
+Ranke & Seibberg他们那个原始的文章里面
+其实是真正想做的就是这个东西
+所以相当于说
+这个真正的这个费
+那个是后面总结出来的费
+最早这个
+这个Ranking和Cyborg的文章里面
+最早Ranking的那个文章应该是
+应该是英文的
+我大概读过
+那这个Cyborg这个我好像没去check过
+可能细节不够
+细节不多
+就是说这个费
+其实本质上就取成这个Y的case方
+就是做这个f跟g
+这个peter's norm的那个函数
+有y的case方
+然后fz
+然后g
+z的一把
+就是你现在把这个phi
+就取成它
+然后之前我们证明
+它这个peter's norm
+是一个well defined的时候
+我们说这个函数
+它是一个automorphic
+对吧
+没事吧
+所以这个可以
+自己再验证一下
+就是说这是一个
+自首的一个函数
+所以就是说
+我们把这个ranging symbol
+就是这一套东西,就是两个表达式,就是lambda s 这个两个表达式,都对这个 phi,具体的这个 phi去做一下,
+就是说看一下我们得到的是一个什么效果,可以吧?这也是他们最原始这个方法真正做的东西。
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:01:18] <img alt="frame_000078.3.jpg" src="../frames/frame_000078.3.jpg" /></p>
+<p>[00:03:11] <img alt="frame_000191.8.jpg" src="../frames/frame_000191.8.jpg" /></p>
+<p>[00:04:54] <img alt="frame_000294.9.jpg" src="../frames/frame_000294.9.jpg" /></p>
+<h3 id="注解">注解<a class="headerlink" href="#注解" title="Permanent link">&para;</a></h3>
+<p>这一段先说明 Rankin–Selberg 方法的技术核心 <strong>unfolding（展开）</strong>，再交代 Rankin 与 Selberg 最初想解决的问题：模形式 Fourier 系数的均值。最后选定一个具体的自守函数 <span class="arithmatex">\(\varphi\)</span>，准备代入前面的一般公式。</p>
+<h3 id="1-方法的精髓unfolding">1. 方法的精髓：unfolding<a class="headerlink" href="#1-方法的精髓unfolding" title="Permanent link">&para;</a></h3>
+<p>字幕中的“Running Cycle / RankingCyborg”是 <strong>Rankin–Selberg</strong> 的误识别，“球核”应为“求和”，“Fundament Domain”即基本区域（fundamental domain）。</p>
+<p>截图中间一块板书的标题是“§3.2 The Rankin–Selberg method”。下面是一个定理，形如</p>
+<div class="arithmatex">\[
+\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi(z)\,E(z,s)\,\frac{dx\,dy}{y^2},
+\]</div>
+<p>并注明 <span class="arithmatex">\(\Lambda(s)\)</span> 先对 <span class="arithmatex">\(\operatorname{Re}s&gt;1\)</span> 定义，之后有亚纯延拓，在 <span class="arithmatex">\(s=1\)</span> 处的留数与 <span class="arithmatex">\(\int\varphi\,d\mu\)</span> 成正比。右侧板书有函数方程 <span class="arithmatex">\(\Lambda(s)=\Lambda(1-s)\)</span> 以及证明过程。这些板书在本段开始前已经写好，本段只是口头回顾其中的关键一步（板书细节在截图中不完全清晰）。</p>
+<p>关键一步如下。Eisenstein 级数 <span class="arithmatex">\(E(z,s)\)</span> 本身是对 <span class="arithmatex">\(\Gamma_\infty\backslash\Gamma\)</span> 的求和。把这个求和与 <span class="arithmatex">\(\Gamma\backslash\mathbb H\)</span> 上的积分“拼到一起”，就把两者合并为在更小的群 <span class="arithmatex">\(\Gamma_\infty\)</span> 的基本区域上的积分：</p>
+<div class="arithmatex">\[
+\int_{\Gamma\backslash\mathbb H}\varphi(z)\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(\operatorname{Im}\gamma z)^s\,d\mu
+=\int_{\Gamma_\infty\backslash\mathbb H}\varphi(z)\,y^s\,d\mu
+=\int_0^\infty\!\!\int_0^1\varphi(x+iy)\,y^{s-2}\,dx\,dy .
+\]</div>
+<p><span class="arithmatex">\(\Gamma_\infty\backslash\mathbb H\)</span> 的基本区域是带状区域 <span class="arithmatex">\(\{0\le x\le1,\ y&gt;0\}\)</span>，在这里变量 <span class="arithmatex">\(x\)</span> 与 <span class="arithmatex">\(y\)</span> 完全分离：
+- 对 <span class="arithmatex">\(x\)</span> 的积分单独完成，得到 <span class="arithmatex">\(\varphi\)</span> 的常数项 <span class="arithmatex">\(\varphi_0(y)\)</span>；
+- 原来的二重积分于是化为一重积分，即 <span class="arithmatex">\(\varphi_0\)</span> 的 Mellin 变换 <span class="arithmatex">\(\int_0^\infty \varphi_0(y)\,y^{s-2}\,dy\)</span>。</p>
+<p>“把不同的东西叠到一块，得到一个更容易的基本区域”，这就是 Rankin–Selberg 方法的精髓。</p>
+<h3 id="2-历史动机">2. 历史动机<a class="headerlink" href="#2-历史动机" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Rankin 在 1939 年（至少发表于此时）、Selberg 在 1940 年各自独立做出这一方法，当时正值二战。这是 Selberg 最早的几篇文章之一。</li>
+<li>当时的核心问题之一，是用解析方法估计<strong>模形式 Fourier 系数的上界与均值</strong>。背景是：</li>
+<li>Ramanujan 猜想尚未证明（后由 Deligne 证明；字幕“Ramann-Nugent”）；</li>
+<li>Kloosterman 和（字幕“克罗斯曼河”）的最优上界，即 Weil 界，约在 1948 年才得到。</li>
+</ul>
+<p>因此在那之前，代数几何工具还没有超过解析方法，解析方法是当时的主要手段。</p>
+<h3 id="3-设定与问题">3. 设定与问题<a class="headerlink" href="#3-设定与问题" title="Permanent link">&para;</a></h3>
+<p>截图 3 左上板书如下：</p>
+<div class="arithmatex">\[
+f(z)=\sum_{n\ge1}\rho_f(n)\,n^{\frac{k-1}{2}}\,e(nz),\qquad f,g\in S_k ,
+\]</div>
+<p>其中 <span class="arithmatex">\(S_k\)</span> 是权 <span class="arithmatex">\(k\)</span> 的尖形式空间（字幕“间形式”即尖形式），<span class="arithmatex">\(\rho_f(n)\)</span> 是归一化的 Fourier 系数（字幕“伏地线系数/弗列系数”）。</p>
+<p>Hecke 已经把标准 <span class="arithmatex">\(L\)</span> 函数研究清楚了：</p>
+<div class="arithmatex">\[
+L(f,s)=\sum_{n\ge1}\frac{\rho_f(n)}{n^s}.
+\]</div>
+<p>板书上标为 <strong>Question</strong> 的自然问题是：把两个系数相乘再构造 Dirichlet 级数$$，
+\sum_{n\ge1}\frac{\rho_f(n)\,\overline{\rho_g(n)}}{n^s}\quad\Big(\text{或 } g=f \text{ 时的 }\sum_{n\ge1}\frac{|\rho_f(n)|<sup>2}{n</sup>s}\Big),</p>
+<p>[
+它作为 <span class="arithmatex">\(s\)</span> 的函数有怎样的解析性质？共轭加不加都无所谓。</p>
+<p>这个问题之所以重要，在于它直接给出系数的均值。由 Perron 公式，<span class="arithmatex">\(\sum_{n\le X}|\rho_f(n)|^2\)</span> 的渐近行为完全由上述级数的解析性质决定（极点、延拓、增长性），思路与素数定理的证明类似。这正是 Rankin 和 Selberg 原始文章真正想做的事。后来抽象出来的、对一般自守函数 <span class="arithmatex">\(\varphi\)</span> 的表述，是事后总结的形式。</p>
+<h3 id="4-具体的选取varphi--yk-fbar-g">4. 具体的选取：<span class="arithmatex">\(\varphi = y^k f\bar g\)</span><a class="headerlink" href="#4-具体的选取varphi--yk-fbar-g" title="Permanent link">&para;</a></h3>
+<p>截图 3 左下板书写着“<span class="arithmatex">\(\varphi(z)=y^k\cdots\)</span>”，即取
+]</p>
+<p>\varphi(z)=y^k\,f(z)\,\overline{g(z)} .</p>
+<p>[
+这正是 Petersson 内积 <span class="arithmatex">\(\langle f,g\rangle\)</span> 中的被积函数（字幕“peter's norm”）。此前验证 Petersson 内积良定义时，已经说明它在 <span class="arithmatex">\(\Gamma\)</span> 作用下不变，即是自守函数；可以自己再验证一遍。</p>
+<p>接下来要把第 1 部分中 <span class="arithmatex">\(\Lambda(s)\)</span> 的两个表达式都对这个具体的 <span class="arithmatex">\(\varphi\)</span> 计算出来：一个是 <span class="arithmatex">\(\xi(2s)\int\varphi E\)</span>，另一个是常数项的 Mellin 变换。看会得到什么结果，这也正是原始方法真正做的事。</p>
+<p><strong>小结</strong>：Rankin–Selberg 方法的核心，是借助 Eisenstein 级数做 unfolding，把 <span class="arithmatex">\(\Gamma\backslash\mathbb H\)</span> 上的积分化为常数项的 Mellin 变换。它最初的目标，是通过选取 <span class="arithmatex">\(\varphi=y^kf\bar g\)</span>，研究 <span class="arithmatex">\(\sum\rho_f(n)\overline{\rho_g(n)}n^{-s}\)</span> 的解析性质，从而得到 Fourier 系数的均值估计。</p>
+<hr />
+<h2 class="tutor-section" id="段落-2">段落 2：常数项的Mellin变换与傅里叶正交性计算<a class="headerlink" href="#段落-2" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:05:46 ~ 00:12:59</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+所以一方面我们有这个东西,就是说这个 s ,就是对这个固定这个 phi 以后,对吧?
+所以一方面我们有这个东西是一个Z2s
+然后它是一个没令变换
+零到无穷
+然后是这个Y的
+相当于K字方
+然后是Fz
+G8z
+然后是这个Y的S-1
+DY除以Y
+就是我们一开始这个表达式还在这边
+有这个表达式
+有错吗
+那里面有错
+有问题吗
+有问题吧
+OK
+它就有这么一个表达式
+这是每零变换
+这是费
+在S-1处
+每零变换
+所以等于这个东西
+所以这个东西就是说
+你这个每零变换这个表达式
+我们就可以用它这个
+弗列级数展开
+直接带进来
+可以写出一个级数的表达出来
+所以这边是C
+c s
+然后这边是会变成
+我这没搞错
+what am i doing
+我这肯定写错了
+你们没提醒我一下
+我们是对 phi0 不是对 phi
+去做这个
+这个面积变换
+这边有个0到1
+有个dx 对不对
+没错 这下也没错
+我们是对这个费0
+费0是相当于第0个弗列系数
+就是长途向这边
+去做这个面积变换
+对不对
+没错吧
+大家wake up
+没错
+所以相当于说这里面就会变成0到无穷
+然后这一个
+所以相当于第0个弗列系数
+其实我们可以把它写清楚
+所以相当于是你把它0到1
+然后是这个n大于1
+rho fn
+然后n的二分之k-1
+然后e的nz
+然后在层上这个
+比如m大一点1
+然后rho f一瓣
+m的二分之k-1
+然后是e的
+这个东西得小心一点
+不是直接加个负号
+应该是等于这个e的负mz
+mx
+然后e的负二πmy
+就是这个10的部分你不能加个符号
+然后是这个dx
+然后是y的
+s-1
+dy去y
+所以这整个东西其实会等于什么
+其实一开始可以
+不要这个东西
+多抄几遍吧
+然后这里边相当于说
+这个我就不细写了
+昨天这个Kowalski这个报告里面也说
+其实我们之前报告也说
+就说这个dx这边其实就是一个正交形
+对吧
+相当于是R模Z上面的特征函数
+有这个正交形
+所以相当于说你这个跟这个
+对x做积分的话
+你就导致这个m必须等于n
+所以相当于会得到这个
+0到无穷
+然后是这个
+make sense
+所以这里边其实y的k次方
+所以这里面会得到
+我先算这个
+求和这一块
+得到ρFn
+然后是ρGm8
+然后是n的k-1
+然后e的负4倍的πny
+这是第一个词
+积分完了以后得到这个东西
+然后y这边是
+剩下这个y的s
+加k-1
+dy除以y
+没错吧
+OK
+这个东西以后我们再算
+就是说这个求和
+这个我们放到外边去
+Rho Fn
+Rho Gn
+一瓦
+现在其实这个瓦还得带着
+所以是N的k-1次方
+然后剩下是这个积分
+对Y这个积分是零到无穷
+然后是指数E的-4πny
+然后是这y的s加k-1 dy除以y
+所以你会发现它又是一个指数函数的
+一个梅林变换
+所以它还是γ函数
+所以现在这个表达式我们就不需要了
+我们已经清楚了
+所以这个东西我们接着等于
+2s这一个地方
+然后是这一个秋和
+所以这个是rho fn rho gn
+一把n的k-1
+然后这个东西我们简单算一下
+就是做一个变量代换
+4πn对不对
+然后是变成乘上4πn
+它的一个
+-s-k加1
+对不对
+然后是这个γs
+加k-1
+没错吧
+你很快做一个变量代换立马就算出来
+所以这个东西我们就已经清楚了
+这个东西会等于
+你这个c
+这个大家都记得是吧
+π的-s乘上γ的s
+然后再乘上z2s
+对不对
+所以这个
+这里面有个π的-s
+这里面有个π的-s
+对吧
+然后这里面有个2
+有个4相当于是2的平方对吧
+所以我们得到这个2π的
+我先把这个
+这个4π的这个
+-k-1
+这个先
+-k加1先放出来
+然后剩下是2π的-s
+然后是这个
+这个Zeta
+不是Zeta
+Gamma S
+Gamma S加K-1
+然后在层上
+这个求和N大于1
+然后是Rho Fn Rho Gn
+加一瓣
+然后这边是这个N的S次方
+没错吧
+你化解一下就变成这个样子
+到这一步没问题
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:07:21] <img alt="frame_000441.7.jpg" src="../frames/frame_000441.7.jpg" /></p>
+<p>[00:09:44] <img alt="frame_000584.6.jpg" src="../frames/frame_000584.6.jpg" /></p>
+<p>[00:11:54] <img alt="frame_000714.4.jpg" src="../frames/frame_000714.4.jpg" /></p>
+<h3 id="注解_1">注解<a class="headerlink" href="#注解_1" title="Permanent link">&para;</a></h3>
+<p>本段把上一段得到的那个“未展开”的积分式逐步算成显式的 Dirichlet 级数。</p>
+<h3 id="一出发点对常数项而非-φ-做-mellin-变换">一、出发点：对常数项而非 φ 做 Mellin 变换<a class="headerlink" href="#一出发点对常数项而非-φ-做-mellin-变换" title="Permanent link">&para;</a></h3>
+<p>沿用上一段的 <span class="arithmatex">\(\Lambda(s)=\xi(2s)\int_{\Gamma_\infty\backslash\mathbb H}\varphi\,d\mu\)</span>，这里把它按展开区域写成</p>
+<div class="arithmatex">\[\Lambda(s)=\xi(2s)\int_0^{\infty}\!\!\int_0^1 y^{k}f(z)\overline{g(z)}\,y^{s-1}\,\frac{dy}{y}\,dx,\qquad z=x+iy .\]</div>
+<p>讲解中老师自我更正了一次（“我们是对 <span class="arithmatex">\(\varphi_0\)</span> 不是对 <span class="arithmatex">\(\varphi\)</span> 去做这个 Mellin 变换”，其中“面积变换”指 Mellin 变换）：内层必须有 <span class="arithmatex">\(\int_0^1 dx\)</span>，它把 <span class="arithmatex">\(\varphi\)</span> 投影到常数项（第 <span class="arithmatex">\(0\)</span> 个 Fourier 系数）<span class="arithmatex">\(\varphi_0(y)=\int_0^1\varphi(x+iy)\,dx\)</span>。少了这一项就不是对 <span class="arithmatex">\(\varphi_0\)</span> 作 Mellin 变换了。</p>
+<p>截图 1（00:07:21）时黑板上主体仍是上一节的内容（中栏是 <span class="arithmatex">\(E(z,s)\)</span> 的展开与 <span class="arithmatex">\(\Lambda(s)\)</span> 的解析延拓、函数方程 <span class="arithmatex">\(\Lambda(s)=\Lambda(1-s)\)</span>，右栏是展开积分），与本段相关的只有左下角那行 <span class="arithmatex">\(\Lambda(s)=\xi(2s)\int\cdots\)</span> 的统一记号，老师正走到板前补上 <span class="arithmatex">\(dx\)</span>。</p>
+<h3 id="二代入-fourier-展开对-x-的积分就是正交性">二、代入 Fourier 展开，对 <span class="arithmatex">\(x\)</span> 的积分就是正交性<a class="headerlink" href="#二代入-fourier-展开对-x-的积分就是正交性" title="Permanent link">&para;</a></h3>
+<p>按归一化 Fourier 系数把两个尖形式的展开写清楚（板书用的是 <span class="arithmatex">\(e(nz)=e^{2\pi i nz}\)</span>）：</p>
+<div class="arithmatex">\[f(z)=\sum_{n\ge 1}\rho_f(n)\,n^{\frac{k-1}{2}}e(nz),\qquad \overline{g(z)}=\sum_{m\ge 1}\overline{\rho_g(m)}\,m^{\frac{k-1}{2}}\,\overline{e(mz)} .\]</div>
+<p>共轭这一步要小心，不能只把 <span class="arithmatex">\(e(mz)\)</span> 加个负号了事（“这个 <span class="arithmatex">\(i\)</span> 的部分你不能加个符号”）：这一步得到的是 <span class="arithmatex">\(e(-m\bar z)\)</span>，它等于</p>
+<div class="arithmatex">\[e(-m\bar z)=e^{-2\pi i m x}\,e^{-2\pi m y},\]</div>
+<p>也就是说 <span class="arithmatex">\(x\)</span> 方向取负号，而 <span class="arithmatex">\(y\)</span> 方向必须是衰减的 <span class="arithmatex">\(e^{-2\pi m y}\)</span>，不能变成增长的因子。于是</p>
+<div class="arithmatex">\[f(z)\overline{g(z)}=\sum_{n,m\ge 1}\rho_f(n)\overline{\rho_g(m)}(nm)^{\frac{k-1}{2}}e^{2\pi i(n-m)x}e^{-2\pi(n+m)y}.\]</div>
+<p><span class="arithmatex">\(\int_0^1 e^{2\pi i(n-m)x}dx\)</span> 是 <span class="arithmatex">\(\mathbb R/\mathbb Z\)</span> 上特征函数的正交关系，只在 <span class="arithmatex">\(n=m\)</span> 时给 <span class="arithmatex">\(1\)</span>，故 <span class="arithmatex">\(x\)</span> 的积分强制 <span class="arithmatex">\(m=n\)</span>，求和坍缩为</p>
+<div class="arithmatex">\[\sum_{n\ge 1}\rho_f(n)\overline{\rho_g(n)}\,n^{k-1}e^{-4\pi n y},\]</div>
+<p>其中 <span class="arithmatex">\(e^{-2\pi(n+m)y}\big|_{m=n}=e^{-4\pi n y}\)</span>，<span class="arithmatex">\((nm)^{(k-1)/2}\big|_{m=n}=n^{k-1}\)</span>。截图 2（00:09:44）时中栏正是这一行，下面接 <span class="arithmatex">\(y^{k}\cdot y^{s-1}=y^{s+k-1}\)</span> 与 <span class="arithmatex">\(\frac{dy}{y}\)</span>。</p>
+<h3 id="三对-y-积分又是指数函数的-mellin-变换">三、对 <span class="arithmatex">\(y\)</span> 积分：又是指数函数的 Mellin 变换<a class="headerlink" href="#三对-y-积分又是指数函数的-mellin-变换" title="Permanent link">&para;</a></h3>
+<p>把求和提出去，只剩</p>
+<div class="arithmatex">\[\int_0^{\infty}e^{-4\pi ny}\,y^{s+k-1}\,\frac{dy}{y}.\]</div>
+<p>代换 <span class="arithmatex">\(t=4\pi n y\)</span> 立刻得到 <span class="arithmatex">\(\Gamma(s+k-1)\,(4\pi n)^{-(s+k-1)}\)</span>。连同 <span class="arithmatex">\(n^{k-1}\)</span> 一起，<span class="arithmatex">\(n\)</span> 的幂次为 <span class="arithmatex">\(n^{k-1}\cdot n^{-s-k+1}=n^{-s}\)</span>，于是</p>
+<div class="arithmatex">\[\Lambda(s)=\xi(2s)\,\Gamma(s+k-1)\,(4\pi)^{-s-k+1}\sum_{n\ge 1}\frac{\rho_f(n)\overline{\rho_g(n)}}{n^{s}} .\]</div>
+<h3 id="四并入-xi2s-后的最终形式">四、并入 <span class="arithmatex">\(\xi(2s)\)</span> 后的最终形式<a class="headerlink" href="#四并入-xi2s-后的最终形式" title="Permanent link">&para;</a></h3>
+<p>用 <span class="arithmatex">\(\xi(2s)=\pi^{-s}\Gamma(s)\zeta(2s)\)</span> 换掉 <span class="arithmatex">\(\xi\)</span>，把 <span class="arithmatex">\(\pi\)</span> 的幂与 <span class="arithmatex">\((4\pi)^{-s}\)</span> 合并：由 <span class="arithmatex">\(4=2^2\)</span> 得 <span class="arithmatex">\(\pi^{-s}(4\pi)^{-s}=4^{-s}\pi^{-2s}=(2\pi)^{-2s}\)</span>，剩下的常数因子单独提出。最终</p>
+<div class="arithmatex">\[\Lambda(s)=(4\pi)^{-k+1}(2\pi)^{-2s}\,\Gamma(s)\Gamma(s+k-1)\,\zeta(2s)\sum_{n\ge 1}\frac{\rho_f(n)\overline{\rho_g(n)}}{n^{s}} .\]</div>
+<p>（口述说的“剩下是 <span class="arithmatex">\((2\pi)^{-s}\)</span>”，指数实际应为 <span class="arithmatex">\(-2s\)</span>；板书写作 <span class="arithmatex">\((4\pi)^{-k+1}(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\zeta(2s)\sum_{n\ge1}\cdots\)</span>，与上式一致。）截图 3（00:11:54）时老师指着中栏最下面这一行，上面依次是双层积分、坍缩后的 <span class="arithmatex">\(n\)</span> 求和以及带 <span class="arithmatex">\((4\pi)^{-s-k+1}\Gamma(s+k-1)\)</span> 的中间形式，正好是本段三层推导的记录。</p>
+<h3 id="小结">小结<a class="headerlink" href="#小结" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\Lambda(s)\)</span> 被完全算成了“<span class="arithmatex">\(\Gamma\)</span> 因子 <span class="arithmatex">\(\times\)</span> <span class="arithmatex">\(\zeta(2s)\)</span> <span class="arithmatex">\(\times\)</span> Rankin–Selberg 级数 <span class="arithmatex">\(\sum\rho_f(n)\overline{\rho_g(n)}n^{-s}\)</span>”的乘积形式：解析性质由 <span class="arithmatex">\(\Gamma\)</span> 与 <span class="arithmatex">\(\zeta\)</span> 显式给出；而 <span class="arithmatex">\(\zeta(2s)\)</span> 在 <span class="arithmatex">\(s=1/2\)</span> 处的极点，正是后面用来提取系数均值的那一项。</p>
+<hr />
+<h2 class="tutor-section" id="段落-3">段落 3：Rankin–Selberg L函数的定义与解析性质<a class="headerlink" href="#段落-3" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:12:59 ~ 00:19:28</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+所以这个我们就定义sf乘上g取空二
+然后就定义成这个东西
+写长一点
+这是二π-sγs
+这个γs加k-1
+然后再加上这个finite part
+这是archimedean
+然后再加上LSF乘上G8
+然后这个LSF乘以G8
+就是说F跟G8做running saddle
+这个其实会等于这个
+就是后面这个求和
+不对
+是这个
+看你们听得也不认真
+Z2S
+所以这个东西也会等于这个Z2S
+然后是这个求和
+可以吧
+这是取公二
+没问题吧
+所以相当于说这个东西就告诉我们
+这个s phi
+其实就会等于4π
+这个东西
+或者说这个
+或者说这边我直接在这写吧
+我就写长一点吧
+后面这个东西不要了
+所以这个东西
+其实就会等于这个4πk-1
+然后是complete sb
+没错吧
+就是说通过这个mainting变换这一块
+我们可以把这个东西
+其实就算成这个样子对不对
+算成这个样子以后我们就定义
+或者这个叫define对不对
+define这个ranking symbol的r函数
+它complete的r函数
+就长这个样的话
+那其实它本质上跟这个就差一个常数
+对不对
+就会回到这个东西
+然后其中这个L函数这一边
+就是说这个
+像是这个
+Nagimedian这一部分
+就是一个DQI级数的表达式
+就是说这两个弗列系数
+直接乘起来以后
+去做这个DQI级数
+还要乘上一个Z在这个2S处的这个值
+可以吧
+这是关于这个Milling变换这一块
+然后我们
+另外一方面
+我们也可以通过这个积分
+我们来算一个东西
+所以就是说通过这个积分
+我们又知道这一个东西
+相当于说这一个
+通过这个定理
+我们有这么一个积分表达式
+所以就是说
+我们这边也不写了
+然后就是说通过这个定理
+我们刚才这个
+关于Running Cycle这个定理
+我们就可以推出来这么一个定理
+就是说我们定义的这个东西
+定义这个L函数
+对不对
+这个
+像这个
+F乘G
+比如这个F跟G都是这个
+with K的这个间形式
+然后这个东西的话就会有这个
+也是有这个Mammorphic Continuation
+整个浮平面上
+对不对
+然后这个
+Pool的话最多就在这个
+0跟1处
+而且我们有这个函数方程
+functional equation我们是有的
+就是complete这个s
+因为只差一个常数嘛
+所以它的函数方程什么都继承下来
+f乘g
+会等于complete
+e-s f乘g
+这个流数的话其实我们也算出来
+所以这个流数的话
+其实本质上就是会等于这个样子
+如果有个破它的流数
+要么等于没有破的话就等于0
+如果有的话
+这个complete的r-1
+其实就会等于
+这个k-1
+然后是这个
+相当于是f跟g
+做p的内积
+没错吧
+所以定理就是说这个事情
+我们真正的得到
+所谓的ranking-several r-1
+这个叫所谓的
+ranking-several r-1
+这个是
+相当于没有加无穷place的
+这个是complete
+加上无穷place以后的
+OK
+所以这就是所谓的running-cyborg L-函数
+这是
+基本上这个定理
+基本上就是我们真正想要的
+就是说这一个
+这个方法的trigger就是unfoly
+但实际上得到的这个结论就是说
+我们不管有这个L-函数自身的一个
+就是这个自主形式自身的这个L-函数
+我们对于两个自主形式
+我们也可以做running-cyborg
+乘起来以后我们也可以得到这个
+这个 R 线函数这一个第一个基数表达我们是非常清楚的
+然后它的这个解析性质我们也是非常清楚的
+可以吧
+大概就是整个这两个定理合到一块
+基本上就是我们所谓的这个 Ramkin-Seib 方法
+这里面就是说这个
+Remark
+这里面有没有什么问题
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:14:24] <img alt="frame_000864.9.jpg" src="../frames/frame_000864.9.jpg" /></p>
+<p>[00:16:33] <img alt="frame_000993.2.jpg" src="../frames/frame_000993.2.jpg" /></p>
+<p>[00:18:29] <img alt="frame_001109.9.jpg" src="../frames/frame_001109.9.jpg" /></p>
+<h3 id="注解_2">注解<a class="headerlink" href="#注解_2" title="Permanent link">&para;</a></h3>
+<p>上一段的展开（unfolding）把 Petersson 内积与 Eisenstein 级数的积分化成了 <span class="arithmatex">\(\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi E(z,s)\,d\mu\)</span> 的一个显式表达式。本段做两件事：把这个表达式收拢成一个只依赖 <span class="arithmatex">\(f,g\)</span> 的对象——完备的 Rankin–Selberg <span class="arithmatex">\(L\)</span> 函数，然后直接从中（而不是从任何 Euler 乘积）读出它的全部解析性质：延拓、极点、函数方程、留数。字幕里的 “running saddle / ranking symbol / Ramkin-Seib” 都是 Rankin–Selberg，“DQI 级数” 是 Dirichlet 级数，“Mammorphic Continuation” 是 meromorphic continuation，“流数” 是留数（residue），“破” 是 pole。</p>
+<h3 id="1-拆成无穷-place与算术两部分">1. 拆成「无穷 place」与「算术」两部分<a class="headerlink" href="#1-拆成无穷-place与算术两部分" title="Permanent link">&para;</a></h3>
+<p>固定同权 <span class="arithmatex">\(k\)</span> 的两个尖形式 <span class="arithmatex">\(f,g\in S_k\)</span>，沿用归一化 Fourier 系数 <span class="arithmatex">\(\rho_f(n)\)</span>。上一段的计算给出</p>
+<div class="arithmatex">\[\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi E(z,s)\,d\mu=(4\pi)^{-(k-1)}(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\,\zeta(2s)\sum_{n\ge1}\rho_f(n)\overline{\rho_g(n)}\,n^{-s}.\]</div>
+<p>其中 <span class="arithmatex">\(\Gamma(s)\Gamma(s+k-1)(2\pi)^{-2s}\)</span> 这一段来自 <span class="arithmatex">\(\int_0^\infty e^{-4\pi ny}y^{s+k-2}\,dy\)</span> 的 Mellin 变换（代换 <span class="arithmatex">\(t=4\pi ny\)</span>），纯粹是阿基米德（archimedean）因子；剩下的是算术部分。据此定义</p>
+<div class="arithmatex">\[L(s,f\times g):=\zeta(2s)\sum_{n\ge1}\frac{\rho_f(n)\overline{\rho_g(n)}}{n^{s}},\qquad
+\Lambda(s,f\times g):=(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\,L(s,f\times g).\]</div>
+<p>前者是不含无穷 place 的（未完备）Rankin–Selberg <span class="arithmatex">\(L\)</span> 函数，后者是完备化的版本。要点是：<span class="arithmatex">\(L(s,f\times g)\)</span> 就是两个 Fourier 系数逐项相乘再做 Dirichlet 级数，再乘上 <span class="arithmatex">\(\zeta\)</span> 在 <span class="arithmatex">\(2s\)</span> 处的值；它<strong>不是</strong> Euler 乘积（它是两个自守表示的张量积，不是单个 <span class="arithmatex">\(L\)</span> 函数），所以下面那些解析性质并不是逐局部因子就能看出来的。</p>
+<p>于是上一段的积分表达式可以改写成</p>
+<div class="arithmatex">\[\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi E(z,s)\,d\mu=(4\pi)^{-(k-1)}\,\Lambda(s,f\times g),\]</div>
+<p>即两者只差常数 <span class="arithmatex">\((4\pi)^{-(k-1)}\)</span>。这正是课堂上反复强调的那句 “本质上跟这个就差一个常数”：凡是对 <span class="arithmatex">\(\Lambda(s)\)</span> 成立的解析性质，<span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 全部继承。</p>
+<p>板书对照（截图 1，00:14:24）：中左板下半部被框出的几行就是这个定义——最上一行以 <span class="arithmatex">\(\Lambda(s,f\times g)=(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\cdots\)</span> 起头（即 “<span class="arithmatex">\(2\pi\)</span> 的 <span class="arithmatex">\(-2s\)</span> 次幂，再乘 <span class="arithmatex">\(\Gamma(s)\)</span>、乘 <span class="arithmatex">\(\Gamma(s+k-1)\)</span>，再接 finite part”，字幕 “二 <span class="arithmatex">\(\pi\)</span> 减 <span class="arithmatex">\(s\)</span>” 即 <span class="arithmatex">\((2\pi)^{-2s}\)</span>）；中间一行是上一段的 <span class="arithmatex">\(\Lambda(s)=\xi(2s)\int\varphi E\,d\mu\)</span> 及其展开；最底下一行单独写着 <span class="arithmatex">\(L(s,f\times g)=\zeta(2s)\sum_{n\ge1}\rho_f(n)\overline{\rho_g(n)}n^{-s}\)</span>。三块黑板的分工是：左边仍在讲展开与 Mellin 变换的中间步骤（上一节内容），中间偏右写定义，最右边的板写函数方程与留数。</p>
+<h3 id="2-定理完备-l-函数的解析性质">2. 定理：完备 <span class="arithmatex">\(L\)</span> 函数的解析性质<a class="headerlink" href="#2-定理完备-l-函数的解析性质" title="Permanent link">&para;</a></h3>
+<p>对 <span class="arithmatex">\(f,g\in S_k\)</span>，<span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 满足</p>
+<ol>
+<li><strong>延拓</strong>：<span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 有到整个复平面 <span class="arithmatex">\(\mathbb C\)</span> 的亚纯延拓；由于 <span class="arithmatex">\(f,g\)</span> 都是尖形式，<span class="arithmatex">\(\Lambda(s)\)</span> 那个积分里不会出现 Eisenstein 级数在 <span class="arithmatex">\(s=1\)</span> 之外的极点，剩下的只有 <span class="arithmatex">\(s=0\)</span> 与 <span class="arithmatex">\(s=1\)</span> 两处可能的<strong>一阶极点</strong>，别处全纯。</li>
+<li><strong>函数方程</strong>：<span class="arithmatex">\(\Lambda(s,f\times g)=\Lambda(1-s,f\times g)\)</span>。</li>
+</ol>
+<p>第 2 条是“继承”来的：<span class="arithmatex">\(E(z,s)\)</span> 在 <span class="arithmatex">\(s\leftrightarrow1-s\)</span> 下互换，配合 <span class="arithmatex">\(\xi\)</span> 自身的对称性，<span class="arithmatex">\(\Lambda(s)\)</span> 的两块贡献互换而整体不变；因为 <span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 只是 <span class="arithmatex">\(\Lambda(s)\)</span> 乘常数，同一个函数方程原封不动地搬过来。</p>
+<p>板书对照（截图 2，00:16:33；截图 3，00:18:29）：这两张里老师站在中间偏右的板前写定理正文，右上方那块板保留了完整的一段 “We have the functional equation <span class="arithmatex">\(\Lambda(s,f\times g)=\Lambda(1-s,f\times g)\)</span>”，下面紧接着是留数与内积的公式。中间板上在定义式 <span class="arithmatex">\(\Lambda(s,f\times g)=\cdots\)</span> 下面另起一行，写 “<span class="arithmatex">\(\Lambda(s,f\times g)\)</span> has meromorphic continuation to <span class="arithmatex">\(\mathbb C\)</span>, with possible simple poles at <span class="arithmatex">\(s=0,1\)</span>”——字幕 “Mammorphic Continuation 整个浮平面上（复平面上）” 对应的正是这一行。</p>
+<h3 id="3-留数极点只在-fg-不正交时出现">3. 留数：极点只在 <span class="arithmatex">\(f,g\)</span> 不正交时出现<a class="headerlink" href="#3-留数极点只在-fg-不正交时出现" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(s=1\)</span> 处是 <span class="arithmatex">\(E(z,s)\)</span> 的极点所在。把 <span class="arithmatex">\((4\pi)^{-(k-1)}\)</span> 的常数还原回去：</p>
+<div class="arithmatex">\[\operatorname*{Res}_{s=1}\Lambda(s,\varphi)=\xi(2)\Big(\operatorname*{Res}_{s=1}E(z,s)\Big)\int_{\Gamma\backslash\mathbb H}\varphi\,d\mu=\xi(2)\,\operatorname*{Res}_{s=1}E(z,s)\cdot\langle f,g\rangle,\]</div>
+<p>即</p>
+<div class="arithmatex">\[\operatorname*{Res}_{s=1}\Lambda(s,f\times g)=(4\pi)^{k-1}\,\xi(2)\operatorname*{Res}_{s=1}E(z,s)\cdot\langle f,g\rangle .\]</div>
+<p>系数是显式的绝对常数：在 <span class="arithmatex">\(d\mu=y^{-2}dx\,dy\)</span>、<span class="arithmatex">\(\langle f,g\rangle=\int y^{k}f\bar g\,d\mu\)</span> 的归一化下，<span class="arithmatex">\(\xi(2)=\pi/6\)</span>、<span class="arithmatex">\(\operatorname{Res}_{s=1}E(z,s)=3/\pi\)</span>（<span class="arithmatex">\(1/\mathrm{vol}\)</span>），合起来给出 <span class="arithmatex">\(\operatorname*{Res}_{s=1}\Lambda(s,f\times g)=\tfrac12(4\pi)^{k-1}\langle f,g\rangle\)</span>。课堂上没有把这个数值常数写死，只写到“留数 <span class="arithmatex">\(=\)</span> 某个显式常数乘 Petersson 内积 <span class="arithmatex">\(\langle f,g\rangle\)</span>”（字幕 “这个 complete 的 <span class="arithmatex">\(r\)</span> 减一……其实就会等于……这个 <span class="arithmatex">\(k-1\)</span>……相当于 <span class="arithmatex">\(f\)</span> 跟 <span class="arithmatex">\(g\)</span> 做 P 的内积”，其中 “<span class="arithmatex">\(r\)</span> 减一” 应即 <span class="arithmatex">\(\operatorname{Res}\)</span>）。</p>
+<p>结论有两层含义：(a) 因为 <span class="arithmatex">\(\Lambda(s,f\times g)=(4\pi)^{k-1}\Lambda(s,\varphi)\)</span> 与 <span class="arithmatex">\(\Lambda(s)\)</span> 只差常数，<span class="arithmatex">\(s=1\)</span> 的极点存在当且仅当 <span class="arithmatex">\(\langle f,g\rangle\ne0\)</span>——若 <span class="arithmatex">\(f\perp g\)</span>，极点消失、留数为 <span class="arithmatex">\(0\)</span>（字幕 “要么没有 pole 的话就等于 0，如果有的话……”）；(b) 由函数方程，<span class="arithmatex">\(s=0\)</span> 处留数随之确定（<span class="arithmatex">\(\operatorname{Res}_{s=0}\Lambda=-\operatorname{Res}_{s=1}\Lambda\)</span>），不需要另算。</p>
+<p>板书对照（截图 3，00:18:29）：右下方那一块写的是留数的具体表达式，分子处可以辨认出内积记号 <span class="arithmatex">\(\langle f,g\rangle\)</span>，前面的系数由 <span class="arithmatex">\(\pi\)</span>、<span class="arithmatex">\(\Gamma\)</span> 的幂次组成（板书较密，只能辨出这几个成分）。同一块板的中间两行是 <span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 的超几何/求和展开式，即上一段常数项 Mellin 变换的结果。</p>
+<h3 id="4-两套记号">4. 两套记号<a class="headerlink" href="#4-两套记号" title="Permanent link">&para;</a></h3>
+<p>课堂上最后强调了一件事：讲课中始终有两套对象并行——<strong>不含</strong>无穷 place 的 <span class="arithmatex">\(L(s,f\times g)=\zeta(2s)\sum\rho_f(n)\overline{\rho_g(n)}n^{-s}\)</span>，和<strong>加上</strong>无穷 place 的完备版本 <span class="arithmatex">\(\Lambda(s,f\times g)\)</span>。前者是纯算术的 Dirichlet 级数（系数清楚但解析性质不清楚），后者解析性质一目了然（但带有 <span class="arithmatex">\(\Gamma\)</span> 因子）。两者只差一个已知常数与阿基米德因子，所以讨论解析性质时永远用 <span class="arithmatex">\(\Lambda\)</span>，讨论系数均值/Perron 公式时永远用 <span class="arithmatex">\(L\)</span>。</p>
+<h3 id="小结_1">小结<a class="headerlink" href="#小结_1" title="Permanent link">&para;</a></h3>
+<p>这一段的产出是两个串联的定理：展开技巧给出 <span class="arithmatex">\(\Lambda(s)=(4\pi)^{-(k-1)}\Lambda(s,f\times g)\)</span>，于是 Rankin–Selberg <span class="arithmatex">\(L\)</span> 函数自动获得亚纯延拓、仅在 <span class="arithmatex">\(s=0,1\)</span> 可能一阶极点、函数方程 <span class="arithmatex">\(s\leftrightarrow1-s\)</span>、以及 <span class="arithmatex">\(s=1\)</span> 处留数等于常数乘 Petersson 内积。“方法”（方法的名字叫 Rankin–Selberg 方法）的 trigger 是 unfolding，但真正的收获是：对<strong>两个</strong>尖形式也能造出系数明确、解析性质明确的 <span class="arithmatex">\(L\)</span> 函数，而不只是对单个自守形式。老师在 00:19:19 起句的 “Remark” 是下一段的引子。</p>
+<hr />
+<h2 class="tutor-section" id="段落-4">段落 4：不同权重、高阶群推广与极点判据<a class="headerlink" href="#段落-4" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:19:32 ~ 00:23:38</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+这里面就是说可能
+当时准备的时候我有点疑惑
+就是说这个
+这个我这个方法好像做不了这个
+比如F跟G是不同weight的时候怎么办
+对吧
+有没有人想过这个事情
+觉得一般书上可能都直接介绍这个同一个weight
+但如果你考虑这个massform的话
+我们大家都考虑weight是0的
+所以你搞来搞去还是同样的weight
+但其实holomorphic里面其实你也可以做不同weight
+如果你们是做周周比较次的话
+比如说这个triple product
+你可以做三个form做这个ranking cycle
+只要做了一次以后再做一次
+而且这里面这个weight都是可以变的
+所以这些都是非常重要的一些东西
+第一个就是说这个
+这个f跟g啊
+是不同的这个weight的时候
+其实也是可以做的
+就是这个时候
+其实我们也有做这个l函数
+而且这里面就是说
+你取不取bar也就无所谓了
+就是说这个
+你这个取bar以后
+其实某种意义上有点像这个
+weight是负l的这个东西
+取bar的话
+大概是这么一个概念
+所以就是说
+你做这个L行数
+其实也是有的
+但这里面细的我就不说了
+原因就是说
+我们这里面做unfording的时候
+就是说有一个特点
+就是说我这里面故意没擦掉
+你做这一步的时候
+爱森斯上级数的选取
+是要讲究一下的
+就是说我们这里面
+因为我们这里面取的时候
+这个费相当于是
+F乘G bar
+所以乘完了以后
+导致它是一个automorphic
+所以相当于某种意义上
+是一个weight是0的
+所以你选取的这个安斯尔蒂数
+这边跟它做unfolding的
+这个安斯尔蒂数
+其实本质上你要选取的是
+这个weight是0的
+这个non-holomorphic的
+这个安斯尔蒂数
+但如果说这里面
+f是f跟g
+然后两个weight是可以随意的话
+所以你这里面
+对应的这个安斯尔蒂数
+你也要取成是
+相对应的这个weight的
+这种安斯尔蒂数
+所以你就是说
+你做皮特斯内积的时候
+你一定要导致这一个
+你这个在fundamental domain里面
+你至少要保证不依赖于这个FD的选取
+所以你乘起来以后整个这个东西
+相当于是要是一个自首的
+所以这是相当于是要一个配的东西
+当然这里面我就不细说了
+另外一个非常重要的就是
+我们这里面说的是GL2xGL2的
+所以其实有任何GLMxGLN的这种Running Sample
+我们有高维的自主形式
+就是说高阶群上面这个自主形式
+所以这边也可以做任意GORM的跟GORN的做这个Running Cycle
+比如说最简单的
+甚至这里面我们没讲
+我们没时间说了
+就是说你一个form
+你可以Twist一个GOR1
+如果你知道这个Technosynthesis的话
+肯定就知道这个GOR1的意思就是说
+它是一个第一块特征
+所以你像你说你可以拿一个form去Twist一个第一块特征
+像是GOR2乘GOR1的这个Running Cycle
+所以在这个情况下
+就是说你也可以得到
+新的twisted L行数这些东西
+就是说这一套理论
+对任何的Mn是一个正整数的时候
+都是可以去做
+至于做起来复杂这个我就不说了
+可以想象的肯定很复杂
+这是我们要关于
+这个running sub理论
+我们要说的一件事情
+这里面很容易看出来
+就是说这个东西S在E处
+就是说有没有pool
+其实依赖于它这个内积
+就是说你这两个phone之间
+它的正交性
+如果它俩完全正交的话
+这个东西在s等于1处
+它就是一个全存的
+如果它俩不正交
+就是说使得它这个residue不等于0
+那显然就是说
+这一个东西是一个simple pool
+这是整个run-in-ceble的理论
+我们接着讲run-in这个文章
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:20:26] <img alt="frame_001226.7.jpg" src="../frames/frame_001226.7.jpg" /></p>
+<p>[00:21:47] <img alt="frame_001307.7.jpg" src="../frames/frame_001307.7.jpg" /></p>
+<p>[00:23:01] <img alt="frame_001381.4.jpg" src="../frames/frame_001381.4.jpg" /></p>
+<h3 id="注解_3">注解<a class="headerlink" href="#注解_3" title="Permanent link">&para;</a></h3>
+<p>上一段在 <span class="arithmatex">\(k=l\)</span> 的对称情形下把 <span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 完整算到了底。本段把这套做法向两个方向放宽——允许 <span class="arithmatex">\(f,g\)</span> 权不同、允许群从 <span class="arithmatex">\(\mathrm{GL}_2\times\mathrm{GL}_2\)</span> 升到 <span class="arithmatex">\(\mathrm{GL}_M\times\mathrm{GL}_N\)</span>——最后把结论收拢成一条判据：<span class="arithmatex">\(s=1\)</span> 处有没有极点，由 <span class="arithmatex">\(\langle f,g\rangle\)</span> 是否为零决定。</p>
+<h3 id="一f-与-g-权不同时l-函数照样存在">一、<span class="arithmatex">\(f\)</span> 与 <span class="arithmatex">\(g\)</span> 权不同时，<span class="arithmatex">\(L\)</span> 函数照样存在<a class="headerlink" href="#一f-与-g-权不同时l-函数照样存在" title="Permanent link">&para;</a></h3>
+<p>一般教材只写同权的情形；Maass 形式（字幕作 “massform”）那里权取 0，所以怎么换都是同一个权，问题显示不出来。全纯情形则不然：<span class="arithmatex">\(f\in S_k\)</span>、<span class="arithmatex">\(g\in S_l\)</span>，<span class="arithmatex">\(k\ne l\)</span> 完全可以做，字幕说“取不取 bar 也无所谓”，道理是——</p>
+<p>对权 <span class="arithmatex">\(l\)</span> 的 <span class="arithmatex">\(g\)</span> 取共轭，自守因子变成 <span class="arithmatex">\((c\bar z+d)^l\)</span>，即 <span class="arithmatex">\(\bar g\)</span> 等价于一个权 <span class="arithmatex">\(-l\)</span> 的对象（原话“取 bar 以后……有点像 weight 是负 <span class="arithmatex">\(l\)</span> 的”）。于是 <span class="arithmatex">\(f\bar g\)</span> 的“净权”是 <span class="arithmatex">\(k-l\)</span>。取 <span class="arithmatex">\(\varphi\)</span> 相当于 <span class="arithmatex">\(f\)</span> 乘 <span class="arithmatex">\(\bar g\)</span>（字幕“这个费相当于是 F 乘 G bar”，即 <span class="arithmatex">\(\varphi\sim f\bar g\)</span>），乘上 <span class="arithmatex">\(y^{(k+l)/2}\)</span> 之后</p>
+<p>]</p>
+<p>\varphi(z)=y^{\frac{k+l}{2}}f(z)\overline{g(z)},\qquad
+\varphi(\gamma z)=\Bigl(\frac{cz+d}{\overline{cz+d}}\Bigr)^{\frac{k-l}{2}}\varphi(z),\quad \gamma=\begin{pmatrix}a&amp;b\ c&amp;d\end{pmatrix}\in\Gamma .</p>
+<p>[</p>
+<p><span class="arithmatex">\(k=l\)</span> 时这个因子是 <span class="arithmatex">\(1\)</span>，<span class="arithmatex">\(\varphi\)</span> 自守，正是上一段的情形；<span class="arithmatex">\(k\ne l\)</span> 时因子是模 <span class="arithmatex">\(1\)</span> 的酉特征，<span class="arithmatex">\(\varphi\)</span> 不再自守。</p>
+<p>这个差别全部落在 unfolding 那一步对 Eisenstein 级数的选取上（老师说“我故意没擦掉”，指的就是中板上那一串常数项计算）：上一段 <span class="arithmatex">\(\varphi\)</span> 权为 <span class="arithmatex">\(0\)</span>，配的是权 <span class="arithmatex">\(0\)</span> 的非全纯级数 <span class="arithmatex">\(E(z,s)\)</span>；现在必须配权 <span class="arithmatex">\(l-k\)</span> 的（非全纯）Eisenstein 级数，让两边自守因子相乘相消、总权为 <span class="arithmatex">\(0\)</span>。判据就是老师反复强调的那句：在基本区域上积分要不依赖于基本区域的选取，所以乘起来的东西必须是自守的，两个因子必须是“配”的（原话“要是一个自首的”“要一个配的东西”，即自守、配对）。至于 <span class="arithmatex">\(\Gamma\)</span> 因子随之怎么变、收敛范围如何，本段明确跳过（“细的我就不说了”）；可以肯定的是 <span class="arithmatex">\(L\)</span> 级数仍是 <span class="arithmatex">\(\sum\rho_f(n)\overline{\rho_g(n)}\,n^{-s}\)</span> 的形状，而 archimedean 因子不再是 <span class="arithmatex">\(\Gamma(s)\Gamma(s+k-1)\)</span>。</p>
+<h3 id="二s1-的极点判据">二、<span class="arithmatex">\(s=1\)</span> 的极点判据<a class="headerlink" href="#二s1-的极点判据" title="Permanent link">&para;</a></h3>
+<p>沿用上一段的恒等式与 <span class="arithmatex">\(s=1\)</span> 处留数 <span class="arithmatex">\(=\)</span> 显式常数 <span class="arithmatex">\(\times\langle f,g\rangle\)</span>，立刻读出：</p>
+<p>]</p>
+<p>\Lambda(s,f\times g) \text{在} s=1 \text{全纯}\iff \langle f,g\rangle=0;\qquad
+\langle f,g\rangle\ne 0 \Longrightarrow s=1 \text{为单极点}.
+$$</p>
+<p>（字幕“有没有 pool”即 pole，“全存的”即全纯的，“simple pool”即 simple pole。）这条判据的分量在于它把两类完全不同的东西等了起来：一边是纯解析的极点，一边是纯几何的 Petersson 内积（一般情形下应理解为“两个自守表示是否同构”的那种配对，权不等时细处略去）。它也正是后续文章能用 Rankin–Selberg 方法去估计内积的原因——留数、从而 <span class="arithmatex">\(L\)</span> 函数的解析行为，读得出内积的大小。顺带一个推论：<span class="arithmatex">\(k\ne l\)</span> 时两个表示不可能是同一个，留数必为 <span class="arithmatex">\(0\)</span>，<span class="arithmatex">\(s=1\)</span> 处不会出极点。</p>
+<h3 id="三推广到高阶群">三、推广到高阶群<a class="headerlink" href="#三推广到高阶群" title="Permanent link">&para;</a></h3>
+<p>这套机器不限于 <span class="arithmatex">\(\mathrm{GL}_2\times\mathrm{GL}_2\)</span>：对任意 <span class="arithmatex">\(\mathrm{GL}_M\times\mathrm{GL}_N\)</span> 都有相应的 Rankin–Selberg 卷积，unfolding 的模板一模一样——取 <span class="arithmatex">\(\varphi\)</span> 为两个高维自守形式的乘积（按上面的规则把权配成 <span class="arithmatex">\(0\)</span>），对 <span class="arithmatex">\(\mathrm{GL}_N\)</span> 的 Eisenstein 级数展开，用极大抛物子群的常数项与 <span class="arithmatex">\(\mathrm{GL}\)</span> 的唯一性把积分算成 Euler 乘积。</p>
+<p>两个值得记住的例子：</p>
+<ul>
+<li><strong>Twist by <span class="arithmatex">\(\mathrm{GL}_1\)</span></strong>：<span class="arithmatex">\(\mathrm{GL}_1\)</span> 的自守表示就是 Hecke 特征（idèle 类特征；字幕“Technosynthesis”疑为 “Tate's thesis”/“Hecke 特征”的听误）。把一个形式与一个特征 twist，得到的是 <span class="arithmatex">\(\mathrm{GL}_2\times\mathrm{GL}_1\)</span> 的卷积，即 twisted <span class="arithmatex">\(L\)</span> 函数 <span class="arithmatex">\(L(s,f\times\chi)=\sum\rho_f(n)\chi(n)n^{-s}\)</span>，同样由这套 unfolding 给出，<span class="arithmatex">\(\Gamma\)</span> 因子相应调整。</li>
+<li><strong>Triple product</strong>：三个形式的情形，做一次 RS 得到二重卷积，再对第三个做一次即可；而且每一步的权都可以不同，所以“做了以后再做一次”是把 <span class="arithmatex">\(M,N\)</span> 逐步推高的通用手段。</li>
+</ul>
+<p>字幕交代得很清楚：这套理论对任何正整数 <span class="arithmatex">\(M\)</span>（原话“<span class="arithmatex">\(Mn\)</span> 是一个正整数”）都成立，代价是复杂度——具体做起来“可以想象的肯定很复杂”，本段不再展开。</p>
+<h3 id="板书说明">板书说明<a class="headerlink" href="#板书说明" title="Permanent link">&para;</a></h3>
+<p>三张截图（00:20:26、00:21:47、00:23:01）里黑板内容完全一致，都还是上一节的板书：左板是 <span class="arithmatex">\(f,g\)</span> 的 Fourier 系数与卷积级数，中板是 <span class="arithmatex">\(\Lambda(s,f\times g)\)</span> 的常数项计算（<span class="arithmatex">\(\Gamma\)</span> 因子、<span class="arithmatex">\((4\pi)^{-k+1}\)</span>、<span class="arithmatex">\(\zeta(2s)\)</span> 那一路），右板是 “We have the functional equation” 与 <span class="arithmatex">\(E(z,s)\)</span> 的积分表示、以及把 <span class="arithmatex">\(s=1\)</span> 留数与 <span class="arithmatex">\(\langle f,g\rangle\)</span> 联系起来的式子。老师“故意没擦掉”正是要指着它讲：截图 1、2 中他站在右板前，讲的就是权配对不当时那一串计算会在哪一步失效；截图 3 讲到正交性与极点时，指的仍是右板那个留数公式。本段没有新增板书。</p>
+<p><strong>小结</strong>：weight 可以不等——代价是把 Eisenstein 级数的权按 <span class="arithmatex">\(l-k\)</span> 配好，保证被积函数自守；群可以升到 <span class="arithmatex">\(\mathrm{GL}_M\times\mathrm{GL}_N\)</span>，unfolding 的骨架不动；而整段理论的落点是那条判据：<span class="arithmatex">\(s=1\)</span> 的留数正比于内积，正交则全纯，不正交则单极点。</p>
+<hr />
+<h2 class="tutor-section" id="段落-5">段落 5：傅里叶系数二阶矩与卷积系数求和的转化<a class="headerlink" href="#段落-5" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:23:38 ~ 00:30:52</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+就说这个
+过到这个理论
+可能一开始他们也没觉得这个有多么重要
+就说
+其实Running写了一系列文章
+其中好像第二篇是关于这个
+所以我看了也挺纳闷的
+就说这个
+最早可能
+就说你在不知道能推广到任何这个
+M乘GON
+然后整个理论的这个发展
+到高维这个字母形式的时候
+这事情看着其实
+也没有那么
+没有那么复杂什么东西
+但实际上就是说
+这个无人入口
+我给出一个
+这个最经典的一个应用来
+不然我们讲了这么多东西
+你就这玩意儿也没有用
+也不知道
+所以我们把它用到
+这个second moment里面去
+而且真的是给你们看一下
+这个
+这个队友性
+或者说这个函数方程
+它的一个作用在哪
+其实就是说
+它的妙处跟这个
+扑松求和公式
+这种妙处
+其实是很接近的
+所以这个定理是这个样
+核心我们想挣的定理就是这个样子
+就是说我们上节课已经挣了这个
+n小于1等于大N
+然后ρFn
+绝值平方
+这个东西
+我们说有一个建议公式
+有一个CF乘以N
+或者我们这边
+我讲义里面用的是X
+所以我们这里面都用X
+加上一个
+我们之前说是有一个建议公式
+但余下就是一个小Ox
+实际上告诉你
+在Running这篇文章里面
+它其实可以证明这个三分之五
+当然为了避免这个
+我一直不喜欢搞得特别细致
+y这么重要 log这么重要
+这个事情我一直不喜欢搞
+所以我们直接加个y
+就是说这个y是任意的一个正数
+这样可能有的时候不用算得这么细致
+所以这个三分之五加y
+就有这么一个进行公式
+这是Running这个文章里面
+就是说做完这个running-cyborg的方法以后
+直接得到这么一个推论
+当然这边就是说
+你如果直接熟悉的话
+就直接是run到引力直接过来
+但是这个run到引力
+其实都是用德文写的
+所以
+而且后面我也不知道
+有没有人整理过
+好像似乎
+也没有看到特别好的文献
+去整理这个事情
+OK
+所以我们就简单的
+花半个小时
+大概过一下这个东西
+就是说真正的看一下这个
+我们构造的这个running-cyborg
+这个L行数以后有些什么用处
+但实际上对于这个F是一般的自主形式的时候
+就是说一般的模型式的时候或者间形式的时候
+就不要求它是一个駭客的时候
+这个结果到目前为止还是最优的
+就是把那个Epson扔掉以后到目前为止还是最优的
+就是说现在80多年了也没有任何改进
+所以这是一个还是蛮有挑战的问题
+但如果f是一个hack-Eggen-form的话
+有一些进展
+OK
+所以我们简单重点说一下这个东西
+要正这个事情的话
+首先
+我想要给个练习吧
+当然这个练习只是给本科生了
+就是说这个
+这个东西
+其实本质上就是说这个
+这个平方这个东西
+其实本质上就是说f等于g
+是吧
+没错吧
+所以相当于f等于g的时候
+你就得到这个Rho F
+N的绝对值平方
+对不对
+然后这里面会多一个Z2S
+对吧
+所以就是说这个
+我们后面会研究这个Lambda
+比如说我们就把这个
+这个东西
+弗列系数就记成Lambda
+F
+乘F8
+这个东西就会等于这个
+Z2S
+相当于是这个
+把N写成这个L平方
+乘以M
+然后这一边相当于是这个
+Rho F
+N平方
+所以这样的话就是说这个
+实际上就是说这个
+L S F
+乘F
+这个东西其实就是
+最简单的第一开机数
+这个Lambda F乘F
+实际上就是说这个事情
+就是我们把这个合起来
+叫做这个
+相当于这个L函数
+对应的弗列系数就是这个样子
+所以这个
+一个练习是说
+实际上这两个东西可以逆回来
+所以这个rho fm
+其实会等于
+n写成l平方乘m
+然后是这边mu l
+mu是这个莫比伦斯函数
+然后lambda f
+乘f bar m
+当然这个
+学过初等数的人肯定都知道这个东西
+所以就给没学过的留一下
+所以为了研究这个平方这个东西
+实际上我们把问题转化成研究这个
+Lambda f乘f bar
+这个弗利尔系数它有一些什么性质
+所以现在实际上为了证明上面这个定理
+实际上我们只证明这个定理就行了
+n小于等于大x
+Lambda f乘f bar
+其实会等于这个
+这个常数是不一样的常数
+就是说你最终都可以把它配起来
+然后再加上这个
+比如说我用
+AF吧
+然后这里边是这个大O
+余向是一样的余向
+分之三加一
+比如说这个定理二吧
+上面这个是定理一
+其实通过这个式子
+我们只要正着定理二
+我们就可以回到定理一
+这是我们要说的第一步
+就是说
+因为你直接拿这个
+作为弗利亚系数
+就是说
+如果熟悉这个解析数人基础
+就是说你直接想象这个东西
+你用排行公式一弄
+你就相当于是这个东西的生成级数
+这个东西生成级数你可以看出来
+就是说这个ls
+f乘f bar
+这是一个比较好的这个ls函数
+但是你如果再除掉一个z2s的话
+它是相对比较差一点的
+这个一个解析函数 因为这套2s有很多零点的吧
+你把它除过去以后 你就不知道它是几点还是怎么样
+所以就是相对来讲就是说 你拿这个作为直接作为弗利亚系数去生成L函数 它解析性质不如
+拿这个数人函数去生成L函数
+或者生成第一开几数 它得到这个对应这个第一开几数的这个弗利亚解析性质
+来讲就是说用这个是更容易一点
+所以就说
+直接正这个
+其实摩托尼萨斯
+先从正这个开始
+所以就是说
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:25:13] <img alt="frame_001513.8.jpg" src="../frames/frame_001513.8.jpg" /></p>
+<p>[00:27:37] <img alt="frame_001657.2.jpg" src="../frames/frame_001657.2.jpg" /></p>
+<p>[00:29:47] <img alt="frame_001787.4.jpg" src="../frames/frame_001787.4.jpg" /></p>
+<h3 id="注解_4">注解<a class="headerlink" href="#注解_4" title="Permanent link">&para;</a></h3>
+<p>本段要证明 Rankin–Selberg 理论的经典应用：尖点形式 <span class="arithmatex">\(f\)</span> 的傅里叶系数的<strong>二阶矩</strong>（second moment）渐近公式。第一步是把 <span class="arithmatex">\(|\rho_f(n)|^2\)</span> 的求和，转化为 Rankin–Selberg 卷积 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 的系数之和。讲者指出，这一方法和 Poisson 求和公式的精神相近：关键在于利用函数方程（字幕作“队友性”，应为“对称性”/函数方程）。</p>
+<blockquote>
+<p>板书右侧和中间仍保留上一节的内容：完备化 <span class="arithmatex">\(\Lambda(s,f\times\bar g)\)</span> 的定义、通过 Eisenstein 级数 <span class="arithmatex">\(E(z,s)\)</span> 得到的积分表示，以及函数方程 <span class="arithmatex">\(\Lambda(s,f\times\bar g)=\Lambda(1-s,f\times\bar g)\)</span>。本段只是引用这些结果，没有重新推导。</p>
+</blockquote>
+<h3 id="定理-1二阶矩">定理 1（二阶矩）<a class="headerlink" href="#定理-1二阶矩" title="Permanent link">&para;</a></h3>
+<p>板书在 §3.5 Second moment 下写着：</p>
+<div class="arithmatex">\[\sum_{n\le X}|\rho_f(n)|^2 = c_f X + O\!\left(X^{3/5+\varepsilon}\right),\qquad \text{for any } \varepsilon&gt;0 .\]</div>
+<p>截图 1 时板书只写到 <span class="arithmatex">\(=c_fX+\)</span>，截图 2 中已补全余项和“for any <span class="arithmatex">\(\varepsilon&gt;0\)</span>”。</p>
+<ul>
+<li>上一节已经得到主项 <span class="arithmatex">\(c_fX\)</span>，但余项只有 <span class="arithmatex">\(o(X)\)</span>。Rankin 的文章可以把余项改进到 <span class="arithmatex">\(X^{3/5}\)</span>（字幕“三分之五”应为“五分之三”）。</li>
+<li>讲者不想细究 <span class="arithmatex">\(\log\)</span> 因子，所以加上任意小的 <span class="arithmatex">\(\varepsilon&gt;0\)</span>（字幕作“y”）。</li>
+<li>从 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 的解析性质推出这一余项，用的是 <strong>Landau 引理</strong>（字幕作“run到引力”）。这个引理原文用德文写成，讲者没有找到很好的现代整理文献。</li>
+<li><strong>研究现状</strong>：对一般的尖点形式（不要求是 Hecke 特征形式），去掉 <span class="arithmatex">\(\varepsilon\)</span> 后的指数 <span class="arithmatex">\(3/5\)</span> 至今仍是最优，八十多年没有改进。若 <span class="arithmatex">\(f\)</span> 是 Hecke 特征形式，则已有一些进展。</li>
+</ul>
+<h3 id="卷积系数-lambda_ftimesbar-f-及其反演练习">卷积系数 <span class="arithmatex">\(\lambda_{f\times\bar f}\)</span> 及其反演（练习）<a class="headerlink" href="#卷积系数-lambda_ftimesbar-f-及其反演练习" title="Permanent link">&para;</a></h3>
+<p>在 <span class="arithmatex">\(f=g\)</span> 的情形，上一节的 Rankin–Selberg <span class="arithmatex">\(L\)</span> 函数中会多出一个 <span class="arithmatex">\(\zeta(2s)\)</span> 因子：</p>
+<div class="arithmatex">\[L(s,f\times\bar f)=\zeta(2s)\sum_{n\ge1}\frac{|\rho_f(n)|^2}{n^s}=:\sum_{n\ge1}\frac{\lambda_{f\times\bar f}(n)}{n^s}.\]</div>
+<p>比较两边的 Dirichlet 系数，得到板书上的定义：</p>
+<div class="arithmatex">\[\lambda_{f\times\bar f}(n)=\sum_{l^2m=n}|\rho_f(m)|^2 .\]</div>
+<p>它就是 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 这个 Dirichlet 级数的系数。</p>
+<p><strong>练习</strong>（截图 3 左上方的 Ex.）：上式可以反演为</p>
+<div class="arithmatex">\[|\rho_f(n)|^2=\sum_{l^2m=n}\mu(l)\,\lambda_{f\times\bar f}(m),\]</div>
+<p>其中 <span class="arithmatex">\(\mu\)</span> 是 Möbius 函数（字幕作“莫比伦斯函数”）。</p>
+<p>证明要点：<span class="arithmatex">\(\dfrac{1}{\zeta(2s)}=\sum_l \mu(l)\,l^{-2s}\)</span>，把它乘到 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 上，再比较系数即可。讲者说这是初等数论的标准内容，留给没学过的同学练习。</p>
+<h3 id="定理-2-与定理-2--定理-1">定理 2 与“定理 2 ⇒ 定理 1”<a class="headerlink" href="#定理-2-与定理-2--定理-1" title="Permanent link">&para;</a></h3>
+<p>板书（截图 3 中间下方）：</p>
+<div class="arithmatex">\[\textbf{Thm 2.}\quad \sum_{n\le X}\lambda_{f\times\bar f}(n)=a_fX+O\!\left(X^{3/5+\varepsilon}\right).\]</div>
+<p>常数 <span class="arithmatex">\(a_f\)</span> 与 <span class="arithmatex">\(c_f\)</span> 不同，但二者可以配起来；余项与定理 1 相同。</p>
+<p>由反演公式可从定理 2 推出定理 1。讲者只说“最终可以配起来”，下面把推导补全：</p>
+<div class="arithmatex">\[
+\sum_{n\le X}|\rho_f(n)|^2=\sum_{l\le\sqrt X}\mu(l)\sum_{m\le X/l^2}\lambda_{f\times\bar f}(m)
+=\sum_{l\le\sqrt X}\mu(l)\Big(a_f\frac{X}{l^2}+O\big((X/l^2)^{3/5+\varepsilon}\big)\Big).
+\]</div>
+<ul>
+<li><strong>余项</strong>：<span class="arithmatex">\(\sum_l l^{-6/5-2\varepsilon}\)</span> 收敛，所以余项仍是 <span class="arithmatex">\(O(X^{3/5+\varepsilon})\)</span>。</li>
+<li><strong>主项</strong>：补全到所有 <span class="arithmatex">\(l\)</span> 时，尾项为 <span class="arithmatex">\(\sum_{l&gt;\sqrt X}X/l^2=O(\sqrt X)\)</span>，可以被余项吸收。</li>
+</ul>
+<p>于是</p>
+<div class="arithmatex">\[c_f=\frac{a_f}{\zeta(2)}.\]</div>
+<h3 id="为什么先证定理-2">为什么先证定理 2<a class="headerlink" href="#为什么先证定理-2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>若直接以 <span class="arithmatex">\(|\rho_f(n)|^2\)</span> 为系数构造 Dirichlet 级数，得到的是 <span class="arithmatex">\(L(s,f\times\bar f)/\zeta(2s)\)</span>。<span class="arithmatex">\(\zeta(2s)\)</span> 有很多零点，除掉它之后，函数的极点分布无法控制，解析性质较差。</li>
+<li><span class="arithmatex">\(L(s,f\times\bar f)\)</span> 本身有良好的解析延拓和函数方程（沿用上一节的结果）。</li>
+<li>因此先研究 <span class="arithmatex">\(\lambda_{f\times\bar f}\)</span> 的求和，再用 Möbius 反演回到 <span class="arithmatex">\(|\rho_f(n)|^2\)</span>。</li>
+</ul>
+<p><strong>小结</strong>：二阶矩问题被归结为卷积系数 <span class="arithmatex">\(\lambda_{f\times\bar f}(n)\)</span> 的求和（定理 2）。之所以这样做，是因为它的生成函数 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 解析性质好；之后再用 Möbius 反演回到 <span class="arithmatex">\(|\rho_f(n)|^2\)</span>。</p>
+<hr />
+<h2 class="tutor-section" id="段落-6">段落 6：利用莫比乌斯反演还原二阶矩渐近公式<a class="headerlink" href="#段落-6" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:30:52 ~ 00:34:16</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+我简单说一下
+这个定理一的证明
+就是我们用定理二
+来证明定理一
+对吧
+所以其实本身
+就是上面这个练习
+对吧
+所以相当于说
+你要考虑这个
+Rho Fn
+这个东西
+对吧
+所以其实你可以很快地
+把它写成这个
+两重和
+一个是L
+小于等于根号X
+然后这边有个μL
+然后是这个m
+是小于等于这个
+x除以l方
+这是这个卷积的这个
+效果
+f乘f bar
+然后m
+就是说你利用上这个
+锡体
+你就可以把这个和转换成这种两重和
+而里边这一种和
+其实就可以用定理2
+所以相当于说里边这种和
+就可以用定理2
+我们得到这个合适
+就会等于这个
+对L这个求和
+根号X
+是μL
+然后这里边就会变成这个
+相当于是这个AF
+对吧
+然后乘上这个X除以这个L方
+然后再加大O
+相当于是X的五分之三
+除上这个L
+加Y
+除上这个L
+一个是一个平方对不对
+所以相当于是6分之5
+没错吧
+所以相当于是说这个主项这边
+所以就会变成这一个
+L这边求和
+所以是变成AF
+乘上这个L小1等于根号X
+然后是μL
+除以L方
+再乘上这个X
+再加这个余项这边
+因为是L的一个大于1的一个密次
+分子1对吧
+然后你这边直接打结子就行
+所以回到这个3分之5加1
+这个东西
+大家都很会算
+对不对
+就初等书中里面都知道
+这个东西肯定是先补全
+然后变成一个新的常数
+对吧
+然后再减掉尾巴
+对不对
+所以就得到这一个
+其实本身就是af
+除上这个z2
+乘以x
+再加这个尾巴
+尾巴这里面相当于
+要除掉一个根号x
+所以比这个后面这个余项还大
+还小
+所以相当于说这一个
+我们就得到这一个证明
+没错吧
+所以这个
+像定理1里面那个常数
+相当于就是
+af除向一个Z2
+这个常数
+有没有什么问题
+OK
+所以相当于说
+我们核心目标
+就是要证这个定理2
+证明定理2里边
+就是一种
+某种意义上是一种
+常规的这种
+解析数认的这种方法
+剩下一点时间
+我们就简单
+skech一下这个证明
+现在我们就开始证明
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:31:37] <img alt="frame_001897.5.jpg" src="../frames/frame_001897.5.jpg" /></p>
+<p>[00:32:44] <img alt="frame_001964.8.jpg" src="../frames/frame_001964.8.jpg" /></p>
+<p>[00:33:46] <img alt="frame_002026.0.jpg" src="../frames/frame_002026.0.jpg" /></p>
+<h3 id="注解_5">注解<a class="headerlink" href="#注解_5" title="Permanent link">&para;</a></h3>
+<p>本段用前文的 Möbius 反演，把定理1（<span class="arithmatex">\(|\rho_f(n)|^2\)</span> 的部分和）化归为定理2（卷积系数 <span class="arithmatex">\(\lambda_{f\times\bar f}(n)\)</span> 的部分和），同时确定常数 <span class="arithmatex">\(c_f=a_f/\zeta(2)\)</span>。这正是前面留作练习的那一步。由此，后续的核心任务只剩证明定理2。</p>
+<h3 id="第一步把部分和写成两重和">第一步：把部分和写成两重和<a class="headerlink" href="#第一步把部分和写成两重和" title="Permanent link">&para;</a></h3>
+<p>把反演公式 <span class="arithmatex">\(|\rho_f(n)|^2=\sum_{l^2m=n}\mu(l)\lambda_{f\times\bar f}(m)\)</span> 代入部分和，交换求和次序。条件 <span class="arithmatex">\(l^2m\le X\)</span> 等价于 <span class="arithmatex">\(m\le X/l^2\)</span>，并且 <span class="arithmatex">\(l\le\sqrt X\)</span>。于是</p>
+<div class="arithmatex">\[\sum_{n\le X}|\rho_f(n)|^2=\sum_{l\le\sqrt X}\mu(l)\sum_{m\le X/l^2}\lambda_{f\times\bar f}(m).\]</div>
+<p>字幕中“锡体”应指“这个式子”，即上面的反演恒等式。</p>
+<p>截图1中，板书中间一块的下半部分写着 “Pf of Thm 1”，紧接着就是这个两重和：外层对 <span class="arithmatex">\(l\le\sqrt X\)</span> 求和并带权 <span class="arithmatex">\(\mu(l)\)</span>，内层是 <span class="arithmatex">\(\sum_{m\le X/l^2}\lambda_{f\times\bar f}(m)\)</span>。</p>
+<h3 id="第二步对内层和套用定理2">第二步：对内层和套用定理2<a class="headerlink" href="#第二步对内层和套用定理2" title="Permanent link">&para;</a></h3>
+<p>内层恰好是定理2中的和，只是长度换成了 <span class="arithmatex">\(X/l^2\)</span>。因此</p>
+<div class="arithmatex">\[\sum_{n\le X}|\rho_f(n)|^2=\sum_{l\le\sqrt X}\mu(l)\Big(a_f\frac{X}{l^2}+O\Big(\big(\tfrac{X}{l^2}\big)^{3/5+\varepsilon}\Big)\Big).\]</div>
+<p>截图2中，这一行接在两重和右侧，括号里正是“主项 <span class="arithmatex">\(a_fX/l^2\)</span> + 大O余项”。</p>
+<p><strong>余项</strong>：直接对 <span class="arithmatex">\(|\mu(l)|\le1\)</span> 取上界（字幕“打结子”应是“取绝对值估计”）。<span class="arithmatex">\(l\)</span> 的幂次为 <span class="arithmatex">\(2\cdot(3/5+\varepsilon)=6/5+2\varepsilon&gt;1\)</span>（字幕“6分之5”实为 <span class="arithmatex">\(\tfrac65\)</span>），所以</p>
+<div class="arithmatex">\[X^{3/5+\varepsilon}\sum_{l\le\sqrt X}l^{-6/5-2\varepsilon}\ll X^{3/5+\varepsilon}.\]</div>
+<p>关键在于这个级数收敛，所以余项与 <span class="arithmatex">\(l\)</span> 的求和范围无关。</p>
+<h3 id="第三步主项补全级数再减尾巴">第三步：主项——补全级数再减尾巴<a class="headerlink" href="#第三步主项补全级数再减尾巴" title="Permanent link">&para;</a></h3>
+<p>主项为 <span class="arithmatex">\(a_fX\sum_{l\le\sqrt X}\mu(l)/l^2\)</span>。这里用初等数论的标准手法：先把求和补全成无穷级数，再减去尾巴。补全后的级数是</p>
+<div class="arithmatex">\[\sum_{l=1}^\infty\frac{\mu(l)}{l^2}=\frac1{\zeta(2)}.\]</div>
+<p>尾巴的估计为</p>
+<div class="arithmatex">\[\sum_{l&gt;\sqrt X}\frac{\mu(l)}{l^2}\ll\sum_{l&gt;\sqrt X}\frac1{l^2}\ll X^{-1/2}.\]</div>
+<p>因此主项等于</p>
+<div class="arithmatex">\[\frac{a_f}{\zeta(2)}X+O(X^{1/2}).\]</div>
+<p>尾巴贡献 <span class="arithmatex">\(O(X^{1/2})\)</span>，比余项 <span class="arithmatex">\(O(X^{3/5+\varepsilon})\)</span> 还小，可以并入余项。最终得到</p>
+<div class="arithmatex">\[\sum_{n\le X}|\rho_f(n)|^2=\frac{a_f}{\zeta(2)}X+O(X^{3/5+\varepsilon}),\]</div>
+<p>这就是定理1，且 <span class="arithmatex">\(c_f=a_f/\zeta(2)\)</span>。</p>
+<p>截图3中，黑板已推上去。上方一块依次写着 <span class="arithmatex">\(=a_f\sum_{l\le\sqrt X}\frac{\mu(l)}{l^2}X+O(X^{3/5+\varepsilon})\)</span> 和 <span class="arithmatex">\(=\frac{a_f}{\zeta(2)}X+O(X^{3/5+\varepsilon})\)</span>。</p>
+<h3 id="小结_2">小结<a class="headerlink" href="#小结_2" title="Permanent link">&para;</a></h3>
+<p>定理1只是定理2加上 Möbius 反演和一个收敛级数的初等推论。真正的难点在定理2：要用常规的解析数论方法，研究 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 并配合 Landau 引理。接下来就开始概述这个证明。</p>
+<hr />
+<h2 class="tutor-section" id="段落-7">段落 7：二分区间分解、光滑截断与逼近误差<a class="headerlink" href="#段落-7" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:34:16 ~ 00:42:01</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+这个定理2
+有定理2
+我们就很快得到定理1
+对吧
+所以现在我们证明定理2
+定理2的话
+相当于说
+这是一个球核
+所以这里面证明
+我们就不能说得太细了
+很多东西我们解释
+它背后的一些东西
+但是我们不给出
+最严格的这种表达出来
+首先就是说
+这个球核
+实际上我们可以先用一个二分
+所以这个东西
+其实会等于
+这一大也等于零
+然后是这个n
+是落在这个x
+除以2的这次方
+大于x除以这个
+2的这加1次方
+对吧
+所以我们可以做一个二分
+就是说这从0 1 2这样一直上去
+所以相当于说我们本账
+只要做一个diadic的之中
+区间就可以了
+所以我们只要研究清楚
+就是说整个问题我们就转化成研究清楚
+这个东西
+n是落在这个x除以2
+到x之间
+这个东西会怎么样
+就可以了对不对
+对j最后面你会发现这是一个指数
+对吧
+所以它这个相当于是
+1 2z分之1这种东西的一个求和
+所以它绝对是收敛
+所以这种你对j求和起来就行了
+所以这个没有什么问题
+所以这里面就是说
+我们只要研究清楚
+f乘f8
+这个东西有某一个渐进公式
+一个常数c
+乘上这个
+其实是2分之x
+对吧
+然后再加这个余项
+x的5分之3
+加一笔乘就够了
+没错吧
+所以我们这个目标就变成正这个东西
+可以吧
+这一步大家应该能理解
+细节我就不写了
+所以相对来说我们先可以把这个n
+它的大小限制到同样的大小
+就是它这个下节是x除以2
+上节是x
+就是说基本上一样大
+基本上一样大以后
+就是说我们再可以光暖化
+当然这里面就是说
+因为我没有介绍什么是Python公式
+有些人可能不知道
+所以我就不直接讲这个Python公式
+所以我们讲一个smoothing这一个东西
+意思就是说
+你直接截断这个球核
+这个东西
+所以我要把它用这个t换掉
+用一个光滑的球核去t换掉
+其实这本质上跟Plan公式差不多
+这里面n除以x
+所以我要把它转换成这个样子
+转换成这个样子
+就是说我这个w该取成什么样呢
+比如说wu这个函数
+取成什么样呢
+取成这个样子
+它是1到1
+这个范围
+在这个范围上
+基本上就是说要逼近这个式性函数
+这个要跟这个1
+这个1 2分之1到1
+这个式性函数要非常逼近
+只在这个头尾上差一点点
+中间这一段就很等于1
+然后头这边就是说
+你可以超过一点点
+这样下来
+然后这边就是超出去一点点
+所以这边有这个1 2分之1
+减去一个
+比如说用一个仓量
+是大Y除以大X
+这边大概是1加一个大Y除以大X
+就是我用这么一个光滑的降下来
+当然这个东西如果你们不知道在哪的话
+有一个很好的参考文献
+在我那个讲义里面没有这个参考文献
+当然是Ivanis
+当然很多包括这个放行分析的书里面
+张文庆老师放行分析书里面甚至也有
+就是你怎么去取一个光滑的函数去连接这个
+就是你视性函数
+这是视性函数
+你用一个光网线数去逼近它
+但你又不希望它的导数
+太豪放
+所以相当于说
+你一定要弄一个比较
+就是最佳的这种逼近
+所以你怎么去取这个
+光网线数去逼近这个东西
+就放上分析里面也有
+或者说伊万尼茨这个
+关于黎曼贼塔行数这一本书
+一本小薄书里边的
+那个附录里边也有
+就是2014年的
+一个小册子里边
+大家如果关心黎曼贼塔行数的话
+可以看一下这本书
+这是一个非常漂亮的一本书
+就是说
+我认为就是说
+我这个W
+我就用这么一个函数
+就是说在1到1处
+它就横等于1
+然后这个光滑的降下来
+这边也光滑的降下来
+大概这么一个函数
+所以具体我就不写出来它是什么
+所以本身上就是说
+我们把这个和式
+就变成一个光滑的和
+所以我们具体的
+其实可以把它写出来
+由于时间问题
+我也不引入两个函数
+然后去两边夹比它逼近
+其实实际上就是说
+你如果只用正系
+因为这个弗列系数
+其实本身是正的
+你从这里面可以看见
+它表达是这个样
+它是一个绝对平方的球核
+所以它每一项都是正的
+非负的
+所以相当于它是一个非负的序列
+相当于这是一个实质的
+非负的序列
+所以相当于它是一个非负性的话
+其实你也可以用
+在这上面把它缩小一点
+范围还都是一样的
+比如说这个是二分之一
+加y去x
+y是一个仓量
+一减y去x
+你用这两个函数
+一个是蓝色的函数
+一个是白色的函数
+你两边一夹
+一个是放在它的上界
+一个是放在它的下界
+所以本质上就是说
+这个东西其实会等于这个
+会等于这个东西
+再加一个大O
+相当于是这个
+一种就是说你用两个不同的函数去把它夹住
+所以上界是它下界是它
+所以你把它上界下界
+如果你算是同样的建议公式
+那这个建议公式就是它的建议公式
+对不对
+这是一种办法
+当然如果说我们假设这个Running Cyborg
+我们用德林的磅
+用上德林的磅的话
+这个东西相当于这个弗列系数
+是小于小于n的y
+就是因为我们有这个东西
+就是说这个Lambda
+m的这个平方
+n是等于这个l平方m
+所以这个东西是小于小于这个N的y次方
+就是有德令正的
+德令这个半或者是拉曼努金猜想
+所以这个东西求和这个东西是N的y
+然后我们这个差的这个范围
+相当于只是在这个
+相当于N只是在这个x加点y的这个范围里面
+是不等于1的
+我们这个全行数才是不等于1
+所以这个东西就是说会差一个y的
+1加y
+就是说你如果用上德令的半的话
+就是这个东西你任何取一个全行数就行了
+然后这个东西尾巴就插在这一个
+你这个光滑逼近它的这一段
+其实就是一个余项
+就是外的一加一平
+可以吧
+然后这里面当然我们要用到这一个
+Raman主经猜想
+或者说叫Dreambound
+OK
+所以无论如何就是说
+我们这一个合适
+我们可以转化成一个光滑的这个球核
+然后再加一个尾巴项
+OK
+到这一步大家
+还觉得我这个make sense
+可以啊
+然后下面我们就关心
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:35:59] <img alt="frame_002159.0.jpg" src="../frames/frame_002159.0.jpg" /></p>
+<p>[00:38:32] <img alt="frame_002312.6.jpg" src="../frames/frame_002312.6.jpg" /></p>
+<p>[00:40:52] <img alt="frame_002452.2.jpg" src="../frames/frame_002452.2.jpg" /></p>
+<h3 id="注解_6">注解<a class="headerlink" href="#注解_6" title="Permanent link">&para;</a></h3>
+<p>本段开始证明定理 2：</p>
+<div class="arithmatex">\[\sum_{n\le X}\lambda_{f\times\bar f}(n)=a_fX+O(X^{3/5+\varepsilon}).\]</div>
+<p>证明分两步预处理：先用<strong>二分（dyadic）分解</strong>把问题化到 <span class="arithmatex">\(n\asymp X\)</span> 的单个区间；再用<strong>光滑截断</strong>把区间的示性函数换成光滑权函数 <span class="arithmatex">\(W(n/X)\)</span>，并控制替换带来的误差。这两步之后，问题就变成研究一个光滑和的渐近式。本段只讲证明的思路，不追求最严格的写法。</p>
+<h3 id="1-二分区间分解">1. 二分区间分解<a class="headerlink" href="#1-二分区间分解" title="Permanent link">&para;</a></h3>
+<p>截图 1 中间一块板书下半部分写着 “Pf of Thm 2”，把求和按二进区间拆开：</p>
+<div class="arithmatex">\[\sum_{n\le X}\lambda_{f\times\bar f}(n)=\sum_{j\ge 0}\ \sum_{X/2^{j+1}&lt;n\le X/2^{j}}\lambda_{f\times\bar f}(n).\]</div>
+<p>由于 <span class="arithmatex">\(n\ge1\)</span>，实际上只有 <span class="arithmatex">\(j\le\log_2X\)</span> 的项非零。下面写着目标（Aim）：</p>
+<div class="arithmatex">\[\sum_{X/2&lt;n\le X}\lambda_{f\times\bar f}(n)=c\,X+O(X^{3/5+\varepsilon}),\qquad c=\tfrac{a_f}{2}.\]</div>
+<p>字幕里说的 “<span class="arithmatex">\(c\)</span> 乘上 <span class="arithmatex">\(\tfrac{X}{2}\)</span>” 指的就是主项 <span class="arithmatex">\(a_f\cdot\tfrac X2\)</span>，即区间长度乘以平均值 <span class="arithmatex">\(a_f\)</span>。</p>
+<p>为什么只需证这个单区间版本：把它用于每个 <span class="arithmatex">\(X/2^j\)</span>，
+- 主项相加得 <span class="arithmatex">\(\sum_j a_f\dfrac{X}{2^{j+1}}=a_fX\)</span>；
+- 余项相加得 <span class="arithmatex">\(\sum_j (X/2^j)^{3/5+\varepsilon}=X^{3/5+\varepsilon}\sum_j 2^{-j(3/5+\varepsilon)}\ll X^{3/5+\varepsilon}\)</span>。这是公比小于 <span class="arithmatex">\(1\)</span> 的几何级数，绝对收敛，所以余项阶不变。</p>
+<p>这样，所有 <span class="arithmatex">\(n\)</span> 都被限制在“基本一样大”的范围 <span class="arithmatex">\(X/2&lt;n\le X\)</span> 内。</p>
+<h3 id="2-光滑化smoothing">2. 光滑化（smoothing）<a class="headerlink" href="#2-光滑化smoothing" title="Permanent link">&para;</a></h3>
+<p>直接用区间的示性函数截断求和，在后续分析中不方便。这里不引入 Perron 公式（字幕误作“Python公式 / Plan公式”），而是改用光滑截断。两者本质上作用相同。截图 2 中间下块板书标题为 “Smoothing”，写的是</p>
+<div class="arithmatex">\[\sum_{X/2&lt;n\le X}\lambda_{f\times\bar f}(n)\ \rightsquigarrow\ \sum_{n}\lambda_{f\times\bar f}(n)\,W\!\left(\frac nX\right).\]</div>
+<p>权函数 <span class="arithmatex">\(W(u)\)</span> 的要求：
+- <span class="arithmatex">\(W\)</span> 光滑，用来逼近 <span class="arithmatex">\(\mathbf 1_{[1/2,1]}(u)\)</span>；
+- 在 <span class="arithmatex">\([1/2,1]\)</span> 上 <span class="arithmatex">\(W\equiv1\)</span>，只在两端各多出长度为 <span class="arithmatex">\(Y/X\)</span> 的过渡段，从 <span class="arithmatex">\(1\)</span> 光滑地降到 <span class="arithmatex">\(0\)</span>；
+- 支集在 <span class="arithmatex">\([\tfrac12-\tfrac YX,\ 1+\tfrac YX]\)</span> 内，其中 <span class="arithmatex">\(Y\)</span> 是待定参数（字幕“仓量”应为“参量”），<span class="arithmatex">\(Y&lt;X\)</span>；
+- 导数不能太大，大致满足 <span class="arithmatex">\(W^{(j)}\ll (X/Y)^j\)</span>。这是“最佳逼近”的含义：既贴近示性函数，导数又不过分大。</p>
+<p>板书上画出了 <span class="arithmatex">\(W\)</span> 的梯形状图像，两端标有 <span class="arithmatex">\(\tfrac12-\tfrac YX\)</span> 与 <span class="arithmatex">\(1+\tfrac YX\)</span>。这类光滑函数的标准构造可参考：Iwaniec 关于 Riemann zeta 函数的小册子（2014）的附录；张恭庆《泛函分析》（字幕作“张文庆老师放行分析书”）中也有。</p>
+<h3 id="3-替换的误差控制两种办法">3. 替换的误差控制：两种办法<a class="headerlink" href="#3-替换的误差控制两种办法" title="Permanent link">&para;</a></h3>
+<p>截图 3 的板书写成</p>
+<div class="arithmatex">\[\sum_{X/2&lt;n\le X}\lambda_{f\times\bar f}(n)=\sum_n\lambda_{f\times\bar f}(n)W\!\left(\frac nX\right)+O(\cdots),\]</div>
+<p>下方的图里画了两个光滑函数。</p>
+<p><strong>办法一：非负性夹逼。</strong> 由于</p>
+<div class="arithmatex">\[\lambda_{f\times\bar f}(n)=\sum_{l^2m=n}|\rho_f(m)|^2\ge0,\]</div>
+<p>可以取两个光滑权：
+- <span class="arithmatex">\(W_+\)</span>：在 <span class="arithmatex">\([\tfrac12,1]\)</span> 上恒为 <span class="arithmatex">\(1\)</span>，向外伸出 <span class="arithmatex">\(Y/X\)</span>；
+- <span class="arithmatex">\(W_-\)</span>：只在缩小的区间 <span class="arithmatex">\([\tfrac12+\tfrac YX,\ 1-\tfrac YX]\)</span> 上恒为 <span class="arithmatex">\(1\)</span>，支集含于 <span class="arithmatex">\([\tfrac12,1]\)</span>。</p>
+<p>板书上用蓝、白两种颜色区分这两个函数。由非负性得</p>
+<div class="arithmatex">\[\sum_n\lambda(n)W_-(n/X)\ \le\ \sum_{X/2&lt;n\le X}\lambda(n)\ \le\ \sum_n\lambda(n)W_+(n/X).\]</div>
+<p>若上、下两个光滑和有相同的渐近公式，被夹的锐截断和也就有同一渐近公式。</p>
+<p><strong>办法二：Deligne 界（Ramanujan 猜想）。</strong> 截图 3 右侧板书写着 <span class="arithmatex">\(\lambda_{f\times\bar f}(n)=\sum_{l^2m=n}|\rho_f(m)|^2\)</span>。由 Deligne 证明的 Ramanujan 猜想（字幕作“德令的磅 / Dreambound”，即 Deligne bound），<span class="arithmatex">\(|\rho_f(m)|\ll m^{\varepsilon}\)</span>，因此</p>
+<div class="arithmatex">\[\lambda_{f\times\bar f}(n)\ll n^{\varepsilon}.\]</div>
+<p><span class="arithmatex">\(W(n/X)\)</span> 与示性函数只在 <span class="arithmatex">\(n\)</span> 落入 <span class="arithmatex">\(X/2\)</span> 和 <span class="arithmatex">\(X\)</span> 附近、长度约为 <span class="arithmatex">\(Y\)</span> 的两段内才不相等。所以任取满足上述条件的一个 <span class="arithmatex">\(W\)</span>，就有</p>
+<div class="arithmatex">\[\sum_{X/2&lt;n\le X}\lambda(n)=\sum_n\lambda(n)W\!\left(\frac nX\right)+O\big(YX^{\varepsilon}\big).\]</div>
+<p>字幕“<span class="arithmatex">\(Y\)</span> 的 <span class="arithmatex">\(1+\varepsilon\)</span>”应理解为误差 <span class="arithmatex">\(\ll Y^{1+\varepsilon}\)</span> 或 <span class="arithmatex">\(YX^\varepsilon\)</span>；在 <span class="arithmatex">\(Y\le X\)</span> 时这两种写法同阶意义一致。</p>
+<h3 id="小结_3">小结<a class="headerlink" href="#小结_3" title="Permanent link">&para;</a></h3>
+<p>通过二分分解与光滑截断，定理 2 化为：对光滑和 <span class="arithmatex">\(\sum_n\lambda_{f\times\bar f}(n)W(n/X)\)</span> 求渐近式，外加一个长度约为 <span class="arithmatex">\(Y\)</span> 的尾巴误差。参数 <span class="arithmatex">\(Y\)</span> 留待之后与光滑和的余项平衡选取，这正是指数 <span class="arithmatex">\(3/5\)</span> 的来源。</p>
+<hr />
+<h2 class="tutor-section" id="段落-8">段落 8：Mellin逆变换、积分移线与留数主项<a class="headerlink" href="#段落-8" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:42:01 ~ 00:47:20</p>
+<p><details><summary>📝 原始字幕</summary></p>
+<pre>
+
+这个光滑版本的这个求和
+可以吧
+所以这个光滑这个版本的求和
+我们就要用到这个
+面临变换
+我们考虑这个
+面临变换和面临逆变换
+W
+S
+Q
+这个东西
+是零到无穷
+这个WU
+U的S
+DU除以U
+对吧
+这是一个
+面临变换
+所以这个WU
+其实就会等于这个东西
+就是等于这个2πi
+这个你可以去查任何一本参考书
+相关的参考书
+比如说在二这条线上
+这个wθs
+u的-s
+ds
+可以吧
+就是我们有命令变化
+我们就有命令变化
+它在一条数值线上去做积分
+我们会有这么一个比拉式
+所以就是说我们可以
+如果是光滑这个核的话
+我们可以把这个w写成这个积分这个形式
+所以我们就得到这么一个样子
+所以我们要求的这个和式
+其实就会变成这个样子
+就是说这个
+这个求和
+小n除以大n就是我们的这个
+就是我们这个u
+所以这个东西就会变成这个
+2πi
+在2这条线上
+这个
+这个表示的是这个
+2-i无穷
+二加L穷
+所以这个东西就会等于
+这个
+求和
+N的负S
+然后是这个
+W
+S
+然后是
+sorry
+怎么写着写着
+跑到A那边去了
+X对吧
+这边是这个X的
+S次方
+DS
+可以吧
+所以你把这个
+Made in
+那边换
+把它放进来的话
+它就会等于这个东西
+这一部分恰好是我们这个L函数
+对不对
+没错吧
+然后后面是这个全函数相对来说
+没问题
+所以这个东西就是说
+我们做一个移维道
+你把这个二这条线
+维道往左移
+比如移到这个负一平等这条线
+就原来是这个在二这条线上做积分
+对不对
+就S是在二这条线上做积分
+然后把它移过来
+移到负一平等这条线上去做积分
+可以吧
+然后中间会过这个1这个点
+对不对
+所以这个s等于1这个点我们会过一下
+所以相当于我们得到这个
+就是说这个
+这个东西就是ls
+f乘f8
+对不对
+所以这个东西就会得到这个
+流数的话就是we
+对不对
+然后x
+然后再乘上这个residue
+ls
+f乘f8
+这个流数我们刚才在那个running-celebral方法里面我们已经知道
+这个东西就跟f的放数是有关系的
+对不对
+就f跟f自己做内积有关系
+对不对
+所以这个流数我们是清楚的
+所以这就是我们后面写的那个常数af
+无关紧要我们就不细写这个东西
+然后再加上这个积分这条线
+是会变成这个2π
+r上面做积分
+对不对
+然后是这个l
+负y
+相当于是加it
+就是说我t作为变量
+然后是f乘f
+一瓣
+然后是这一边会出现这一个
+w的负y加it
+然后是x的it
+然后dt
+然后这里面显然会再出现一个
+x的负y
+对不对
+所以相当于加成这么一个东西
+所以这就是我们这个主项
+而这个就是我们要正的这个东西
+是一个余项
+这是我们的目标
+要正这么东西是一个余项
+所以我们相当于说
+我们得到R行数在负Y这条线上面的信息
+就是说这个积分信息
+会给我们这个余项的信息
+可以吧
+到目前为止没有什么问题
+所以这就是一个一维道
+很好
+所以这个主项我们就不算了
+我们目标就是算这个余项
+是一个大OX的五分之三次方
+对不对
+这是我们的一个目标
+所以这里面我们没有像以前那样
+
+</pre>
+
+</details>
+<p><strong>课程截图：</strong></p>
+<p>[00:43:12] <img alt="frame_002592.0.jpg" src="../frames/frame_002592.0.jpg" /></p>
+<p>[00:44:57] <img alt="frame_002697.1.jpg" src="../frames/frame_002697.1.jpg" /></p>
+<p>[00:46:32] <img alt="frame_002792.7.jpg" src="../frames/frame_002792.7.jpg" /></p>
+<h3 id="注解_7">注解<a class="headerlink" href="#注解_7" title="Permanent link">&para;</a></h3>
+<p>本段要把光滑化的卷积系数和</p>
+<div class="arithmatex">\[S_W(X)=\sum_{n\ge1}\lambda_{f\times\bar f}(n)\,W\!\left(\frac nX\right)\]</div>
+<p>写成 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 的复积分，再通过积分移线把它拆成“留数主项 + 竖直线上的积分”。这里 <span class="arithmatex">\(W\)</span> 是光滑核（截图 1 右中部画有一个近似截断函数的梯形状图像，标注 <span class="arithmatex">\(W(x)\)</span>）。证明定理 2 的思路是：先处理这个光滑版本，再控制它与尖锐截断和 <span class="arithmatex">\(\sum_{n\le X}\)</span> 的差。</p>
+<h3 id="1-mellin-变换与逆变换">1. Mellin 变换与逆变换<a class="headerlink" href="#1-mellin-变换与逆变换" title="Permanent link">&para;</a></h3>
+<p>截图 1 右上方板书标题为 “The Mellin transform”（字幕中“面临变换”“命令变化”“Made in”均指 Mellin）。对光滑核 <span class="arithmatex">\(W\)</span>，定义</p>
+<div class="arithmatex">\[\widetilde W(s)=\int_0^\infty W(u)\,u^{s}\,\frac{du}{u}.\]</div>
+<p>板书在这一行旁边注有一个括号（看似 “(Delige)”，具体字样从截图难以辨认）。Mellin 反演公式为</p>
+<div class="arithmatex">\[W(u)=\frac{1}{2\pi i}\int_{(2)}\widetilde W(s)\,u^{-s}\,ds .\]</div>
+<p>这一形式在任何讲 Mellin 变换的参考书中都能查到。其中 <span class="arithmatex">\(\int_{(2)}\)</span> 表示沿竖直线 <span class="arithmatex">\(\operatorname{Re}s=2\)</span> 积分，即从 <span class="arithmatex">\(2-i\infty\)</span> 到 <span class="arithmatex">\(2+i\infty\)</span>。</p>
+<p>要点：
+- <span class="arithmatex">\(W\)</span> 光滑，所以 <span class="arithmatex">\(\widetilde W(s)\)</span> 在竖直方向上快速衰减，反演积分绝对收敛。
+- 积分线取在 <span class="arithmatex">\(\operatorname{Re}s=2\)</span>，是为了在下一步交换求和与积分时，Dirichlet 级数绝对收敛。</p>
+<h3 id="2-把光滑和写成-l-函数的积分">2. 把光滑和写成 <span class="arithmatex">\(L\)</span> 函数的积分<a class="headerlink" href="#2-把光滑和写成-l-函数的积分" title="Permanent link">&para;</a></h3>
+<p>取 <span class="arithmatex">\(u=n/X\)</span>，代入反演公式，再交换求和与积分。<span class="arithmatex">\(\sum\lambda_{f\times\bar f}(n)n^{-\sigma}\)</span> 在 <span class="arithmatex">\(\sigma&gt;1\)</span> 时绝对收敛，所以交换合法。结果为</p>
+<div class="arithmatex">\[\sum_{n}\lambda_{f\times\bar f}(n)W\!\left(\frac nX\right)=\frac{1}{2\pi i}\int_{(2)}\Big(\sum_n\lambda_{f\times\bar f}(n)n^{-s}\Big)\widetilde W(s)X^{s}\,ds=\frac{1}{2\pi i}\int_{(2)}L(s,f\times\bar f)\,\widetilde W(s)\,X^{s}\,ds .\]</div>
+<p>截图 2 右下方的板书就是这一行：左边是 <span class="arithmatex">\(\sum\lambda_{f\times\bar f}(n)W(n/X)\)</span>，右边是 <span class="arithmatex">\(\frac1{2\pi i}\int_{(2)}\cdots\widetilde W(s)X^s\,ds\)</span>。括号里的级数恰好是前文的 <span class="arithmatex">\(L(s,f\times\bar f)\)</span>。字幕中“f乘f8”即 <span class="arithmatex">\(f\times\bar f\)</span>；“跑到A那边去了”是板书笔误，指 <span class="arithmatex">\(X^s\)</span> 一度被写错位置。</p>
+<h3 id="3-积分移线operatornameres2tooperatornameres-tfrac12">3. 积分移线：<span class="arithmatex">\(\operatorname{Re}s=2\to\operatorname{Re}s=-\tfrac12\)</span><a class="headerlink" href="#3-积分移线operatornameres2tooperatornameres-tfrac12" title="Permanent link">&para;</a></h3>
+<p>把积分线从 <span class="arithmatex">\(\operatorname{Re}s=2\)</span> 左移到 <span class="arithmatex">\(\operatorname{Re}s=-\tfrac12\)</span>（字幕“负一平等”“负Y”应为“负一半”，即 <span class="arithmatex">\(-\tfrac12\)</span>）。截图 3 右下角画有示意：一条竖直线左移，中间越过点 <span class="arithmatex">\(s=1\)</span>。</p>
+<p>移线中越过的唯一极点是 <span class="arithmatex">\(s=1\)</span>，那里 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 有单极点。移线合法，依赖于两点：<span class="arithmatex">\(\widetilde W\)</span> 在竖直方向快速衰减，<span class="arithmatex">\(L\)</span> 在竖直带内至多多项式增长，因此水平线段上的积分趋于 <span class="arithmatex">\(0\)</span>。</p>
+<p>由留数定理得（对照截图 3 右下两行板书）：</p>
+<div class="arithmatex">\[\sum_{n}\lambda_{f\times\bar f}(n)W\!\left(\frac nX\right)=\widetilde W(1)\,X\,\operatorname*{Res}_{s=1}L(s,f\times\bar f)+\frac{X^{-1/2}}{2\pi}\int_{\mathbb R}L\!\left(-\tfrac12+it,f\times\bar f\right)\widetilde W\!\left(-\tfrac12+it\right)X^{it}\,dt .\]</div>
+<p>这里作了参数化 <span class="arithmatex">\(s=-\tfrac12+it\)</span>，于是 <span class="arithmatex">\(ds=i\,dt\)</span>，<span class="arithmatex">\(\frac1{2\pi i}\)</span> 变成 <span class="arithmatex">\(\frac1{2\pi}\)</span>，并从 <span class="arithmatex">\(X^{s}\)</span> 中提出因子 <span class="arithmatex">\(X^{-1/2}\)</span>。</p>
+<ul>
+<li><strong>主项</strong>：<span class="arithmatex">\(\widetilde W(1)X\operatorname{Res}_{s=1}L(s,f\times\bar f)\)</span>。前面 Rankin–Selberg 方法已经给出，这个留数与 <span class="arithmatex">\(\langle f,f\rangle\)</span>（即 <span class="arithmatex">\(f\)</span> 的范数）有关，正是定理 2 中常数 <span class="arithmatex">\(a_f\)</span> 的来源。这里不再细算。</li>
+<li><strong>余项</strong>：竖直线 <span class="arithmatex">\(\operatorname{Re}s=-\tfrac12\)</span> 上的积分。要控制它，需要 <span class="arithmatex">\(L(s,f\times\bar f)\)</span> 在这条线上的大小信息，通常由函数方程与增长估计得到。</li>
+</ul>
+<h3 id="4-目标">4. 目标<a class="headerlink" href="#4-目标" title="Permanent link">&para;</a></h3>
+<p>主项已经确定，剩下的工作是估计余项。最终要（结合光滑化带来的误差）证明余项为 <span class="arithmatex">\(O(X^{3/5+\varepsilon})\)</span>，从而得到定理 2。</p>
+<p><strong>小结</strong>：Mellin 反演把光滑和转化为 <span class="arithmatex">\(\frac1{2\pi i}\int_{(2)}L(s,f\times\bar f)\widetilde W(s)X^s\,ds\)</span>。把积分线左移到 <span class="arithmatex">\(\operatorname{Re}s=-\tfrac12\)</span> 后，<span class="arithmatex">\(s=1\)</span> 处的留数给出主项 <span class="arithmatex">\(a_fX\)</span> 的来源，而左侧竖直线上的积分就是需要估计的余项。</p>
+<hr />
+<h2 class="tutor-section" id="段落-9">段落 9：光滑权函数的导数界与有效积分范围<a class="headerlink" href="#段落-9" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:47:20 ~ 00:55:02</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+就是说
+因为我这个课程
+就是这种讲二行数解决讲的比较少
+就是说我们核心的这个
+好像我们后面的报告里面
+好像也没有讲二行数亚图解的这个事
+以后我们有机会再讲
+就是这个二行数亚图解
+是一个非常有趣的一个课题
+就是说这个
+正常的可能更多的
+就是说是把围到
+这个移到二分之一这条线上
+然后再利用这个二分之一这条线上
+一些特殊性子
+然后去可以证明一些东西
+就是说这是一个办法
+但是就是说如果
+在我们后面讲的这个东西里面
+就是反而还不如直接移到这个
+就是说小于0的那一部分去
+然后再用函数方程再导回去
+就是说
+但是在二分之一这条线上
+有它的特殊性
+当然这个时间问题我们就不多说了
+所以这里面就是说
+跟我们常用的还是有一点点区别
+你们现在可能没接触过的话
+什么都是挺好的
+所以这里边
+现在我们就上这个积分
+所以我们定义这个积分
+比如定义这个积分吧
+就是等于这个
+整个R上面做积分
+然后是我们有这个R凰数
+我们先这么写吧
+这个可能跟我们这个也不太一样
+核心的就是说
+我们这边有一个x的it次方
+然后这里边还有一个w的
+负y加it dt
+有这么一个东西
+所以我们先搞清楚
+这种我们叫绝子值
+这个东西一个上界
+所以就是说这里边
+我们需要知道r函数的信息
+然后我们也需要知道
+这个全函数的这个信息
+对吧
+大家需要知道这两个东西
+对吧
+所以我们先看一下这个全函数
+WtS
+这个东西
+就是它的定义是这个样子
+零到无穷
+然后这个W
+U
+然后U的S
+DU除以U
+对吧
+然后其实W这个
+我们刚才只给你这个
+就是形状上长成这个样子
+对吧
+我们图还在这边
+对吧
+但实际上它的解析性质
+我们刚才没给
+实际上这个解析性质
+其实就是这个样子
+就是说我们稍微具体一点的描述
+具体形式我们不需要
+但是我们有一些解析性子我们是需要的
+比如任何这次方u
+都是小于小于这个x除以y的
+这次方
+这里面我们相当于取了这个y
+假设这个y
+因为我们想象中
+就是说我们真的要正的是
+余下是这个x的五分之三
+对不对
+这边有个y的一次方
+所以我们大概这个y
+就取成x的五分之三
+我们先假设x是
+y是x的一减一平方次方
+到这个x的二分之一次方之间
+可以吧
+所以我们有这么一个上界
+对任何的这个
+这一大约等于零都是对的
+然后这个support
+w
+是落在这个
+显然我们从那边能看出来
+这个是落在
+比如说1 3到
+2之间
+但是核心是说
+这个support
+w的一个
+这阶导数
+就是这次大于1的时候
+这个东西其实是落在这么一个范围
+是在1 2
+减去y除以x
+到1 2加上y除以x
+并以上
+这么写的不太好
+我把它写到下面去了
+就是说中间这个
+在1 1 2之间
+其实我们假设它是
+式性函数中
+所以它导数其实等于0的
+对不对
+所以相当于说
+我们有这么一个式性
+就是说这个
+support这个
+wz
+其实是落在这个
+1 2-y 除以x
+1 2分之1加y除以x
+然后我们可以限制的不一样一点
+但是本质是这个样子
+这是大于1的时候才有这个样
+对不对
+就是说我们所有东西都看这个图
+就是说它的斜率大概是这个
+x除以y对不对
+所以你再求一次导
+你不能当成线性的
+就是说你再求一次导又除一个x除以y
+再求一次导又除一个x除以y
+对不对
+所以最终就是说这个
+但是它这个求导以后
+它的support是非常短的
+就是support的这个长度大概就是x除以y这个size
+对不对
+没错吧
+没问题
+所以这样的话我们就导出这么一个性质
+这个东西一定是小于小于
+你去不断地做这个分布积分
+你做相当于是m-1次
+m次分布积分
+你就会得到这么一个东西
+所以这个东西就是说
+你对这个meaning变换这个形式
+你不断地去把这个u的s之方放到d里面去
+然后再交换一下分布积分一下
+然后就出一个w倒数
+对不对
+所以这样一直做下去的话
+对 没错吧
+所以做一次分布积分
+出一个
+对 我这没写错吧
+差不多是这个样
+没错
+也许有错
+但无所谓了
+就是说这个倒也不是很重要
+但实际上就是说告诉我们
+如果这个s的值
+是大于这个x除以y
+在乘上x的y次方的时候
+w这个s
+其实是很小很小
+小于x的任何负a次方
+a是任何大于0的一个数
+对不对
+就是说你这个s充分大以后
+这个东西是很小很小
+就告诉我们这么一件事情
+所以本质上这一个积分
+就是这个积分
+其实本质上就是说
+由于这个全行数的限制
+导致它其实本质上你只要考虑有限长度
+当然这个有限是
+依赖于x跟y
+你只要考虑到x除以y
+大概这么一个size的
+这个t是有效的积分
+剩下的这个积分都是很小
+可以吧
+所以本质上我们就有这么一个东西
+时间可能不太够
+我迅速说一个事情吧
+就是这个
+就是说我们得加快速度了
+就是说这个东西
+就是说这个全行数大概我们这边这么搞就行了
+大概其实这里面
+其实我们要用一次分不及分的那个公式
+但这里面就是说对于这个L行数这一块
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:49:02] <img alt="frame_002942.1.jpg" src="../frames/frame_002942.1.jpg" /></p>
+<p>[00:51:34] <img alt="frame_003094.6.jpg" src="../frames/frame_003094.6.jpg" /></p>
+<p>[00:53:53] <img alt="frame_003233.2.jpg" src="../frames/frame_003233.2.jpg" /></p>
+<h3 id="注解_8">注解<a class="headerlink" href="#注解_8" title="Permanent link">&para;</a></h3>
+<p>这一段处理上一段留下的余项积分（Re <span class="arithmatex">\(s=-\tfrac12\)</span> 线上的积分）。要估计它，需要两方面的信息：<span class="arithmatex">\(L(s,f\times\bar f)\)</span> 在这条线上的增长，以及光滑权 <span class="arithmatex">\(W\)</span> 的 Mellin 变换 <span class="arithmatex">\(\widetilde W(s)\)</span> 在这条线上的衰减。本段只讨论后者，结论是：由于 <span class="arithmatex">\(W\)</span> 的导数界，积分在 <span class="arithmatex">\(t\)</span> 方向上实际只需考虑 <span class="arithmatex">\(|t|\lesssim X^{1+\varepsilon}/Y\)</span> 这一段。</p>
+<h3 id="为什么移到-re-s0-而不是-re-s12">为什么移到 Re <span class="arithmatex">\(s&lt;0\)</span> 而不是 Re <span class="arithmatex">\(s=1/2\)</span><a class="headerlink" href="#为什么移到-re-s0-而不是-re-s12" title="Permanent link">&para;</a></h3>
+<p>更常见的做法是把积分线移到临界线 Re <span class="arithmatex">\(s=\tfrac12\)</span>，再利用临界线上 <span class="arithmatex">\(L\)</span> 函数的特殊性质（例如矩估计、亚凸界）。这里采取另一种做法：直接移到 Re <span class="arithmatex">\(s&lt;0\)</span> 的区域（取 Re <span class="arithmatex">\(s=-\tfrac12\)</span>），然后用函数方程 <span class="arithmatex">\(\Lambda(s,f\times g)=\Lambda(1-s,f\times g)\)</span> 把 <span class="arithmatex">\(L(-\tfrac12+it)\)</span> 转回到 Re <span class="arithmatex">\(=\tfrac32\)</span> 一侧。在那一侧，Dirichlet 级数绝对收敛。对本课程的目标而言，这样做更直接。<span class="arithmatex">\(L\)</span> 函数的亚凸性（字幕中的“二行数亚图解”应为“L 函数亚凸界”）课上不展开。</p>
+<h3 id="余项积分的定义">余项积分的定义<a class="headerlink" href="#余项积分的定义" title="Permanent link">&para;</a></h3>
+<p>截图 1（00:49:02）左下方的板书写的是</p>
+<div class="arithmatex">\[I(X)=\int_{\mathbb R} L\!\left(-\tfrac12+it,\ f\times\bar f\right)X^{it}\,\widetilde W\!\left(-\tfrac12+it\right)dt .\]</div>
+<p>上一段得到的余项正是 <span class="arithmatex">\(X^{-1/2}I(X)\)</span>（相差常数 <span class="arithmatex">\(1/2\pi\)</span>），字幕中的“<span class="arithmatex">\(w\)</span> 的负 <span class="arithmatex">\(y\)</span> 加 <span class="arithmatex">\(it\)</span>”是 <span class="arithmatex">\(\widetilde W(-\tfrac12+it)\)</span>。我们要给 <span class="arithmatex">\(|I(X)|\)</span> 一个上界。</p>
+<h3 id="权函数-w-的解析性质">权函数 <span class="arithmatex">\(W\)</span> 的解析性质<a class="headerlink" href="#权函数-w-的解析性质" title="Permanent link">&para;</a></h3>
+<p>沿用 <span class="arithmatex">\(\widetilde W(s)=\int_0^\infty W(u)u^s\,\frac{du}{u}\)</span>。<span class="arithmatex">\(W\)</span> 的具体形式不需要，只用到下面三条性质。截图 2（00:51:34）左上方板书列出了前两条，截图 3（00:53:53）补上了第三条。</p>
+<ol>
+<li><strong>导数界</strong>：对一切 <span class="arithmatex">\(j\ge0\)</span>，</li>
+</ol>
+<div class="arithmatex">\[W^{(j)}(u)\ll_j \left(\frac{X}{Y}\right)^j .\]</div>
+<p>过渡段的斜率约为 <span class="arithmatex">\(X/Y\)</span>。每求一次导，量级就再乘一个 <span class="arithmatex">\(X/Y\)</span>，不能当作线性函数处理。
+2. <strong>支撑</strong>：<span class="arithmatex">\(\operatorname{supp}W\subset(\tfrac13,2)\)</span>（字幕“1 3 到 2”）。具体常数无关紧要，只要是固定的有界区间、远离 <span class="arithmatex">\(0\)</span> 即可。
+3. <strong>导数的支撑很短</strong>：对 <span class="arithmatex">\(j\ge1\)</span>，</p>
+<div class="arithmatex">\[\operatorname{supp}W^{(j)}\subset\Big[\tfrac12-\tfrac YX,\ \tfrac12\Big]\cup\Big[1,\ 1+\tfrac YX\Big].\]</div>
+<p>原因是 <span class="arithmatex">\(W\)</span> 在 <span class="arithmatex">\([\tfrac12,1]\)</span> 上恒为 <span class="arithmatex">\(1\)</span>，导数为 <span class="arithmatex">\(0\)</span>；在两段过渡区以外 <span class="arithmatex">\(W\)</span> 恒为 <span class="arithmatex">\(0\)</span>。口头上一度写成 <span class="arithmatex">\([\tfrac12-\tfrac YX,\tfrac12+\tfrac YX]\)</span>，随后改写成上式，本质相同。支撑总长度 <span class="arithmatex">\(\asymp Y/X\)</span>（字幕说“<span class="arithmatex">\(x\)</span> 除以 <span class="arithmatex">\(y\)</span> 的 size”，应为 <span class="arithmatex">\(Y/X\)</span>）。</p>
+<p><strong>参数范围</strong>：目标余项是 <span class="arithmatex">\(X^{3/5}\)</span>，而光滑化误差为 <span class="arithmatex">\(O(YX^\varepsilon)\)</span>，所以最终会取 <span class="arithmatex">\(Y\approx X^{3/5}\)</span>。目前先只假设 <span class="arithmatex">\(X^{1/2}\le Y\le X^{1-\varepsilon}\)</span>（字幕“<span class="arithmatex">\(x\)</span> 的一减一平方次方”应为 <span class="arithmatex">\(X^{1-\varepsilon}\)</span>）。</p>
+<h3 id="反复分部积分widetilde-ws-的衰减">反复分部积分：<span class="arithmatex">\(\widetilde W(s)\)</span> 的衰减<a class="headerlink" href="#反复分部积分widetilde-ws-的衰减" title="Permanent link">&para;</a></h3>
+<p>把 <span class="arithmatex">\(u^{s-1}du\)</span> 写成 <span class="arithmatex">\(d(u^s/s)\)</span> 后分部积分。<span class="arithmatex">\(W\)</span> 有紧支撑，边界项为零，于是</p>
+<div class="arithmatex">\[\widetilde W(s)=-\frac1s\int_0^\infty W'(u)\,u^{s}\,du .\]</div>
+<p>重复 <span class="arithmatex">\(m\)</span> 次得到</p>
+<div class="arithmatex">\[\widetilde W(s)=\frac{(-1)^m}{s(s+1)\cdots(s+m-1)}\int_0^\infty W^{(m)}(u)\,u^{s+m-1}\,du .\]</div>
+<p>下面估计右边。在 Re <span class="arithmatex">\(s=-\tfrac12\)</span> 上，<span class="arithmatex">\(u\in(\tfrac13,2)\)</span> 时 <span class="arithmatex">\(|u^{s+m-1}|\ll_m1\)</span>；同时 <span class="arithmatex">\(|W^{(m)}|\ll(X/Y)^m\)</span>，积分区间长度 <span class="arithmatex">\(\ll Y/X\)</span>。因此对 <span class="arithmatex">\(|s|\ge1\)</span>，</p>
+<div class="arithmatex">\[\widetilde W(s)\ll_m \frac{1}{|s|^m}\left(\frac XY\right)^{m-1}=\frac{X}{Y}\left(\frac{X/Y}{|s|}\right)^{m}\cdot\frac{Y}{X}\cdot\frac{1}{1},\]</div>
+<p>即 <span class="arithmatex">\(\widetilde W(s)\ll_m (X/Y)^{m-1}|s|^{-m}\)</span>。截图 3 中部板书的 “<span class="arithmatex">\(\Rightarrow \widetilde W(s)\ll\cdots\)</span>” 就是这个界，老师也表示具体指数可能略有出入，但不影响结论。另外取 <span class="arithmatex">\(m=0\)</span>，可得平凡界 <span class="arithmatex">\(\widetilde W(s)\ll1\)</span>。</p>
+<h3 id="推论有效积分范围">推论：有效积分范围<a class="headerlink" href="#推论有效积分范围" title="Permanent link">&para;</a></h3>
+<p>若</p>
+<div class="arithmatex">\[|s|\ \ge\ \frac XY\,X^{\varepsilon},\]</div>
+<p>则 <span class="arithmatex">\(\frac{X/Y}{|s|}\le X^{-\varepsilon}\)</span>。取 <span class="arithmatex">\(m\)</span> 足够大，就得到对任意 <span class="arithmatex">\(A&gt;0\)</span>：</p>
+<div class="arithmatex">\[\widetilde W(s)\ll_A X^{-A}.\]</div>
+<p>截图 3 板书左下方写的是“若 <span class="arithmatex">\(|s|\ge \frac XY X^\varepsilon\)</span>”这一条件。因此在 <span class="arithmatex">\(I(X)\)</span> 中，<span class="arithmatex">\(|t|&gt;X^{1+\varepsilon}/Y\)</span> 的部分可以忽略。这部分里 <span class="arithmatex">\(L(-\tfrac12+it)\)</span> 至多多项式增长，被 <span class="arithmatex">\(X^{-A}\)</span> 完全吸收。真正需要估计的只有</p>
+<div class="arithmatex">\[\int_{|t|\le X^{1+\varepsilon}/Y}\big|L(-\tfrac12+it,f\times\bar f)\big|\,|\widetilde W(-\tfrac12+it)|\,dt .\]</div>
+<p>这一段长度依赖于 <span class="arithmatex">\(X\)</span> 和 <span class="arithmatex">\(Y\)</span>。</p>
+<p><strong>小结</strong>：<span class="arithmatex">\(W\)</span> 的光滑性（导数界加上导数支撑很短）通过反复分部积分，转化为 <span class="arithmatex">\(\widetilde W\)</span> 在 <span class="arithmatex">\(|t|\gg X^{1+\varepsilon}/Y\)</span> 处的超多项式衰减。于是余项积分被截断到有限长度。下一步要处理的是 <span class="arithmatex">\(L(-\tfrac12+it,f\times\bar f)\)</span> 在这一段上的大小，也就是函数方程配合分部积分的部分。</p>
+<hr />
+<h2 class="tutor-section" id="段落-10">段落 10：函数方程、振荡积分与三分之五误差指数<a class="headerlink" href="#段落-10" title="Permanent link">&para;</a></h2>
+<p><strong>时间：</strong> 00:55:02 ~ 01:00:19</p>
+<details><summary>📝 原始字幕</summary>
+
+<pre>
+
+我们其实是用这个行数方程
+所以这个L-E-B加IT
+F乘F
+所以这个东西其实会等于这个
+等于一个什么东西呢
+其实会等于一堆东西
+我就不写了
+这个在讲义里面有
+在这个E加S-IT
+f乘f大
+没错吧
+就是10步是这个负Epsilon
+可以转化到10步是1加Epsilon
+Epsilon是一个大于0的一个数
+没错吧
+然后这里面
+这一堆常数
+其实就是一些伽马行数的
+这个比值
+没错吧
+就是它这个
+相当于是无穷place上面
+这一颗
+Olafect的一个比值
+相当于是
+所以之前我们已经把
+这个行数方程写清楚了
+所以这个比值是非常清楚的
+然后这个斯特林公式的话
+可以告诉我们
+这个东西
+就是说
+随着t
+t大的时候
+t充分大的时候
+这个东西实际上就是说
+你可以用String公式
+就是说那个Epsilon是固定的时候
+t是大的时候
+所以你可以用String公式
+这一块会变成t的
+本质上来说是2加
+4Epsilon
+这个东西
+然后是E的
+类似于i
+4t
+这些常数我就不管了
+所以这个log相当于是
+t的绝对值除上一些常数我也不管了
+就大概有π有e这些东西
+所以essentially是这个东西
+没错
+就是说核心的
+就是说你就用斯林公式
+如果不知道回去查
+知道的话我们就默认
+就是说roughly是这个东西
+就是说t的size大概是t方
+就是说这个接的大小这边
+然后这里面还有一个指数正当这一块
+指数正当这一块
+就是说这个函数是这个t的
+这个线性的
+再乘上一个log t这个东西
+可以吧
+就是里边有一些什么二π啊
+什么e啊什么东西
+那个讲习里面都算得很清楚
+就是说这个
+核心的就是说
+我们有一个大小一个东西
+有一个震荡的一个东西
+有两部分相当于是
+OK
+所以现在就是说
+我们搞清楚这两块
+就是说这个全函数
+跟这个r函数都搞清楚以后
+这个i这边
+我们就可以变成这个样子
+还是两分钟啊
+那我就说说吧
+所有这个i
+x
+其实就会变成这么一个东西
+核心就会变成这个t那边不用管了
+比如说我t的平方我就把它拿出来
+然后这一边
+剩下的这个东西
+就是说这个
+或者怎么说呢
+就是说这个
+我可以变成这个
+t的一个diadic的一个球核
+其实就跟刚才那个二分一样
+就是我可以把这个小t
+我做一个光滑的二分
+然后把小t限制到大t这个大小
+就比如说是大t除以2到大t之间
+这个样子
+然后其中每一个这个ixt
+这个东西其实大概就是t方
+或者说这个东西小于小于
+t方
+然后再绝对值这个东西
+就是依赖于这个震荡
+对吧
+本质上就是有这么一个震荡
+打结子吧 或者不用
+打这个t
+然后是这个
+还有这一部分
+这部分是给这个伏地的系数
+n大于1
+然后是n的1加y
+然后是这个lambdaf乘f8
+n
+然后是这个有的n的-it
+然后有个x的it
+然后是dt
+在dt里面我们加一个全方数
+t是落在大t这个范围里面的
+然后这一块
+你可以把积分放到里面来
+然后求和放到外面去
+这个积分大概就是昨天
+下课了我就说一句吧
+讲不完了
+积分这一块就是昨天讲的
+克罗斯曼和的square root constellation
+的一个Archimedean版本的一个东西
+所以这就是这个二阶导数
+这个Second Derivative Test
+这个东西
+这个实际上就是说
+你交换完了以后
+这一部分会给你节约一个根号t
+然后剩下的东西
+你所有这个平方的估计
+所以这个东西会小于小于这个t的
+二分之三加一不行
+然后原来有一个界是大y对吧
+然后这个t又是小于小于这个x除以y
+所以X除以Y的二分之三次方
+跟Y的一次方
+取一个最优
+就是Y等于X的五分之三次方
+所以最终得到这个五分之三
+OK
+所以最后有点飘逸
+行 我们就结束了
+可以吧 谢谢
+休息吧 有什么问题
+
+</pre>
+
+</details>
+
+<p><strong>课程截图：</strong></p>
+<p>[00:56:12] <img alt="frame_003372.4.jpg" src="../frames/frame_003372.4.jpg" /></p>
+<p>[00:57:57] <img alt="frame_003477.1.jpg" src="../frames/frame_003477.1.jpg" /></p>
+<p>[00:59:32] <img alt="frame_003572.4.jpg" src="../frames/frame_003572.4.jpg" /></p>
+<h3 id="注解_9">注解<a class="headerlink" href="#注解_9" title="Permanent link">&para;</a></h3>
+<p>本段处理上一段留下的余项积分 <span class="arithmatex">\(I(X)\)</span>。思路是：用函数方程把 <span class="arithmatex">\(L(-\varepsilon+it,f\times\bar f)\)</span> 换成绝对收敛的 Dirichlet 级数；用 Stirling 公式把 Gamma 因子比拆成“大小”和“振荡”两部分；再对 <span class="arithmatex">\(t\)</span> 做二进分解，对每段振荡积分用二阶导数判别法。最后与光滑化误差 <span class="arithmatex">\(O(Y)\)</span> 平衡，得到 <span class="arithmatex">\(Y=X^{3/5}\)</span> 和误差指数 <span class="arithmatex">\(3/5\)</span>。</p>
+<blockquote>
+<p>记号说明：上一段把积分线写在 <span class="arithmatex">\(\operatorname{Re}s=-1/2\)</span>，本段口述改用 <span class="arithmatex">\(\operatorname{Re}s=-\varepsilon\)</span>（<span class="arithmatex">\(\varepsilon&gt;0\)</span> 小）。论证结构相同，下面按 <span class="arithmatex">\(-\varepsilon\)</span> 写。</p>
+</blockquote>
+<h3 id="1-函数方程从-operatornameres-varepsilon-到-operatornameres1varepsilon">1. 函数方程：从 <span class="arithmatex">\(\operatorname{Re}s=-\varepsilon\)</span> 到 <span class="arithmatex">\(\operatorname{Re}s=1+\varepsilon\)</span><a class="headerlink" href="#1-函数方程从-operatornameres-varepsilon-到-operatornameres1varepsilon" title="Permanent link">&para;</a></h3>
+<p>板书（截图 2、3 中间那块，标题 <em>Lemma</em>）写的是</p>
+<div class="arithmatex">\[L(-\varepsilon+it,f\times\bar f)=(\cdots)\,L(1+\varepsilon-it,f\times\bar f).\]</div>
+<p>括号里的 <span class="arithmatex">\((\cdots)\)</span> 来自完备 <span class="arithmatex">\(L\)</span> 函数 <span class="arithmatex">\(\Lambda=G\cdot L\)</span> 的函数方程 <span class="arithmatex">\(\Lambda(s)=\Lambda(1-s)\)</span>，其中 <span class="arithmatex">\(G(s)=(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\)</span>。因此</p>
+<div class="arithmatex">\[(\cdots)=\frac{G(1-s)}{G(s)},\qquad s=-\varepsilon+it,\]</div>
+<p>即无穷 place 上 Gamma 因子之比。讲义中有完整写法，课上未写出。</p>
+<p>右边 <span class="arithmatex">\(L(1+\varepsilon-it)=\sum_{n\ge1}\lambda_{f\times\bar f}(n)\,n^{-1-\varepsilon+it}\)</span> 绝对收敛，这正是移到负实部的目的。</p>
+<h3 id="2-stirling-公式大小--振荡">2. Stirling 公式：大小 + 振荡<a class="headerlink" href="#2-stirling-公式大小--振荡" title="Permanent link">&para;</a></h3>
+<p>固定 <span class="arithmatex">\(\varepsilon\)</span>、<span class="arithmatex">\(|t|\)</span> 充分大时，由 Stirling 公式（截图 1 时刻正在板书这一行）：</p>
+<div class="arithmatex">\[\frac{G(1-s)}{G(s)}\;\approx\;|t|^{2+4\varepsilon}\,\exp\!\Big(\pm 4i\,t\log\frac{|t|}{2\pi e}\Big)\cdot(\text{无害常数}).\]</div>
+<p>字幕“2加4Epsilon”“e的 i 4t log(|t|/常数)”即指此式；相位的符号取决于约定。</p>
+<ul>
+<li><strong>大小</strong>：每个 <span class="arithmatex">\(\Gamma\)</span> 比贡献 <span class="arithmatex">\(|t|^{1-2\sigma}\)</span>，两个合起来是 <span class="arithmatex">\(|t|^{2(1-2\sigma)}=|t|^{2+4\varepsilon}\)</span>，大致就是 <span class="arithmatex">\(t^2\)</span>。</li>
+<li><strong>振荡</strong>：相位约为 <span class="arithmatex">\(4t\log|t|\)</span>，即“<span class="arithmatex">\(t\)</span> 的线性函数乘 <span class="arithmatex">\(\log t\)</span>”，其二阶导数量级为 <span class="arithmatex">\(1/|t|\)</span>。后面节约的那一部分就来自这个振荡。</li>
+</ul>
+<h3 id="3-对-t-做光滑二进分解">3. 对 <span class="arithmatex">\(t\)</span> 做光滑二进分解<a class="headerlink" href="#3-对-t-做光滑二进分解" title="Permanent link">&para;</a></h3>
+<p>与对 <span class="arithmatex">\(n\)</span> 做二分的方法相同，用光滑单位分解把 <span class="arithmatex">\(|t|\)</span> 限制在 <span class="arithmatex">\(T/2\le|t|\le T\)</span>。板书（截图 3）写作</p>
+<div class="arithmatex">\[I(X)=\sum_{T\ \text{dyadic}} I(X,T).\]</div>
+<p>由上一段，<span class="arithmatex">\(\widetilde W(s)\)</span> 在 <span class="arithmatex">\(|s|\gg X^{1+\varepsilon}/Y\)</span> 时可忽略，所以只需 <span class="arithmatex">\(T\ll X^{1+\varepsilon}/Y\)</span>。代入函数方程并展开 Dirichlet 级数：</p>
+<div class="arithmatex">\[I(X,T)=\int_{\mathbb R}\Big(\tfrac{G(1-s)}{G(s)}\Big)\sum_{n\ge1}\frac{\lambda_{f\times\bar f}(n)}{n^{1+\varepsilon}}\,n^{it}X^{it}\,\widetilde W(-\varepsilon+it)\,V\!\Big(\frac{t}{T}\Big)\,dt.\]</div>
+<p>这里 <span class="arithmatex">\(V\)</span> 是支撑在 <span class="arithmatex">\([1/2,1]\)</span> 上的光滑函数。字幕把 <span class="arithmatex">\(n^{1+\varepsilon}\)</span> 听成了“<span class="arithmatex">\(n\)</span> 的 1 加 y”；<span class="arithmatex">\(n^{\pm it}\)</span> 的符号随约定而定。</p>
+<p>把 <span class="arithmatex">\(\sum_n\)</span> 提到外面，对每个 <span class="arithmatex">\(n\)</span> 只需估计振荡积分</p>
+<div class="arithmatex">\[J_n(T)=\int A(t)\,e^{i\phi(t)}\,dt,\]</div>
+<p>其中：
+- 相位 <span class="arithmatex">\(\phi(t)=\pm4t\log\frac{|t|}{2\pi e}+t\log(nX)\)</span>，满足 <span class="arithmatex">\(|\phi''(t)|\asymp 1/T\)</span>；
+- 振幅 <span class="arithmatex">\(A(t)\approx T^{2}\cdot\widetilde W(-\varepsilon+it)V(t/T)\)</span>。由上一段 <span class="arithmatex">\(\widetilde W(s)\ll|s|^{-1}\)</span>，得 <span class="arithmatex">\(A\ll T^{1+O(\varepsilon)}\)</span>，且关于 <span class="arithmatex">\(t\)</span> 光滑（每求一次导多一个 <span class="arithmatex">\(1/T\)</span> 量级的因子）。</p>
+<h3 id="4-二阶导数判别法archimedean-的平方根相消">4. 二阶导数判别法（Archimedean 的平方根相消）<a class="headerlink" href="#4-二阶导数判别法archimedean-的平方根相消" title="Permanent link">&para;</a></h3>
+<ul>
+<li>平凡估计：<span class="arithmatex">\(|J_n|\ll T\cdot T=T^2\)</span>。</li>
+<li><strong>Second Derivative Test</strong>：若 <span class="arithmatex">\(|\phi''|\ge\lambda\)</span>，则 <span class="arithmatex">\(J_n\ll \sup|A|\cdot\lambda^{-1/2}\)</span>（加上振幅变差项）。取 <span class="arithmatex">\(\lambda=1/T\)</span>，得</li>
+</ul>
+<div class="arithmatex">\[J_n(T)\ll T\cdot T^{1/2}=T^{3/2+\varepsilon}.\]</div>
+<p>与平凡界相比节约了 <span class="arithmatex">\(\sqrt T\)</span>。这正是昨天 Kloosterman 和（字幕“克罗斯曼和”）平方根相消的 Archimedean 类比：长度为 <span class="arithmatex">\(T\)</span> 的“和”被压到它的平方根量级。对 <span class="arithmatex">\(n\)</span> 求和时，因为有 <span class="arithmatex">\(n^{-1-\varepsilon}\)</span>，级数收敛，所以</p>
+<div class="arithmatex">\[I(X,T)\ll T^{3/2+\varepsilon},\qquad I(X)\ll\Big(\frac XY\Big)^{3/2+\varepsilon}.\]</div>
+<h3 id="5-优化-y得到指数-35">5. 优化 <span class="arithmatex">\(Y\)</span>：得到指数 <span class="arithmatex">\(3/5\)</span><a class="headerlink" href="#5-优化-y得到指数-35" title="Permanent link">&para;</a></h3>
+<p>两部分误差为：
+- 光滑化误差 <span class="arithmatex">\(O(YX^{\varepsilon})\)</span>；
+- 余项积分 <span class="arithmatex">\(\ll (X/Y)^{3/2}X^{\varepsilon}\)</span>。</p>
+<p>令两者相等：<span class="arithmatex">\((X/Y)^{3/2}=Y\iff Y^{5/2}=X^{3/2}\iff Y=X^{3/5}\)</span>。这个取值落在允许范围 <span class="arithmatex">\(X^{1/2}\le Y\le X^{1-\varepsilon}\)</span> 内，于是</p>
+<div class="arithmatex">\[\sum_{X/2&lt;n\le X}\lambda_{f\times\bar f}(n)=\tfrac{a_f}{2}X+O(X^{3/5+\varepsilon}).\]</div>
+<p>再经前面的二进求和与 Möbius 化归，即得定理 2 和定理 1。</p>
+<p><strong>小结</strong>：函数方程把余项变为“<span class="arithmatex">\(t^2\)</span> 量级的振幅 × <span class="arithmatex">\(t\log t\)</span> 型相位”的振荡积分；二阶导数判别法节约 <span class="arithmatex">\(\sqrt T\)</span>，得到 <span class="arithmatex">\((X/Y)^{3/2}\)</span>；与光滑化误差 <span class="arithmatex">\(Y\)</span> 平衡，就产生了 Rankin 的 <span class="arithmatex">\(3/5\)</span> 指数。</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Powered by <a href="https://github.com/k-l-lambda/stream-polyglot">stream-polyglot</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/k-l-lambda/lecture-annotation" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://k-l-lambda.github.io/" target="_blank" rel="noopener" title="k-l-lambda.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 24c0-13.3 10.7-24 24-24 145.8 0 264 118.2 264 264 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-119.3-96.7-216-216-216-13.3 0-24-10.7-24-24M80 96c26.5 0 48 21.5 48 48v224c0 26.5 21.5 48 48 48s48-21.5 48-48-21.5-48-48-48c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16 79.5 0 144 64.5 144 144s-64.5 144-144 144S32 447.5 32 368V144c0-26.5 21.5-48 48-48m168 0c92.8 0 168 75.2 168 168 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3-53.7-120-120-120-13.3 0-24-10.7-24-24s10.7-24 24-24"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/ebooks-section.js"></script>
+      
+        <script src="../../../javascripts/lilylet/player.js"></script>
+      
+        <script src="../../../javascripts/trinket-embed.js"></script>
+      
+        <script src="../../../javascripts/omt-switch.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/marked.js"></script>
+      
+        <script src="../../../javascripts/tutor/vendor/purify.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor-core.js"></script>
+      
+        <script src="../../../javascripts/tutor/widgets.js"></script>
+      
+        <script src="../../../javascripts/tutor/messages.js"></script>
+      
+        <script src="../../../javascripts/tutor/steprail.js"></script>
+      
+        <script src="../../../javascripts/tutor/focus.js"></script>
+      
+        <script src="../../../javascripts/tutor/settings-dialog.js"></script>
+      
+        <script src="../../../javascripts/tutor/profile-drawer.js"></script>
+      
+        <script src="../../../javascripts/tutor/panel.js"></script>
+      
+        <script src="../../../javascripts/tutor/tutor.js"></script>
+      
+    
+  </body>
+</html>
