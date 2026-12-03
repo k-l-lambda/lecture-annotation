@@ -48,6 +48,14 @@
 | 第68讲 | [第68讲](lectures/yt-Yln20-XZcbU/lecture_notes.md) | [🎬](https://youtu.be/Yln20-XZcbU) |
 | 第69讲 | [紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例](lectures/yt-W22-Yy0UFP0/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=W22-Yy0UFP0) |
 
+## 自守形式的解析理论-黄炳荣
+
+| 讲次 | 主题 | 视频 |
+|------|------|------|
+| 第1讲 | [第1讲](lectures/yt-ZyvNoLxIt0M/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=ZyvNoLxIt0M) |
+| 第2讲 | [第2讲](lectures/yt-538ao8W4wNo/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=538ao8W4wNo) |
+| 第3讲 | [第3讲](lectures/yt-r4wZlmXq-xQ/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=r4wZlmXq-xQ) |
+
 ## 现代经典物理学
 
 | 讲次 | 主题 | 视频 |
