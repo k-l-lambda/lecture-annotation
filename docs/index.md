@@ -44,6 +44,22 @@
 </details>
 
 <details markdown="1">
+<summary><strong>自守形式的解析理论-黄炳荣</strong>（8 讲）</summary>
+
+| 讲次 | 主题 | 视频 |
+|------|------|------|
+| 第1讲 | [第1讲](lectures/yt-ZyvNoLxIt0M/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=ZyvNoLxIt0M) |
+| 第2讲 | [第2讲](lectures/yt-538ao8W4wNo/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=538ao8W4wNo) |
+| 第3讲 | [第3讲](lectures/yt-r4wZlmXq-xQ/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=r4wZlmXq-xQ) |
+| 第4讲 | [第4讲](lectures/yt-ezdcKh9PAsI/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=ezdcKh9PAsI) |
+| 第5讲 | [第5讲](lectures/yt-1Q9OEbnT7Jk/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=1Q9OEbnT7Jk) |
+| 第6讲 | [第6讲](lectures/yt-l-DCawLQ_xc/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=l-DCawLQ_xc) |
+| 第7讲 | [第7讲](lectures/yt-3I9kQKmsijQ/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=3I9kQKmsijQ) |
+| 第8讲 | [第8讲](lectures/yt-Zen_9ld9lBI/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=Zen_9ld9lBI) |
+
+</details>
+
+<details markdown="1">
 <summary><strong>量子场论-贾宇</strong>（6 讲）</summary>
 
 | 讲次 | 主题 | 视频 |
@@ -54,17 +70,6 @@
 | 第67讲 | [Z2的定义 振幅的软光子极限 eikonal近似 软定理](lectures/yt-_2G-v6mio3g/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=_2G-v6mio3g) |
 | 第68讲 | [第68讲](lectures/yt-Yln20-XZcbU/lecture_notes.md) | [🎬](https://youtu.be/Yln20-XZcbU) |
 | 第69讲 | [紫外发散 动量截断正规化 重整化之基本思路 以𝛷⁴模型为例](lectures/yt-W22-Yy0UFP0/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=W22-Yy0UFP0) |
-
-</details>
-
-<details markdown="1">
-<summary><strong>自守形式的解析理论-黄炳荣</strong>（3 讲）</summary>
-
-| 讲次 | 主题 | 视频 |
-|------|------|------|
-| 第1讲 | [第1讲](lectures/yt-ZyvNoLxIt0M/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=ZyvNoLxIt0M) |
-| 第2讲 | [第2讲](lectures/yt-538ao8W4wNo/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=538ao8W4wNo) |
-| 第3讲 | [第3讲](lectures/yt-r4wZlmXq-xQ/lecture_notes.md) | [🎬](https://www.youtube.com/watch?v=r4wZlmXq-xQ) |
 
 </details>
 
