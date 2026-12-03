@@ -1,150 +1,196 @@
 ---
 name: lecture-annotation
-description: "把课程视频（YouTube 或本地 mp4）做成发布到 lecture-annotation 站点的中文注解笔记。覆盖下载、ASR、分段、截图、LLM 注解、质检与发布全流程，并包含针对‘段落重叠/重复讲解/截图与字幕错配’的修正做法。Use when: 要给某门课做讲义、批量处理播放列表，或修复已发布讲义的段落与截图问题。"
+description: "Turn a course video (YouTube or a local mp4) into Chinese annotation notes published to the lecture-annotation site: download, ASR, segmentation, key frames, LLM annotation, quality gate, publish. Includes the fixes for overlapping paragraphs, repeated explanations and screenshots that do not match the current subtitles. Use when annotating a lecture, processing a playlist, or repairing a published lecture whose paragraphs or screenshots are wrong."
 ---
 
-# 课程注记（lecture-annotation）
+# Lecture annotation
 
-把一节课变成 `lectures/yt-<VIDEO_ID>/lecture_notes.md` + `frames/`，再发布到本站。
-本文是 2026-12-03 用「自守形式的解析理论」前三讲（黄炳荣）跑通后总结的版本。
+Turn one lecture into `lectures/yt-<VIDEO_ID>/lecture_notes.md` plus a `frames/`
+directory, then publish it to this site.
 
-## 为什么不用旧流程直接跑
+This document is written to be usable by anyone with the `stream-polyglot`
+repository. Machine-specific values — absolute paths, proxy and service
+addresses, API endpoints, the model names available on the configured gateway,
+and timings measured on the development workstation — live in `doc.local.md`
+beside this file, which is **not committed**. Fill that in before running, and
+never copy those values back into this guide.
 
-旧流程（`lecture_annotator.pipeline` 的默认注解）有三个反复出现的问题：
+## Why not run the old pipeline as-is
 
-1. **段落划分**按字幕间隙切分，常在句子中间断开，相邻段落互相包含对方的内容。
-2. **重复讲解**：注解 prompt 只喂上一段的 300 字截断，模型看不到“已经讲过什么”，于是每段都重新定义概念。
-3. **截图错配**：段落起点截图常常还是上一节的板书，模型被要求“描述截图”就把无关内容硬塞进讲解。
+The default annotation path (`lecture_annotator.pipeline`) has three recurring
+defects:
 
-新流程（`lecture_annotator.quality_pipeline`）逐条修正，并在最后用 `audit_notes` 验证。
+1. **Paragraph division.** Paragraphs are split on subtitle gaps, so they break
+   mid-sentence and neighbouring paragraphs contain each other's content.
+2. **Repeated explanation.** The prompt receives only the first 300 characters
+   of the previous three annotations, so the model cannot see what has already
+   been explained and re-defines concepts in every paragraph.
+3. **Mismatched screenshots.** The frame at a paragraph's start often still
+   shows the previous topic; asked to "describe the screenshot", the model
+   forces unrelated blackboard content into the explanation.
 
-## 环境
+The quality pipeline (`lecture_annotator.quality_pipeline`) addresses each of
+these, and `audit_notes` verifies the result before publication.
+
+## Environment
+
+Work from the `stream-polyglot` repository. Load its `.env` **exported** —
+plain `source .env` leaves the variables invisible to child processes:
 
 ```bash
-cd /home/camus/work/stream-polyglot
-set -a && source .env && set +a     # 必须 source -a，否则子进程拿不到 LLM_*
-PROXY=http://localhost:1091
+cd stream-polyglot
+set -a && source .env && set +a
 ```
 
-| 依赖 | 说明 |
-|------|------|
-| `faster-whisper` + `opencc-python-reimplemented` | 2026-12-03 安装；large-v3 权重已在 HF 缓存 |
-| yt-dlp | 系统 `~/.local/bin/yt-dlp`，项目 venv 内没有 |
-| ffmpeg / ffprobe | 切音频、抽帧 |
-| m4t | `http://localhost:8001`；`./env/bin/python server.py` 启动，日志 `/tmp/m4t_server.log` |
+Requirements:
 
-**模型现状（2026-12-03）**：`pa/gpt-5.4` 与 `moonshotai/kimi-k2.5` 已 404。可用：
+| Component | Purpose |
+|-----------|---------|
+| `faster-whisper` | local ASR (large-v3 weights come from the Hugging Face cache) |
+| `yt-dlp` | download; often installed outside the project venv |
+| `ffmpeg`, `ffprobe` | audio extraction and frame cutting |
+| an OpenAI-compatible LLM gateway | segmentation and annotation |
+| optional: an m4t ASR service | VAD-based sentence-level transcription |
 
-- 分段：`gpt-6.1-sol`
-- 注解（多模态）：`claude-opus-5-5`、`gpt-6.1-sol`
-- `google/gemini-4-carbon-agy` 返回空串，别用
+The gateway model names, the ASR service URL, cookies and proxy settings are
+local configuration — see `doc.local.md`.
 
-## 一键流程
+## Pipeline
 
 ```bash
-# 1) 下载（代理 + cookies + POT 服务；不要加 --remote-components ejs:github）
-yt-dlp --proxy $PROXY --cookies ~/.config/yt-dlp/cookies.txt \
-  --extractor-arg youtubepot-bgutilhttp:base_url=http://localhost:4416 \
-  -f "bestvideo[height<=720]+bestaudio/best[height<=720]" --merge-output-format mp4 \
+# 1) Download (proxy/cookies/POT token service as configured in doc.local.md)
+yt-dlp -f "bestvideo[height<=720]+bestaudio/best[height<=720]" \
+  --merge-output-format mp4 \
   -o "output/yt-<ID>/%(title)s.%(ext)s" "https://www.youtube.com/watch?v=<ID>"
 
-# 2) 音频
-ffmpeg -y -i output/yt-<ID>/*.mp4 -vn -acodec pcm_s16le -ar 16000 -ac 1 output/yt-<ID>/audio.wav
+# 2) Audio: 16 kHz mono WAV
+ffmpeg -y -i output/yt-<ID>/*.mp4 -vn -acodec pcm_s16le -ar 16000 -ac 1 \
+  output/yt-<ID>/audio.wav
 
-# 3) 转录（见下一节的速度取舍）
-env/bin/python scripts.local/whisper_one.py output/yt-<ID>        # 或走 m4t
+# 3) Transcribe (see "ASR trade-off" below)
 
-# 4) 清理 ASR 幻觉（必须先做，否则第一段注解讲的是字幕署名）
-env/bin/python -m lecture_annotator.srt_clean "output/yt-<ID>/<name>.srt"
+# 4) Strip ASR hallucinations — do this before segmenting, or the first
+#    paragraph "explains" a subtitle credit line
+python -m lecture_annotator.srt_clean "output/yt-<ID>/<name>.srt"
 
-# 5) 分段 + 抽帧 + 注解（可重复运行，state 会续跑）
-env/bin/python -m lecture_annotator.quality_pipeline \
+# 5) Segment + cut frames + annotate. Resumable: completed segments are cached.
+python -m lecture_annotator.quality_pipeline \
   --output-dir output/yt-<ID> \
-  --segment-model gpt-6.1-sol --annotate-model claude-opus-5-5 \
+  --segment-model <text-model> --annotate-model <vision-model> \
   --url "https://www.youtube.com/watch?v=<ID>"
 
-# 6) 质检（必须 ok=True 再发布）
-env/bin/python -m lecture_annotator.audit_notes --output-dir output/yt-<ID>
+# 6) Quality gate — do not publish unless this reports ok: True
+python -m lecture_annotator.audit_notes --output-dir output/yt-<ID>
 ```
 
-单讲耗时：ASR 9–37 min（取决于 GPU 竞争），分段 ~20 s，注解 10 段 × ~30 s。
+Costs on one lecture: ASR 9–60 minutes depending on backend and contention,
+segmentation about 20 s, annotation roughly 30 s per 4–8 minute segment.
 
-## ASR 取舍
+## ASR trade-off
 
-| | m4t（VAD 逐句） | faster-whisper large-v3 |
+| | m4t (VAD, per fragment) | faster-whisper large-v3 |
 |---|---|---|
-| 速度 | 每段 ~3.6 s，约 45–60 min/讲 | 无竞争 ~9 min/讲；与另一路 whisper 并行时约 37 min/讲 |
-| 产出 | 有断句、有标点倾向 | 简体中文，**常常没有标点** |
-| 建议 | 只在需要句级切分时用 | 默认用它；分段改按静音间隙吸附 |
+| Speed | one request per speech fragment, tens of minutes per lecture | one pass over the whole file, minutes per lecture |
+| Output | fragment boundaries, punctuation tends to appear | often **no punctuation** in Chinese |
+| When to use | when sentence-level cuts are needed | default; segmentation then snaps to silence gaps |
 
-**不要在 3090 上同时跑两路 whisper**：实测单路 8.8 s 跑完的 57 min 音频，并行两路后各要 ~37 min。
+Two cautions:
 
-**Whisper 幻觉**：视频开头的静音段会被写成 `由 Amara.org 社群提供的字幕`（第一讲有 22 条，占前 5 分钟）。
-`srt_clean.py` 删除已知套话、无字母行、以及**连续重复**的长句。注意循环判据必须限制为“紧邻重复 + 长度 ≥ 8”，
-否则会把课上真实的 `对吧`（117 次）当成循环删掉。
+- Do not run two whisper jobs on one GPU. Measured throughput collapsed when two
+  transcriptions shared the device; the single-job timing in `doc.local.md` is
+  the one to plan with.
+- Whisper invents boilerplate over long silence — most visibly a subtitle-credit
+  line repeated for minutes at the start of a video. `srt_clean.py` removes
+  known phrases, lines with no letters, and **immediately repeated** long lines.
+  The repeat rule must require adjacency *and* length ≥8 characters: short
+  genuine interjections recur hundreds of times across a lecture but never
+  consecutively.
 
-**`.raw.srt` 备份会污染 `*.srt` 通配**：`*.raw.srt` 排序在 `*.srt` 之前，`quality_pipeline` 必须显式排除，
-否则清理后的 SRT 没被使用，分段索引与注解文本对不上。
+A further trap: the cleaner keeps a `*.raw.srt` backup, and that name sorts
+before `*.srt`, so a naive `glob("*.srt")[0]` silently segments the uncleaned
+file. Both `quality_pipeline` and `annotate_quality` exclude `.raw.srt`
+explicitly; keep that exclusion in any new entry point.
 
-## 分段：句边界 + 严丝合缝
+## Segmentation: sentence boundaries, exact tiling
 
-`segment_transcript` 让 LLM 按主题切 3–10 分钟，`annotate_quality._snap_boundaries` 再把每个边界吸附到：
+`segment_transcript` asks the LLM for 3–10 minute topical segments.
+`annotate_quality._snap_boundaries` then moves every internal boundary to:
 
-1. 附近 ±4 条字幕内**以句末标点结尾**的字幕；
-2. 没有标点时，吸附到窗口内**最大的静音间隙**（≥0.8 s）。
+1. the nearest subtitle ending with sentence-final punctuation (within ±4
+   subtitles), or
+2. when the ASR produced no punctuation, the largest silence gap ≥0.8 s in that
+   window.
 
-随后断言 `seg[i+1].start_index == seg[i].end_index + 1`，首段从 1 开始、末段到 n 结束。
-这条断言就是“段落不重叠、不遗漏”的证据；旧流程缺的正是它。
+It then asserts `seg[i+1].start_index == seg[i].end_index + 1`, that the first
+segment starts at 1 and the last ends at n. That assertion is the evidence that
+paragraphs neither overlap nor lose content; the old pipeline had no such check.
 
-## 注解：概念账本 + 时间锚定的截图
+## Annotation: concept ledger and time-grounded frames
 
-- **概念账本**：每段返回 `{"annotation_md": ..., "concepts": [...]}`，`concepts` 累积后作为下一段的“已讲解清单”喂回去。
-  替换旧的“上一段注解前 300 字”，这是消除重复讲解的关键。
-- **截图与字幕对齐**：每段在段内 22% / 55% / 85% 处切三帧（避开段首过渡画面，距段尾至少 10 s），
-  丢弃近黑帧与近似重复帧（64×36 缩略图 MAD < 2.0）。发给模型时，每张图**前面紧跟一行**
-  `截图 i（时间，段内进度），当时字幕：…`，图片与文字交错发送。
-- prompt 里明确要求：截图与这段话无关时写“截图此时仍是上一节的板书”，不许强行关联。
-- 模型返回偶尔是**双层 JSON**（`{"annotation_md": "{\"annotation_md\":…}"}`），`_extract_json` 最多解四层；
-  首次返回空 `annotation_md` 时会自动重试（第二讲第 2 段就触发过一次）。
+- **Concept ledger.** Each segment returns
+  `{"annotation_md": ..., "concepts": [...]}`. The accumulated `concepts` are
+  fed forward as the list of already-explained material, replacing the old
+  truncated-annotation context. This is what stops repeated definitions.
+- **Frames.** Three frames are cut inside each segment at 22% / 55% / 85% of its
+  duration, at least 10 s from either end, skipping near-black frames
+  (mean luma < 18) and near-duplicates (64×36 thumbnail mean absolute
+  difference < 2.0).
+- **Grounding.** Each image is sent **interleaved with a text line** giving its
+  timestamp, its position in the segment, and the subtitles spoken at that
+  moment. The prompt explicitly permits "the screenshot still shows the
+  previous section's board" instead of forcing a connection.
+- **Reply shape.** Some gateways return a doubly encoded object
+  (`{"annotation_md": "{\\"annotation_md\\": …}"}`); `_extract_json` unwraps up
+  to four layers, and an empty `annotation_md` is retried.
 
-## 去重与质检
+## Deduplication and the quality gate
 
-- `dedupe_against_previous` 按**句子**比较（旧实现拿整篇文档比单句，永远不会命中），阈值 0.88。
-- `audit_notes` 检查：分段 tiling、时长 90–900 s、相邻段落近重复句、每帧是否在段内/是否有字幕上下文/是否落盘、
-  文档是否有 `⚠️ 注解失败`。**`ok: True` 才发布。**
-- 质检脚本只统计含 ≥8 个汉字的句子：纯公式行去 LaTeX 后会互相“撞车”，曾产生一次假重复（`-fgammaz=…`）。
+- `dedupe_against_previous` compares **sentences** against the previous
+  annotations (the earlier version compared whole documents to single sentences
+  and never matched), at 0.88 similarity.
+- `audit_notes` checks segment tiling and duration (90–900 s), near-duplicate
+  sentences between neighbours, and for every frame: inside its segment, present
+  on disk, with subtitle context. It also fails on a `⚠️ 注解失败` marker.
+- The audit only counts sentences with at least eight CJK characters. Stripping
+  LaTeX makes distinct formulas look identical, which produced a false duplicate
+  report on a formula-only line.
 
-## 修复单段
+## Repairing a single segment
 
-某段回复损坏（空、双层 JSON、被截断）时，不必整篇重跑：
+When one segment's reply is empty, truncated or malformed, re-run only that
+segment instead of the whole lecture:
 
 ```bash
-LLM_MODEL=claude-opus-5-5 env/bin/python scripts.local/repair_segments.py output/yt-<ID> <段号> [...]
+python scripts.local/repair_segments.py output/yt-<ID> <segment> [<segment> ...]
 ```
 
-> 注意 `LLM_MODEL` 必须显式给：容器里的 `.env` 仍写着已下线的 `moonshotai/kimi-k2.5`。
+Pass the annotation model explicitly when the environment default is out of
+date; a stale default fails with a model-not-found error.
 
-## 发布
+## Publishing
 
 ```bash
-cd /home/camus/work/lecture-annotation
-# 1. 标题必须是「课程名 第N讲」，prepare_docs 靠 第N[讲课] 排序、靠前缀分系列
-sed -i '1s/.*/# 自守形式的解析理论 第1讲/' lectures/yt-<ID>/lecture_notes.md
+cd lecture-annotation
 
-# 2. 系列登记（前缀必须与 H1 开头完全一致）
-#    scripts/prepare_docs.py: COURSE_SERIES["自守形式的解析理论"] = "自守形式的解析理论-黄炳荣"
+# 1. The H1 must read "<course name> 第N讲": prepare_docs sorts on 第N[讲课]
+#    and groups by title prefix.
+sed -i '1s/.*/# <course name> 第N讲/' lectures/yt-<ID>/lecture_notes.md
 
-# 3. Tutor 锚点 + 站点生成
+# 2. Register the course in scripts/prepare_docs.py COURSE_SERIES.
+#    The key must match the opening characters of the H1 exactly.
+
+# 3. Tutor anchors, then site generation
 python3 scripts/mark_tutor_sections.py lectures/yt-<ID> --apply
 python3 scripts/prepare_docs.py
 
-# 4. 提交推送（不要写 Co-Authored-By）
-git add -A && git commit -m "feat: add <课程> 第N讲 (<讲者>)" && git push origin main
+# 4. Commit and push (no Co-Authored-By line)
+git add -A && git commit -m "feat: add <course> 第N讲 (<lecturer>)" && git push origin main
 
-# 5. 等 Actions 完成，再核对线上页面
-gh run list --limit 3
-curl -s https://k-l-lambda.github.io/lecture-annotation/lectures/yt-<ID>/lecture_notes/ | grep -c "段落 "
+# 5. After deployment, verify the rendered page
+curl -s "https://<site>/lectures/yt-<ID>/lecture_notes/" | grep -c "段落 "
 ```
 
-发布完成的判据是**线上渲染页**出现新标题、段落数与图片数正确，而不是本地文件存在。
-公式渲染出错优先查 `preprocess_docs_math`（`$$…$$` → `\[…\]`）与 `_escape_pipe_in_math`。
+Publication is complete only when the **rendered live page** shows the new
+title, the expected number of paragraphs and images, and rendered formulas. If
+formulas break, check `preprocess_docs_math` (`$$…$$` → `\[…\]`) and
+`_escape_pipe_in_math`.
