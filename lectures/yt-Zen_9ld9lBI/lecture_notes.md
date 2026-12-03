@@ -1,6 +1,6 @@
 # 自守形式的解析理论 第8讲
 
-> 自动生成的课程注解文档（共 10 段，[原始视频](https://www.youtube.com/watch?v=Zen_9ld9lBI)）
+> 自动生成的课程注解文档（共 10 段）
 
 ## 目录
 
@@ -166,7 +166,71 @@ lambda z的
 
 ### 注解
 
-{"annotation_md": "本段给出无穷范数问题的背景：一般曲面上局部 Weyl 律给出的 $\\lambda_j^{1/4}$ 界、Iwaniec–Sarnak 关于双曲曲面的猜想、他们已证明的 $5/24$ 结果。随后陈述本讲要证明的定理：在特殊点 $z=i$ 处用纯算术方法改进 $\\lambda_j^{1/4}$。\n\n### 背景：Weyl 律与局部 Weyl 律\n\n前面推出的界（字幕中的“wire law”即 **Weyl law**）本质上只用到 Weyl 律，数论色彩不强。讲者提到它源自 Hilbert 问题的研究，次年由 Weyl 证明，至今已有一百多年；这一历史归属是讲者的说法，记录时宜存疑。\n\n本讲的情形更复杂：$M=\\Gamma\\backslash\\mathbb H$ 有尖点（cusp），不是紧曲面。此时的 Weyl 律需要借助 **Selberg** 迹公式（原话“stylebook”）建立，但核心仍是 Weyl 的思想。此后关于无穷范数（原话“无穷放数”，即 sup norm）的工作，大多以**局部 Weyl 律**（local Weyl law）为出发点。\n\n截图 1 中左侧仍是上一节的板书，残留 $(z,z)^{-1/4}$、$\\ll T$ 等估计。讲者此时正在中间板面写下 “Conj”。\n\n### Iwaniec–Sarnak 猜想\n\n设 $M=\\Gamma\\backslash\\mathbb H$（原话“S模似于γ”），$u_j$ 是 $L^2$ 归一化的 Maass 形式，Laplace 特征值为 $\\lambda_j$。\n\n**最初的提法**（类比随机波 random wave，原话“running wave”）是一致的界：\n$$\\|u_j\\|_\\infty \\ll_\\varepsilon \\lambda_j^{\\varepsilon}.$$\n这一提法对非紧的 $M$ 不成立，原因见下一小节。\n\n**修正后的猜想**（截图 2 板书）：\n$$\\textbf{Conj: } \\text{For } M=\\Gamma\\backslash\\mathbb H,\\quad |u_j(z)| \\ll_{z,\\varepsilon} \\lambda_j^{\\varepsilon},\\qquad j\\to\\infty,\\ \\forall\\,\\varepsilon>0.$$\n\n- 板书中 $\\ll$ 的下标是 $z$，表示隐含常数允许依赖于点 $z$。\n- 渐近是在 $j\\to\\infty$ 时理解的。\n- 归属上称“Sarnak 猜想”或“Iwaniec–Sarnak 猜想”均可。Sarnak 在许多自守形式的文章中都提过它，讲者认为写两人的名字最稳妥。\n\n**猜想的含义**：指数 $1/4$ 对一般曲面（流形）都成立，并且一般情形下是最优的。但对曲率为 $-1$ 的曲面，或者说 chaotic（混沌）系统，$1/4$ 显然不应是最优的。猜想认为指数可以任意小，例如 $\\lambda_j^{1/1000}$、$\\lambda_j^{1/10000}$ 都应成立。\n\n### 为什么常数必须依赖于 $z$\n\n在尖点方向上，当 $\\operatorname{Im} z = y \\asymp t_j$ 时，Fourier–Whittaker 展开中 $K$-Bessel 函数正好处于过渡区（这里 $\\lambda_j = \\tfrac14 + t_j^2$）。此处 $u_j$ 的取值较大，约为\n$$|u_j(z)| \\asymp \\lambda_j^{1/12}$$\n（原话“1 1 2方米”，应为 $1/12$ 次方）。\n\n因此，若要求界关于 $z$ 一致，$\\lambda_j^{\\varepsilon}$ 的猜想必然不成立。另一方面，一致的 $\\lambda_j^{1/4}$ 界不受影响，因为 $1/12<1/4$。这体现了紧空间与非紧空间的差别。\n\n### 已知结果：Iwaniec–Sarnak 的 $5/24$\n\nIwaniec–Sarnak 证明了比 $\\lambda_j^{1/4}$ 更强的界：\n$$|u_j(z)| \\ll_{\\varepsilon} \\lambda_j^{5/24+\\varepsilon},$$\n即相对 $1/4$ 节省了 $1/24$。字幕“5⁴”应为 $5/24$。\n\n讲者补充，在适当范围内对 $z$ 的依赖可以去掉，从而得到一个一致的、指数小于 $1/4$ 的上界。截图 2 下方 “Thm: $|u_j(\\cdot)|\\le\\ldots$” 即正在写这个结果，此时尚未写完。\n\n### 本讲目标定理\n\n截图 3 板书：\n$$\\textbf{Thm: } \\text{For } z=i,\\ \\text{we have}\\quad u_j(i) \\ll_\\varepsilon \\lambda_j^{\\frac14-\\delta+\\varepsilon}.$$\n\n这里节省量 $\\delta$ 小于 Iwaniec–Sarnak 的 $1/24$。字幕“1 3 2分之1”按“1 2 4分之1 $=1/24$”的读法类推，应为 $\\delta = 1/32$，但这一识别并不确定。\n\n关于这些选择，讲者给出的理由如下：\n\n- **只取特殊点 $z=i$**：$i$ 是 $\\mathrm{SL}_2(\\mathbb Z)$ 的椭圆点（原话“数点”，疑指这一特殊点），那里的情况可能更差一些，所以只能得到较弱的节省。\n- **方法是纯算术的**：对一般的点也可以做，但需要更多几何工作。本讲只用更算术的工具来突破 $1/4$（原话“突破这个1%”，应为 $1/4$）。\n\n**小结**：局部 Weyl 律给出 $\\|u_j\\|_\\infty\\ll\\lambda_j^{1/4}$。Iwaniec–Sarnak 猜想指数可降到 $\\varepsilon$，且常数必须依赖于 $z$，因为尖点附近 $u_j$ 可达 $\\lambda_j^{1/12}$。已知最好的结果是 $5/24$。接下来的目标是在 $z=i$ 处用算术方法证明一个指数严格小于 $1/4$ 的界。", "concepts": ["无穷范数（sup norm）问题 $\\|u_j\\|_\\infty$", "Weyl 律 / 局部 Weyl
+前面处理的是紧流形上的一般性框架；本段开始把舞台固定到带尖点的算术曲面
+
+$$M=\mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H},$$
+
+把「特征函数的无穷范数（sup-norm）能压到多小」写成一条精确的猜想，并交代本讲**只在一个特殊点** $z=i$ 上要证的定理——它比已知的最好结果略弱。本段的重点是猜想的正确形式（含 $z$ 依赖）和目标的定位，具体证明留给后文。
+
+### 一、与 Weyl 律的血缘关系
+
+- 紧流形上的特征值计数即 Weyl 律，属于 Hilbert 23 个问题之一，次年由他的学生 Weyl 解决，至今一百多年。
+- 我们这里的 $M$ 有一个尖点，**不是紧的**，情形相对复杂；原话「这个 Weyl law 是 stylebook 的」（听音含混，应理解为「仍是标准/可用的」），但「本质还是 Weyl 那里的」。
+- 关键方法论：此后关于无穷范数问题的大量工作，都是**用 local Weyl law 去做**的。所以本段的讨论虽然「树论/数论的味道还不重」，技术上却完全落在 local Weyl law 的框架内。
+
+### 二、猜想必须带 $z$ 的依赖
+
+记 $u_j$ 为相应的 Hecke–Maass 型特征函数（特征值 $\lambda_j$，沿用上一段的记号）。最早的说法是
+
+$$\|u_j\|_\infty \ll \lambda_j^{\varepsilon}\qquad(\text{对所有 }z\text{ 一致}),$$
+
+「类似于 Weyl 律那种」。
+
+**这个形式是不对的**：常数一定依赖 $z$，说它与 $z$ 无关就是错的。改良后的猜想（板书写法，截图 2，00:02:54）：
+
+$$\boxed{\ \text{Conj:}\quad M=\Gamma\backslash\mathbb{H},\qquad |u_j(z)|\ll_z \lambda_j^{\varepsilon},\quad j\to\infty,\ \forall\varepsilon>0\ }$$
+
+- 板书上的符号要紧的是 $\ll$ 右下角那个 $z$：常数可以依赖 $z$（以及 $\varepsilon$）。老师口头上把它念作「小于小于」，意思就是「对任意 $\varepsilon>0$ 都成立，$j\to\infty$ 时趋于无穷的阶被 $\lambda_j^{\varepsilon}$ 吃掉」。
+- 猜想的强度：$\varepsilon$ 可以小到 $\frac1{100}$、$\frac1{10000}$ 这种量级——几乎就是 $\lambda_j^{0}$。
+- 命名：Sarnak 猜想，或 Iwaniec–Sarnak 猜想（原话「Evanis Sanak」即 Iwaniec–Sarnak）。因为 Sarnak 后来在多篇文章、各种场合都提过，归属给他们两人不会错。
+
+**为什么 $z$ 依赖去不掉**（00:03:27 起）：当 $z$ 走到尖点附近、高度与 $T$ 同阶时，函数取值会显著变大，量级可达 $\lambda_j$ 的 $\tfrac12$ 次方（原话「大概是 1 1 2 方米」＝「二分之一次方」）。若猜想里强行不依赖 $z$，就不能成立。这也正是**紧空间与非紧空间（带尖点）的本质差别**。
+
+### 三、目前能证的幂次
+
+- 一般的 local Weyl law 只给到 $|u_j(z)|\ll\lambda_j^{1/4}$，这对**一般的流形、一般的曲面**都成立，所以 $\frac14$ 是「人人都有的台阶」。
+- 但对这类算术的、混沌（负曲率）的系统，$\frac14$ **显然不应该是最优的**——猜想要的是 $\lambda_j^{\varepsilon}$。
+- 已证的最好结果：从 $\frac14$ 里**削掉 $\frac1{24}$**，即
+
+$$\|u_j\|_\infty \ll_\varepsilon \lambda_j^{\frac14-\frac1{24}+\varepsilon}=\lambda_j^{\frac{5}{24}+\varepsilon}.$$
+
+  更强的一点在于：这个上界可以取成**对 $z$ 一致的**，也就是把对 $z$ 的依赖整个抹掉，比逐点的 $\ll_z$ 更强。这是因为刚才算过，对 $z$ 的依赖只出现在尖点那种极端位置上，而那里由别的估计控制住了。
+- 板书位置：截图 2 中 `Conj` 下方刚写下 `Thm:` 和 `|u_j(z)| ≪`，指数尚未落笔，所以这一段的具体幂次只能从口述确认（原话作「5⁴」，应为 $\frac{5}{24}$，与下文「省掉 $\frac1{24}$」自洽）。
+
+### 四、本讲真正的目标定理：特殊点 $z=i$
+
+接下来一小时只处理一个**非常特殊的点**（「这个点代表了所有」的那类典范点）：
+
+$$\text{Thm:}\qquad z=i,\qquad |u_j(i)|\ll_\varepsilon \lambda_j^{\frac14-\frac1{32}+\varepsilon}.$$
+
+板书（截图 3，00:04:30）：`Thm:  For $z=i$,  we have  $|u_j(i)|\ll\cdots$`，右下角正在写估计式的右端。
+
+与一般情形的对照（这是本段最值得记住的一组数字）：
+
+| 情形 | 从 $\frac14$ 中省去的量 | 得到的指数 |
+|---|---|---|
+| 一般（已证） | $\frac1{24}$ | $\frac{5}{24}$ |
+| 本讲 $z=i$（待证） | $\frac1{32}$ | $\frac14-\frac1{32}=\frac{7}{32}$ |
+
+「省的稍微少一点点」的原因：在尖点那一侧（原话「我们刚插掉的这个数点」）估计会差一些，被截掉的那部分贡献更难控制。
+
+**路线**：对所有 $z$ 都能做，但需要更多几何；这里只用**纯算术**的工具，去把 $\frac14$ 这个指数打破（原话「突破这个 1%」，应为「突破 $\frac14$」）。本段结尾把这一小时的任务定为：讲清这条路线的核心思想。
+
+### 小结
+
+本段完成了两件事：一是把 sup-norm 问题写成正确的 Iwaniec–Sarnak 猜想 $|u_j(z)|\ll_z\lambda_j^{\varepsilon}$，并说明 $z$ 依赖不可去除（尖点处值可达 $\lambda_j^{1/2}$）；二是定下目标——已证的是 $\lambda_j^{5/24}$，而本讲要在 $z=i$ 上用纯算术手段证到 $\lambda_j^{1/4-1/32}$，弱一些，但方法上可推广。
+
+> 说明：截图 1 与截图 2 的左半块、截图 3 的顶部和右缘，仍是上一节 local Weyl law（`T<t_j≤T_1`、含 $T^{-1/4}$ 的框式估计）的板书残余，与本段内容无关，故未纳入讲解。
 
 ---
 
@@ -595,7 +659,75 @@ await这个信息
 
 ### 注解
 
-{"annotation_md":"本段的目标是把 Hecke 算子 $T_n$ 作用到 pre-trace formula 上，得到一个带 Hecke 特征值权重的“扭曲”版本。这样谱这一侧就多了一个可以自由选取的参数 $n$。最后指出，要把它变成真正的放大法，还需要解决两个问题。\n\n### 1. 回顾 $T_n$ 在 weight 0 下的形式\n\n记\n$$\\Gamma=SL_2(\\mathbb Z),\\qquad \\Gamma_n=\\{\\gamma\\in M_2(\\mathbb Z):\\det\\gamma=n\\}.$$\n沿用前文的 $T_n$（含 $1/\\sqrt n$ 归一化），它写成对 $\\Gamma\\backslash\\Gamma_n$ 的代表元求和，作用方式是 slash operator：\n$$T_nf(z)=\\frac1{\\sqrt n}\\sum_{\\gamma\\in\\Gamma\\backslash\\Gamma_n}(f|\\gamma)(z).$$\n\n这里只考虑 Maass 形式的 weight $k=0$ 情形。weight 非零时可以用升、降 weight 的算子化归到这一情形。weight 为 0 时，slash operator 中的因子都退化为 1：\n- $(\\det\\gamma)^{k/2}=1$；\n- $j(\\gamma,z)^{-k}=1$。\n\n因此 $f|\\gamma\\,(z)=f(\\gamma z)$，于是\n$$T_nf(z)=\\frac1{\\sqrt n}\\sum_{\\gamma\\in\\Gamma\\backslash\\Gamma_n}f(\\gamma z).$$\n\n截图 1（10:58）中，中间下方的黑板标题为 “For Hecke operator”，写的正是\n$$T_nf(z)=\\sum_{\\gamma\\in\\Gamma\\backslash\\Gamma_n}f|\\gamma\\,(z)=\\frac1{\\sqrt n}\\sum f(\\gamma z).$$\n右侧黑板保留着自守核 $K(z,w)=\\sum_{\\gamma}k(u(\\gamma z,w))$ 及其谱展开，也就是下面要作用的“上下两式”。\n\n### 2. 几何侧：作用在 $z$ 上并 unfolding\n\npre-trace formula 为\n$$\\sum_{\\gamma\\in\\Gamma}k\\big(u(\\gamma z,w)\\big)=\\sum_{j}h(t_j)\\,u_j(z)\\overline{u_j(w)}+(\\text{连续谱部分}).$$\n\n把两边都看成 $z$ 的函数，暂时固定 $w$，再对 $z$ 作用 $T_n$。最后才令 $w=z$；这一步先不急着取。\n\n左边得到\n$$\\frac1{\\sqrt n}\\sum_{\\delta\\in\\Gamma\\backslash\\Gamma_n}\\ \\sum_{\\gamma\\in\\Gamma}k\\big(u(\\gamma\\delta z,w)\\big).$$\n\n接下来做 unfolding（与上次的做法相同）：当 $\\delta$ 跑遍 $\\Gamma\\backslash\\Gamma_n$ 的代表元、$\\gamma$ 跑遍 $\\Gamma$ 时，乘积 $\\gamma\\delta$ 恰好不重复地跑遍整个 $\\Gamma_n$。于是两重求和合并成一重：\n$$\\frac1{\\sqrt n}\\sum_{\\gamma\\in\\Gamma_n}k\\big(u(\\gamma z,w)\\big).$$\n\n### 3. 谱侧：取 Hecke 特征基\n\n这里要额外加一个假设：$u_j$ 不仅是 Laplace 算子的特征函数，而且是所有 Hecke 算子 $T_n$ 的公共特征函数，即 Hecke–Maass 形式。\n\n这个假设总能做到，理由如下：\n- $\\Delta$ 与所有 $T_n$ 交换；\n- $T_n$ 之间也两两交换；\n- 一族可交换的算子可以同时对角化。\n\n截图 2（13:05）中，老师正在给定理补充这一条件。黑板上写的是 “Thm. For $z=i$, we have $|u_j(z)|\\ll\\lambda_j^{7/32+\\varepsilon}$, $u_j$ is …”，即补上“$u_j$ 是 Hecke 特征形式”。字幕中的“hackMathFont / 加个 cast”应是 “Hecke–Maass form / Hecke eigenform” 的误识别。\n\n设\n$$T_nu_j=\\lambda_j(n)\\,u_j .$$\n这里 $\\lambda_j(n)$ 是 Hecke 特征值，在适当归一化下等于 $u_j$ 的 Fourier 系数（原话“弗列系数”）。注意不要与 Laplace 特征值 $\\lambda_j$ 混淆。\n\n这样就得到扭曲的 pre-trace formula：\n$$\\boxed{\\ \\frac1{\\sqrt n}\\sum_{\\gamma\\in\\Gamma_n}k\\big(u(\\gamma z,w)\\big)=\\sum_{j}h(t_j)\\,\\lambda_j(n)\\,u_j(z)\\overline{u_j(w)}+(\\text{连续谱部分})\\ }$$\n\n其中“连续谱部分”原话为“N算几乎部分”，应为误识别；该部分对应的 Eisenstein 级数同样带有它自己的 Hecke 特征值。\n\n当 $n=1$ 时，这就是原来的公式。但 $n$ 可以取得很大，于是谱侧成为一个以 $\\lambda_j(n)$ 加权的 twisted average，提供了额外的信息。\n\n### 4. 剩下的两个问题\n\n令 $w=z$ 后，谱侧各项的符号情况如下：\n- $|u_j(z)|^2\\ge0$；\n- 通过选取检验函数，可以保证 $h(t_j)\\ge0$；\n- $\\lambda_j(n)$ 是实数，因为 $T_n$ 自伴；但它有正有负，不能保证非负。\n\n如果权重全是非负的，就可以像之前那样只保留一项、扔掉其余项来得到上界，并通过把 $n$ 取大获益。现在做不到这一点，于是剩下两个问题：\n\n1. **几何侧的计算**：求和范围从 $\\Gamma$ 变成了 $\\Gamma_n$，需要更多的算术信息，例如计数 $\\det=n$ 且使 $u(\\gamma z,z)$ 较小的整矩阵。\n2. **正性**：如何把 $\\lambda_j(n)$ 的组合改造成非负的权重。这正是之后要构造 amplifier 的原因。\n\n截图 3（15:00）中老师正在擦黑板，与本处讲解内容无关。\n\n**小结**：对 pre-trace formula 的 $z$ 变量作用 $T_n$，经 unfolding 后，几何侧变为对 $\\Gamma_n$ 求和，谱侧变为以 Hecke 特征值 $\\lambda_j(n)$ 扭曲的平均。由于 $\\lambda_j(n)$ 有正有负，还需要解决几何侧的计算和谱侧权重的正性这两个问题。","concepts":["Γ_n：行列式为 n 的整系数 2×2 矩阵集合","weight 0 的 slash operator：f|γ(z)=f(γz)","Γ\\Γ_n 与 Γ 的 unfolding：γδ 恰好跑遍 Γ_n","Hecke–Maass 形式：Laplace 算子与所有 T_n 的公共特征函数（同时对角化）","Hecke 特征值 λ_j(n)（即归一化的 Fourier 系数），实但可正可负","扭
+### 本段要解决的问题
+
+上一段已有 pre-trace formula：几何边是对 $\Gamma=SL_2(\mathbb Z)$ 的求和 $\sum_{\gamma\in\Gamma}k(u(\gamma z,w))$，谱边是 $\sum_j h(t_j)u_j(z)\overline{u_j(w)}$ 加连续谱。要实现放大，需要在谱边每一项前插入可调的权重。本段的做法是：把 Hecke 算子 $T_n$ 作用到 pre-trace formula 两边，得到“扭曲”版本，并指出这样做之后还剩下的两个困难。
+
+### 1. 权 0 时 Hecke 算子的具体形式
+
+记 $\Gamma_n=\{\gamma\in M_2(\mathbb Z):\det\gamma=n\}$，即行列式为 $n$ 的整系数矩阵。$\Gamma$ 从左边作用在 $\Gamma_n$ 上，商 $\Gamma\backslash\Gamma_n$ 是有限集。Hecke 算子写成
+$$
+T_nf(z)=\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma\backslash\Gamma_n}(f|\gamma)(z).
+$$
+对一般权 $k$，slash 算子定义为 $(f|_k\gamma)(z)=(\det\gamma)^{k/2}j(\gamma,z)^{-k}f(\gamma z)$。Maass 形式这里只考虑权 $0$；非零权可以借助升权、降权算子化归到这一情形。权为 $0$ 时，因子 $(\det\gamma)^0$ 和 $j(\gamma,z)^0$ 都等于 $1$，slash 只剩下把 $\gamma$ 作用到变量上：
+$$
+T_nf(z)=\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma\backslash\Gamma_n}f(\gamma z).
+$$
+
+**板书（截图 1）：** 中间右下块写着 “Def (Hecke operator)”，内容是 $T_nf=\sum f|\gamma$ 以及化简后的 $=\frac{1}{\sqrt n}\sum f(\gamma z)$。最右侧两块是上一段的 pre-trace formula：
+- $u(z,w)=\dfrac{|z-w|^2}{4\,\mathrm{Im}z\,\mathrm{Im}w}$；
+- $K(z,w)=\sum_{\gamma\in\Gamma}k(u(\gamma z,w))$；
+- 定理：$K(z,w)=\sum_j h(t_j)u_j(z)\overline{u_j(w)}+\frac1{4\pi}\int h(t)E(z,\tfrac12+it)\overline{E(w,\tfrac12+it)}\,dt$。
+
+这个定义先留在黑板上，后面用完再擦。
+
+### 2. 对 pre-trace formula 作用 $T_n$
+
+**作用的方式。** 把 $K(z,w)$ 看成 $z$ 的函数，$w$ 先固定，只对变量 $z$ 作用 $T_n$。最后再令 $w=z$。
+
+**几何边：unfolding。** 作用后得到
+$$
+T_n^{(z)}K(z,w)=\frac1{\sqrt n}\sum_{\delta\in\Gamma\backslash\Gamma_n}\sum_{\gamma\in\Gamma}k(u(\gamma\delta z,w)).
+$$
+这里 $\gamma$ 跑遍 $\Gamma$，$\delta$ 跑遍 $\Gamma\backslash\Gamma_n$ 的代表元，于是乘积 $\gamma\delta$ 不重不漏地跑遍整个 $\Gamma_n$。两重求和因此合成一重（与上次讲的 unfolding 手法相同；字幕“running cyborg”应指 Rankin–Selberg）：
+$$
+\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma_n}k\big(u(\gamma z,w)\big).
+$$
+
+**谱边：要求 $u_j$ 是 Hecke 特征形式。** 此时需要加一个条件（字幕“限制猜想”应为“限制条件”）：$u_j$ 不仅是 Laplace 算子的特征函数，还要同时是所有 $T_n$ 的特征函数，即 Hecke–Maass 形式。这总能做到，理由如下：
+- $\Delta$ 与所有 $T_n$ 交换；
+- $T_n$ 彼此也交换；
+- 一族交换的（自伴）算子可以同时对角化。
+
+**板书（截图 2）：** 此刻正在给主定理补这个条件。黑板上是 “Thm. For $z=i$, we have $|u_j(z)|\ll\lambda_j^{7/32+\varepsilon}$”，下方正在写 “$u_j$ is (Hecke) …”。
+
+记 $T_nu_j=\lambda_j(n)u_j$。$\lambda_j(n)$ 就是 Hecke 特征值，在适当归一化下也就是 Fourier 系数。连续谱部分同样被 $T_n$ 作用（Eisenstein 级数也是 Hecke 特征函数），处理方式完全类似。
+
+### 3. 扭曲的 pre-trace formula
+
+合起来得到
+$$
+\frac{1}{\sqrt n}\sum_{\gamma\in\Gamma_n}k\big(u(\gamma z,w)\big)=\sum_{j}h(t_j)\,\lambda_j(n)\,u_j(z)\overline{u_j(w)}+(\text{连续谱部分}).
+$$
+- $n=1$ 时 $T_1$ 是恒等算子，退回原来的 pre-trace formula。
+- $n$ 可以取得较大，这样谱边每一项多了一个权重 $\lambda_j(n)$。
+
+这就是一个 **twisted average**：用 Hecke 特征值扭曲的谱平均。字幕“找到了这个 await 这个信息”应是“找到了这个权重（a weight）的信息”。
+
+### 4. 剩下的两个问题
+
+设想 $\lambda_j(n)$ 都是正的。令 $w=z$ 后，$u_j(z)\overline{u_j(z)}=|u_j(z)|^2\ge0$，$h(t_j)$ 也可以选成非负。那么谱边全是非负项，可以扔掉其余各项，只保留关心的那一项，从而得到上界。
+
+但实际上并非如此。因为 $T_n$ 自伴，$\lambda_j(n)$ 是实数，但它有正有负，不能保证非负。于是还剩两个问题：
+
+1. **几何边怎么算。** 原来对 $\Gamma$ 求和时已经粗略估计过；现在要对 $\Gamma_n$ 求和，需要更多算术（数论）信息，比如计数 $\Gamma_n$ 中满足 $u(\gamma z,z)$ 较小的矩阵个数。
+2. **怎样让权重变成非负。** 需要把 $\lambda_j(n)$ 组合成非负的量，才能做“丢掉其余项、只留一项”的正性论证。这正是后面构造 amplifier 要解决的问题。
+
+**截图 3** 时正在擦黑板，与此处讲解无直接对应。
+
+### 小结
+
+对 pre-trace formula 的变量 $z$ 作用 $T_n$，几何边经 unfolding 变成对 $\Gamma_n$ 的求和，谱边多出 Hecke 特征值 $\lambda_j(n)$，得到 twisted average。要由它推出放大的上界，还需解决两件事：估计 $\Gamma_n$ 上的几何和，以及让谱边权重非负。
 
 ---
 
@@ -796,7 +928,48 @@ E加E不行
 
 ### 注解
 
-{"annotation_md":"本段处理放大的 pre-trace formula 的**几何侧**，取 $z=w=i$。与 $\\mathrm{SL}_2(\\mathbb Z)$ 的情形相比，现在求和跑遍 $\\gamma\\in\\Gamma_n$，而放大子里的 $n$ 会随谱参数一起趋于无穷，所以几何侧各项对 $n$ 的依赖必须写清楚。具体有两件事：\n\n1. **不动点项**：$u(\\gamma z,z)=0$ 的那些 $\\gamma$，它们贡献 $k(0)$，需要知道这样的 $\\gamma$ 有多少个；\n2. **非不动点项**：$u(\\gamma z,z)\\neq 0$ 的那些 $\\gamma$，需要知道在 $u\\le$ 某个界内有多少个，再配合核函数 $k(u)$ 的上界做分部求和。\n\n### 记号：$\\Gamma_n$\n\n$$\\Gamma_n=\\{\\gamma\\in M_2(\\mathbb Z):\\ \\det\\gamma=n\\},$$\n\n即行列式（原话“含量式”）等于 $n$ 的 $2\\times 2$ 整数矩阵。截图 1 的板书正在写 $z=w$ 和 $u(\\gamma z,z)=0\\Rightarrow \\gamma z=z,\\ \\gamma\\in\\Gamma_n$；定义 $\\Gamma_n$ 时口头说“我就不写了，以后再写”。\n\n### 不动点项：$\\nu_n=r_2(n)$\n\n定义\n$$\\nu_n=\\#\\{\\gamma\\in\\Gamma_n:\\ \\gamma z=z\\},$$\n并取 $z=i$。对 $\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$，条件是\n$$\\gamma i=\\frac{ai+b}{ci+d}=i\\iff ai+b=-c+di .$$\n比较实部与虚部，得到 $a=d,\\ b=-c$。于是\n$$n=\\det\\gamma=ad-bc=a^2+b^2 .$$\n反过来，每组满足 $a^2+b^2=n$ 的 $(a,b)$ 都恰好给出一个这样的 $\\gamma$。因此\n$$\\nu_n=r_2(n)\\ll_\\varepsilon n^{\\varepsilon},$$\n其中 $r_2(n)$ 是把 $n$ 写成两个整数平方和的表法数。\n\n截图 2 的板书完整记录了这一推导：\n- 第一行：$z=w=i$；\n- 第二行：$u(\\gamma z,z)=0\\Rightarrow\\gamma z=z,\\ \\gamma\\in\\Gamma_n$；\n- 第三行：$\\nu_n=\\#\\{\\gamma\\in\\Gamma_n:\\gamma z=z\\}=r_2(n)\\ll n^{\\varepsilon}$；\n- 下方：$\\gamma i=\\frac{ai+b}{ci+d}=i\\Rightarrow a=d,\\ b=-c\\Rightarrow ad-bc=a^2+b^2=n$；\n- 一个向上的箭头 $\\Uparrow$ 把最后这条结论指回 $r_2(n)$。\n\n这里出现 $a^2+b^2$ 并非偶然。它是虚二次域 $\\mathbb Q(i)$ 的范数（原话“需要之域”即“虚二次域”），呼应 $i$ 是 $\\mathbb Q(i)$ 的 CM 点。数论上：\n- $r_2(n)$ 是 $\\theta(z)^2$ 的傅里叶系数（原话“第一个R级数”“弗列系数”，应为 θ 级数、Fourier 系数）；\n- 它有显式公式 $r_2(n)=4\\,(1*\\chi_{-4})(n)=4\\sum_{d\\mid n}\\chi_{-4}(d)$，即常函数 $1$ 与模 4 特征 $\\chi_{-4}$（原话“分等于1这个行数”“凯夫4”）的 Dirichlet 卷积。\n\n由此 $r_2(n)\\le 4\\tau(n)\\ll n^\\varepsilon$。所以 $k(0)$ 前面的系数已经完全确定，就是 $r_2(n)$。\n\n### 非不动点项：计数引理\n\n先回顾前面已给出的核函数估计（固定 $h$）：\n$$k(0)=T+O(1),\\qquad k(u)\\ll T^{1/2}u^{-1/4}(1+u)^{-5/4}.$$\n用分部求和把这些上界用起来，需要先知道不加权的计数：$u(\\gamma i,i)$ 不超过给定界的 $\\gamma\\in\\Gamma_n$ 有多少个。\n\n**Lemma.** 设 $z=i$，$X\\ge 2$，则\n$$\\#\\{\\gamma\\in\\Gamma_n:\\ 4u(\\gamma i,i)+2\\le X\\}\\ll_\\varepsilon (nX)^{1+\\varepsilon}.$$\n\n关于右端：原话“小于小于 $n$ 乘以 $x$ 的 E加E”，按上下文理解为指数 $1+\\varepsilon$，具体形式待后续证明确认。\n\n截图 3 的板书写到 Lemma 的开头：$z=i$，$\\#\\{\\gamma\\in\\Gamma_n:\\ u(\\gamma z,z)\\ \\cdots$，条件部分尚未写完。右侧是前面的 Conj 与 Iwaniec–Sarnak Thm（$|u_j(i)|$ 的界），属于之前的板书。\n\n为什么用 $4u+2$ 这个量？这是本段推导里的补充说明：\n- 它与 $\\cosh$ 相关（原话“cores”）：$2u(\\gamma z,z)+1=\\cosh d(\\gamma z,z)$。\n- 在 $z=i$ 处，$u(\\gamma i,i)=\\dfrac{(a-d)^2+(b+c)^2}{4n}$，因此\n$$4u(\\gamma i,i)+2=\\frac{a^2+b^2+c^2+d^2}{n}.$$\n- 因为 $u\\ge 0$，这个量自动 $\\ge 2$，所以只需考虑 $X\\ge 2$。\n\n于是引理归结为一个格点计数：数满足 $ad-bc=n$ 且 $a^2+b^2+c^2+d^2\\le nX$ 的整点 $(a,b,c,d)$。这只需要初等的数的几何即可证明，不必用到圆法。证明留到下一段。\n\n**小结**：在 $z=i$ 处，不动点项的个数恰为 $r_2(n)\\ll n^\\varepsilon$；非不动点项通过引理控制，个数为 $(nX)^{1+\\varepsilon}$ 量级。两者对 $n$ 的依赖都只多出 $n^\\varepsilon$ 的损失，这正是放大法所需要的。","concepts":["Γ_n：行列式为
+放大后的 pre-trace formula 的几何侧是 $n^{-1/2}\sum_{\gamma\in\Gamma_n} k\big(u(\gamma z,w)\big)$。本段只处理它的几何部分：先问「这个几何和到底是什么量级」。这里出现了一个此前没有的困难——未放大时求和集合是固定的 $\Gamma$，几何项只取决于「$\gamma$ 是否落在某个 $S z$ 里」，而 $\Gamma$ 不动，这些信息是常数，可以直接吸收进 $\ll$；现在集合换成了 $\Gamma_n$，而 $n$ 将来要随谱参数一起趋于无穷，所以「有多少个 $\gamma$ 把 $z$ 送进 $w$ 的小邻域」这件事本身就带 $n$ 的依赖，必须把这层依赖算清楚。按 $u(\gamma z,z)$ 是否为零分成两块。
+
+### 退化项：$u(\gamma z,z)=0 \iff \gamma z=z$
+
+取 $z=w$，并为定理的方便一律取 $z=w=i$。此时几何项的「零距离」部分只剩一个纯组合问题：计数
+$$\gamma_n:=\#\{\gamma\in\Gamma_n:\ \gamma z=z\},$$
+其中 $\Gamma_n$ 是行列式等于 $n$ 的 $2\times2$ 整系数矩阵之集（字幕「含量式等于 $n$」即「行列式等于 $n$」）。
+
+（截图 1，00:17:13：黑板上此时写着 $z=w$，下一行是 $u(\gamma z,z)=0$，右侧紧接 $\gamma z=z,\ \gamma\in\Gamma_n$，被讲课人身体挡住一部分；$\Gamma_n$ 的定义他嘴上说「我就不写了，我以后再写」。）
+
+写成 $\gamma=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$，$ad-bc=n$，直接代入：
+$$\gamma i=\frac{ai+b}{ci+d}=i\iff ai+b=i(ci+d)=-c+di\iff a=d,\quad b=-c .$$
+比较实部与虚部即得（不是模长比较）。再把这两个条件回代到行列式里：
+$$n=ad-bc=a^2+b^2 .$$
+
+（截图 2，00:19:05：板书四行，正是上述内容的完整版——第一行 $z=w=i$；第二行 $u(\gamma z,z)=0\implies\gamma z=z,\ \gamma\in\Gamma_n$；第三行 $\gamma_n=\#\{\gamma\in\Gamma_n:\gamma z=z\}=r_2(n)\ll n^{\varepsilon}$，即前面说的「个数」定义与它的界；第四行 $\gamma i=\frac{ai+b}{ci+d}=i\implies a=d,\ b=-c$，最下一行用向上箭头接 $\implies ad-bc=a^2+b^2=n$。）
+
+于是固定点个数就是熟得不能再熟的对象：
+$$\gamma_n=r_2(n)=\#\{(a,b)\in\mathbb{Z}^2: a^2+b^2=n\},$$
+即把 $n$ 表成两个整数平方和的表法个数——回到 $\mathbb{Z}[i]$（Gauss 整数环）的范数计数，初等数论。它的增长远比 $n^{1/2}$ 小：$r_2(n)$ 是 theta 级数的 Fourier 系数，对应的 Dirichlet 级数是 $\zeta$ 与模 $4$ 实特征 $L$ 函数的卷积，
+$$\sum_{n\ge1}\frac{r_2(n)}{n^s}=\zeta(s)L(s,\chi_{-4}),\qquad r_2(n)=4\sum_{d\mid n}\chi_{-4}(d),$$
+所以 $r_2(n)\ll_\varepsilon n^{\varepsilon}$（字幕此处把 $\zeta$ 念成「分等于 1 这个函数」、把 $\chi_{-4}$ 识别成「凯夫 4」，说的就是这条卷积式）。总起来，退化项贡献 $\ll_\varepsilon n^{-1/2}\cdot k(0)\cdot n^{\varepsilon}$，而 $k(0)\asymp t$，这一块到此彻底清楚。
+
+### 一般项：数点引理
+
+$u\ne0$ 的部分不能靠恒等式，只能数点。这里的逻辑顺序是：几何和带权 $k(u)$，所以要先知道不加权时的计数函数，再用 $k$ 的衰减做 dyadic 切片（或 Stieltjes 分部积分）。$k$ 的性质沿用前面 $1/4$ 那一段给的两条：全讲取定一个 $h$（bump 函数不再变），相应地
+$$k(0)=t+O(1),\qquad k(u)\ll t^{1/2}\,u^{-1/4}(1+u)^{-5/4}.$$
+于是只需形如
+$$N_n(X):=\#\{\gamma\in\Gamma_n:\ u(\gamma z,z)\le X\},\qquad X\ge2$$
+的计数（$X\ge2$ 只是因为 $u\ge0$），并把 $X$ 按 dyadic 区间求和。
+
+（截图 3，00:20:47：板书标题写成 Lemma: $z=i$，下面起手就是集合 $\#\{\gamma\in\Gamma_n:\ u(\gamma z,z)\ \le\ X\}$，右端的时间轴文字正是他在写这个集合；右侧那块黑板上的 Conj. / Iwaniec–Sarnak / Thm. 是上一节的板书，与本段无关。）
+
+引理的内容是：$z=i$ 时
+$$N_n(X)\;\ll_\varepsilon\; n\,X^{1+\varepsilon},$$
+即 $n$ 与 $X$ 都只以 $1+\varepsilon$ 次方进入，且对 $X$ 一致。这一步本质上是平面格点计数：把条件完全展开（$\Im(\gamma i)=n/(c^2+d^2)$ 给出分母里的 $4n$，字幕「4n 加 2」「跟 cores 相关」应是范数型表达式的误识）可得等价形式
+$$u(\gamma i,i)=\frac{(a-d)^2+(b+c)^2}{4n},$$
+于是计数变成「$\gamma i$ 落在 $i$ 的双曲球里」＝ 圆内整点问题，方法上只需最朴素的数点手段，配合几何数论（geometry of numbers）里的基本估计，用不到圆法；这也正是他说「这个引理可以简单证一下」「无论如何会用到一些数的几何」的意思。
+
+本段到这里只把问题拆清并陈述了引理，证明留到下一段。
+
+**小结**：几何侧的零距离部分被完全算出——$z=i$ 时固定 $\gamma\in\Gamma_n$ 的点数恰是 $r_2(n)$，满足 $r_2(n)\ll n^{\varepsilon}$；非零距离部分归结为一个 $N_n(X)\ll_\varepsilon nX^{1+\varepsilon}$ 型的格点计数引理，它的证明是下一步的工作。
 
 ---
 
@@ -1454,7 +1627,51 @@ h这个函数以后
 
 ### 注解
 
-{"annotation_md":"### 要解决的问题\n\n前面已经把 $T_n$ 作用在核函数 $K$ 上之后的几何部分（距离公式、计数引理、核函数在 $u\\to0$ 处的估计）全部准备好。本段把这些结果拼起来，得到 $z=i$ 处扭曲平均的**主项 + 余项**渐近式，并说明余项指数 $3/4$ 的来源。这一点直接决定最终 sup-norm 指数是 $7/32$ 还是 $5/24$。\n\n### 命题（$z=i$）\n\n板书（截图 1、截图 3）写作\n$$\n\\sum_{j\\ge 0} h(t_j)\\,\\lambda_j(n)\\,|u_j(z)|^2+\\text{cont.}\n=\\frac{r_2(n)}{\\sqrt n}\\,T+O\\!\\left(T^{\\frac12}\\,n^{\\frac34+\\varepsilon}\\right),\\qquad z=i .\n$$\n\n- “cont.” 是连续谱（Eisenstein 级数）那一部分的贡献，字幕里的“按上结束对应的这一部分”应为“连续谱对应的这一部分”。\n- 截图 1 中余项先写成 $O(T^{\\frac12+\\varepsilon}n^{\\frac34})$。截图 3 里改成 $O(T^{\\frac12}n^{\\frac34+\\varepsilon})$，即 $\\varepsilon$ 放在 $n$ 的指数上（字幕“加个 1 不行吧”应为“加个 $\\varepsilon$”）。\n- 截图 3 在 $z$ 上方标注了 $z=i$。讲者说明：一般 CM 点的情形完全类似，但这里严格证明的只有 $z=i$（字幕“$j$ 等于 $i$”应为“$z$ 等于 $i$”）。\n- 主项 $\\frac{r_2(n)}{\\sqrt n}T$ 来自不动点 $\\gamma i=i$。由沿用的平方和形式 $4n\\,u(\\gamma i,i)=(a-d)^2+(b+c)^2$，不动点条件等价于 $d=a$、$c=-b$。此时 $\\det\\gamma=a^2+b^2=n$，这样的 $\\gamma$ 恰有 $r_2(n)$ 个。每个贡献 $k(0)\\asymp T$，再乘上 Hecke 算子的归一化 $1/\\sqrt n$。讲者对此一笔带过。\n\n### 余项的证明\n\n板书（截图 3，“Pf:”）把余项写成非不动点上的和：\n$$\n\\frac{1}{\\sqrt n}\\sum_{\\substack{\\gamma\\in\\Gamma_n\\\\ \\gamma i\\ne i}} T^{\\frac12}\\,u(\\gamma i,i)^{-\\frac14}\\bigl(1+u(\\gamma i,i)\\bigr)^{-\\frac54}.\n$$\n这里 $1/\\sqrt n$ 来自 Hecke 算子（字幕“hack operator”应为 Hecke operator）。随后按 $u$ 的大小分成两段（截图 2）。\n\n**(1) 近距离段 $\\frac{1}{4n}\\le u(\\gamma i,i)\\le 3$**\n\n- 下界 $1/(4n)$ 就是前面的距离间隙。\n- 在这一段 $(1+u)^{-5/4}\\ll 1$ 可以直接扔掉，并且 $u^{-1/4}\\le (4n)^{1/4}\\ll n^{1/4}$。\n- 计数引理中取 $X$ 为常数，得到个数 $\\ll n^{1+\\varepsilon}$。\n- 合起来，这一段贡献\n$$\n\\frac{1}{\\sqrt n}\\cdot T^{\\frac12}\\cdot n^{\\frac14}\\cdot n^{1+\\varepsilon}=T^{\\frac12}n^{\\frac34+\\varepsilon},\n$$\n即 $n\\cdot n^{1/4}=n^{5/4}$，再除以 $n^{1/2}$ 得 $n^{3/4}$。**这是余项中较差的一项，命题里的界就来自它。**\n\n**(2) 远距离段 $u>3$**\n\n- 此时 $u^{-1/4}(1+u)^{-5/4}\\asymp u^{-3/2}$。\n- 讲者起初在板书上按单位区间 $D\\le u<D+1$ 分块，对 $D$ 求和（字幕“对地球和”应为“对 $D$ 求和”）。但每块若都用 $(nD)^{1+\\varepsilon}$ 粗估，求和不收敛（“数的不收敛”）。\n- 因此改用分部积分（字幕“分不计分/分不积分”）：令 $N(X)=\\#\\{\\gamma: 4u+2\\le X\\}\\ll (nX)^{1+\\varepsilon}$，则\n$$\n\\sum_{u>3}u^{-3/2}\\approx\\int_{3}^{\\infty}X^{-3/2}\\,dN(X)\\ll n^{1+\\varepsilon}\\Bigl(1+\\int_3^\\infty X^{-3/2+\\varepsilon}\\,dX\\Bigr)\\ll n^{1+\\varepsilon}.\n$$\n- 关键是幂次 $3/2>1$，积分绝对收敛，所以主要贡献来自 $u$ 有界处。乘上 $T^{1/2}/\\sqrt n$ 后，这一段只有 $T^{\\frac12}n^{\\frac12+\\varepsilon}$，比第一段更好。\n\n两段相加，余项为 $O(T^{1/2}n^{3/4+\\varepsilon})$，命题得证。\n\n### Remark：$7/32$ 与 $5/24$ 的差距\n\n字幕“5⁴跟7⁳”应为 $5/24$ 与 $7/32$。\n\n- 最终指数停在 $7/32$，原因就在近距离段的粗糙估计：那里只用了最坏下界 $u\\ge 1/(4n)$ 再乘总个数。\n- 若用更细致的数的几何（Minkowski 型格点计数）处理小 $u$ 处点的分布，可把 $n^{3/4}$ 降到 $n^{1/2}$。\n- 后续放大论证照搬，即得 $|u_j(i)|\\ll\\lambda_j^{5/24+\\varepsilon}$，也就是 Iwaniec–Sarnak 的指数。\n\n### 小结\n\n在 $z=i$ 处，扭曲平均的主项 $\\frac{r_2(n)}{\\sqrt n}T$ 来自不动点。余项中远距离部分经分部积分只给出 $T^{1/2}n^{1/2+\\varepsilon}$，瓶颈是 $u\\le 3$ 的近距离部分，它给出 $T^{1/2}n^{3/4+\\varepsilon}$。改进这一项即可把 $7/32$ 提升到 $5/24$。","concepts":["z=i 处扭曲平均的命题：∑h(t_j)λ_j(n)|u_j(i)|²+cont.=r_2(n)T/√n+O(T^{1/2}n^{3/4+ε})","主项系数 r_2(n)（不动点 γi=i 的个数，a²+b²=n）","连续谱贡献 cont.","余项按 u≤3 与 u>3 分段","远距离段用分部积分（Stieltjes 积分）处理，得 T^{1/2}n^{1/2+ε}","近距离段是瓶颈，得 T^{1/2
+本段把上一段的几何计数（固定点个数 $r_2(n)$、数点函数 $N_n(X)\ll nX^{1+\varepsilon}$、距离下界 $u(\gamma i,i)\ge\frac1{4n}$）代入扭曲 pre-trace formula 的几何侧，得到 $z=i$ 处扭曲均值的**主项 + 余项**估计。这个命题是后面放大法的核心输入。
+
+### 命题（$z=i$ 处的扭曲均值）
+
+$$
+\sum_{j\ge 0} h(t_j)\,\lambda_j(n)\,|u_j(i)|^2+(\text{连续谱})
+=\frac{r_2(n)}{\sqrt n}\,T+O\!\left(T^{1/2}\,n^{3/4+\varepsilon}\right).
+$$
+
+- 只对 $z=i$ 严格证明（原话“只对 j 等于 i”，应为 $z=i$）。一般点的论证思路相同，但计数要改用 Minkowski 的数的几何。
+- 板书（截图 1、3）：左边写 $\sum_{j\ge0}h(t_j)\lambda_j(n)|u_j(z)|^2+\text{cont.}$，上方标注 $z=i$。截图 1 中余项最初写成 $O(T^{\frac12+\varepsilon}n^{3/4})$，截图 3 改为 $O(T^{\frac12}n^{\frac34+\varepsilon})$。$\varepsilon$ 来自除数界，所以应落在 $n$ 的指数上。
+- 主项来自退化项 $\gamma i=i$：共有 $r_2(n)$ 个这样的 $\gamma$，每个贡献 $k(0)\asymp T$，再乘以 Hecke 归一化因子 $n^{-1/2}$。
+
+### 证明：非退化项的估计
+
+由核函数估计 $k(u)\ll T^{1/2}u^{-1/4}(1+u)^{-5/4}$，余项被下式控制（截图 3 中 “Pf” 一行）：
+
+$$
+\frac{1}{\sqrt n}\sum_{\substack{\gamma\in\Gamma_n\\ \gamma i\ne i}} T^{1/2}\,u(\gamma i,i)^{-1/4}\bigl(1+u(\gamma i,i)\bigr)^{-5/4}.
+$$
+
+按 $u=u(\gamma i,i)$ 的大小分两段处理。
+
+**(1) 近距离段 $\frac1{4n}\le u\le 3$**（截图 2 板书的求和条件即 $\frac{1}{4n}\le u(\gamma i,i)\le 3$）：
+- 由距离下界 $u\ge\frac1{4n}$，得 $u^{-1/4}\le(4n)^{1/4}$；而 $(1+u)^{-5/4}\le1$，直接丢掉。
+- 项数为 $N_n(3)\ll n^{1+\varepsilon}$（即取 $X$ 为常数）。
+- 合起来得
+$$\frac{1}{\sqrt n}\,T^{1/2}\,n^{1/4}\,n^{1+\varepsilon}=T^{1/2}n^{3/4+\varepsilon}.$$
+- 指数账：$n\cdot n^{1/4}=n^{5/4}$，除以 $n^{1/2}$ 得 $n^{3/4}$。**这一段决定了最终余项。**
+
+**(2) 远距离段 $u>3$**：
+- 此时被加项 $\asymp T^{1/2}u^{-1/4-5/4}=T^{1/2}u^{-3/2}$。
+- 起初尝试按单位区间 $d\le u<d+1$ 分块，每块用 $N_n(d+1)\ll nd$ 计数。但这样得到 $\sum_d nd\cdot d^{-3/2}$，发散（课上“数的不收敛”）。原因是把累积计数当成了每块的个数，太粗。
+- 正确做法是对 $N_n(X)$ 作**分部积分**（原话“分不积分”）：
+$$\sum_{u>3}u^{-3/2}=\int_3^\infty X^{-3/2}\,dN_n(X)\ll \frac{3}{2}\int_3^\infty X^{-5/2}N_n(X)\,dX\ll n^{1+\varepsilon}.$$
+- 收敛的关键是幂次 $3/2>1$。
+- 再乘 $T^{1/2}/\sqrt n$，得 $T^{1/2}n^{1/2+\varepsilon}$，比第一段好。
+
+两段相加，余项为 $O(T^{1/2}n^{3/4+\varepsilon})$，命题得证。
+
+### 注记：$7/32$ 与 $5/24$ 的差距
+
+瓶颈在第 (1) 段，那里的格点计数做得很粗：只用了 $u^{-1/4}\le(4n)^{1/4}$，再乘上全部项数。若把小 $u$ 处的计数做得更细致，$n^{3/4}$ 可以降到 $n^{1/2}$。用同样的后续放大论证，就从 $7/32$ 改进为已知最好的指数 $5/24=\frac14-\frac1{24}$。
+
+**小结**：在 $z=i$ 处，扭曲均值等于主项 $\frac{r_2(n)}{\sqrt n}T$ 加余项 $O(T^{1/2}n^{3/4+\varepsilon})$。余项的瓶颈来自距离 $u\le3$ 的近邻矩阵，远处的贡献靠分部积分即可收敛。
 
 ---
 
@@ -2003,7 +2220,56 @@ r2放数的平方
 
 ### 注解
 
-{"annotation_md":"### 要解决的问题\n\n沿用上一段放大和 $S$ 展开后的主项\n$$\nT\\sum_{m,n\\le N}a_m\\bar a_n\\sum_{d\\mid(m,n)}\\frac{r_2(mn/d^2)}{\\sqrt{mn/d^2}},\n$$\n目标是用放大器系数的 $\\ell^2$ 范数 $\\|a\\|_2^2=\\sum_{n\\le N}|a_n|^2$ 来控制它。讲课所依据的书里这一步一笔带过，这里按 Iwaniec–Sarnak 原文补出完整推导。\n\n**难点在哪里。** 如果 $m,n$ 都落在二进区间 $[N/2,N]$ 内，可以直接用 $\\sqrt{mn}\\asymp N$ 把分母提到求和号外面，估计很容易。但这里 $m,n$ 从 $1$ 开始取。而且实际应用中，放大器的支撑分布在 $\\sqrt N$ 和 $N$ 两个不同的量级上（对应素数及其平方），不在单一尺度的区间里，所以不能把分母统一替换成 $N$。\n\n### 第一步：取绝对值\n\n截图 1 的板书正在写\n$$\\sum_{m\\le N}a_m\\sum_{n\\le N}\\bar a_n\\sum_{d\\mid(m,n)}\\cdots$$\n右侧竖线外是上一段计数引理证明（$4n\\,u(\\gamma i,i)$ 等）的残留板书。\n\n由 $r_2(k)\\ll k^\\varepsilon\\ll N^{\\varepsilon}$，可以把 $r_2$ 丢掉。再对各项取绝对值，又因为 $\\dfrac{1}{\\sqrt{mn/d^2}}=\\dfrac{d}{\\sqrt{mn}}$，问题化为估计\n$$\n\\Sigma:=\\sum_{m\\le N}|a_m|\\sum_{n\\le N}|a_n|\\sum_{d\\mid(m,n)}\\frac{d}{\\sqrt{mn}}.\n$$\n截图 2 第一行正是这个式子。\n\n### 第二步（技巧一）：按最大公因子分解\n\n令 $l=(m,n)$，把 $m,n$ 改写为 $lm,\\ ln$，此时新的 $m,n$ 满足 $(m,n)=1$。于是 $\\sqrt{mn}$ 变为 $l\\sqrt{mn}$，条件 $d\\mid(m,n)$ 变为 $d\\mid l$，并且 $l\\le\\min(N/m,\\,N/n)$。由此得到\n$$\n\\Sigma=\\sum_{m\\le N}\\sum_{\\substack{n\\le N\\\\(m,n)=1}}\\ \\sum_{l\\le\\min(N/m,\\,N/n)}\\frac{|a_{lm}||a_{ln}|}{\\sqrt{mn}}\\sum_{d\\mid l}\\frac dl .\n$$\n截图 2 第二行即此式，最内层的 $\\sum_{d\\mid l}\\frac dl$ 下面画了线。\n\n这样做的好处是：原来 $d$ 与 $m,n$ 的公因子纠缠在一起，现在 $d$ 只和 $l$ 有关。而\n$$\\sum_{d\\mid l}\\frac dl=\\sum_{d\\mid l}\\frac1d\\le\\tau(l)\\ll N^\\varepsilon,$$\n所以这一层可以整体丢掉，只损失一个 $N^\\varepsilon$。\n\n### 第三步（技巧二）：交错的 AM–GM\n\n对 $\\dfrac{|a_{lm}||a_{ln}|}{\\sqrt{mn}}=\\dfrac{|a_{lm}|}{\\sqrt n}\\cdot\\dfrac{|a_{ln}|}{\\sqrt m}$ 使用 $xy\\le x^2+y^2$，得到\n$$\n\\frac{|a_{lm}||a_{ln}|}{\\sqrt{mn}}\\le\\frac{|a_{lm}|^2}{n}+\\frac{|a_{ln}|^2}{m}.\n$$\n截图 3 左下写的就是 $\\sum_l\\big(\\frac{|a_{lm}|^2}{n}+\\frac{|a_{ln}|^2}{m}\\big)$。\n\n关键在于“交错”配对：让 $a_{lm}$ 配 $1/n$，$a_{ln}$ 配 $1/m$。这样在每一项里，三个变量被分成两组，例如第一项中 $(l,m)$ 只出现在系数里，$n$ 只出现在 $1/n$ 里，求和可以分离。\n\n### 第四步：分离求和\n\n以第一项为例（第二项对称）：\n- 去掉互素条件；\n- 对 $l$ 只保留与 $m$ 有关的约束 $l\\le N/m$；\n- 把 $(l,m)$ 的求和放到外面。\n\n得到\n$$\n\\ll N^\\varepsilon\\sum_m\\sum_{l\\le N/m}|a_{lm}|^2\\sum_{n\\le N}\\frac1n ,\n$$\n与截图 3 右侧板书一致，$\\sum_{n\\le N}\\frac1n$ 下面画了线。这个调和和 $\\ll\\log N$，被 $N^\\varepsilon$ 吸收。\n\n剩下的双重和看起来同时含 $l$ 和 $m$，但把乘积 $lm$ 重新记作 $n$ 即可：每个 $n\\le N$ 恰好被计入 $\\tau(n)$ 次，所以\n$$\n\\sum_m\\sum_{l\\le N/m}|a_{lm}|^2=\\sum_{n\\le N}\\tau(n)|a_n|^2\\ll N^\\varepsilon\\|a\\|_2^2 .\n$$\n\n### 结论\n\n$$\n\\text{主项}\\ \\ll\\ T\\,N^{\\varepsilon}\\sum_{n\\le N}|a_n|^2=T\\,N^\\varepsilon\\|a\\|_2^2 ,\n$$\n对任意系数 $\\{a_n\\}_{n\\le N}$ 都成立。（字幕“r2放数的平方”应为“$\\ell^2$ 范数的平方”。）\n\n**小结**：两个小技巧，即按 $\\gcd$ 分解和交错的 AM–GM，使得在 $m,n$ 从 $1$ 取到 $N$、无法用单一尺度近似的情形下，主项仍只损失 $N^\\varepsilon$，并被 $\\|a\\|_2^2$ 控制。它与上一段的余项界 $T^{1/2}N^{3/2+\\varepsilon}\\|a\\|_1^2$ 一起构成放大和 $S$ 的完整上界。","concepts":["按最大公因子分解 $l=(m,n)$，$m\\to lm,\\ n\\to ln$，$(m,n)=1$","$\\sum_{d\\mid l} d/l=\\sigma(l)/l\\le\\tau(l)\\ll N^\\varepsilon$","交错 AM–GM：$\\frac{|a_{lm}||a_{ln}|}{\\sqrt{mn}}\\le\\frac{|a_{lm}|^2}{n}+\\frac{|a_{ln}|^2}{m}$
+上一段把放大和 $S$ 展开后，得到了主项
+$$T\sum_{m,n\le N}a_m\bar a_n\sum_{d\mid(m,n)}\frac{r_2(mn/d^2)}{\sqrt{mn/d^2}}.$$
+本段要证明：对任意系数 $a=(a_1,\dots,a_N)$，这个主项被 $T\,N^{\varepsilon}\,\|a\|_2^2$ 控制。书上一笔带过，这里按原始论文的写法补全。证明用到两个小技巧：**按最大公因子重新参数化**，以及**用 AM–GM 不等式拆开交叉项**。
+
+### 难点在哪里
+
+如果 $m,n$ 都在同一个二进区间 $[N/2,N]$ 里，问题很容易：$\sqrt{mn}\asymp N$ 可以直接提到求和号外面。
+
+但这里 $m,n$ 从 $1$ 开始取值。而且在实际应用中，放大器的支撑大约分布在两种尺度上：一部分在 $\sqrt N$ 量级，一部分在 $N$ 量级（即典型选取中的 $p$ 与 $p^2$）。因此不能把 $m,n$ 都当成 $N$ 来处理。
+
+### 第一步：去掉 $r_2$，取绝对值
+
+由 $r_2(k)\ll k^{\varepsilon}$（前文已证），再把绝对值放进求和号内，主项（略去因子 $T$）满足
+$$\ll N^{\varepsilon}\sum_{m\le N}|a_m|\sum_{n\le N}|a_n|\sum_{d\mid(m,n)}\frac{d}{\sqrt{mn}}.$$
+截图 1（00:46:40）的板书正写到 $\sum_{m\le N}a_m\sum_n\bar a_n\sum_{d\mid(m,n)}$ 这一步；截图 2 顶部是取完绝对值后的式子，分子为 $d$，分母为 $\sqrt{mn}$。截图右侧竖线外的 $4n\,u(\gamma\cdots)$、$\#\{a\ldots\}$ 仍是上一节计数引理的板书，与本段无关。
+
+### 第二步：按最大公因子重新参数化
+
+令 $l=(m,n)$，把 $m,n$ 分别写成 $lm,\ ln$，其中新的 $m,n$ 满足 $(m,n)=1$，并且 $l\le\min(N/m,N/n)$。条件 $d\mid(m,n)$ 变成 $d\mid l$，且 $\sqrt{lm\cdot ln}=l\sqrt{mn}$。于是
+$$\ll N^{\varepsilon}\sum_{m\le N}\ \sum_{\substack{n\le N\\(m,n)=1}}\ \sum_{l\le\min(N/m,\,N/n)}\frac{|a_{lm}||a_{ln}|}{\sqrt{mn}}\sum_{d\mid l}\frac{d}{l}.$$
+这与截图 2 第二行的板书一致：$l$ 的求和上限写作 $\min\big(\tfrac Nm,\tfrac Nn\big)$，最内层是 $\sum_{d\mid l} d/l$。
+
+最内层是除数和：
+$$\sum_{d\mid l}\frac dl=\sum_{d\mid l}\frac1d=\frac{\sigma(l)}{l}\ll N^{\varepsilon}.$$
+所以它可以直接并入 $N^\varepsilon$ 后舍去。
+
+这样做的好处是：原来 $d$ 与 $m,n$ 通过条件 $d\mid(m,n)$ 纠缠在一起；换元之后，$d$ 只和 $l$ 有关。
+
+### 第三步：AM–GM 交错拆分
+
+对 $x=|a_{lm}|/\sqrt n$、$y=|a_{ln}|/\sqrt m$ 使用 $2xy\le x^2+y^2$：
+$$\frac{|a_{lm}||a_{ln}|}{\sqrt{mn}}\le\frac12\Big(\frac{|a_{lm}|^2}{n}+\frac{|a_{ln}|^2}{m}\Big).$$
+关键在于**交错配对**：把 $a_{lm}$ 与 $1/n$ 放在一起，把 $a_{ln}$ 与 $1/m$ 放在一起。这样每一项里，$n$（或 $m$）只出现在一个位置，变量被分成 $\{l,m\}$ 与 $\{n\}$ 两组，互不干扰。截图 3 左下角可以看到括号 $\big(\frac{|a_{lm}|^2}{n}+\frac{|a_{ln}|^2}{m}\big)$。
+
+### 第四步：分别求和
+
+两项对称，只看第一项。由于各项非负，可以放宽求和条件：去掉 $(m,n)=1$，并且只保留 $l\le N/m$ 这一个限制。得到
+$$\ll N^{\varepsilon}\sum_m\sum_{l\le N/m}|a_{lm}|^2\sum_{n\le N}\frac1n.$$
+这正是截图 3 右侧的板书，$\sum_{n\le N}\frac1n$ 下方画了标记。其中 $\sum_{n\le N}1/n\ll\log N$，被 $N^\varepsilon$ 吸收。
+
+剩下的双重和中，令 $k=lm$。每个 $k\le N$ 恰好被计入 $\tau(k)$ 次，因此
+$$\sum_m\sum_{l\le N/m}|a_{lm}|^2=\sum_{k\le N}\tau(k)|a_k|^2\ll N^{\varepsilon}\|a\|_2^2,$$
+其中用到了除数界 $\tau(k)\ll k^\varepsilon$。字幕中的「τn」即除数函数 $\tau(n)$，「r2 放数」应为「$\ell^2$ 范数」。
+
+### 结论
+
+$$\text{主项}\ \ll\ T\,N^{\varepsilon}\sum_{n\le N}|a_n|^2=T\,N^{\varepsilon}\|a\|_2^2,$$
+并且这对任意系数 $a_n$ 都成立。
+
+**小结**：两个技巧分工明确。最大公因子换元把除数条件 $d\mid(m,n)$ 化成只依赖 $l$ 的 $\sigma(l)/l$；AM–GM 的交错配对把 $m,n$ 解耦。之后只剩一个调和和与一个除数加权的 $\ell^2$ 和，各自贡献 $N^{\varepsilon}$。
 
 ---
 
@@ -2249,6 +2515,59 @@ OK 我就讲到这
 
 ### 注解
 
-{"annotation_md": "前面已经得到放大和 $S$ 的上界，包括主项和余项 $T^{1/2}N^{3/2+\\varepsilon}\\|a\\|_1^2$。本段先把这个上界整理成关于单个特征形式的命题。接着用 Hecke 关系构造放大器系数 $a_n$，使放大因子有一个不依赖谱参数的下界。最后把这个下界与上界合在一起并优化 $N$，得到 $|u_j(i)|\\ll\\lambda_j^{7/32+\\varepsilon}$。\n\n### 1. 命题：放大后的单项上界\n\n对待定的系数 $a_n$（$n\\le N$）定义放大因子\n$$L_j:=\\sum_{n\\le N}a_n\\lambda_j(n).$$\n取 $z=i$，并设 $t_j\\asymp T$（此时 $h(t_j)\\gg 1$）。沿用上一段的丢项不等式：$S$ 的每一项都非负，只保留第 $j$ 项、扔掉其余各项。再代入主项和余项的估计，得到\n$$|L_j|^2\\,|u_j(i)|^2\\ \\ll\\ T^{1+\\varepsilon}\\,\\|a\\|_2^2\\;+\\;T^{1/2+\\varepsilon}\\,N^{3/2+\\varepsilon}\\,\\|a\\|_1^2 .$$\n字幕中“TZ 的 1 加 E 比 0 次方”应理解为 $T^{1+\\varepsilon}$（“$T$ 写成 $T_Z$”指 $t_j$ 与 $T$ 同阶）；“L1 方数”即 $\\ell^1$ 范数 $\\|a\\|_1$。\n\n截图 1（00:54:24）的时刻，老师正在写命题右端第二项，即 $N^{3/2+\\varepsilon}\\|a\\|_1^2$ 这一项。\n\n这个命题的意思是：左边是 Fourier（Hecke）系数线性组合 $L_j$ 的平方乘以 $|u_j(i)|^2$，右边是只依赖于 $\\|a\\|_1,\\|a\\|_2$ 的上界。\n\n### 2. 放大器的选取：利用 Hecke 关系\n\n剩下的问题是如何选 $a_n$，使 $|L_{j}|$ 尽量大。难点在于：当谱参数 $t_j\\to\\infty$ 时，我们并不知道单个 $\\lambda_j(p)$ 的大小，甚至不知道它是否为零。\n\n不过有一个恒成立的初等恒等式。在 Hecke 关系中取 $m=n=p$（$p$ 为素数），得到\n$$\\lambda_j(p)^2=\\lambda_j(p^2)+1 .$$\n于是 $\\lambda_j(p)^2-\\lambda_j(p^2)=1$。也就是说，无论 $\\lambda_j(p)$ 是多少，总能用 Hecke 特征值的线性组合精确拼出常数 $1$。截图 2（00:56:50）对应的正是讲这个恒等式的时刻。\n\n老师强调，这里的本质是正整数之间存在“间隙 $1$”：$1$ 是不能再往下降的最小正整数，无穷下降法的根源也在于此。这与前面距离间隙 $u(\\gamma i,i)\\ge 1/(4n)$ 是同一类现象。\n\n据此，针对要估计的那个形式 $u_{j_0}$，取\n$$a_n=\\begin{cases}\\lambda_{j_0}(p), & n=p\\le\\sqrt N,\\\\[2pt] -1, & n=p^2,\\ p\\le\\sqrt N,\\\\[2pt] 0, & \\text{其他}.\\end{cases}$$\n几点说明：\n- 系数 $a_n$ 依赖于 $j_0$，即放大器是为被估计的那个形式“量身定做”的。由于 $\\lambda_j$ 为实数，$a_n$ 也是实数。\n- 所有用到的下标都满足 $n\\le p^2\\le N$。\n- 老师一度说把 $p$ 限制在某个二进区间（字幕“落在四分之 n 到 n 之间”）内，随后表示其实不需要，直接取 $p\\le\\sqrt N$ 即可。\n\n### 3. 放大因子的一致下界\n\n把上面的系数代入 $L_{j_0}$：\n$$L_{j_0}=\\sum_{p\\le\\sqrt N}\\big(\\lambda_{j_0}(p)^2-\\lambda_{j_0}(p^2)\\big)=\\sum_{p\\le\\sqrt N}1=\\pi(\\sqrt N)\\asymp\\frac{\\sqrt N}{\\log N}.$$\n截图 3（00:59:02）的时刻，老师正在讲这一步代入：“本质上就是对 $p\\le\\sqrt N$ 求和 $1$”。\n\n这个下界对 $j_0$ 一致成立，不依赖任何关于 $\\lambda_{j_0}(p)$ 的未知信息。如果不用这个技巧，就只能在 Riemann 假设一类的条件下得到结果。至于在额外假设下得到比 $7/32$ 乃至比 $5/24$ 更好的结果，本课没有展开。\n\n### 4. 范数估计与最终上界\n\n$\\|a\\|_2^2$ 和 $\\|a\\|_1^2$ 本质上是 Hecke 特征值在素数上的一阶矩和二阶矩，可以用 Rankin–Selberg 方法估计（字幕“ranking symbol”）。上一讲处理的是谱参数固定的情形，这里需要对谱参数一致成立的版本。结果是\n$$\\|a\\|_2^2\\ll N^{1/2+\\var
+### 要解决的问题
+
+前面已经得到放大和 $S$ 的两个上界：主项 $\ll T N^{\varepsilon}\|a\|_2^2$，余项 $\ll T^{1/2}N^{3/2+\varepsilon}\|a\|_1^2$。本段先把它们整理成一个关于单个特征形式的命题，然后针对固定的 $u_j$ 选取放大器系数 $a_n$，使线性组合 $\sum a_n\lambda_j(n)$ 有一个**一致的下界**。最后对 $N$ 优化，得到 $7/32$。
+
+### 命题：单个特征形式的放大不等式
+
+**命题.** 对任意系数 $(a_n)_{n\le N}$，令
+$$L_j=\sum_{n\le N}a_n\lambda_j(n),$$
+则
+$$|L_j|^2\,|u_j(i)|^2\ \ll\ t_j^{1+\varepsilon}\,\|a\|_2^2\;+\;t_j^{\frac12+\varepsilon}\,N^{\frac32+\varepsilon}\,\|a\|_1^2 .$$
+
+- **证明思路**：这就是沿用上一段的丢项不等式。$S$ 中每一项都非负，只保留 $j$ 这一项，扔掉其余各项。取 $T\asymp t_j$，这时 $h(t_j)\gg1$。再把 $S$ 的两个上界里的 $T$ 换成 $t_j$ 即得。
+- **板书**：截图 1 中老师正在写这个命题，写法是 "Prop: Let $L_j=\sum_{n\le N}a_n\lambda_j(n)$，$|L_j|^2|u_j(z)|^2\ll\cdots$"，右侧另起一栏 "Rmk"。截图 2 中命题已写完整，右端为 $t_j^{1+\varepsilon}\|a\|_2^2+t_j^{\frac12+\varepsilon}N^{\frac32+\varepsilon}\|a\|_1^2$。这里 $z=i$。
+- **要点**：$L_j$ 是 Hecke 特征值（字幕说"傅里叶系数"）的线性组合。只要能让 $|L_j|$ 足够大，同时 $\|a\|_1,\|a\|_2$ 不太大，就能得到 $|u_j(i)|$ 的上界。
+
+### 放大器的选取：利用 Hecke 关系
+
+困难在于：当 $t_j\to\infty$ 时，单个 $\lambda_j(p)$ 的信息几乎都不知道，它甚至可能很接近 $0$。但 Hecke 关系 $\lambda_j(m)\lambda_j(n)=\sum_{d\mid(m,n)}\lambda_j(mn/d^2)$ 取 $m=n=p$（$p$ 为素数，字幕"数数"应为"素数"）时给出一个**恒等式**：
+$$\lambda_j(p)^2=\lambda_j(p^2)+1,\qquad\text{即}\qquad \lambda_j(p)^2-\lambda_j(p^2)=1 .$$
+截图 2 的板书写作 "Note that $\lambda_j(p)^2=\lambda_j(p^2)+1$"。
+
+它的意义是：Hecke 特征值的某个（二次的）组合恒等于 $1$，与 $j$ 无关。老师强调这是"本质的"：正整数有一个天然间隙 $1$（字幕"100是有一个natural gap"应为"1是有一个 natural gap"），无穷下降法之类的论证也都依赖这一点。
+
+**选取.** 对给定的 $j$（系数可以依赖 $j$，因为命题对任意 $a_n$ 成立），令
+$$a_n=\begin{cases}\lambda_j(p), & n=p\le\sqrt N,\\ -1, & n=p^2,\ p\le\sqrt N,\\ 0, & \text{其他}.\end{cases}$$
+
+- 老师一度说素数可以限制在一个二进区间里（字幕"落在四分之n到n之间"），随后说"可能也不需要"，最终取全部 $p\le\sqrt N$。
+- 支撑恰好分布在 $p\le\sqrt N$ 与 $p^2\le N$ 两个尺度，这正是上一段所说"放大器支撑分布在 $\sqrt N$ 与 $N$ 两个尺度"。
+- 截图 3 是全景板书：中间一块写着 "Now take $a_n=\{\cdots\}$"，右下写着 $L_j=\sum_{p\le\sqrt N}1$。
+
+代入得到
+$$L_j=\sum_{p\le\sqrt N}\bigl(\lambda_j(p)\cdot\lambda_j(p)-\lambda_j(p^2)\bigr)=\sum_{p\le\sqrt N}1=\pi(\sqrt N)\asymp\frac{\sqrt N}{\log N}.$$
+这就是对所有 $j$ 一致的下界。
+
+### 范数上界与最终结果
+
+还需要上界 $\|a\|_2^2=\sum_{p\le\sqrt N}(\lambda_j(p)^2+1)$ 以及 $\|a\|_1$。
+
+- 老师指出，这本质上是 Hecke 特征值的一次均值和二次均值，用 Rankin–Selberg 方法可以算出（字幕"ranking symbol"即 Rankin–Selberg）。谱固定的情形上节课已经算过，谱变动时同样可算。
+- 结果为 $\|a\|_2^2\ll (t_jN)^{\varepsilon}\sqrt N$。
+- 再由 Cauchy–Schwarz（支撑大小 $\ll\sqrt N$），得 $\|a\|_1^2\ll(t_jN)^{\varepsilon}N$。
+
+代入命题并除以 $|L_j|^2\gg N^{1-\varepsilon}$：
+$$|u_j(i)|^2\ \ll\ (t_jN)^{\varepsilon}\Bigl(\frac{t_j}{\sqrt N}+t_j^{1/2}N^{3/2}\Bigr).$$
+
+**优化 $N$**：令两项相等，$t_jN^{-1/2}=t_j^{1/2}N^{3/2}$，解得 $N=t_j^{1/4}$。于是
+$$|u_j(i)|^2\ll t_j^{\frac78+\varepsilon},\qquad |u_j(i)|\ll t_j^{\frac7{16}+\varepsilon}=\lambda_j^{\frac7{32}+\varepsilon}\quad(\lambda_j\asymp t_j^2).$$
+这正是本讲目标定理中的 $7/32=1/4-1/32$。
+
+### 附注
+
+如果不用这个技巧，只能在黎曼假设（或某种附加假设）之下得到结果，那种结果甚至可以优于 $7/32$、$5/24$。利用 Hecke 关系构造放大器，则可以无条件地得到结论。这一思想后来在 $L^2$/sup-norm 的 level aspect 放大法中，乃至 $GL_3$、$GL_n$ 的情形，被普遍采用。
+
+**小结**：放大法的最后一步，是用 Hecke 恒等式 $\lambda_j(p)^2-\lambda_j(p^2)=1$ 构造放大器，使 $L_j\gg\sqrt N/\log N$ 一致成立。再结合 Rankin–Selberg 给出的系数范数上界，并取 $N=t_j^{1/4}$，即得 $|u_j(i)|\ll\lambda_j^{7/32+\varepsilon}$。
 
 ---

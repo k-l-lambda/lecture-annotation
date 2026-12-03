@@ -1,6 +1,6 @@
 # 自守形式的解析理论 第4讲
 
-> 自动生成的课程注解文档（共 10 段，[原始视频](https://www.youtube.com/watch?v=ezdcKh9PAsI)）
+> 自动生成的课程注解文档（共 10 段）
 
 ## 目录
 
@@ -534,7 +534,70 @@ claim就是说
 
 ### 注解
 
-{"annotation_md": "## 指数和估计的证明（一）：积分表示与等比级数\n\n本段开始证明上一段的定理：对任意 $\\alpha\\in\\mathbb R$，\n$$\\sum_{n\\le N}\\rho_f(n)e(n\\alpha)\\ll_f N^{1/2}\\log N .$$\n证明的核心技巧是：**只需要上界、不需要精确公式时，可以把积分直接取绝对值，把被积函数各部分分别估计，不必精确计算。**\n\n截图 3 右侧黑板上写的就是这个待证定理（\"Thm: any $\\alpha\\in\\ldots$, $\\sum_{n\\le N}\\rho_f\\ldots$\"）。顶部那行 \"By the partial summation formula $\\Rightarrow \\sum_{n\\le N}|\\rho_f(n)|^2\\ll N$\" 属于上一节的内容。\n\n### 第一步：先处理未归一化的系数\n\n记 $f(z)=\\sum_{n\\ge1}a_f(n)e(nz)$，其中 $a_f(n)=\\rho_f(n)\\,n^{\\frac{k-1}{2}}$。证明先估计\n$$\\sum_{n\\le N}a_f(n)e(n\\alpha),$$\n最后再用分部求和去掉权重 $n^{\\frac{k-1}{2}}$。黑板上写作 \"Pf: First consider $\\sum a_f(n)e(n\\alpha)$\"，见截图 1。\n\n### 第二步：用积分表示傅里叶系数\n\n令 $z=x+iy$，其中 $y>0$ 固定。由 $f$ 关于 $x$ 以 1 为周期，可得\n$$a_f(n)=\\int_0^1 f(z)\\,e(-nz)\\,dx .$$\n由此（截图 1 的板书）：\n$$\\sum_{n\\le N}a_f(n)e(n\\alpha)=\\sum_{n\\le N}\\int_0^1 f(z)\\,e(-nz)\\,dx\\cdot e(n\\alpha).$$\n截图 1 左缘的 \"$\\gg N$\" 是上一节残留的板书。\n\n把两个指数因子合并：\n$$=\\sum_{n\\le N}\\int_0^1 f(z)\\,e\\big(-n(z-\\alpha)\\big)\\,dx .$$\n\n### 第三步：平移积分变量\n\n$f(z)$ 与 $e(-nz)$ 关于 $x$ 都以 1 为周期。因此在任意一个长度为 1 的区间上积分，结果都相同。作代换 $x\\mapsto x+\\alpha$（即 $z-\\alpha\\mapsto z$），再把积分区间移回 $[0,1]$，得到\n$$=\\sum_{n\\le N}\\int_0^1 f(z+\\alpha)\\,e(-nz)\\,dx .$$\n\n### 第四步：交换求和与积分\n\n这里是有限和与有限区间上的积分，可以直接交换：\n$$\\sum_{n\\le N}a_f(n)e(n\\alpha)=\\int_0^1 f(z+\\alpha)\\Big(\\sum_{n\\le N}e(-nz)\\Big)dx .$$\n截图 2 依次记录了第二步到第四步的这三行等式。\n\n这样，相位 $e(n\\alpha)$ 被完全吸收进了 $f$ 的平移，括号里只剩一个与 $\\alpha$ 无关的等比级数。这正是最终估计对 $\\alpha$ 一致的原因。\n\n### 第五步：等比级数的上界\n\n等比级数的精确求和公式不必记，只需记住它的上界。截图 2 下方写着 $\\big|\\sum_{n\\le N}e(-nz)\\big|=\\dfrac{\\cdots}{|1-e\\cdots|}$，即对求和取绝对值后套用\"首项 $\\times$ (1 − 公比的幂) / (1 − 公比)\"。\n\n下面补上细节。由 $|e(-z)|=e^{2\\pi y}$ 以及 $1-e(-z)=-e(-z)\\big(1-e(z)\\big)$，得\n$$\\Big|\\sum_{n\\le N}e(-nz)\\Big|=\\frac{|1-e(-Nz)|}{|1-e(z)|}\\le\\frac{1+e^{2\\pi Ny}}{|1-e(z)|}\\ll\\frac{e^{2\\pi Ny}}{|1-e(z)|}.$$\n讲者口头写的是 $e^{2\\pi Ny}$（或多加一个 1，写成 $e^{2\\pi(N+1)y}$），作为上界都没有问题。\n\n### 第六步：取 $y=1/N$，代入估计\n\n**参数选择。** 上界中有因子 $e^{2\\pi Ny}$。若 $y$ 远大于 $1/N$，这一项会指数爆炸（原话\"子数算成了\"应为\"指数爆炸了\"）。因此取 $y=1/N$，此时 $e^{2\\pi Ny}\\ll1$。\n\n**估计 $f$。** $f(z+\\alpha)$ 的虚部仍为 $y$。由尖形式的标准界 $y^{k/2}|f(z)|\\ll_f 1$，得\n$$|f(z+\\alpha)|\\ll y^{-k/2}=N^{k/2}.$$\n\n**合并。** 截图 3 是新一块板开始写的 $\\sum a_f(n)e(n\\alpha)\\ll\\int_0^1\\cdots$。综合以上两点：\n$$\\sum_{n\\le N}a_f(n)e(n\\alpha)\\ll N^{k/2}\\int_0^1\\frac{dx}{|1-e(x+iy)|},\\qquad y=\\tfrac1N .$$\n\n### 断言（Claim）：剩余积分只有对数大小\n\n$$\\int_0^1\\frac{dx}{|1-e(x+iy)|}\\ll\\log\\big(2+y^{-1}\\big).$$\n取 $y=1/N$ 时，它 $\\ll\\log N$。\n\n直观上（这一点讲者留待后面验证）：当 $x$ 靠近整数时，$|1-e(x+iy)|\\asymp\\|x\\|+y$，其中 $\\|x\\|$ 表示 $x$ 到最近整数的距离。因此积分大致是\n$$\\int_0^{1/2}\\frac{dx}{x+y}\\asymp\\log(1/y).$$\n\n### 小结\n\n把 $f$ 的傅里叶系数写成积分并平移变量后，$\\alpha$ 被吸收进 $f(z+\\alpha)$，剩下一个与 $\\alpha$ 无关的等比级数。取 $y=1/N$ 并分别估计 $|f|\\ll N^{k/2}$ 和等比级数，便得到\n$$\\sum_{n\\le N}a_f(n)e(n\\alpha)\\ll N^{k/2}\\log N .$$\n之后再用分部求和去掉 $n^{\\frac{k-1}{2}}$，即得定理中的 $N^{1/2}\\log N$。", "concepts": ["未归一化系数 a_f(n)=ρ_f(n) n^{(k-1)/2}", "傅里叶系数的积分表示 a_f(n)=∫_0^1 f(z)e(-nz)dx", "利用周期性平移积分变量，把相位 e(nα)
+本段开始证明前文的一致估计
+$$\sum_{n\le N}\rho_f(n)e(n\alpha)\ll N^{1/2}\log N .$$
+思路是：先处理未归一化的系数 $a_f(n)=\rho_f(n)\,n^{\frac{k-1}{2}}$ 的带扭和，用积分表示把它写成 $f$ 乘一个等比级数的积分。不需要精确公式，只需要上界，所以积分可以估得很粗。积分表示中的高度 $y$ 可以任意选取，这是整个证明的关键自由度。最后再把 $n^{\frac{k-1}{2}}$ 去掉（通过部分求和）。
+
+### 1. 积分表示
+
+板书（截图 1）开头写 **Pf: First consider**
+$$\sum_{n\le N} a_f(n)\,e(n\alpha).$$
+
+对任意 $y>0$，记 $z=x+iy$，由傅里叶展开 $f(z)=\sum_{m\ge1}a_f(m)e(mz)$ 可得
+$$a_f(n)=\int_0^1 f(z)\,e(-nz)\,dx .$$
+验证方法：逐项积分时，$\int_0^1 e((m-n)z)\,dx$ 只有 $m=n$ 时不为零，此时等于 $1$。因此该式对**每个** $y>0$ 都成立。
+
+代入后，截图 1 板书为
+$$\sum_{n\le N} a_f(n)e(n\alpha)=\sum_{n\le N}\int_0^1 f(z)\,e(-nz)\,dx\cdot e(n\alpha).$$
+
+### 2. 平移与交换求和
+
+截图 2 上的等式链共有三步。
+
+1. **合并两个指数**：
+$$=\sum_{n\le N}\int_0^1 f(z)\,e\big(-n(z-\alpha)\big)\,dx .$$
+2. **变量代换 $x\mapsto x+\alpha$**：$f$ 与 $e(-nz)$ 关于 $x$ 都以 $1$ 为周期。在一个完整周期上积分，起点不影响结果，所以平移后仍写成 $\int_0^1$：
+$$=\sum_{n\le N}\int_0^1 f(z+\alpha)\,e(-nz)\,dx .$$
+3. **交换求和与积分**：有限和配有限区间上的积分，可以直接交换：
+$$=\int_0^1 f(z+\alpha)\Big(\sum_{n\le N}e(-nz)\Big)dx .$$
+
+### 3. 等比级数的上界
+
+括号内是公比为 $e(-z)$ 的等比级数。板书写的是它的绝对值：
+$$\Big|\sum_{n\le N}e(-nz)\Big|=\frac{|\cdots|}{|1-e(\cdots)|}.$$
+字幕“1.去公比”应为“$1-$公比”。讲者没有写出精确公式，只给了一个好记的上界：
+$$\Big|\sum_{n\le N}e(-nz)\Big|\ll\frac{e^{2\pi N y}}{|1-e(z)|}.$$
+
+补充验证：
+$$\sum_{n=1}^N e(-nz)=e(-z)\frac{1-e(-Nz)}{1-e(-z)}.$$
+利用 $|e(-z)|=e^{2\pi y}$ 以及 $|1-e(-z)|=e^{2\pi y}|1-e(z)|$，可得其模不超过
+$$\frac{1+e^{2\pi Ny}}{|1-e(z)|}\le\frac{2e^{2\pi Ny}}{|1-e(z)|}.$$
+注意 $|e(-nz)|=e^{2\pi ny}$ 随 $n$ 增长，因此 $y$ 不能取得太大。
+
+### 4. 取 $y=1/N$ 并代入
+
+截图 3 时，下方黑板已擦去重写 $\sum a_f(n)e(n\alpha)$ 与 $\int_0^1$。上方仍是上一节的“By the partial summation formula $\Rightarrow \sum_{n\le N}|\rho_f(n)|^2\ll N$”，右侧是待证定理（Thm: any $\alpha\in\ldots$）的陈述。
+
+- **选取 $y$**：取 $y=1/N$，使 $e^{2\pi Ny}=e^{2\pi}=O(1)$。$y$ 再大，指数因子就会失控。
+- **控制 $f$**：$z+\alpha$ 的虚部仍是 $y$。由尖形式的标准事实 $y^{k/2}|f(z)|$ 有界，得
+$$|f(z+\alpha)|\ll y^{-k/2}=N^{k/2}.$$
+
+于是
+$$\sum_{n\le N}a_f(n)e(n\alpha)\ll N^{k/2}\int_0^1\frac{dx}{|1-e(z)|},\qquad y=\tfrac1N .$$
+
+### 5. 剩下的积分（断言）
+
+**Claim**：
+$$\int_0^1\frac{dx}{|1-e(x+iy)|}\ll\log\!\big(2+y^{-1}\big).$$
+取 $y=1/N$ 即得 $\log N$。
+
+直观原因：当 $x$ 靠近整数时，$|1-e(z)|\asymp \|x\|+y$，其中 $\|x\|$ 为到最近整数的距离。因此积分大致是 $\int_0^{1/2}\frac{dx}{x+y}\approx\log(1/y)$。详细证明留到后面。
+
+于是
+$$\sum_{n\le N}a_f(n)e(n\alpha)\ll N^{k/2}\log N,$$
+关于 $\alpha$ 一致成立。
+
+**小结**：积分表示对任意高度 $y$ 都成立。把扭因子 $e(n\alpha)$ 平移到 $f$ 上后，求和部分只剩一个等比级数。取 $y=1/N$ 恰好平衡了 $f$ 的增长 $y^{-k/2}$ 和等比级数的增长 $e^{2\pi Ny}$，代价只是一个 $\log N$。之后对 $a_f(n)=\rho_f(n)n^{\frac{k-1}{2}}$ 做部分求和，去掉 $n^{\frac{k-1}{2}}$，即得 $N^{1/2}\log N$。
 
 ---
 
@@ -818,7 +881,79 @@ n的二分之k-1
 
 ### 注解
 
-{"annotation_md": "本段完成 Wilton 型一致估计证明的最后两步。第一步是估计积分\n$$I(y)=\\int_0^1\\frac{dx}{|1-e(x+iy)|},\\qquad y=\\frac1N,$$\n证明 $I(y)\\ll 1+\\log y^{-1}$，从而对未归一化系数得到 $\\sum_{n\\le N}a_f(n)e(n\\alpha)\\ll N^{k/2}\\log N$。第二步用分部求和去掉权 $n^{(k-1)/2}$，回到归一化系数 $\\rho_f(n)$，得到 $N^{1/2}\\log N$。\n\n### 起点：板书上的不等式链\n\n截图 2、3 的板书依次写着：\n$$\\sum_{n\\le N}a_f(n)\\,e(n\\alpha)\\ \\ll\\ \\int_0^1 N^{k/2}\\,\\frac{1}{|1-e(z)|}\\,dx\\ \\ll\\ N^{k/2}\\int_0^1\\frac{dx}{|1-e(z)|},\\qquad z=x+iy .$$\n\n- $N^{k/2}$ 来自前一步的界 $|f(z)|\\ll y^{-k/2}$ 在 $y=1/N$ 处的取值。板书左上角写着 $y=\\tfrac1N$。\n- $1/|1-e(z)|$ 来自对几何级数 $\\sum e(-n(\\cdots))$ 的求和。\n\n截图 1 中间和右侧仍是上一节的板书，内容是 Rankin–Selberg 二次均值以及把指数和写成 $\\int_0^1 f(z)\\sum e(\\cdots)\\,dx$ 的推导。左侧黑板才是本段正在写的积分。剩下的问题只是这个积分有多大。\n\n### 几何图像\n\n不必展开 $|1-e(z)|=\\sqrt{(\\cdots)^2+(\\cdots)^2}$ 去硬算，画图即可看清结构。\n\n- **$e(z)$ 落在一个圆上。** $e(z)=e^{-2\\pi y}e^{2\\pi i x}$。$x$ 从 $0$ 走到 $1$ 时，$e(z)$ 沿半径为 $e^{-2\\pi y}$ 的圆转一圈。截图 2 右侧画了这个单位圆附近的小圆，标出了点 $1$ 和半径 $e^{-2\\pi y}$。\n- **被积函数的含义。** $|1-e(z)|$ 就是点 $1$ 到圆上点的距离，积分是对这个距离的倒数积分。\n- **最差的部分。** $y\\to0$ 时圆非常贴近 $1$。由 Taylor 展开（原话\"Tel9 展开\"），$e^{-2\\pi y}=1+O(y)$。所以最坏的是 $x$ 靠近 $0$（或 $1$）的那一段，那里的距离只有 $y$ 量级。\n- **对称性。** $e(1-x+iy)=\\overline{e(x+iy)}$，所以距离关于 $x\\mapsto1-x$ 对称：\n$$\\int_0^1=2\\int_0^{1/2}.$$\n\n### 分三段估计\n\n截图 3 顶部给出了分段结果：\n$$\\ll N^{k/2}\\Big(\\int_0^y\\frac{dx}{y}+\\int_y^{1/4}\\frac{dx}{e^{-2\\pi y}\\sin 2\\pi x}\\Big).$$\n\n1. **$0\\le x\\le y$：用实部。** 点 $1$ 与圆的距离至少是 $1-e^{-2\\pi y}\\gg y$，所以\n$$\\int_0^y\\frac{dx}{|1-e(z)|}\\ll\\int_0^y\\frac{dx}{y}=1 .$$\n2. **$y\\le x\\le 1/4$：用虚部。** $|1-e(z)|\\ge|\\operatorname{Im}e(z)|=e^{-2\\pi y}\\sin 2\\pi x$。这里 $e^{-2\\pi y}\\asymp1$，且 $\\sin2\\pi x\\asymp x$，所以\n$$\\int_y^{1/4}\\frac{dx}{e^{-2\\pi y}\\sin2\\pi x}\\ll\\int_y^{1/4}\\frac{dx}{x}=\\log\\frac14-\\log y\\ll\\log y^{-1}.$$\n3. **$1/4\\le x\\le 1/2$：根本不用算。** 此时 $\\operatorname{Re}e(z)=e^{-2\\pi y}\\cos2\\pi x\\le0$，到 $1$ 的距离 $\\ge1$，被积函数 $\\le1$。这一段贡献 $O(1)$。\n\n若虚部的估计一直用到 $1/2$，在 $x$ 接近 $1/2$ 处 $\\sin 2\\pi x\\to0$，估计就失效了。所以只用到 $1/4$，剩下的交给第 3 段。\n\n合起来，截图 3 的板书写为\n$$\\sum_{n\\le N}a_f(n)e(n\\alpha)\\ll N^{k/2}\\big(1+\\log y^{-1}\\big)\\ll N^{k/2}\\log N\\qquad(N\\ge2).$$\n最后一步代入了 $y=1/N$。原话\"当 n 大于 1.2 的时候\"应为 \"$N\\ge2$\"，此时 $1\\ll\\log N$。这个界对 $\\alpha$ 一致。\n\n### 分部求和去权\n\n归一化系数与未归一化系数的关系是\n$$\\rho_f(n)=a_f(n)\\,n^{-(k-1)/2}.$$\n记 $A(t)=\\sum_{n\\le t}a_f(n)e(n\\alpha)$，上一步给出 $A(t)\\ll t^{k/2}\\log(t+2)$。由分部求和（partial summation，即 Abel 求和；原话\"potent summation formula\"，\"分不积分\"即分部积分）：\n$$\\sum_{n\\le N}\\rho_f(n)e(n\\alpha)=A(N)N^{-\\frac{k-1}{2}}+\\frac{k-1}{2}\\int_1^N A(t)\\,t^{-\\frac{k+1}{2}}\\,dt.$$\n两项分别估计：\n\n- 首项 $\\ll N^{1/2}\\log N$。\n- 积分 $\\ll\\int_1^N t^{-1/2}\\
+本段完成上一段剩下的最后一步：估计积分
+$$\int_0^1 \frac{dx}{|1-e(z)|},\qquad z=x+iy,\ y=\tfrac1N,$$
+并证明它 $\ll 1+\log y^{-1}$（沿用上一段的结论 $\ll \log(2+1/y)$，这里给出它的证明）。由此得到未归一化系数带扭和的界 $N^{k/2}\log N$。最后用分部求和去掉权 $n^{(k-1)/2}$，得到 $\rho_f(n)$ 的 Wilton 型估计。
+
+这一段的方法论要点是：这类积分如果直接把 $|1-e(z)|$ 展开成根号下的平方和去算，很容易算乱。先画图，看清楚“哪里最差”“实部和虚部哪个起作用”，再分段粗略放缩即可。我们只要量级，不需要精确公式。
+
+### 几何图像
+
+$$e(z)=e^{2\pi i(x+iy)}=e^{-2\pi y}\,e^{2\pi i x}.$$
+
+- $e(z)$ 落在以原点为圆心、半径为 $e^{-2\pi y}<1$ 的圆上。
+- $x$ 从 $0$ 走到 $1$，相当于幅角（原话“浮角”）转一整圈。
+- $|1-e(z)|$ 就是点 $1$ 到圆上这一点的距离。整个积分是“$1$ 到圆周上点的距离的倒数”沿圆周积分。
+
+截图 1、2 中，黑板右侧画了这个圆：圆周略在点 $1$ 的内侧，半径标为 $e^{-2\pi y}$，点 $1$ 标在实轴上。截图 1 的左侧板书是上一段推出的
+$$\sum_{n\le N}a_f(n)e(n\alpha)\ll N^{k/2}\int_0^1\frac{dx}{|1-e(z)|},$$
+旁边框着 $y=\frac1N$。
+
+从图上可以读出两件事：
+
+1. **最差的地方在 $x$ 接近 $0$（以及接近 $1$）处**，此时圆上的点离 $1$ 最近。
+2. **对称性**：$x\mapsto 1-x$ 对应关于实轴的反射，距离不变。所以只需估计 $\int_0^{1/2}$，另一半相同。
+
+### 关键尺度：为什么在 $x=y$ 处截断
+
+因为 $y=1/N\to0$，Taylor 展开（原话“Tel9 展开”）给出
+$$e^{-2\pi y}=1+O(y).$$
+所以圆与点 $1$ 的最近距离 $1-e^{-2\pi y}$ 的量级恰为 $y$。这提示把 $[0,\tfrac12]$ 分成三段：$[0,y]$、$[y,\tfrac14]$、$[\tfrac14,\tfrac12]$。
+
+截图 2、3 上方的板书写成
+$$\ll N^{k/2}\Big(\int_0^y\frac{dx}{y}+\int_y^{1/4}\frac{dx}{e^{-2\pi y}\sin 2\pi x}\Big).$$
+
+### 三段的估计
+
+**(i) $0\le x\le y$：用实部。**
+对 $x\le\tfrac14$ 有 $\cos2\pi x\ge0$，因此
+$$|1-e(z)|\ \ge\ \operatorname{Re}(1-e(z))=1-e^{-2\pi y}\cos2\pi x\ \ge\ 1-e^{-2\pi y}\gg y.$$
+于是
+$$\int_0^y\frac{dx}{|1-e(z)|}\ll\int_0^y\frac{dx}{y}=1.$$
+
+**(ii) $y\le x\le\tfrac14$：用虚部。**
+$$|1-e(z)|\ \ge\ |\operatorname{Im}e(z)|=e^{-2\pi y}\sin2\pi x.$$
+这里有两个简化：
+- $y$ 小时 $e^{-2\pi y}\asymp1$，没有本质贡献。
+- 在 $[0,\tfrac14]$ 上 $\sin 2\pi x\asymp x$（例如 $\sin2\pi x\ge4x$）。
+
+所以
+$$\int_y^{1/4}\frac{dx}{e^{-2\pi y}\sin2\pi x}\ll\int_y^{1/4}\frac{dx}{x}=\log\tfrac14-\log y\ll \log y^{-1}.$$
+
+**(iii) $\tfrac14\le x\le\tfrac12$：直接放掉。**
+此时 $\operatorname{Re}e(z)=e^{-2\pi y}\cos2\pi x\le0$，圆上的点在虚轴左侧，离 $1$ 的距离至少为 $1$。被积函数 $\le1$，这一段贡献 $O(1)$，根本不用算。
+
+### 结论
+
+合起来（截图 3 板书）：
+$$\sum_{n\le N}a_f(n)e(n\alpha)\ \ll\ N^{k/2}\big(1+\log y^{-1}\big)\ \ll\ N^{k/2}\log N.$$
+最后一步代入已取定的 $y=1/N$，并要求 $N\ge2$（原话“$n$ 大于 1.2”），使 $\log N\gg1$ 能吸收常数项。该界对 $\alpha$ 一致。
+
+### 分部求和去权
+
+截图 3 右侧黑板是定理陈述 “Thm: any $\alpha\in\mathbb R$, $\sum_{n\le N}\rho_f(n)e(n\alpha)\ll\cdots$”。
+
+记 $A(t)=\sum_{n\le t}a_f(n)e(n\alpha)\ll t^{k/2}\log(2+t)$。由 $\rho_f(n)=a_f(n)\,n^{-(k-1)/2}$，用 partial summation（即 Abel 求和，原话 “potent summation”）：
+$$\sum_{n\le N}\rho_f(n)e(n\alpha)=A(N)N^{-\frac{k-1}{2}}+\frac{k-1}{2}\int_1^N A(t)\,t^{-\frac{k+1}{2}}\,dt.$$
+
+- 第一项 $\ll N^{1/2}\log N$。
+- 第二项 $\ll\int_1^N t^{-1/2}\log t\,dt\ll N^{1/2}\log N$。
+
+因此
+$$\sum_{n\le N}\rho_f(n)e(n\alpha)\ \ll\ N^{1/2}\log N\quad(\text{对 }\alpha\text{ 一致}).$$
+本质上，$a_f$ 与 $\rho_f$ 之间差一个 $n^{(k-1)/2}$，从 $N^{k/2}$ 中消去后剩下 $N^{1/2}$。
+
+**小结**：定理的证明由三步组成：把扭和写成 $f(z+\alpha)$ 乘等比级数的积分，在高度 $y=1/N$ 处平衡增长，再用画图分段估计 $\int dx/|1-e(z)|\ll\log N$。最后用分部求和去权。几何图像让我们一眼看出该在 $x\sim y$ 处截断，以及每段该用实部还是虚部来下界距离。
 
 ---
 
@@ -1045,7 +1180,59 @@ OK
 
 ### 注解
 
-{"annotation_md": "本段进入 §2.3 L-functions。思路是：先以黎曼 $\\zeta$ 函数为模板，回顾 Dirichlet 级数、Gamma 因子和函数方程；再对尖形式 $f\\in S_k$ 定义归一化的 $L(s,f)$，讨论它在哪个半平面收敛；最后给出关于 $L(s,f)$ 的唯一定理：它可以解析延拓到整个复平面，并满足函数方程。\n\n### 为什么要讲 L 函数：函数方程与对偶\n\n后面任何课题往深处走，基本都要以 L 函数为工具。例如前文提到的部分和界 $\\sum_{n\\le N}\\rho_f(n)\\ll N^{1/3}$，用 L 函数来证明就很自然。\n\n讲者的观点是：**函数方程本质上就是 Poisson 求和公式**（字幕“破层/波动求和公式”），是一种**对偶**（字幕“队伍/队友”）。具体做法分三步：\n\n1. 对原来的和直接估计，无论怎么算都得不到 $1/3$。\n2. 通过函数方程（或 Voronoi 型求和公式），把它转化为关于同一组 Fourier 系数的某种加权均值，即“对偶和”。\n3. 对这个对偶和只需做相对平凡的估计，就能回到 $N^{1/3}$。\n\n这种对偶结构全部体现在函数方程中。下节课会给出一个具体例子。\n\n### 模板：Riemann $\\zeta$ 函数\n\n（截图 1，00:21:37。板书标题为 “§2.3 L-functions”；右侧 “Rmk: $f\\in M_k$, $a_f(n)=c\\,\\sigma_{k-1}(n)$, $k\\ge 3$” 是上一节留下的板书，与本段无关。）\n\n- Dirichlet 级数：\n$$\\zeta(s)=\\sum_{n\\ge1}\\frac1{n^s},\\qquad \\operatorname{Re}(s)>1.$$\n- Gamma 函数：它就是 $e^{-x}$ 的 Mellin 变换，\n$$\\Gamma(s)=\\int_0^\\infty e^{-x}x^{s}\\,\\frac{dx}{x},\\qquad \\operatorname{Re}(s)>0,$$\n  并可解析延拓。\n- 函数方程（截图 3 顶部板书为 “FE: $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)=\\xi(1-s)$”）：\n$$\\xi(s):=\\pi^{-s/2}\\,\\Gamma\\!\\left(\\tfrac s2\\right)\\zeta(s)=\\xi(1-s).$$\n  字幕中“$\\pi$ 的负 $S$、$\\gamma S$、$\\theta S$”应按板书校正为 $\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$。\n\n它的经典证明用 $\\theta$ 级数（字幕“C 的级数”）：$\\theta$ 的模变换公式来自 Poisson 求和。这正是上面“函数方程 $\\approx$ Poisson 求和”的来源。\n\n### 定义：尖形式的 L 函数\n\n（截图 2，00:24:07。板书写 “Def: Let $f\\in S_k$. $L(s,f)=\\sum_{n\\ge1}\\frac{\\rho_f(n)}{n^s}$”，并用箭头指向右侧 $f$ 的展开式，其中有 $n^{\\frac{k-1}2}e(nz)$。上方残留的 $\\sum_{n\\le N}|\\rho_f(n)|^2\\sim c_fN\\gg N$ 是上一部分的 Rankin–Selberg 结论。）\n\n设 $f\\in S_k$，沿用前文的归一化 Fourier 展开\n$$f(z)=\\sum_{n\\ge1}\\rho_f(n)\\,n^{\\frac{k-1}{2}}\\,e(nz),$$\n定义\n$$L(s,f)=\\sum_{n\\ge1}\\frac{\\rho_f(n)}{n^{s}}.$$\n\n几点说明：\n\n- **归一化的目的。** 去掉 $n^{(k-1)/2}$ 之后，函数方程的对称中心落在 $s=1/2$，这是现在文献中的通行写法，与一些教科书中以 $k/2$ 为中心的写法不同。\n- **两种生成函数的对比。** $f$ 本身是以 $e(nz)$ 为权的生成函数，类似 Euler 的幂级数生成函数；$L(s,f)$ 则换成以 $n^{-s}$ 为权的 Dirichlet 生成函数。\n- **适用范围。** 讲者提到这个定义其实不必要求 $f$ 是尖形式，但这里只处理尖形式的情形。\n\n### 收敛区域\n\n- **只用 Hecke 界。** Hecke 界给出 $\\rho_f(n)\\ll n^{1/2}$，因此级数在 $\\operatorname{Re}(s)>3/2$ 绝对收敛。\n- **用 Rankin–Selberg 二次均值。** 由 $\\sum_{n\\le N}|\\rho_f(n)|^2\\sim c_fN$ 和 Cauchy–Schwarz，得到 $\\sum_{n\\le N}|\\rho_f(n)|\\ll N$。再做部分求和，级数在 $\\operatorname{Re}(s)>1$ 绝对收敛。\n- **用部分和界。** 字幕接着说定义域“可以扩展到 $\\operatorname{Re}(s)>1/2$”（原话“十不大一二分之一”，识别不清）。合理的理解是：利用前文的部分和界 $\\sum_{n\\le N}\\rho_f(n)\\ll N^{1/2}\\log N$ 做部分求和，级数在 $\\operatorname{Re}(s)>1/2$ **条件**收敛。这一层不再是绝对收敛。\n\n### 定理：解析延拓与函数方程\n\n（截图 3，00:26:23。板书写 “Thm: Let $f\\in S_k$. Then $L(s,f)$ has an analytic continuation to the whole complex plane $\\mathbb C$”，讲者随后改用中文书写函数方程部分。）\n\n**定理.** 设 $f\\in S_k$，则：\n\n1. $L(s,f
+本节要补上整个课程里最不可省的工具：$f\in S_k$ 的 $L$ 函数。逻辑分三层——先说清"为什么要 L 函数"（它把加性信息搬到对偶侧，函数方程就是这一搬运的凭证），再以 $\zeta$ 为模板写下定义与收敛范围，最后陈述解析延拓与函数方程。
+
+### 一、指导思想：函数方程 = 对偶核
+
+直接估计 $\sum_{n\le N}a_f(n)e(n\alpha)$ 这类和，无论怎么算都得不到 $N^{1/3}$ 量的结果；但只要把和式换成"对偶"一侧的表达式，在某种均值（正交性 / Parseval）意义下作相对平凡的估计，再回到原侧，$N^{1/3}$ 就出来了。这个"对偶核"的全部信息都封装在**函数方程**里：一个核能找到它的对偶核，本质上靠的就是泊松求和公式（字幕作"波动求和公式"，即 Poisson summation）。所以后面任何课题要往深处走，几乎都要拿 $L$ 函数当工具；下一讲会给一个"平方"的例子演示这套流程（原话中提到的名字不易辨认，疑指 Motohashi）。
+
+### 二、以 $\zeta$ 为模板
+
+板书左上方新起标题 `§2.3 L-function`，其下先写的是熟悉的两个式子：
+
+$$\zeta(s)=\sum_{n\ge1}\frac{1}{n^s}\quad(\operatorname{Re}s>1),\qquad \Gamma(s)=\int_0^{\infty}e^{-x}\,x^{s}\frac{dx}{x}\quad(\operatorname{Re}s>0).$$
+
+第二个式子就是 $e^{-x}$ 的梅林（Mellin）变换；它只在 $\operatorname{Re}s>0$ 时由积分给出，其余位置靠解析延拓（字幕"梅林变换"此处被读作"每零变换"）。由此完备化
+
+$$\xi(s)=\pi^{-s/2}\Gamma\!\Big(\frac{s}{2}\Big)\zeta(s),\qquad \xi(s)=\xi(1-s),$$
+
+这就是所谓 functional equation。截图 1（00:21:37）上，左侧是刚写下的 `§2.3 L-function` 标题、$\zeta$ 的级数定义与 $\Gamma$ 的积分表示；**右侧的 `Rmk: $f\in M_k$，$a_f(n)=\cdots\sigma_{k-1}(n)$，$k\ge3$` 仍是上一节关于 Eisenstein 级数系数的注记**，与本段的 $L$ 函数无关。
+
+### 三、$L(s,f)$ 的定义
+
+> **Def.** 设 $f\in S_k$，取归一化 Fourier 系数 $\rho_f(n)=a_f(n)\,n^{-(k-1)/2}$，定义
+> $$L(s,f)=\sum_{n\ge1}\frac{\rho_f(n)}{n^s}.$$
+
+这里的取法值得留意：把 $\rho_f(n)$ 配上 $n^{-s}$ 得到的正是 Dirichlet 级数型的生成函数，与 Euler 构造 $\zeta$ 的做法一脉相承（字幕中"第一块二行数""全行数"应读作 Dirichlet 级数 / $L$ 函数）；它不同于 $\sum \rho_f(n)e(nz)$ 那种真正的"生成函数"。一般文献习惯把中心移到 $\operatorname{Re}s=\tfrac12$，这正是用 $\rho_f(n)=a_f(n)n^{-(k-1)/2}$ 归一化的效果：$L(s,f)$ 的中心在 $s=\tfrac12$，而未经归一化的 $\sum a_f(n)n^{-s}$ 的中心在 $s=\tfrac{k}{2}$。
+
+截图 2（00:24:07）中部即为这条定义：`Def: Let $f\in S_k$`，下方 `L(s,f)=\sum_{n\ge1}\rho_f(n)/n^s`，分母里明确写着 $\rho_f(n)$ 而非 $a_f(n)$；**板书上半部那行 $\sum_{n\le N}|\rho_f(n)|^2\sim c_f N$ 是上一节 Rankin–Selberg 二次均值的残留**，此处被直接引用为下面收敛性的依据。
+
+### 四、收敛范围：二次均值把横坐标从 $3/2$ 推到 $1$
+
+- 若只知道 Hecke 界（即 $|\rho_f(n)|\ll n^{1/2+\varepsilon}$ 这一级别），级数在 $\operatorname{Re}s>\tfrac32$ 绝对收敛；
+- 但我们已证完 Rankin–Selberg 二次均值 $\sum_{n\le N}|\rho_f(n)|^2\sim c_f N$（$c_f$ 只与 Petersson 范数有关），即 $|\rho_f(n)|$ 平方平均为常数级别；配合 Cauchy–Schwarz 与分部求和可得 $\sum_{n\le N}|\rho_f(n)|\ll N$，于是上述定义在 $\operatorname{Re}s>1$ 时绝对收敛。
+
+（原话两处作"$\operatorname{Re}s>\frac32$"与"$\operatorname{Re}s>\frac12$"，按上述论证第二处应为 $\operatorname{Re}s>1$。）因此定义本身在 $\operatorname{Re}s>1$ 就已经稳稳成立，剩下的问题是怎么走出这条竖线。
+
+### 五、解析延拓与函数方程（定理）
+
+截图 3（00:26:23）上半部留下的 `F.E.` 一行正是 $\zeta$ 的范本：$\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)=\Lambda(1-s)$；下半部是本段唯一的定理：
+
+> **Thm.** Let $f\in S_k$. Then $L(s,f)$ has an analytic continuation to the whole complex plane $\mathbb{C}$.
+
+并且满足函数方程。为此定义**完备 $L$ 函数**
+
+$$\Lambda(s,f)=(2\pi)^{-s}\,\Gamma\!\Big(s+\frac{k-1}{2}\Big)L(s,f),$$
+
+则
+
+$$\Lambda(s,f)=i^{-k}\,\Lambda(k-s,f).$$
+
+因子 $i^{-k}$ 就是 root number（根数），是 $\zeta$ 情形里那个对称式的位置（字幕"$i$ 的 $k-3$"系 $i^{-k}$ 的误听）。对一般级数 $N$ 的尖形式，还需要乘上 $N^{s/2}$ 并把 Atkin–Lehner 特征值吸收进根数；本段只处理 $f\in S_k$ 的情形，故根数写成 $i^{-k}$ 这一干净形状。注意对称轴是 $s=\tfrac{k}{2}$，与第三节说的"中心平移到 $1/2$"互为平移 $s\mapsto s+\frac{k-1}{2}$。
+
+### 小结
+
+$L(s,f)$ 把 Fourier 系数打包成一个 Dirichlet 级数，Rankin–Selberg 二次均值保证它在 $\operatorname{Re}s>1$ 绝对收敛；而完备化后的 $\Lambda(s,f)=(2\pi)^{-s}\Gamma(s+\frac{k-1}{2})L(s,f)$ 满足 $\Lambda(s,f)=i^{-k}\Lambda(k-s,f)$，从而整函数地延拓到全平面。函数方程提供的正是第一节所说的"对偶核"——这是往后一切 $N^{1/3}$ 型估计与更深课题的唯一入口。
 
 ---
 
@@ -1285,7 +1472,61 @@ OK
 
 ### 注解
 
-{"annotation_md": "## 测地线积分、局部因子与梅林变换的收敛性\n\n这一段开始证明完备 $L$ 函数的解析延拓与函数方程。截图 1 左侧板书残留着定理陈述，可辨认出 “analytic continuation … plane $\\mathbb C$” 以及 $\\Gamma\\!\\left(s+\\tfrac{k-1}{2}\\right)L(s,f)$ 这一项。证明思路是：把 $f$ 限制在上半平面的一条测地线 $\\{iy: y>0\\}$ 上积分，即对 $y\\mapsto f(iy)$ 做梅林变换。本段先说明这个积分处处良定义。\n\n### 1. 从水平积分到测地线积分\n\n- **前面的做法**：为了取出傅里叶系数 $\\rho_f(n)$，是对 $x$ 积分，也就是沿水平方向（horizontal flow）积分一段。\n- **现在的做法**：要得到 $L$ 函数，就换成沿测地线（geodesic flow）积分。\n\n回顾上半平面 $\\mathbb H$ 的几何。测地线只有两类：\n\n- 垂直于实轴的竖直半直线（字幕“垂直于这个丝绸的”，“丝绸”应为“实轴”）；\n- 圆心在实轴上、与实轴垂直相交的半圆。\n\n截图 1 的板书在 “Pf:” 下面画了 $\\mathbb H$，有一条竖线和一个半圆，旁边写着集合 $\\{iy : y>0\\}$。证明取的就是这条最特殊的测地线：虚轴。\n\n### 2. 插话：局部–整体的观点\n\n这里插入了一段解释，说明函数方程里各个因子的含义。\n\n**非阿基米德位（有限素数）的部分。**\n- 目前 $L(s,f)$ 只能看作一个无穷级数。\n- 之后会引入 Hecke 算子（字幕“Hike 算子”）。若取 $f$ 为 Hecke 特征形式，$L(s,f)$ 就有欧拉乘积，每个素数 $p$ 贡献一个局部因子（字幕 “Logofactor” 应为 local factor），形如\n$$\\prod_p\\bigl(1-\\lambda_f(p)p^{-s}+p^{-2s}\\bigr)^{-1}.$$\n- 这与黎曼 $\\zeta$ 函数的欧拉乘积 $\\zeta(s)=\\prod_p(1-p^{-s})^{-1}$ 完全类比。字幕“P 1.P 的四方分之负 1”即指这个式子。\n\n**阿基米德位（无穷位）的部分。**\n- $\\Gamma$ 函数那一块 $\\Gamma\\!\\left(s+\\tfrac{k-1}{2}\\right)$（连同 $(2\\pi)^{-s}$ 一类常数）对应无穷位上的局部因子。\n\n两部分合起来，完备 $L$ 函数就是所有位上局部因子的乘积，这是一个 local–global 的结构。它可以与用阿代尔（adelic）语言讲的自守形式理论（徐老师的课）对照，本课侧重分析，不展开。\n\n### 3. 定义：沿测地线的梅林变换\n\n截图 2 的板书写着：\n$$\\text{Consider}\\quad I(s)=\\int_0^\\infty f(iy)\\,y^{\\,s+\\frac{k-1}{2}}\\,\\frac{dy}{y},$$\n其中 $s\\in\\mathbb C$ 是变量。\n\n- 这就是函数 $y\\mapsto f(iy)$ 的**梅林变换**（字幕“没零变化”即 Mellin 变换）。\n- 指数中的位移 $\\frac{k-1}{2}$ 用来配合傅里叶系数的归一化，使临界线落在 $\\operatorname{Re}s=\\tfrac12$。讲者表示系数若配得不对稍后再调。\n- 预告：把傅里叶展开代入逐项积分，会得到 $\\Gamma\\!\\left(s+\\tfrac{k-1}{2}\\right)L(s,f)$ 乘上 $2\\pi$ 的幂，即完备 $L$ 函数。这一计算属于后续内容。\n\n### 4. 积分的绝对收敛性\n\n要说明 $I(s)$ 良定义，最好是绝对收敛。设 $\\sigma=\\operatorname{Re}s$ 限制在任意带状区域 $-A\\le\\sigma\\le A$ 内，分两端讨论。\n\n**(a) $y\\to\\infty$ 一端。**\n\n- 由前面第一个定理（尖形式在尖点处指数衰减），有\n$$f(iy)\\ll e^{-2\\pi y}\\qquad (y\\to\\infty).$$\n这正是截图 3 板书第一行的 “$y\\to\\infty,\\ f(iy)\\ll e^{-2\\pi y}$”。\n- 被积函数中的 $y^{\\sigma+\\frac{k-1}{2}-1}$ 只是多项式增长。无论 $k$ 多大，在固定带状区域内都被指数衰减压住。\n- 因此在 $y$ 大的一端积分绝对收敛。\n\n**(b) $y\\to0$ 一端：用自守性。**\n\n- 取 $S=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$，它作用为 $Sz=-1/z$。权 $k$ 自守性给出\n$$f(Sz)=(cz+d)^k f(z)=z^k f(z).$$\n- 代入 $z=iy$，注意 $-\\dfrac{1}{iy}=\\dfrac{i}{y}$（字幕“F-1 除以 IY”），得\n$$f\\!\\left(\\tfrac{i}{y}\\right)=(iy)^k f(iy).$$\n- 移项后就是截图 3 板书第二行：\n$$f(iy)=i^{-k}\\,y^{-k}\\,f\\!\\left(\\tfrac{i}{y}\\right).$$\n- 当 $y\\to0$ 时 $1/y\\to\\infty$，把 (a) 用在 $f(i/y)$ 上，得到\n$$f(iy)\\ll y^{-k}e^{-2\\pi/y}.$$\n- 关于 $1/y$ 而言，$y^{-k}$ 只是多项式增长，$e^{-2\\pi/y}$ 是指数衰减。所以 $f(iy)$ 在 $y\\to0$ 时同样以指数速度趋于 $0$。乘上任意 $y^{\\sigma+\\frac{k-1}{2}-1}$ 后仍然可积。\n\n**结论。** 对任意 $s$，只要 $\\operatorname{Re}s$ 落在某个固定带 $[-A,A]$ 中，积分 $I(s)$ 两端都绝对收敛，且在带内一致收敛。因此 $I(s)$ 对所有 $s\\in\\mathbb C$ 良定义，并且（由一致收敛）是 $s$ 的整函数，是一个“非常好的函数”。\n\n### 小结\n\n- 求 $L$ 函数的关键工具，从“水平方向积分”换成了“沿虚轴测地线做梅林变换” $I(s)$。\n- 尖点处的指数衰减，加上自守性 $f(iy)=i^{-k}y^{-k}f(i/y)$ 把 $y\\to0$ 转化为 $y\\to\\infty$，使得 $I(s)$ 在整个复平面上绝对收敛。\n- 下一步把傅里叶展开代入 $I(s)$，将其与 $\\Gamma\\!\\left(s+\\tfrac{k-1}{2}\\right)L(s,f)$ 联系起来，从而得到解析延拓。", "concepts": ["上半平面的测地线（竖直半直线与正交于实轴的半圆）", "沿虚轴测地线 {iy: y>0} 的积分（geodesic flow 积分）", "梅林变换 I(s)=∫_0^∞ f(iy) y^{s+(k-1)/2} dy/y", "完备 L 函数：Γ(s+(k-1)/2)L(s,f) 作为全部位上局部因子的乘积", "欧拉乘积与非阿基米德位的局部因子（Hecke 特征形式情形）",
+上一段用 $x$ 方向的积分（水平流）把傅里叶系数 $\rho_f(n)$ 挑出来；这一段换一个方向：沿 $\mathbb{H}$ 上的测地线做积分，把 $L(s,f)$ 的完备化 $\Lambda(s,f)$（含 $\Gamma$ 因子与函数方程）从同一个机制里造出来。本段只做第一步——定义这个积分，并证明它在任意竖直带内绝对收敛。
+
+### 为什么是测地线
+
+$\mathbb{H}$ 上的测地线只有两类：垂直于实轴的竖直射线，以及与实轴正交的半圆。板书（截图 1）画了右侧一个半圆（上方标注 $\mathbb{H}$）和竖直线段，并在旁边写下集合 $\{iy: y>0\}$——这就是被选中的那条特殊测地线。
+
+投影 $\pi:\mathbb{H}\to \mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H}$ 之后，竖直射线 $iy$ 在模曲面上的像是从尖点垂直下去的一条"漏斗"，是模曲面上最典型的一条非闭测地线。取傅里叶系数要对 $x$ 积分（沿水平方向、绕尖点转一圈），而要对 $L$ 函数做积分表示则要沿 $y$ 方向走，两者互为"对偶的两个方向"。
+
+> 注意截图 1 左侧的板面（"Then … lytic continuation … plane … $\Gamma(s+\tfrac{k-1}{2})L(s,f)$"）仍是上一节解析延拓的板书，本段新写的只有右侧的几何图。
+
+### 局部因子与全局因子的对应（提前交代）
+
+函数方程里的 $\Gamma$ 因子并不是凭空来的。若 $f$ 是 Hecke 本征形式（字幕"Hike 算子"即 Hecke 算子），$f$ 的选取可以更特殊，此时 $L(s,f)$ 有欧拉乘积
+$$
+L(s,f)=\prod_p\Big(1-\rho_f(p)\,p^{-s}+p^{-2s}\Big)^{-1},
+$$
+即有限素位上的局部因子之积（字幕"$P$ 的四方分之负 1"是这句欧拉因子的听误）；而 $\Gamma(s+\tfrac{k-1}{2})$ 正是阿基米德位（无穷远素位）上的局部因子。于是 $\Lambda(s,f)$ 是"所有素位上的局部因子之积"，与 Riemann $\zeta$ 的情形完全平行。这是本段给出的一句全局—局部对照，阿代语言下的自守形式理论本课不再展开。
+
+### 待研究的积分（梅林变换）
+
+板书（截图 2）写下
+$$
+\boxed{\;\mathrm{Consider}\quad I(s)=\int_0^{\infty} f(iy)\,y^{\,s+\frac{k-1}{2}}\,\frac{dy}{y}\;}
+$$
+$s$ 是变量（对每条测地线 $iy$ 都一样，$y$ 才是积分变量），$k$ 是权。这就是 $f$ 沿测地线 $iy$ 的梅林变换。它的系数配得对不对（要不要乘 $(2\pi)^{-(s+(k-1)/2)}$ 之类）留待后面调整；本段的任务只是说明：**这个积分在任意竖直带 $\sigma=\mathrm{Re}\,s\in[-A,A]$ 内绝对收敛**。
+
+### 无穷远端的收敛：$f$ 的指数衰减
+
+$f$ 是尖形式，$f(iy)=\sum_{n\ge1}a_f(n)e^{-2\pi ny}\ll e^{-2\pi y}\ (y\to\infty)$——这比一般的 $|f(z)|\ll y^{-k/2}$ 强得多，正是"尖"这个条件的用处。板书第一行即
+$$
+y\to\infty:\qquad f(iy)\ll e^{-2\pi y}.
+$$
+于是当 $y\to\infty$ 时，被积函数是 $e^{-2\pi y}$ 乘上 $y^{\sigma+(k-1)/2-1}$。无论 $k$ 多大、$s$ 在带内取何处，$y$ 的幂次都只是多项式增长，压不过指数衰减，故 $\int^{\infty}$ 一端绝对收敛。
+
+### 零端的收敛：用自守性把 $y\to0$ 换成 $y\to\infty$
+
+$y\to 0$ 时 $f(iy)$ 本身没有好估计，但可以用 $\mathrm{SL}_2(\mathbb{Z})$ 的自守性。取 $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，它把 $iy$ 送到 $-1/(iy)=i/y$，而 $cz+d=iy$，故
+$$
+f\!\Big(\tfrac{i}{y}\Big)=(iy)^{k}f(iy)
+\;\Longrightarrow\;
+\boxed{\,f(iy)=i^{-k}y^{-k}f\!\Big(\tfrac{i}{y}\Big)\,}
+$$
+这正是板书第二行 $f(iy)=i^{-k}y^{-k}f(\tfrac{i}{y})$（字幕"$S$ 就是那个负 1 … 矩阵"指 $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，"$CZ$ 加 $D$"即变换的 $cz+d$）。当 $y\to0$ 时 $1/y\to\infty$，右端
+$$
+f(iy)=i^{-k}y^{-k}f(i/y)\ll y^{-k}\,e^{-2\pi/y},
+$$
+其中 $y^{-k}$ 只是多项式增长，$e^{-2\pi/y}$ 是指数衰减（字幕"这边是负的二 $\pi$ 分之 $y$"，即 $e^{-2\pi/y}$，是口误方向字符），因此 $y\to0$ 时被积函数同样指数趋零。
+
+### 结论
+
+两端都有指数衰减，中间是紧区间，故对每个固定的 $k$ 和任意带形 $|\mathrm{Re}\,s|\le A$，
+$$
+I(s)=\int_0^{\infty}f(iy)\,y^{\,s+\frac{k-1}{2}}\,\frac{dy}{y}
+$$
+绝对收敛，从而 $I(s)$ 在 $\mathbb{C}$ 上（至少在每个竖直带内一致地）是良定义的解析函数。这一步是后面把 $I(s)$ 认成 $\Lambda(s,f)$、再用 $S$ 的不动性（$S^2=-1$）导出 $\Lambda(s,f)=\varepsilon_f\Lambda(k-s,f)$ 的前提。
 
 ---
 
@@ -1493,7 +1734,73 @@ L行数的
 
 ### 注解
 
-{"annotation_md": "本段要证明的定理是：对 $f\\in S_k$，$L(s,f)=\\sum_{n\\ge1}\\rho_f(n)n^{-s}$ 可以解析延拓到整个复平面，并且其完备化满足函数方程。证明的核心工具是 $f$ 沿虚轴的梅林（Mellin）变换\n$$I(s)=\\int_0^\\infty f(iy)\\,y^{s+\\frac{k-1}{2}}\\,\\frac{dy}{y}.$$\n这里 $f(iy)$ 在 $y\\to\\infty$ 与 $y\\to0$ 两端都指数衰减。截图 1 顶部残留的板书 $\\ll y^{-k}e^{-2\\pi/y}\\to0$ 就是 $y\\to0$ 一端的估计。因此 $I(s)$ 对所有 $s$ 收敛，并且在任意竖直带状区域内一致收敛（字幕“代账区域”应为“带状区域”）。由此 $I(s)$ 是整函数。\n\n截图 2 中间黑板上写着定理：**Thm.** $L(s,f)$ 可解析延拓到全平面；**FE**：$\\Lambda(s,f)=i^k\\Lambda(1-s,f)$。其中完备 $L$ 函数（字幕“complete 的 r 函数”）为\n$$\\Lambda(s,f)=(2\\pi)^{-s}\\,\\Gamma\\!\\Big(s+\\tfrac{k-1}{2}\\Big)L(s,f).$$\n截图 2 左侧黑板仍是上一节 Wilton 型估计的板书。\n\n### 1. 计算 $I(s)$：与 $\\Lambda(s,f)$ 的联系\n\n**代入傅里叶展开。** 在 $x=0$ 处有 $f(iy)=\\sum_{n\\ge1}\\rho_f(n)n^{\\frac{k-1}{2}}e^{-2\\pi ny}$，于是\n$$I(s)=\\int_0^\\infty\\sum_{n\\ge1}\\rho_f(n)\\,n^{\\frac{k-1}{2}}e^{-2\\pi ny}\\,y^{s+\\frac{k-1}{2}}\\frac{dy}{y}.$$\n\n**交换求和与积分。** 当 $\\operatorname{Re}s>1$ 时（字幕“十步大一”即实部大于 1），级数与积分都绝对收敛。原因是被积项关于 $n$ 和 $y$ 都指数下降（字幕“组织下降”），所以可以交换：\n$$I(s)=\\sum_{n\\ge1}\\rho_f(n)\\,n^{\\frac{k-1}{2}}\\int_0^\\infty e^{-2\\pi ny}\\,y^{s+\\frac{k-1}{2}}\\frac{dy}{y}.$$\n截图 1 正是这两行板书：第一行写 $I(s)=\\int_0^\\infty\\sum_{n\\ge1}\\rho_f(n)n^{\\frac{k-1}{2}}e^{-2\\pi ny}y^{s+\\frac{k-1}{2}}\\frac{dy}{y}$，第二行把 $\\sum$ 提到积分外面，正在写内层积分。\n\n**化成 Gamma 函数。** 内层积分就是 $\\Gamma$ 函数的定义（字幕“伽马恒数”）。作代换 $t=2\\pi ny$，把常数提出来，得到\n$$\\int_0^\\infty e^{-2\\pi ny}y^{s+\\frac{k-1}{2}}\\frac{dy}{y}=\\Gamma\\!\\Big(s+\\tfrac{k-1}{2}\\Big)(2\\pi n)^{-s-\\frac{k-1}{2}}.$$\n\n**整理。** 其中的 $n^{-\\frac{k-1}{2}}$ 与前面的 $n^{\\frac{k-1}{2}}$ 相消，只剩 $n^{-s}$。因此\n$$I(s)=(2\\pi)^{-\\frac{k-1}{2}}(2\\pi)^{-s}\\Gamma\\!\\Big(s+\\tfrac{k-1}{2}\\Big)\\sum_{n\\ge1}\\rho_f(n)n^{-s}=(2\\pi)^{-\\frac{k-1}{2}}\\,\\Lambda(s,f).$$\n截图 2 右下黑板记录了这一结果，最后一行为 $=(2\\pi)^{-\\frac{k-1}{2}}\\Lambda(s,f)$。\n\n### 2. 解析延拓\n\n上式在 $\\operatorname{Re}s>1$ 时成立。左边 $I(s)$ 是整函数，所以右边给出了 $\\Lambda(s,f)$ 在全平面的解析表达，即 $\\Lambda(s,f)$ 是整函数。\n\n又因为 $1/\\Gamma$ 是整函数，$L(s,f)=(2\\pi)^s\\Lambda(s,f)/\\Gamma(s+\\frac{k-1}{2})$ 也延拓为整函数。\n\n### 3. 函数方程：来自自守性\n\n截图 3 的板书完整记录了下面的推导，其中第三行左侧标注了代换 $y=\\frac1u$。\n\n**用自守性改写 $f(iy)$。** 自守性给出 $f(-1/z)=z^kf(z)$。取 $z=iy$，注意 $-1/(iy)=i/y$，得到\n$$f(iy)=(iy)^{-k}f(i/y)=i^{-k}y^{-k}f(i/y).$$\n代回 $I(s)$：\n$$I(s)=\\int_0^\\infty f(iy)\\,y^{s+\\frac{k-1}{2}}\\frac{dy}{y}=\\int_0^\\infty i^{-k}y^{-k}f\\!\\Big(\\frac iy\\Big)\\,y^{s+\\frac{k-1}{2}}\\frac{dy}{y}.$$\n\n**作代换 $y=1/u$。** 此时 $\\frac{dy}{y}=-\\frac{du}{u}$，积分上下限互换后负号抵消
+本段要完成上一段留下的定理：对 $f\in S_k$，证明 $L(s,f)$ 能解析延拓到全平面，并且满足函数方程。思路是把梅林变换 $I(s)=\int_0^\infty f(iy)\,y^{s+\frac{k-1}{2}}\,\frac{dy}{y}$ 算出来，证明它就是完备 L 函数 $\Lambda(s,f)$ 乘一个常数。这样有两个直接后果：
+
+- $I(s)$ 处处收敛，所以 $\Lambda$ 是整函数；
+- $f$ 的自守对称性，在 $I(s)$ 上就表现为函数方程。
+
+### 1. 计算 $I(s)$：与 $\Lambda(s,f)$ 的等式
+
+在竖直测地线 $z=iy$ 上，$x=0$，所以 $e(nz)=e^{-2\pi n y}$。把 $f$ 的傅里叶展开（用归一化系数写）代入：
+$$I(s)=\int_0^\infty \sum_{n\ge 1}\rho_f(n)\,n^{\frac{k-1}{2}}e^{-2\pi n y}\;y^{s+\frac{k-1}{2}}\,\frac{dy}{y}.$$
+
+**交换求和与积分。** 记 $\sigma=\mathrm{Re}\,s$。把绝对值放进去，再对每一项积分，结果是
+$$\Gamma\!\left(\sigma+\tfrac{k-1}{2}\right)(2\pi)^{-\sigma-\frac{k-1}{2}}\sum_n|\rho_f(n)|\,n^{-\sigma}.$$
+由 Rankin–Selberg 给出的收敛横坐标，这个和在 $\sigma>1$ 时有限。因此在 $\mathrm{Re}\,s>1$ 时可以用 Fubini 交换：
+$$I(s)=\sum_{n\ge1}\rho_f(n)\,n^{\frac{k-1}{2}}\int_0^\infty e^{-2\pi n y}\,y^{s+\frac{k-1}{2}}\,\frac{dy}{y}.$$
+字幕里“组织下降”应为“指数下降”，“绝对数量”应为“绝对收敛”。
+
+**内层积分就是 Γ 函数。** 作代换 $t=2\pi n y$，再用 $\Gamma(w)=\int_0^\infty e^{-t}t^{w}\frac{dt}{t}$，得到
+$$\int_0^\infty e^{-2\pi n y}\,y^{s+\frac{k-1}{2}}\,\frac{dy}{y}=\Gamma\!\left(s+\tfrac{k-1}{2}\right)(2\pi n)^{-s-\frac{k-1}{2}}.$$
+
+**合并。** 因子 $n^{\frac{k-1}{2}}$ 与 $n^{-\frac{k-1}{2}}$ 相消，只剩 $n^{-s}$。于是
+$$I(s)=(2\pi)^{-\frac{k-1}{2}}\,(2\pi)^{-s}\Gamma\!\left(s+\tfrac{k-1}{2}\right)\sum_{n\ge1}\frac{\rho_f(n)}{n^s}=(2\pi)^{-\frac{k-1}{2}}\,\Lambda(s,f),\qquad \mathrm{Re}\,s>1.$$
+
+**板书对照。**
+
+- 截图 1（00:35:51）：第一行是 $I(s)=\int_0^\infty\sum_{n\ge1}\rho_f(n)n^{\frac{k-1}{2}}e^{-2\pi ny}y^{s+\frac{k-1}{2}}\frac{dy}{y}$。第二行刚写出交换后的 $\sum_{n\ge1}\rho_f(n)n^{\frac{k-1}{2}}\int\cdots$，积分还没写完。上方残留的 $\ll y^{-k}e^{-2\pi/y}\to0$ 是上一节证明 $I(s)$ 收敛时的板书。
+- 截图 2（00:37:56）：右侧板书已写成一串等式。依次出现 $\sum\rho_f(n)n^{-s}\,\Gamma(s+\frac{k-1}{2})(2\pi)^{-s}\cdots$，最后一行是 $\Lambda(s,f)$。老师说“直接在这擦一下”，指的是把 $n$ 的幂次就地改成 $n^{-s}$。中间一块是上一段写的定理：$L(s,f)$ 延拓到全平面，以及 FE。
+
+### 2. 解析延拓
+
+前文已证：$I(s)$ 在任意竖直带 $|\mathrm{Re}\,s|\le A$ 内绝对收敛，因此它是全平面上的整函数。由第 1 节的等式，$\Lambda(s,f)=(2\pi)^{\frac{k-1}{2}}I(s)$ 给出 $\Lambda$ 在全平面的延拓，而且也是整函数。
+
+再看 $L(s,f)$ 本身：
+$$L(s,f)=\frac{(2\pi)^s\,\Lambda(s,f)}{\Gamma\!\left(s+\frac{k-1}{2}\right)}.$$
+因为 $1/\Gamma$ 是整函数，$L(s,f)$ 也是整函数。字幕中“代账区域”“代表区域”应为“带状区域”（竖直带）。
+
+### 3. 函数方程：来自自守性
+
+沿用前文由自守性 $f(-1/z)=z^kf(z)$ 得到的对称关系：
+$$f(iy)=i^{-k}y^{-k}f(i/y).$$
+把它代入 $I(s)$：
+$$I(s)=\int_0^\infty i^{-k}y^{-k}f\!\left(\tfrac{i}{y}\right)y^{s+\frac{k-1}{2}}\frac{dy}{y}.$$
+
+作代换 $y=1/u$。有 $\frac{dy}{y}=-\frac{du}{u}$，积分上下限互换，两处负号抵消。$y$ 的总幂次是 $-k+s+\frac{k-1}{2}$，换成 $u$ 后指数变号：
+$$u^{\,k-s-\frac{k-1}{2}}=u^{\,1-s+\frac{k-1}{2}}.$$
+老师在课上没有当场推这一步幂次，说“回去自己验证”，以上就是这步验证。于是
+$$I(s)=i^{-k}\int_0^\infty f(iu)\,u^{1-s+\frac{k-1}{2}}\,\frac{du}{u}=i^{-k}\,I(1-s).$$
+
+截图 3（00:39:50）的板书正是这三行：
+
+1. $I(s)=\int_0^\infty f(iy)y^{s+\frac{k-1}{2}}\frac{dy}{y}$；
+2. $=\int_0^\infty i^{-k}y^{-k}f(\frac{i}{y})y^{s+\frac{k-1}{2}}\frac{dy}{y}$；
+3. 箭头旁标注 $y=\frac1u$，得到 $=i^{-k}\int_0^\infty f(iu)\,u^{1-s+\frac{k-1}{2}}\frac{du}{u}$，下一行开始写 $=i^k\cdots$。
+
+**根数。** 对 $SL_2(\mathbb Z)$，权 $k$ 为奇数时尖形式空间为零，所以 $k$ 是偶数，$i^{-k}=i^k=(-1)^{k/2}$。两边乘以 $(2\pi)^{\frac{k-1}{2}}$，得到
+$$\Lambda(s,f)=i^{k}\,\Lambda(1-s,f).$$
+字幕“complete 1.S”指的是 $\Lambda(1-s)$。
+
+**关于 $1-s$ 与 $k-s$。** 这里用的是归一化系数 $\rho_f(n)$，中心点在 $s=\tfrac12$，所以对称是 $s\leftrightarrow 1-s$。前文写的 $\Lambda(s,f)=\varepsilon_f\Lambda(k-s,f)$ 是未归一化系数的版本，中心在 $s=k/2$，两者只差平移 $s\mapsto s+\frac{k-1}{2}$。
+
+### 小结
+
+梅林变换 $I(s)$ 是连接自守形式与 L 函数的桥梁：
+
+- $I(s)$ 处处收敛，给出 $\Lambda(s,f)$ 与 $L(s,f)$ 的整函数延拓；
+- $f$ 在 $y\mapsto 1/y$ 下的自守对称性，经梅林变换变成 $\Lambda(s,f)=i^k\Lambda(1-s,f)$。
+
+此后 L 函数可以像素数定理那样用来研究各类均值问题，本段暂未给出例子。
 
 ---
 
@@ -1935,7 +2242,71 @@ OK
 
 ### 注解
 
-{"annotation_md": "前文用陪集和 $T_n f=n^{-1/2}\\sum_{\\rho\\in\\Gamma\\backslash\\Gamma_n} f|_k\\rho$ 定义了 Hecke 算子，但没有说明这个和有多少项，也没有说明它为什么把模形式映回模形式。本段先给出 $\\Gamma\\backslash\\Gamma_n$ 的一组具体代表元，由此看出这是有限和以及 $n^{-1/2}$ 归一化的来源；然后陈述 $T_n$ 保持 $M_k$ 与 $S_k$，并用显式公式说明尖形式被映为尖形式。\n\n### 1. 陪集代表元（练习／引理，未在课上证明）\n\n令\n$$S_n=\\left\\{\\begin{pmatrix} a & b\\\\ 0 & d\\end{pmatrix}\\in\\Gamma_n:\\ ad=n,\\ d>0,\\ 0\\le b<d\\right\\},$$\n则\n$$\\Gamma_n=\\bigsqcup_{\\rho\\in S_n}\\Gamma\\rho .$$\n也就是说，$S_n$ 是 $\\Gamma\\backslash\\Gamma_n$ 的一组完全代表元。\n\n- **板书写法**（截图 1）：板书为 \"Ex: Let $S_n=\\{\\begin{pmatrix} a& b\\\\ & d\\end{pmatrix}\\in\\Gamma_n : d>0,\\ 0\\le b<d\\}$. Then $\\Gamma_n=\\bigsqcup_{\\rho}\\ldots$\"。矩阵左下角空着，即 $c=0$。由于 $\\det=ad=n$ 且 $d>0$，自动有 $a>0$。\n- **$b$ 的取值范围**：字幕说的是“$b$ 大于 0 小于 $d$”，但应取 $0\\le b<d$，也就是 $b$ 跑遍模 $d$ 的剩余类。理由是 $b=0$ 必须包含在内，例如 $n=1$ 时唯一的代表元是单位矩阵。\n- **证明思路**（课上留作练习，讲义中有证明）：对 $\\Gamma_n$ 中任一矩阵，左乘适当的 $\\gamma\\in\\Gamma=SL_2(\\mathbb Z)$，可以把左下角消为 $0$，这一步本质上是对第一列做欧几里得算法。之后再左乘 $\\pm\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}$，可以把 $d$ 调成正数，并把 $b$ 约化到模 $d$ 的范围内。唯一性需要另行检查。\n\n### 2. 陪集个数与 $n^{-1/2}$ 归一化\n\n对每个因子 $d\\mid n$，$b$ 有 $d$ 种取法，所以\n$$\\#(\\Gamma\\backslash\\Gamma_n)=\\#S_n=\\sum_{d\\mid n}d=\\sigma_1(n).$$\n因此 $T_n$ 的定义是一个**有限和**，项数大致是 $n$ 的量级（$n\\le\\sigma_1(n)\\ll n\\log\\log n$）。\n\n课上给出的启发（square-root cancellation，平方根抵消）是：把约 $n$ 个形如 $f|_k\\rho$ 的项加起来，通常会出现平方根抵消，总和大小约为 $\\sqrt n$。除以 $\\sqrt n$ 之后，所得函数的“尺寸”就与 $f$ 本身相当。这就是定义中出现因子 $n^{-1/2}$ 的原因。\n\n### 3. 主要定理：$T_n$ 保持模形式与尖形式\n\n**定理.**\n$$T_n:\\ M_k\\to M_k,\\qquad T_n:\\ S_k\\to S_k .$$\n\n- **板书写法**（截图 2）：板书为 $T_n: \\mathcal M_k\\longrightarrow\\mathcal M_k$，下一行正在写 $T_n$ 关于 $S_k$ 的部分。截图 3 左侧可以看到写完后的 \"$\\to\\mathcal M_k$\"、\"$\\to S_k$\"。\n- **参考文献**（字幕中有误听，已校正）：课程主要参照 Iwaniec 的书（原话 \"Ivanis\"、\"Evangelion\"）及讲义。Serre 的书（原话 \"Scythe\"）用的是格（lattice，原话“隔点”）的方法定义 Hecke 算子。Shimura（原话 \"Somora\"）与 Goldfeld 的书又各有不同的处理方式。\n\n**$M_k\\to M_k$ 的证明思路.** 需要验证对任意 $\\gamma\\in\\Gamma$ 有 $(T_nf)|_k\\gamma=T_nf$。关键是集合 $S_n\\Gamma$ 与 $\\Gamma S_n$ 之间的一一对应，等价地说，$\\Gamma_n\\gamma=\\Gamma_n$。由此，对每个 $\\rho\\in S_n$，存在唯一的 $\\rho'\\in S_n$ 和 $\\gamma'\\in\\Gamma$，使得\n$$\\rho\\gamma=\\gamma'\\rho'.$$\n于是右乘 $\\gamma$ 只是置换了各个陪集 $\\Gamma\\rho$。再利用 $f|_k\\gamma'=f$ 以及 slash 算子的复合性质，就得到 $T_nf$ 仍是权 $k$ 的模函数。全纯性显然保持，在尖点处的增长条件可由下面的显式公式直接看出。具体验证 $\\rho\\gamma=\\gamma'\\rho'$ 时，要解一组非线性（二次）整数方程，课上形容为“七个变量、七个方程”。\n\n### 4. Remark：$T_n$ 的显式公式\n\n将代表元 $\\rho=\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ 代入 slash 算子（沿用前文 $f|_kA=(\\det A)^{k/2}j(A,z)^{-k}f(Az)$）。这里 $j(\\rho,z)=d$，$\\det\\rho=n$，所以\n$$f|_k\\rho\\,(z)=n^{k/2}d^{-k}f\\!\\left(\\frac{az+b}{d}\\right).$$\n再利用 $d^{-k}=a^k n^{-k}$，得到\n$$\\boxed{\\,T_nf(z)=n^{-\\frac{k+1}{2}}\\sum_{ad=n}a^k\\sum_{b\\bmod d}f\\!\\left(\\frac{az+b}{d}\\right)\\,}$$\n其中 $a,d>0$，$b$ 跑遍 $0,1,\\dots,d-1$。\n\n- **板书写法**（截图 3）：板书为 \"Rmk: $T_n=n^{-\\frac{k+1}{2}}\\sum_{ad=n}a^k\\sum_{b\\bmod d}\\cdots$\"，后面接 $f$ 作用于矩阵 $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$。课上解释了这里的记号：对矩阵 $g$，函数 $f(gz)$ 指的是 $f$ 在分式线性变换 $gz=\\frac{az+b}{d}$ 处的取值。\n- 字幕中“$n$ 的负二分之 $k$ 加 1”应理解为 $n^{-(k+1)/2}$。按上面的推导可以确认这个指数是对的。\n\n### 5. 由显式公式得到 $S_k\\to S_k$\n\n对 $SL_2(\\mathbb Z)$ 来说，只有一个尖点 $\\infty$，所以尖形式的条件就是 $f(z)\\to 0$（当 $y=\\operatorname{Im}z\\to\\infty$）。\n\n- 每个上三角矩阵 $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ 都把 $\\infty$ 映到 $\\infty$。具体地，$\\operatorname{Im}\\frac{az+b}{d}=\\frac{a}{d}y\\to\\infty$。\n- 因此每一项 $f\\big(\\frac{az+b}{d}\\big)\\to0$。\n- 而 $T_
+本段承接上一段的定义 $T_n f = n^{-1/2}\sum_{\rho\in\Gamma\backslash\Gamma_n} f|_k\rho$，要解决三个问题：一是给出陪集 $\Gamma\backslash\Gamma_n$ 的一组具体代表元；二是说明 $T_n$ 把模形式映到模形式、把尖形式映到尖形式；三是利用这组代表元把 $T_n$ 写成显式公式。
+
+### 1. 陪集代表元 $S_n$（练习）
+
+板书（截图 1）写作 “Ex: Let $S_n=\{\begin{pmatrix} a & b\\ & d\end{pmatrix}\in\Gamma_n : d>0,\ 0\le b<d\}$. Then $\Gamma_n=\bigsqcup_{\rho}\Gamma\rho$”。左下角留空，表示该位置为 $0$。完整写出来是：
+$$
+S_n=\left\{\begin{pmatrix} a & b\\ 0 & d\end{pmatrix}\in\Gamma_n:\ ad=n,\ a,d>0,\ 0\le b<d\right\},\qquad \Gamma_n=\bigsqcup_{\rho\in S_n}\Gamma\rho .
+$$
+也就是说，$S_n$ 是 $\Gamma\backslash\Gamma_n$ 的一组完全代表元。字幕中的“左膜和右膜”指商 $\Gamma\backslash\Gamma_n$；“无交臂”即无交并 $\bigsqcup$。证明留作练习，讲义中有。
+
+证明思路：对任意 $M\in\Gamma_n$，左乘适当的 $\gamma\in\Gamma$ 作行变换，可以把 $M$ 化成上三角形（Hermite 标准形）。再用 $\pm I$ 使 $d>0$；因为 $ad=n>0$，$a$ 也自动为正。最后左乘 $\begin{pmatrix}1&t\\0&1\end{pmatrix}$，把 $b$ 调整到 $[0,d)$ 中。唯一性的验证类似。
+
+**规模。** 对每个因子 $d\mid n$，$b$ 有 $d$ 种取法，所以
+$$
+\#S_n=\sum_{d\mid n} d=\sigma_1(n),
+$$
+大致是 $n$ 个元素（$\sigma_1(n)\ll n^{1+\varepsilon}$）。
+
+**为何归一化因子是 $n^{-1/2}$。** $T_n f$ 是大约 $n$ 项的和。按启发式的 square-root cancellation，这样的和典型大小约为 $\sqrt n$。除以 $\sqrt n$ 之后，$T_nf$ 的大小大致回到与 $f$ 同一量级。这就是定义中出现 $n^{-1/2}$ 的来源。
+
+### 2. 定理：$T_n$ 保持 $M_k$ 与 $S_k$
+
+板书（截图 2）：
+$$
+\textbf{Thm.}\quad T_n: M_k\to M_k,\qquad T_n: S_k\to S_k .
+$$
+即 Hecke 算子这种对陪集的“平均”运算，保持模形式空间和尖形式空间。
+
+**自守性的证明要点。** 需要验证 $(T_nf)|_k\gamma=T_nf$ 对所有 $\gamma\in\Gamma$ 成立。关键是右乘 $\gamma$ 会置换陪集：$\Gamma_n\gamma=\Gamma_n$。因此对每个 $\rho\in S_n$，存在唯一的 $\rho'\in S_n$ 和 $\gamma'\in\Gamma$，使得
+$$
+\rho\gamma=\gamma'\rho' .
+$$
+映射 $\rho\mapsto\rho'$ 是 $S_n$ 上的一个置换，也就是 $S_n\Gamma$ 与 $\Gamma S_n$ 之间的一一对应。于是
+$$
+\sum_{\rho}f|_k\rho\gamma=\sum_{\rho'}f|_k\gamma'\rho'=\sum_{\rho'}f|_k\rho' .
+$$
+如果直接对矩阵分量验证，是一组非线性（至少二次）的方程。字幕里引用“七个变量、七个方程”的说法，说的就是这件事，它确实可解。
+
+**参考资料。** 这里主要参照 Iwaniec 的书（字幕误识为“Ivanis”“Evangelion”）。Serre 的书（字幕“Scythe”）用格点的方法定义 Hecke 算子；Shimura、Goldfeld 的书又各有不同的处理方式。
+
+### 3. Remark：$T_n$ 的显式公式与尖形式的保持
+
+板书（截图 3）写作 “Rmk: $T_n = n^{-\frac{k+1}{2}}\sum_{ad=n}a^k\sum_{b \bmod d}\cdots$”。补全后为
+$$
+(T_nf)(z)=n^{-\frac{k+1}{2}}\sum_{\substack{ad=n\\ a,d>0}}a^k\sum_{b\bmod d}f\!\left(\frac{az+b}{d}\right).
+$$
+这里 $b \bmod d$ 即 $b=0,1,\dots,d-1$，$\frac{az+b}{d}$ 就是矩阵 $g=\begin{pmatrix}a&b\\0&d\end{pmatrix}$ 作用在 $z$ 上的 $gz$（字幕“F FGZ”即 $f(gz)$）。
+
+**推导。** 对 $\rho=\begin{pmatrix}a&b\\0&d\end{pmatrix}$，有 $\det\rho=n$，$j(\rho,z)=d$，所以
+$$
+f|_k\rho=n^{k/2}d^{-k}f(\rho z)=n^{k/2}\,\frac{a^k}{n^k}\,f\!\left(\frac{az+b}{d}\right).
+$$
+代入定义并乘以 $n^{-1/2}$，得到总因子 $n^{-1/2+k/2-k}=n^{-(k+1)/2}$，与板书一致。
+
+**尖形式映到尖形式。** 对 $\Gamma=SL_2(\mathbb Z)$，尖点只有 $\infty$ 一个；$f$ 是尖形式，意味着当 $y\to\infty$ 时 $f(z)\to 0$。每个上三角矩阵 $\rho\in S_n$ 都把 $\infty$ 映到 $\infty$：
+$$
+\operatorname{Im}\frac{az+b}{d}=\frac{a}{d}\,y\to\infty .
+$$
+因此每一项 $f(\rho z)\to 0$。$T_nf$ 是有限多项的组合，所以也趋于 $0$，从而 $T_nf\in S_k$。同样的论证也说明 $T_nf$ 在 $\infty$ 处全纯。
+
+### 小结
+
+- $S_n$（上三角、$0\le b<d$）是 $\Gamma\backslash\Gamma_n$ 的标准代表元，共 $\sigma_1(n)$ 个，这解释了归一化因子 $n^{-1/2}$。
+- 右乘 $\Gamma$ 对陪集的置换给出 $T_n$ 的自守性。
+- 显式公式 $T_nf=n^{-(k+1)/2}\sum_{ad=n}a^k\sum_{b\bmod d}f\big(\tfrac{az+b}{d}\big)$ 直接表明 $T_n$ 保持尖形式空间，这个公式也是后面计算 $T_n$ 作用于傅里叶系数的出发点。
 
 ---
 
@@ -2369,6 +2740,76 @@ OK
 
 ### 注解
 
-{"annotation_md": "本段回答上一段留下的问题：Hecke 特征值 $\\lambda_f(n)$ 与傅里叶系数 $\\rho_f(n)$ 之间是什么关系。结论是两者只差一个常数，所以 $\\rho_f(n)$ 继承了 Hecke 关系带来的可乘性。由此可以得到 Ramanujan $\\tau$ 函数的可乘性，以及 $L$ 函数的欧拉乘积。\n\n### 定理：傅里叶系数等于首项系数乘特征值\n\n**定理.** 若 $f\\in H_k$ 是 Hecke 特征形式，则对所有 $n\\ge1$，\n$$\\rho_f(n)=\\rho_f(1)\\,\\lambda_f(n).$$\n\n截图 1 右下角的板书写作 “Thm: If $f\\in H_k$ then $\\rho_f(n)=\\rho_f(1)\\lambda_f(n)$”。它上方是上一段的特征基定理（存在正交基 $H_k$，使 $T_nf=\\lambda_f(n)f$）。\n\n- 作为 $n$ 的函数，$\\rho_f$ 与 $\\lambda_f$ 只差常数 $\\rho_f(1)$。这个常数只反映 $f$ 的归一化方式，相当于把第一项系数提出来。\n- 推论：$\\rho_f(1)\\neq0$。否则所有 $\\rho_f(n)=0$，从而 $f=0$。\n\n### $\\lambda_f$ 的性质\n\n- **$\\lambda_f(1)=1$。** $n=1$ 时，$\\Gamma\\backslash\\Gamma_1$ 只有单位矩阵这一个陪集，所以 $T_1f=f$。\n- **可乘性（Hecke 关系）。** 把上一段的算子关系 $T_mT_n=\\sum_{d\\mid(m,n)}T_{mn/d^2}$ 作用到特征形式 $f$ 上，比较特征值，得到\n$$\\lambda_f(m)\\lambda_f(n)=\\sum_{d\\mid (m,n)}\\lambda_f\\!\\left(\\frac{mn}{d^2}\\right).$$\n  - 字幕说成“$mn$ 除以 $d$”，按 Hecke 关系应为 $mn/d^2$。\n  - 特别地，$(m,n)=1$ 时 $\\lambda_f(mn)=\\lambda_f(m)\\lambda_f(n)$。\n\n截图 2 右上角补写了这两条：$\\lambda_f(1)=1$，以及 $\\lambda_f(m)\\lambda_f(n)=\\sum_{d\\mid(m,n)}\\lambda_f(mn/d^2)$。\n\n所以在提出公因子 $\\rho_f(1)$ 之后，剩下的数论函数 $\\lambda_f$ 结构非常漂亮。研究 Hecke 特征形式的意义正在于此。\n\n### 例：$\\Delta$ 与 Ramanujan $\\tau$ 函数\n\n截图 2 左侧方框内的板书为 “Rmk: $\\Delta\\in S_{12}$，$\\tau(n)/n^{11/2}=\\lambda_\\Delta(n)$”。\n\n1. $S_{12}$ 是一维的，且 $\\Delta\\in S_{12}$。每个 $T_n$ 都把 $S_{12}$ 映到自身，所以 $\\Delta$ 自动是 Hecke 特征形式。\n2. $\\Delta$ 的展开为 $\\Delta(z)=\\sum\\tau(n)e(nz)$。在本课程的归一化 $f(z)=\\sum\\rho_f(n)n^{(k-1)/2}e(nz)$ 下，取 $k=12$，有 $\\rho_\\Delta(n)=\\tau(n)/n^{11/2}$。又因为 $\\tau(1)=1$，由定理得\n$$\\frac{\\tau(n)}{n^{11/2}}=\\lambda_\\Delta(n).$$\n3. 代入 Hecke 关系，就得到 $\\tau$ 的可乘性：\n   - $(m,n)=1$ 时 $\\tau(mn)=\\tau(m)\\tau(n)$；\n   - $\\tau(p^{r+1})=\\tau(p)\\tau(p^r)-p^{11}\\tau(p^{r-1})$。\n\n这正是 Ramanujan 猜想、Mordell 证明的那部分（字幕中“model”应为 Mordell）。注意它不是 $|\\tau(p)|\\le 2p^{11/2}$ 那个由 Deligne 证明的猜想。\n\n### 证明思路（未在课上展开，讲义中有完整证明）\n\n截图 2 此时板书的是上一段的 $T_n$ 定义，与这段证明思路无直接对应。\n\n1. 用表达式 $T_nf=n^{-1/2}\\sum_{\\rho\\in\\Gamma\\backslash\\Gamma_n}f|_k\\rho$，陪集代表元取上三角矩阵 $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$，其中 $ad=n$，$0\\le b<d$。\n2. 代入 $f$ 的傅里叶展开，得到一些指数函数。由于都是有限和，可以交换求和次序，把对 $b$ 的和放到最里层。\n3. 对 $b$ 的和是一个完整和，满足正交性：\n$$\\sum_{b\\bmod d}e\\!\\left(\\frac{mb}{d}\\right)=\\begin{cases}d,&d\\mid m\\\\0,&\\text{否则}\\end{cases}$$\n   由此化简出 $T_nf$ 的傅里叶系数。这一步**不需要** $f$ 是特征形式；在本课程归一化下结果为\n$$\\rho_{T_nf}(m)=\\sum_{d\\mid(m,n)}\\rho_f\\!\\left(\\frac{mn}{d^2}\\right).$$\n4. 另一方面，若 $T_nf=\\lambda_f(n)f$，则 $\\rho_{T_nf}(m)=\\lambda_f(n)\\rho_f(m)$。比较两边第 $m$ 个系数，再取 $m=1$，即得 $\\rho_f(n)=\\lambda_f(n)\\rho_f(1)$。\n\n### Hecke 特征形式的 $L$ 函数与欧拉乘积\n\n截图 3 中黑板已擦，正在写 $L(s,f)=\\sum_{n\\ge1}\\cdots$。上方残留的 “$=i^kI(1-s)$” 是之前函数方程推导的板书。\n\n**Hecke 归一化.** 由于相差常数无关紧要，对 Hecke 特征形式取首项系数 $\\rho_f(1)=1$（字幕“lambda root 1”“手相系数”应为 $\\rho_f(1)$、首项系数）。此时 $\\rho_f(n)=\\lambda_f(n)$。于是定义\n$$L(s,f)=\\sum_{n\\ge1}\\frac{\\lambda_f(n)}{n^{s}}.$$\n\n**命题（欧拉乘积）.** 当 $\\operatorname{Re}s>1$ 时，\n$$L(s,f)=\\prod_p\\left(1-\\frac{\\lambda_f(p)}{p^{s}}+\\frac{1}{p^{2s}}\\right)^{-1}.$$\n\n- 字幕“$1.\\lambda_f p$ … $p$ 的 2 次方分之 1”应理解为上式中的 $1-\\lambda_f(p)p^{-s}+p^{-2s}$。\n- 来源：$\\lambda_f$ 在互素处可乘，所以 $L$ 分解为各素数处局部因子之积。
+上一段把 $\lambda_f(n)$ 定义成 $T_n$ 在 Hecke 特征形式上的特征值，但没有说明它和傅里叶系数 $\rho_f(n)$ 是什么关系。本段先补上这个关系，给出证明要点，然后说明为什么值得把 $\rho_f$ 换成 $\lambda_f$：后者与 $f$ 的归一化无关，并且是乘性的。最后用这一点写出 Hecke 归一化下 $L(s,f)$ 的欧拉乘积。
+
+### 一、定理：$\rho_f(n)=\lambda_f(n)\,\rho_f(1)$
+
+设 $f\in S_k$ 是 Hecke 特征形式，即对每个 $n\ge1$ 有 $T_nf=\lambda_f(n)f$，那么对一切 $n\ge1$
+
+$$\rho_f(n)=\lambda_f(n)\,\rho_f(1).$$
+
+也就是说，$\rho_f$ 与 $\lambda_f$ 这两个算术函数只差一个常数，这个常数就是第一个傅里叶系数。等价地，$\lambda_f$ 就是把首项系数 normalize 成 $1$ 之后的 $\rho_f$。
+
+$n=1$ 的情形是显然的：$\Gamma\backslash\Gamma_1$ 里只有单位矩阵，$T_1$ 不做任何事情，故 $T_1f=f$，$\lambda_f(1)=1$。于是归一化可以显式写成
+
+$$\lambda_f(n)=\frac{\rho_f(n)}{\rho_f(1)}.$$
+
+这个归一化与 $T_n$ 前面的因子 $n^{-1/2}$ 以及 slash 中的 $\det^{k/2}$ 是配套的：在上述约定下 $|\lambda_f(p)|\le 2$ 恰好就是 Ramanujan–Petersson 猜想。
+
+截图 1（00:57:36）时，老师正讲到“$\lambda_f$ 其实是一个非常漂亮的数量函数”。此时黑板保留的仍是上一节 Hecke 算子的板书：左板顶部是上一段 $L$ 函数与 Mellin 变换的式子（$I(s)=\cdots$），与本段无关；中板标着 §2.4 Hecke operators，写着 slash 算子 $f|_kA=(\det A)^{k/2}j(A,z)^{-k}f(Az)$、$T_nf=n^{-1/2}\sum_{\rho\in S_n}f|_k\rho$ 以及 $S_n=\{(\begin{smallmatrix}a&b\\0&d\end{smallmatrix}):ad=n,\ d>0,\ 0\le b<d\}$；右板是 “Thm: the $T_n$'s are commuting self-adjoint”，下面写着 Hecke 特征基 $H_k$、$T_nf=\lambda_f(n)f$，以及一句 “$\lambda_f(n)$ called the Hecke eigenvalues”；右板最下方那句正是本段要讲的 $\rho_f(n)=\rho_f(1)\lambda_f(n)$。
+
+### 二、$\lambda_f$ 的乘性
+
+把上一段的 Hecke 关系 $T_mT_n=\sum_{d\mid(m,n)}T_{mn/d^2}$ 作用在特征形式上，两边同时取特征值，得到
+
+$$\lambda_f(m)\,\lambda_f(n)=\sum_{d\mid(m,n)}\lambda_f\!\left(\frac{mn}{d^2}\right).$$
+
+于是 $\lambda_f$ 满足全部 Hecke 递推：$(m,n)=1$ 时右端只剩 $d=1$，得 $\lambda_f(mn)=\lambda_f(m)\lambda_f(n)$（乘性）；$m=n=p$ 时得 $\lambda_f(p)^2=\lambda_f(p^2)+1$。这才是 $\rho_f$ 换成 $\lambda_f$ 的真正好处：提走常数 $\rho_f(1)$ 之后剩下的部分是一个乘性函数，并且服从干净的局部递推。
+
+### 三、例子：$\Delta$ 与 Ramanujan 的 $\tau$ 函数
+
+$\Delta\in S_{12}$，而 $\dim S_{12}=1$。一维空间上任何算子都只能作数乘，所以 $\Delta$ 自动是 Hecke 特征形式，不需要任何计算。写 $\Delta(z)=\sum_{n\ge1}\tau(n)q^n$，$q=e(z)$，按上一段的记号 $a_\Delta(n)=\tau(n)$，于是
+
+$$\lambda_\Delta(n)=\frac{\tau(n)}{n^{11/2}}.$$
+
+把上一条定理和乘性搬过来，就得到 Ramanujan 对 $\tau$ 的经典断言：$\tau$ 是乘性函数，且 $\tau(m)\tau(n)=\sum_{d\mid(m,n)}d^{11}\tau(mn/d^2)$。这部分是“猜”变成“证”的部分；而另一部分 $|\tau(p)|\le 2p^{11/2}$ 对一般 $f$ 仍是公开猜想（对 $\Delta$ 已由 Deligne 解决）。
+
+### 四、定理的证明思路
+
+关键观察是：即使 $f$ 不是特征形式，$T_nf$ 的 Fourier 展开也能算出来。把 $T_n$ 的显式公式
+
+$$T_nf(z)=n^{-(k+1)/2}\sum_{ad=n}a^k\sum_{b\bmod d}f\!\left(\frac{az+b}{d}\right)$$
+
+作用在 $f$ 的 Fourier 展开上，$f$ 变成一串指数函数，于是对 $b$ 的求和就是加法特征的正交性，即 Ramanujan 和型的恒等式 $\sum_{b\bmod d}e(bm/d)=d\cdot\mathbf 1_{d\mid m}$。因为对 $a,b,d$ 的求和都是有限核，可以自由交换求和次序；算完以后得到
+
+$$\rho_{T_nf}(m)=\sum_{d\mid(m,n)}\rho_f\!\left(\frac{mn}{d^2}\right).$$
+
+截图 2（00:59:34）正是这一段推导：老师在右中板一块方框里写了一串以 $\rho_f(n)$ 和对 $d$ 的求和为主体的式子（字迹较潦草，具体的求和指标与被求和项分辨不清），并指着方框讲“有限核，可以交换求和顺序”“以及一个正交性”。
+
+若 $f$ 还是特征形式，则 $T_nf=\lambda_f(n)f$，把上面公式与 $\lambda_f(n)\rho_f(m)$ 逐项比较，得
+
+$$\lambda_f(n)\,\rho_f(m)=\sum_{d\mid(m,n)}\rho_f\!\left(\frac{mn}{d^2}\right).$$
+
+取 $m=1$，右端只剩 $d=1$ 一项，立刻得到定理 $\rho_f(n)=\lambda_f(n)\rho_f(1)$。课堂时间不够，完整证明放在讲义里。
+
+### 五、Hecke 归一化下的欧拉乘积
+
+有了 $\lambda_f(1)=1$，就可以把 $L$ 函数直接写成 $\lambda_f$ 的 Dirichlet 级数：
+
+$$L(s,f)=\sum_{n\ge1}\frac{\lambda_f(n)}{n^s}.$$
+
+截图 3（01:01:22）时老师擦掉左板、重新写这个定义式，手臂遮住了一部分，能看到的是形如 $f)=\sum\lambda_f(n)/n^{\,s}$ 的写法；上方黑板还残留上一段末尾的 $=i^kI(1-s)$，属于上一节内容。
+
+由于 $\lambda_f$ 是乘性（而非完全乘性）的，Dirichlet 级数按素数分解，再对每个素数用局部递推求和：由 $\lambda_f(p^{k})=\lambda_f(p)\lambda_f(p^{k-1})-\lambda_f(p^{k-2})$（这正来自 $\lambda_f(p^2)=\lambda_f(p)^2-1$）得
+
+$$\sum_{k\ge0}\lambda_f(p^k)x^k=\frac{1}{1-\lambda_f(p)x+x^{2}},$$
+
+于是
+
+$$L(s,f)=\prod_p\left(1-\lambda_f(p)p^{-s}+p^{-2s}\right)^{-1},\qquad \operatorname{Re}s>1 .$$
+
+分母里的 $+p^{-2s}$ 是权 $k$ 留下的痕迹：局部因子可分解为 $1-\lambda_f(p)x+x^2=(1-\alpha_px)(1-\beta_px)$，其中 $\alpha_p+\beta_p=\lambda_f(p)$、$\alpha_p\beta_p=1$；“$|\alpha_p|=|\beta_p|=1$”就是 Ramanujan 猜想。收敛横坐标仍是 $\operatorname{Re}s>1$，因为绝对收敛需要 $\sum_n|\lambda_f(n)|n^{-\sigma}<\infty$，而这只在 $\sigma>1$ 时由 Rankin–Selberg 二次均值所知。（阿基米德局部因子 $\Gamma$ 与这些 $p$ 局部因子的配对、以及函数方程，上一节已写过，此处只沿用。）
+
+小结：本段把 Hecke 特征值与傅里叶系数的关系定死为“只差常数 $\rho_f(1)$”，由此免费的得到 $\lambda_f$ 的乘性与 Hecke 递推、以及 $\tau$ 函数的乘性；而这个乘性正是 $L(s,f)$ 具有欧拉乘积的全部原因——这也是引入 Hecke 算子的动机所在。有了欧拉乘积，$L$ 函数的局部–整体结构才available，后面才能对它做更多事情（欧拉乘积的证明同样见讲义）。
 
 ---

@@ -220,7 +220,71 @@ z的一把
 
 ### 注解
 
-{"annotation_md":"本段先说明 Rankin–Selberg 方法的核心技巧是 **unfolding（展开）**，再回到 Rankin 与 Selberg 当年真正关心的问题：尖形式 Fourier 系数的均值。最后选定一个具体的自守函数 $\\varphi$，准备代入前面板书上的一般定理。\n\n### 1. 方法的精髓：unfolding\n\n截图 1 中，中间板书标题为 **§3.2 The Rankin–Selberg method**，下面是一条定理：$\\Lambda(s)$ 可以写成 $\\xi(2s)$ 乘以 $\\varphi$ 与 Eisenstein 级数 $E(z,s)$ 在基本区域上的积分。右侧板书写了函数方程 $\\Lambda(s)=\\Lambda(1-s)$，以及证明中的展开计算。这些都是本段开始前已经写好的内容，本段只是回头总结它的要点。\n\n以 $\\Gamma=SL_2(\\mathbb Z)$ 为例，设\n$$E(z,s)=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\big(\\operatorname{Im}\\gamma z\\big)^s ,$$\n$\\varphi$ 是 $\\Gamma$-不变函数。把 Eisenstein 级数的求和与 $\\Gamma\\backslash\\mathbb H$ 上的积分合并，各个平移 $\\gamma F$ 恰好拼成更大的区域 $\\Gamma_\\infty\\backslash\\mathbb H$，也就是更小的群 $\\Gamma_\\infty$ 的基本区域：\n$$\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E(z,s)\\,\\frac{dx\\,dy}{y^2}\n=\\int_{\\Gamma_\\infty\\backslash\\mathbb H}\\varphi(z)\\,y^s\\,\\frac{dx\\,dy}{y^2}\n=\\int_0^\\infty\\!\\!\\int_0^1\\varphi(x+iy)\\,dx\\;y^{s-2}\\,dy .$$\n\n新的基本区域是带形 $[0,1]\\times(0,\\infty)$，变量 $x,y$ **完全分离**。于是：\n- 先对 $x$ 积分，得到 $\\varphi$ 的常数项 $a_0(y)=\\int_0^1\\varphi(x+iy)\\,dx$；\n- 再对 $y$ 做 Mellin 变换。\n\n原来的二重积分就化成了一重积分。\n\n名称上，“把不同的拷贝叠到一起，构造一个更容易处理的基本区域”在英文里叫 *unfolding*。从积分的角度看，理解了 unfolding，就理解了 Rankin–Selberg 方法。\n\n### 2. 历史与动机\n\n- Rankin（1939）和 Selberg（1940）在二战期间各自独立发表了这一方法。这是 Selberg 最早的几篇文章之一。\n- 当时 **Ramanujan 猜想**（即 $\\rho_f(n)\\ll n^{\\varepsilon}$，后由 Deligne 证明）尚未解决。\n- Kloosterman 和的最优上界（Weil 界，约 1948 年；字幕原话“克罗斯曼河”，即 Kloosterman sum）当时也还不知道。\n- 因此代数几何工具还没有发展到胜过解析方法的程度。用解析方法估计 Fourier 系数的上界，是那个年代的核心问题之一。\n\n### 3. 设定与问题\n\n截图 2、3 左侧板书依次写出以下内容。设 $f\\in S_k$ 是权 $k$ 的尖形式，按如下方式归一化 Fourier 系数 $\\rho_f(n)$：\n$$f(z)=\\sum_{n\\ge1}\\rho_f(n)\\,n^{\\frac{k-1}{2}}\\,e(nz),\\qquad e(z)=e^{2\\pi i z}.$$\n\n取 $f,g\\in S_k$。Hecke 已经把 $f$ 的 $L$ 函数研究清楚了：\n$$L(f,s)=\\sum_{n\\ge1}\\frac{\\rho_f(n)}{n^s}.$$\n\n板书上标为 **Question** 的自然问题是：把两组系数乘起来（例如取 $|\\rho_f(n)|^2$，或 $\\rho_f(n)\\overline{\\rho_g(n)}$，加不加共轭都可以），所得 Dirichlet 级数\n$$\\sum_{n\\ge1}\\frac{\\rho_f(n)\\overline{\\rho_g(n)}}{n^s}$$\n作为 $s$ 的函数，有怎样的解析性质？\n\n这个问题与系数估计的联系在于 **Perron 公式**：只要知道这个级数的解析延拓、极点和增长性，就能得到均值\n$$\\sum_{n\\le x}|\\rho_f(n)|^2$$\n的渐近。这和用 $\\zeta$ 证明素数定理的套路相同。这正是 Rankin 和 Selberg 原始文章真正想做的事。\n\n### 4. 选取 $\\varphi$\n\n一般定理中的 $\\varphi$ 是后人总结出来的抽象形式。原始文章里，$\\varphi$ 取的正是 Petersson 内积中的被积函数（截图 3 左下板书 $\\varphi(z)=y^k\\cdots$）：\n$$\\varphi(z)=y^k f(z)\\overline{g(z)} .$$\n\n它是 $\\Gamma$-自守的，前面证明 Petersson 内积良定义时已经用过这一点。验证如下。对 $\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$，有\n$$\\operatorname{Im}\\gamma z=\\frac{y}{|cz+d|^2},\\qquad f(\\gamma z)=(cz+d)^k f(z),\\qquad \\overline{g(\\gamma z)}=\\overline{(cz+d)}^{\\,k}\
+这一段先说明 Rankin–Selberg 方法的技术核心 **unfolding（展开）**，再交代 Rankin 与 Selberg 最初想解决的问题：模形式 Fourier 系数的均值。最后选定一个具体的自守函数 $\varphi$，准备代入前面的一般公式。
+
+### 1. 方法的精髓：unfolding
+
+字幕中的“Running Cycle / RankingCyborg”是 **Rankin–Selberg** 的误识别，“球核”应为“求和”，“Fundament Domain”即基本区域（fundamental domain）。
+
+截图中间一块板书的标题是“§3.2 The Rankin–Selberg method”。下面是一个定理，形如
+$$
+\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi(z)\,E(z,s)\,\frac{dx\,dy}{y^2},
+$$
+并注明 $\Lambda(s)$ 先对 $\operatorname{Re}s>1$ 定义，之后有亚纯延拓，在 $s=1$ 处的留数与 $\int\varphi\,d\mu$ 成正比。右侧板书有函数方程 $\Lambda(s)=\Lambda(1-s)$ 以及证明过程。这些板书在本段开始前已经写好，本段只是口头回顾其中的关键一步（板书细节在截图中不完全清晰）。
+
+关键一步如下。Eisenstein 级数 $E(z,s)$ 本身是对 $\Gamma_\infty\backslash\Gamma$ 的求和。把这个求和与 $\Gamma\backslash\mathbb H$ 上的积分“拼到一起”，就把两者合并为在更小的群 $\Gamma_\infty$ 的基本区域上的积分：
+$$
+\int_{\Gamma\backslash\mathbb H}\varphi(z)\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(\operatorname{Im}\gamma z)^s\,d\mu
+=\int_{\Gamma_\infty\backslash\mathbb H}\varphi(z)\,y^s\,d\mu
+=\int_0^\infty\!\!\int_0^1\varphi(x+iy)\,y^{s-2}\,dx\,dy .
+$$
+$\Gamma_\infty\backslash\mathbb H$ 的基本区域是带状区域 $\{0\le x\le1,\ y>0\}$，在这里变量 $x$ 与 $y$ 完全分离：
+- 对 $x$ 的积分单独完成，得到 $\varphi$ 的常数项 $\varphi_0(y)$；
+- 原来的二重积分于是化为一重积分，即 $\varphi_0$ 的 Mellin 变换 $\int_0^\infty \varphi_0(y)\,y^{s-2}\,dy$。
+
+“把不同的东西叠到一块，得到一个更容易的基本区域”，这就是 Rankin–Selberg 方法的精髓。
+
+### 2. 历史动机
+
+- Rankin 在 1939 年（至少发表于此时）、Selberg 在 1940 年各自独立做出这一方法，当时正值二战。这是 Selberg 最早的几篇文章之一。
+- 当时的核心问题之一，是用解析方法估计**模形式 Fourier 系数的上界与均值**。背景是：
+  - Ramanujan 猜想尚未证明（后由 Deligne 证明；字幕“Ramann-Nugent”）；
+  - Kloosterman 和（字幕“克罗斯曼河”）的最优上界，即 Weil 界，约在 1948 年才得到。
+
+  因此在那之前，代数几何工具还没有超过解析方法，解析方法是当时的主要手段。
+
+### 3. 设定与问题
+
+截图 3 左上板书如下：
+$$
+f(z)=\sum_{n\ge1}\rho_f(n)\,n^{\frac{k-1}{2}}\,e(nz),\qquad f,g\in S_k ,
+$$
+其中 $S_k$ 是权 $k$ 的尖形式空间（字幕“间形式”即尖形式），$\rho_f(n)$ 是归一化的 Fourier 系数（字幕“伏地线系数/弗列系数”）。
+
+Hecke 已经把标准 $L$ 函数研究清楚了：
+$$
+L(f,s)=\sum_{n\ge1}\frac{\rho_f(n)}{n^s}.
+$$
+
+板书上标为 **Question** 的自然问题是：把两个系数相乘再构造 Dirichlet 级数，
+$$
+\sum_{n\ge1}\frac{\rho_f(n)\,\overline{\rho_g(n)}}{n^s}\quad\Big(\text{或 } g=f \text{ 时的 }\sum_{n\ge1}\frac{|\rho_f(n)|^2}{n^s}\Big),
+$$
+它作为 $s$ 的函数有怎样的解析性质？共轭加不加都无所谓。
+
+这个问题之所以重要，在于它直接给出系数的均值。由 Perron 公式，$\sum_{n\le X}|\rho_f(n)|^2$ 的渐近行为完全由上述级数的解析性质决定（极点、延拓、增长性），思路与素数定理的证明类似。这正是 Rankin 和 Selberg 原始文章真正想做的事。后来抽象出来的、对一般自守函数 $\varphi$ 的表述，是事后总结的形式。
+
+### 4. 具体的选取：$\varphi = y^k f\bar g$
+
+截图 3 左下板书写着“$\varphi(z)=y^k\cdots$”，即取
+$$
+\varphi(z)=y^k\,f(z)\,\overline{g(z)} .
+$$
+这正是 Petersson 内积 $\langle f,g\rangle$ 中的被积函数（字幕“peter's norm”）。此前验证 Petersson 内积良定义时，已经说明它在 $\Gamma$ 作用下不变，即是自守函数；可以自己再验证一遍。
+
+接下来要把第 1 部分中 $\Lambda(s)$ 的两个表达式都对这个具体的 $\varphi$ 计算出来：一个是 $\xi(2s)\int\varphi E$，另一个是常数项的 Mellin 变换。看会得到什么结果，这也正是原始方法真正做的事。
+
+**小结**：Rankin–Selberg 方法的核心，是借助 Eisenstein 级数做 unfolding，把 $\Gamma\backslash\mathbb H$ 上的积分化为常数项的 Mellin 变换。它最初的目标，是通过选取 $\varphi=y^kf\bar g$，研究 $\sum\rho_f(n)\overline{\rho_g(n)}n^{-s}$ 的解析性质，从而得到 Fourier 系数的均值估计。
 
 ---
 
@@ -422,7 +486,59 @@ Gamma S加K-1
 
 ### 注解
 
-{"annotation_md": "本段计算 Rankin–Selberg 积分在 unfolding 之后剩下的那一项：它是常数项 $\\varphi_0$ 的 Mellin 变换。把 $f,g$ 的傅里叶展开代入，用 $\\mathbb R/\\mathbb Z$ 上加法特征的正交性消去 $x$ 积分，再对 $y$ 做一次 Gamma 积分，就得到一个关于 $\\rho_f(n)\\overline{\\rho_g(n)}$ 的 Dirichlet 级数。\n\n> 说明：我拿到的只有三张截图的时间与字幕，看不到图像本身，所以下面不描述板书的具体排版。各公式按字幕和数学上下文重建，与板书可能有记号差异。\n\n### 1. 出发点：常数项的 Mellin 变换\n\n设 $f,g$ 是权 $k$ 的全纯尖形式，记\n$$\\varphi(z)=y^k f(z)\\overline{g(z)},\\qquad z=x+iy .$$\n\n**更正。** 讲者一开始把 Mellin 变换写成直接作用在 $\\varphi$ 上，随即改正：应作用于 $\\varphi$ 的**第 0 个傅里叶系数**，也就是常数项（字幕作“长途向”）\n$$\\varphi_0(y)=\\int_0^1 \\varphi(x+iy)\\,dx .$$\n截图 1（00:07:21）正对应这次更正，即在式子里补上 $\\int_0^1\\cdots dx$。\n\n**积分的形式。** Unfolding 之后，所要的积分等于\n$$\\zeta(2s)\\int_0^\\infty \\varphi_0(y)\\,y^{s-1}\\,\\frac{dy}{y},$$\n也就是 $\\zeta(2s)$ 乘以 $\\varphi_0$ 在 $s-1$ 处的 Mellin 变换。字幕中的“Z2s”即 $\\zeta(2s)$，“没令/每零/面积变换”即 Mellin 变换。\n\n### 2. 代入傅里叶展开\n\n采用归一化\n$$f(z)=\\sum_{n\\ge1}\\rho_f(n)\\,n^{\\frac{k-1}{2}}\\,e(nz),\\qquad e(z)=e^{2\\pi i z}.$$\n\n对 $g$ 取复共轭时要注意：不能简单地在指数前加负号。正确的写法是\n$$\\overline{e(mz)}=e(-mx)\\,e^{-2\\pi m y}.$$\n$x$ 部分变号，$y$ 部分（衰减因子）保持不变。于是\n$$\\int_0^\\infty\\!\\int_0^1 y^k\\Big(\\sum_{n\\ge1}\\rho_f(n)n^{\\frac{k-1}{2}}e(nz)\\Big)\\Big(\\sum_{m\\ge1}\\overline{\\rho_g(m)}\\,m^{\\frac{k-1}{2}}e(-mx)e^{-2\\pi m y}\\Big)dx\\;y^{s-1}\\frac{dy}{y}.$$\n\n### 3. 正交性消去 $x$ 积分\n\n$\\mathbb R/\\mathbb Z$ 上的特征满足\n$$\\int_0^1 e\\big((n-m)x\\big)\\,dx=\\delta_{m,n}.$$\n因此双重求和只剩对角项 $m=n$，指数因子合并为 $e^{-2\\pi ny}e^{-2\\pi ny}=e^{-4\\pi ny}$。截图 2（00:09:44）时刻得到的是\n$$\\int_0^\\infty \\sum_{n\\ge1}\\rho_f(n)\\overline{\\rho_g(n)}\\,n^{k-1}e^{-4\\pi n y}\\;y^{s+k-1}\\frac{dy}{y}.$$\n其中 $y^k$ 与 $y^{s-1}$ 合并成 $y^{s+k-1}$；字幕中的“ρGm8”“一瓣/一瓦”指复共轭 $\\overline{\\rho_g(n)}$。\n\n### 4. 对 $y$ 积分：又一个 Gamma 函数\n\n交换求和与积分。每一项都是指数函数的 Mellin 变换，作代换 $t=4\\pi n y$ 即得\n$$\\int_0^\\infty e^{-4\\pi n y}y^{s+k-1}\\frac{dy}{y}=(4\\pi n)^{-(s+k-1)}\\,\\Gamma(s+k-1).$$\n所以原积分为\n$$\\zeta(2s)\\,\\Gamma(s+k-1)\\sum_{n\\ge1}\\rho_f(n)\\overline{\\rho_g(n)}\\,n^{k-1}(4\\pi n)^{-s-k+1}.$$\n\n### 5. 乘上 Eisenstein 级数的完备化因子\n\n再乘以完备化因子 $\\pi^{-s}\\Gamma(s)\\zeta(2s)$（字幕称为“这个 c”，截图 3，00:11:54）。\n\n**$\\pi$ 的幂次。** 两处的 $\\pi^{-s}$ 与 $4^{-s}$ 合并：\n$$\\pi^{-s}(4\\pi)^{-s}=(4\\pi^2)^{-s}=(2\\pi)^{-2s}.$$\n字幕口述为“$2\\pi$ 的 $-s$”。按计算，指数应为 $-2s$。\n\n**$n$ 的幂次。** 同时 $n^{k-1}\\cdot n^{-s-k+1}=n^{-s}$。\n\n整理后得到\n$$(4\\pi)^{1-k}(2\\pi)^{-2s}\\,\\Gamma(s)\\,\\Gamma(s+k-1)\\;\\zeta(2s)\\sum_{n\\ge1}\\frac{\\rho_f(n)\\overline{\\rho_g(n)}}{n^{s}} .$$\n\n**关于 $\\ze
+本段把上一段得到的那个“未展开”的积分式逐步算成显式的 Dirichlet 级数。
+
+### 一、出发点：对常数项而非 φ 做 Mellin 变换
+
+沿用上一段的 $\Lambda(s)=\xi(2s)\int_{\Gamma_\infty\backslash\mathbb H}\varphi\,d\mu$，这里把它按展开区域写成
+
+$$\Lambda(s)=\xi(2s)\int_0^{\infty}\!\!\int_0^1 y^{k}f(z)\overline{g(z)}\,y^{s-1}\,\frac{dy}{y}\,dx,\qquad z=x+iy .$$
+
+讲解中老师自我更正了一次（“我们是对 $\varphi_0$ 不是对 $\varphi$ 去做这个 Mellin 变换”，其中“面积变换”指 Mellin 变换）：内层必须有 $\int_0^1 dx$，它把 $\varphi$ 投影到常数项（第 $0$ 个 Fourier 系数）$\varphi_0(y)=\int_0^1\varphi(x+iy)\,dx$。少了这一项就不是对 $\varphi_0$ 作 Mellin 变换了。
+
+截图 1（00:07:21）时黑板上主体仍是上一节的内容（中栏是 $E(z,s)$ 的展开与 $\Lambda(s)$ 的解析延拓、函数方程 $\Lambda(s)=\Lambda(1-s)$，右栏是展开积分），与本段相关的只有左下角那行 $\Lambda(s)=\xi(2s)\int\cdots$ 的统一记号，老师正走到板前补上 $dx$。
+
+### 二、代入 Fourier 展开，对 $x$ 的积分就是正交性
+
+按归一化 Fourier 系数把两个尖形式的展开写清楚（板书用的是 $e(nz)=e^{2\pi i nz}$）：
+
+$$f(z)=\sum_{n\ge 1}\rho_f(n)\,n^{\frac{k-1}{2}}e(nz),\qquad \overline{g(z)}=\sum_{m\ge 1}\overline{\rho_g(m)}\,m^{\frac{k-1}{2}}\,\overline{e(mz)} .$$
+
+共轭这一步要小心，不能只把 $e(mz)$ 加个负号了事（“这个 $i$ 的部分你不能加个符号”）：这一步得到的是 $e(-m\bar z)$，它等于
+
+$$e(-m\bar z)=e^{-2\pi i m x}\,e^{-2\pi m y},$$
+
+也就是说 $x$ 方向取负号，而 $y$ 方向必须是衰减的 $e^{-2\pi m y}$，不能变成增长的因子。于是
+
+$$f(z)\overline{g(z)}=\sum_{n,m\ge 1}\rho_f(n)\overline{\rho_g(m)}(nm)^{\frac{k-1}{2}}e^{2\pi i(n-m)x}e^{-2\pi(n+m)y}.$$
+
+$\int_0^1 e^{2\pi i(n-m)x}dx$ 是 $\mathbb R/\mathbb Z$ 上特征函数的正交关系，只在 $n=m$ 时给 $1$，故 $x$ 的积分强制 $m=n$，求和坍缩为
+
+$$\sum_{n\ge 1}\rho_f(n)\overline{\rho_g(n)}\,n^{k-1}e^{-4\pi n y},$$
+
+其中 $e^{-2\pi(n+m)y}\big|_{m=n}=e^{-4\pi n y}$，$(nm)^{(k-1)/2}\big|_{m=n}=n^{k-1}$。截图 2（00:09:44）时中栏正是这一行，下面接 $y^{k}\cdot y^{s-1}=y^{s+k-1}$ 与 $\frac{dy}{y}$。
+
+### 三、对 $y$ 积分：又是指数函数的 Mellin 变换
+
+把求和提出去，只剩
+
+$$\int_0^{\infty}e^{-4\pi ny}\,y^{s+k-1}\,\frac{dy}{y}.$$
+
+代换 $t=4\pi n y$ 立刻得到 $\Gamma(s+k-1)\,(4\pi n)^{-(s+k-1)}$。连同 $n^{k-1}$ 一起，$n$ 的幂次为 $n^{k-1}\cdot n^{-s-k+1}=n^{-s}$，于是
+
+$$\Lambda(s)=\xi(2s)\,\Gamma(s+k-1)\,(4\pi)^{-s-k+1}\sum_{n\ge 1}\frac{\rho_f(n)\overline{\rho_g(n)}}{n^{s}} .$$
+
+### 四、并入 $\xi(2s)$ 后的最终形式
+
+用 $\xi(2s)=\pi^{-s}\Gamma(s)\zeta(2s)$ 换掉 $\xi$，把 $\pi$ 的幂与 $(4\pi)^{-s}$ 合并：由 $4=2^2$ 得 $\pi^{-s}(4\pi)^{-s}=4^{-s}\pi^{-2s}=(2\pi)^{-2s}$，剩下的常数因子单独提出。最终
+
+$$\Lambda(s)=(4\pi)^{-k+1}(2\pi)^{-2s}\,\Gamma(s)\Gamma(s+k-1)\,\zeta(2s)\sum_{n\ge 1}\frac{\rho_f(n)\overline{\rho_g(n)}}{n^{s}} .$$
+
+（口述说的“剩下是 $(2\pi)^{-s}$”，指数实际应为 $-2s$；板书写作 $(4\pi)^{-k+1}(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\zeta(2s)\sum_{n\ge1}\cdots$，与上式一致。）截图 3（00:11:54）时老师指着中栏最下面这一行，上面依次是双层积分、坍缩后的 $n$ 求和以及带 $(4\pi)^{-s-k+1}\Gamma(s+k-1)$ 的中间形式，正好是本段三层推导的记录。
+
+### 小结
+
+$\Lambda(s)$ 被完全算成了“$\Gamma$ 因子 $\times$ $\zeta(2s)$ $\times$ Rankin–Selberg 级数 $\sum\rho_f(n)\overline{\rho_g(n)}n^{-s}$”的乘积形式：解析性质由 $\Gamma$ 与 $\zeta$ 显式给出；而 $\zeta(2s)$ 在 $s=1/2$ 处的极点，正是后面用来提取系数均值的那一项。
 
 ---
 
@@ -585,7 +701,63 @@ Remark
 
 ### 注解
 
-{"annotation_md":"本段把前面积分表示中的 Mellin 变换整理成一个 $L$ 函数：先**定义** Rankin–Selberg $L$ 函数 $L(s,f\\times\\bar g)$ 及其完备化 $\\Lambda(s,f\\times\\bar g)$，再利用已有的 Rankin–Selberg 积分定理，把亚纯延拓、极点位置、函数方程和留数直接转移到这个新的 $L$ 函数上。\n\n记号沿用前文：$f(z)=\\sum a(n)q^n$，$g(z)=\\sum b(n)q^n$ 为 $\\mathrm{SL}_2(\\mathbb Z)$ 上权 $k$ 的尖形式；$\\varphi(y)$ 是 $y^k f(z)\\overline{g(z)}$ 关于 $x$ 的常数项；$\\Lambda(s)=\\xi(2s)\\int_0^\\infty \\varphi(y)\\,y^{s-1}\\,\\frac{dy}{y}$ 是展开（unfolding）得到的积分；$\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ 为完备 zeta 函数。\n\n### 1. 定义：Rankin–Selberg $L$ 函数及其完备化\n\n**有限部分**（字幕“finite part”）：\n$$L(s,f\\times\\bar g)=\\zeta(2s)\\sum_{n\\ge1}\\frac{a(n)\\overline{b(n)}}{n^{s+k-1}}.$$\n它是两组 Fourier 系数逐项相乘后得到的 Dirichlet 级数，再乘上 $\\zeta(2s)$。\n\n**完备化**：再乘上 archimedean 因子，\n$$\\Lambda(s,f\\times\\bar g)=(2\\pi)^{-2s}\\,\\Gamma(s)\\,\\Gamma(s+k-1)\\,L(s,f\\times\\bar g).$$\n字幕中的“二π-sγs”应理解为 $(2\\pi)^{-2s}\\Gamma(s)$。原话“running saddle / ranking symbol / running-cyborg”均指 Rankin–Selberg。\n\n截图 1（00:14:24）中，中间下方黑板第一行写着 “Def $\\Lambda(s,f\\times\\bar g)=\\cdots$”，第二行写着 $L(s,f\\times\\bar g)=\\zeta(2s)\\sum\\frac{a(n)\\overline{b(n)}}{n^{s+k-1}}$。上方几块板是前面做的 Mellin 变换计算。\n\n### 2. 与积分 $\\Lambda(s)$ 只差一个常数\n\n由前面的 Mellin 变换计算：\n$$\\int_0^\\infty \\varphi(y)\\,y^{s-1}\\,\\frac{dy}{y}=(4\\pi)^{-(s+k-1)}\\,\\Gamma(s+k-1)\\sum_{n\\ge1}\\frac{a(n)\\overline{b(n)}}{n^{s+k-1}}.$$\n\n两边乘上 $\\xi(2s)=\\pi^{-s}\\Gamma(s)\\zeta(2s)$，再注意到\n$$\\pi^{-s}(4\\pi)^{-s}=(2\\pi)^{-2s},$$\n即得\n$$\\Lambda(s,f\\times\\bar g)=(4\\pi)^{k-1}\\,\\Lambda(s).$$\n字幕“4πk-1”即 $(4\\pi)^{k-1}$；板书上该式写在 Def 一行的右端。\n\n两者只差一个与 $s$ 无关的常数，所以 $\\Lambda(s)$ 的全部解析性质都可以直接继承过来。\n\n### 3. 定理：解析性质\n\n**定理**　设 $f,g$ 为权 $k$ 的尖形式。则：\n\n1. $\\Lambda(s,f\\times\\bar g)$ 可亚纯延拓到整个复平面 $\\mathbb C$（字幕 “Mammorphic Continuation” 即 meromorphic continuation）。\n2. 它的极点至多出现在 $s=0$ 和 $s=1$，且都是单极点。\n3. 函数方程（FE）：\n$$\\Lambda(s,f\\times\\bar g)=\\Lambda(1-s,f\\times\\bar g).$$\n4. 在 $s=1$ 处：若无极点，留数记为 $0$；若有极点，则\n$$\\operatorname*{Res}_{s=1}\\Lambda(s,f\\times\\bar g)=(4\\pi)^{k-1}\\cdot\\operatorname*{Res}_{s=1}\\Lambda(s),$$\n后者由前面的 Rankin–Selberg 定理给出，与 Petersson 内积 $\\langle f,g\\rangle$ 成正比。字幕“f跟
+上一段的展开（unfolding）把 Petersson 内积与 Eisenstein 级数的积分化成了 $\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi E(z,s)\,d\mu$ 的一个显式表达式。本段做两件事：把这个表达式收拢成一个只依赖 $f,g$ 的对象——完备的 Rankin–Selberg $L$ 函数，然后直接从中（而不是从任何 Euler 乘积）读出它的全部解析性质：延拓、极点、函数方程、留数。字幕里的 “running saddle / ranking symbol / Ramkin-Seib” 都是 Rankin–Selberg，“DQI 级数” 是 Dirichlet 级数，“Mammorphic Continuation” 是 meromorphic continuation，“流数” 是留数（residue），“破” 是 pole。
+
+### 1. 拆成「无穷 place」与「算术」两部分
+
+固定同权 $k$ 的两个尖形式 $f,g\in S_k$，沿用归一化 Fourier 系数 $\rho_f(n)$。上一段的计算给出
+
+$$\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi E(z,s)\,d\mu=(4\pi)^{-(k-1)}(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\,\zeta(2s)\sum_{n\ge1}\rho_f(n)\overline{\rho_g(n)}\,n^{-s}.$$
+
+其中 $\Gamma(s)\Gamma(s+k-1)(2\pi)^{-2s}$ 这一段来自 $\int_0^\infty e^{-4\pi ny}y^{s+k-2}\,dy$ 的 Mellin 变换（代换 $t=4\pi ny$），纯粹是阿基米德（archimedean）因子；剩下的是算术部分。据此定义
+
+$$L(s,f\times g):=\zeta(2s)\sum_{n\ge1}\frac{\rho_f(n)\overline{\rho_g(n)}}{n^{s}},\qquad
+\Lambda(s,f\times g):=(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\,L(s,f\times g).$$
+
+前者是不含无穷 place 的（未完备）Rankin–Selberg $L$ 函数，后者是完备化的版本。要点是：$L(s,f\times g)$ 就是两个 Fourier 系数逐项相乘再做 Dirichlet 级数，再乘上 $\zeta$ 在 $2s$ 处的值；它**不是** Euler 乘积（它是两个自守表示的张量积，不是单个 $L$ 函数），所以下面那些解析性质并不是逐局部因子就能看出来的。
+
+于是上一段的积分表达式可以改写成
+
+$$\Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi E(z,s)\,d\mu=(4\pi)^{-(k-1)}\,\Lambda(s,f\times g),$$
+
+即两者只差常数 $(4\pi)^{-(k-1)}$。这正是课堂上反复强调的那句 “本质上跟这个就差一个常数”：凡是对 $\Lambda(s)$ 成立的解析性质，$\Lambda(s,f\times g)$ 全部继承。
+
+板书对照（截图 1，00:14:24）：中左板下半部被框出的几行就是这个定义——最上一行以 $\Lambda(s,f\times g)=(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)\cdots$ 起头（即 “$2\pi$ 的 $-2s$ 次幂，再乘 $\Gamma(s)$、乘 $\Gamma(s+k-1)$，再接 finite part”，字幕 “二 $\pi$ 减 $s$” 即 $(2\pi)^{-2s}$）；中间一行是上一段的 $\Lambda(s)=\xi(2s)\int\varphi E\,d\mu$ 及其展开；最底下一行单独写着 $L(s,f\times g)=\zeta(2s)\sum_{n\ge1}\rho_f(n)\overline{\rho_g(n)}n^{-s}$。三块黑板的分工是：左边仍在讲展开与 Mellin 变换的中间步骤（上一节内容），中间偏右写定义，最右边的板写函数方程与留数。
+
+### 2. 定理：完备 $L$ 函数的解析性质
+
+对 $f,g\in S_k$，$\Lambda(s,f\times g)$ 满足
+
+1. **延拓**：$\Lambda(s,f\times g)$ 有到整个复平面 $\mathbb C$ 的亚纯延拓；由于 $f,g$ 都是尖形式，$\Lambda(s)$ 那个积分里不会出现 Eisenstein 级数在 $s=1$ 之外的极点，剩下的只有 $s=0$ 与 $s=1$ 两处可能的**一阶极点**，别处全纯。
+2. **函数方程**：$\Lambda(s,f\times g)=\Lambda(1-s,f\times g)$。
+
+第 2 条是“继承”来的：$E(z,s)$ 在 $s\leftrightarrow1-s$ 下互换，配合 $\xi$ 自身的对称性，$\Lambda(s)$ 的两块贡献互换而整体不变；因为 $\Lambda(s,f\times g)$ 只是 $\Lambda(s)$ 乘常数，同一个函数方程原封不动地搬过来。
+
+板书对照（截图 2，00:16:33；截图 3，00:18:29）：这两张里老师站在中间偏右的板前写定理正文，右上方那块板保留了完整的一段 “We have the functional equation $\Lambda(s,f\times g)=\Lambda(1-s,f\times g)$”，下面紧接着是留数与内积的公式。中间板上在定义式 $\Lambda(s,f\times g)=\cdots$ 下面另起一行，写 “$\Lambda(s,f\times g)$ has meromorphic continuation to $\mathbb C$, with possible simple poles at $s=0,1$”——字幕 “Mammorphic Continuation 整个浮平面上（复平面上）” 对应的正是这一行。
+
+### 3. 留数：极点只在 $f,g$ 不正交时出现
+
+$s=1$ 处是 $E(z,s)$ 的极点所在。把 $(4\pi)^{-(k-1)}$ 的常数还原回去：
+
+$$\operatorname*{Res}_{s=1}\Lambda(s,\varphi)=\xi(2)\Big(\operatorname*{Res}_{s=1}E(z,s)\Big)\int_{\Gamma\backslash\mathbb H}\varphi\,d\mu=\xi(2)\,\operatorname*{Res}_{s=1}E(z,s)\cdot\langle f,g\rangle,$$
+
+即
+
+$$\operatorname*{Res}_{s=1}\Lambda(s,f\times g)=(4\pi)^{k-1}\,\xi(2)\operatorname*{Res}_{s=1}E(z,s)\cdot\langle f,g\rangle .$$
+
+系数是显式的绝对常数：在 $d\mu=y^{-2}dx\,dy$、$\langle f,g\rangle=\int y^{k}f\bar g\,d\mu$ 的归一化下，$\xi(2)=\pi/6$、$\operatorname{Res}_{s=1}E(z,s)=3/\pi$（$1/\mathrm{vol}$），合起来给出 $\operatorname*{Res}_{s=1}\Lambda(s,f\times g)=\tfrac12(4\pi)^{k-1}\langle f,g\rangle$。课堂上没有把这个数值常数写死，只写到“留数 $=$ 某个显式常数乘 Petersson 内积 $\langle f,g\rangle$”（字幕 “这个 complete 的 $r$ 减一……其实就会等于……这个 $k-1$……相当于 $f$ 跟 $g$ 做 P 的内积”，其中 “$r$ 减一” 应即 $\operatorname{Res}$）。
+
+结论有两层含义：(a) 因为 $\Lambda(s,f\times g)=(4\pi)^{k-1}\Lambda(s,\varphi)$ 与 $\Lambda(s)$ 只差常数，$s=1$ 的极点存在当且仅当 $\langle f,g\rangle\ne0$——若 $f\perp g$，极点消失、留数为 $0$（字幕 “要么没有 pole 的话就等于 0，如果有的话……”）；(b) 由函数方程，$s=0$ 处留数随之确定（$\operatorname{Res}_{s=0}\Lambda=-\operatorname{Res}_{s=1}\Lambda$），不需要另算。
+
+板书对照（截图 3，00:18:29）：右下方那一块写的是留数的具体表达式，分子处可以辨认出内积记号 $\langle f,g\rangle$，前面的系数由 $\pi$、$\Gamma$ 的幂次组成（板书较密，只能辨出这几个成分）。同一块板的中间两行是 $\Lambda(s,f\times g)$ 的超几何/求和展开式，即上一段常数项 Mellin 变换的结果。
+
+### 4. 两套记号
+
+课堂上最后强调了一件事：讲课中始终有两套对象并行——**不含**无穷 place 的 $L(s,f\times g)=\zeta(2s)\sum\rho_f(n)\overline{\rho_g(n)}n^{-s}$，和**加上**无穷 place 的完备版本 $\Lambda(s,f\times g)$。前者是纯算术的 Dirichlet 级数（系数清楚但解析性质不清楚），后者解析性质一目了然（但带有 $\Gamma$ 因子）。两者只差一个已知常数与阿基米德因子，所以讨论解析性质时永远用 $\Lambda$，讨论系数均值/Perron 公式时永远用 $L$。
+
+### 小结
+
+这一段的产出是两个串联的定理：展开技巧给出 $\Lambda(s)=(4\pi)^{-(k-1)}\Lambda(s,f\times g)$，于是 Rankin–Selberg $L$ 函数自动获得亚纯延拓、仅在 $s=0,1$ 可能一阶极点、函数方程 $s\leftrightarrow1-s$、以及 $s=1$ 处留数等于常数乘 Petersson 内积。“方法”（方法的名字叫 Rankin–Selberg 方法）的 trigger 是 unfolding，但真正的收获是：对**两个**尖形式也能造出系数明确、解析性质明确的 $L$ 函数，而不只是对单个自守形式。老师在 00:19:19 起句的 “Remark” 是下一段的引子。
 
 ---
 
@@ -729,7 +901,50 @@ f是f跟g
 
 ### 注解
 
-{"annotation_md": "### 本段要解决的问题\n\n前面已经对同一权 $k$ 的两个尖形式 $f,g\\in S_k$ 做了 Rankin–Selberg 方法：把 $\\varphi(z)=y^k f(z)\\overline{g(z)}$ 与非全纯 Eisenstein 级数 $E(z,s)$ 一起在基本区域上积分，展开（unfolding）后得到 $L(f\\times g,s)$ 的积分表示、亚纯延拓和函数方程。本段补充三点：\n\n1. $f,g$ 权不同时怎么做；\n2. 推广到 $\\mathrm{GL}_m\\times\\mathrm{GL}_n$，特例是用 Dirichlet 特征做扭；\n3. $s=1$ 处有没有极点，由 $\\langle f,g\\rangle$ 决定。\n\n**板书情况。** 三张截图中，左、中两块黑板是前面已写好的推导，本段没有改动。\n\n- 左块：$L(f\\times g,s)=\\sum a_nb_n n^{-s}$、$\\varphi(z)=y^k f\\bar g$ 以及展开计算。\n- 中块：定义 $\\Lambda(f\\times g,s)$；定理称它亚纯延拓，$s=1$ 处至多有极点，并满足函数方程 $\\Lambda(f\\times g,s)=\\Lambda(f\\times g,1-s)$。\n- 右块：证明思路 $\\int\\varphi(z)E(z,s)\\,d\\mu$，以及 $\\mathrm{Res}_{s=1}\\Lambda(f\\times g,s)$ 与 $\\langle f,g\\rangle$ 成正比；下面一行写 \"Rmk: $f\\in S_k,\\ g\\in S_l$\"（截图较模糊，按上下文辨认）。\n- 截图 2 中，Rmk 下方补写了 $L(f\\times g)$；截图 3 中又补写了 $\\mathrm{GL}_m\\times\\mathrm{GL}_n$。这正是本段口头讲的两条推广。\n\n### 1. 权不同的情形：$f\\in S_k,\\ g\\in S_l$\n\n教科书和 Maass 形式的情形通常只处理同权（Maass 形式一般都取权 $0$）。但全纯情形下，不同权同样可以做 Rankin–Selberg，仍能得到 $L(f\\times g,s)$ 的积分表示。\n\n口头提到的例子是 triple product（三个形式的乘积），可以理解为把 Rankin–Selberg 做一次之后再做一次，其中各形式的权都可以变。原话“做周周比较次的话”听不清，大意应是“做相关研究的话”。\n\n**关键：Eisenstein 级数要与被积函数的权相配。** 引入归一化\n$$F(z)=y^{k/2}f(z),\\qquad F(\\gamma z)=\\Big(\\tfrac{cz+d}{|cz+d|}\\Big)^{k}F(z),$$\n对 $g$ 同样定义 $G(z)=y^{l/2}g(z)$。\n\n- **同权情形。** $\\varphi=F\\bar G$ 是 $\\Gamma$-不变的，相当于权 $0$。所以展开时选用的是权 $0$ 的非全纯 Eisenstein 级数 $E(z,s)=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\mathrm{Im}(\\gamma z)^s$。\n- **不同权情形。** $F\\bar G$ 带有权 $k-l$ 的自守因子。取共轭的效果“相当于把 $g$ 变成权 $-l$ 的东西”。\n- **因此要配对应权的 Eisenstein 级数。** 需要换成权为 $\\pm(k-l)$ 的 Eisenstein 级数\n$$E_{m}(z,s)=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\Big(\\tfrac{cz+d}{|cz+d|}\\Big)^{-m}\\,\\mathrm{Im}(\\gamma z)^s,$$\n使三者乘积整体是 $\\Gamma$-不变（权 $0$）的。\n\n这样做的原因是：在基本区域 $\\mathcal F$ 上的 Petersson 型积分，至少要与基本区域的选取无关，所以被积函数必须是自守的（原话“自首”）。Eisenstein 级数的作用正是与 $F\\bar G$ “配”成权 $0$。\n\n同理，取不取共轭 bar 并不本质：也可以用 $FG$（权 $k+l$）配权 $-(k+l)$ 的 Eisenstein 级数。细节课上未展开。\n\n### 2. 推广：$\\mathrm{GL}_m\\times\\mathrm{GL}_n$ Rankin–Selberg\n\n前面讲的是 $\\mathrm{GL}_2\\times\\mathrm{GL}_2$。对高阶群 $\\mathrm{GL}_n$ 上的自守形式，可以对任意正整数 $m,n$ 做 $\\mathrm{GL}_m\\times\\mathrm{GL}_n$ 的 Rankin–Selberg 积分，只是技术上复杂得多。\n\n**最简单的例子：$\\mathrm{GL}_2\\times\\mathrm{GL}_1$。** 按 Tate 论文（原话 “Technosynthesis”，应为 Tate's thesis）的观点，$\\mathrm{GL}_1$ 上的自守形式就是 Dirichlet 特征（更一般是 Hecke 特征）$\\chi$。用 $\\chi$ 去扭一个形式 $f=\\sum a_n n^{(k-1)/2}e(nz)$，得到扭 $L$ 函数\n$$L(f\\otimes\\chi,s)=\\sum_{n\\ge1}\\frac{a_n\\chi(n)}{n^s},$$\n它也可以用同样的积分方法研究。\n\n### 3. 极点判据：$s=1$ 处的极点由正交性决定\n\n回到同权 $f,g\\in S_k$。由右侧板书的留数公式\n$$\\mathrm{Res}_{s=1}\\Lambda(f\\times g,s)=c\\cdot\\langle f,g\\rangle\\qquad(c\\neq0\\text{ 为常数})$$\n立即得到（原话“S在E处”即 $s=1$ 处，“pool”即 pole）：\n\n- 若 $\\langle f,g\\rangle=0$（$f,g$ 正交），则 $\\Lambda(f\\times g,s)$ 在 $s=1$ 处无极点，是整函数（原话“全存”应为“全纯/整”）。\n- 若 $\\langle f,g\\rangle\\neq0$，则留数非零，$s=1$ 是单极点。\n\n典型应用是 $g=f$：此时 $\\langle f,f\\rangle>0$，于是 $L(f\\times\\bar f,s)=\\sum|a_n|^2n^{-s}$ 在 $s=1$ 处有单极点。这回答了左块板书上的 “Question: $\\sum |a_n|^2/n^s$”。\n\n### 小结\n\nRankin–Selberg 方法的核心
+上一段在 $k=l$ 的对称情形下把 $\Lambda(s,f\times g)$ 完整算到了底。本段把这套做法向两个方向放宽——允许 $f,g$ 权不同、允许群从 $\mathrm{GL}_2\times\mathrm{GL}_2$ 升到 $\mathrm{GL}_M\times\mathrm{GL}_N$——最后把结论收拢成一条判据：$s=1$ 处有没有极点，由 $\langle f,g\rangle$ 是否为零决定。
+
+### 一、$f$ 与 $g$ 权不同时，$L$ 函数照样存在
+
+一般教材只写同权的情形；Maass 形式（字幕作 “massform”）那里权取 0，所以怎么换都是同一个权，问题显示不出来。全纯情形则不然：$f\in S_k$、$g\in S_l$，$k\ne l$ 完全可以做，字幕说“取不取 bar 也无所谓”，道理是——
+
+对权 $l$ 的 $g$ 取共轭，自守因子变成 $(c\bar z+d)^l$，即 $\bar g$ 等价于一个权 $-l$ 的对象（原话“取 bar 以后……有点像 weight 是负 $l$ 的”）。于是 $f\bar g$ 的“净权”是 $k-l$。取 $\varphi$ 相当于 $f$ 乘 $\bar g$（字幕“这个费相当于是 F 乘 G bar”，即 $\varphi\sim f\bar g$），乘上 $y^{(k+l)/2}$ 之后
+
+$$
+\varphi(z)=y^{\frac{k+l}{2}}f(z)\overline{g(z)},\qquad
+\varphi(\gamma z)=\Bigl(\frac{cz+d}{\overline{cz+d}}\Bigr)^{\frac{k-l}{2}}\varphi(z),\quad \gamma=\begin{pmatrix}a&b\\ c&d\end{pmatrix}\in\Gamma .
+$$
+
+$k=l$ 时这个因子是 $1$，$\varphi$ 自守，正是上一段的情形；$k\ne l$ 时因子是模 $1$ 的酉特征，$\varphi$ 不再自守。
+
+这个差别全部落在 unfolding 那一步对 Eisenstein 级数的选取上（老师说“我故意没擦掉”，指的就是中板上那一串常数项计算）：上一段 $\varphi$ 权为 $0$，配的是权 $0$ 的非全纯级数 $E(z,s)$；现在必须配权 $l-k$ 的（非全纯）Eisenstein 级数，让两边自守因子相乘相消、总权为 $0$。判据就是老师反复强调的那句：在基本区域上积分要不依赖于基本区域的选取，所以乘起来的东西必须是自守的，两个因子必须是“配”的（原话“要是一个自首的”“要一个配的东西”，即自守、配对）。至于 $\Gamma$ 因子随之怎么变、收敛范围如何，本段明确跳过（“细的我就不说了”）；可以肯定的是 $L$ 级数仍是 $\sum\rho_f(n)\overline{\rho_g(n)}\,n^{-s}$ 的形状，而 archimedean 因子不再是 $\Gamma(s)\Gamma(s+k-1)$。
+
+### 二、$s=1$ 的极点判据
+
+沿用上一段的恒等式与 $s=1$ 处留数 $=$ 显式常数 $\times\langle f,g\rangle$，立刻读出：
+
+$$
+\Lambda(s,f\times g)\ \text{在}\ s=1\ \text{全纯}\iff \langle f,g\rangle=0;\qquad
+\langle f,g\rangle\ne 0\ \Longrightarrow\ s=1\ \text{为单极点}.
+$$
+
+（字幕“有没有 pool”即 pole，“全存的”即全纯的，“simple pool”即 simple pole。）这条判据的分量在于它把两类完全不同的东西等了起来：一边是纯解析的极点，一边是纯几何的 Petersson 内积（一般情形下应理解为“两个自守表示是否同构”的那种配对，权不等时细处略去）。它也正是后续文章能用 Rankin–Selberg 方法去估计内积的原因——留数、从而 $L$ 函数的解析行为，读得出内积的大小。顺带一个推论：$k\ne l$ 时两个表示不可能是同一个，留数必为 $0$，$s=1$ 处不会出极点。
+
+### 三、推广到高阶群
+
+这套机器不限于 $\mathrm{GL}_2\times\mathrm{GL}_2$：对任意 $\mathrm{GL}_M\times\mathrm{GL}_N$ 都有相应的 Rankin–Selberg 卷积，unfolding 的模板一模一样——取 $\varphi$ 为两个高维自守形式的乘积（按上面的规则把权配成 $0$），对 $\mathrm{GL}_N$ 的 Eisenstein 级数展开，用极大抛物子群的常数项与 $\mathrm{GL}$ 的唯一性把积分算成 Euler 乘积。
+
+两个值得记住的例子：
+
+- **Twist by $\mathrm{GL}_1$**：$\mathrm{GL}_1$ 的自守表示就是 Hecke 特征（idèle 类特征；字幕“Technosynthesis”疑为 “Tate's thesis”/“Hecke 特征”的听误）。把一个形式与一个特征 twist，得到的是 $\mathrm{GL}_2\times\mathrm{GL}_1$ 的卷积，即 twisted $L$ 函数 $L(s,f\times\chi)=\sum\rho_f(n)\chi(n)n^{-s}$，同样由这套 unfolding 给出，$\Gamma$ 因子相应调整。
+- **Triple product**：三个形式的情形，做一次 RS 得到二重卷积，再对第三个做一次即可；而且每一步的权都可以不同，所以“做了以后再做一次”是把 $M,N$ 逐步推高的通用手段。
+
+字幕交代得很清楚：这套理论对任何正整数 $M$（原话“$Mn$ 是一个正整数”）都成立，代价是复杂度——具体做起来“可以想象的肯定很复杂”，本段不再展开。
+
+### 板书说明
+
+三张截图（00:20:26、00:21:47、00:23:01）里黑板内容完全一致，都还是上一节的板书：左板是 $f,g$ 的 Fourier 系数与卷积级数，中板是 $\Lambda(s,f\times g)$ 的常数项计算（$\Gamma$ 因子、$(4\pi)^{-k+1}$、$\zeta(2s)$ 那一路），右板是 “We have the functional equation” 与 $E(z,s)$ 的积分表示、以及把 $s=1$ 留数与 $\langle f,g\rangle$ 联系起来的式子。老师“故意没擦掉”正是要指着它讲：截图 1、2 中他站在右板前，讲的就是权配对不当时那一串计算会在哪一步失效；截图 3 讲到正交性与极点时，指的仍是右板那个留数公式。本段没有新增板书。
+
+**小结**：weight 可以不等——代价是把 Eisenstein 级数的权按 $l-k$ 配好，保证被积函数自守；群可以升到 $\mathrm{GL}_M\times\mathrm{GL}_N$，unfolding 的骨架不动；而整段理论的落点是那条判据：$s=1$ 的留数正比于内积，正交则全纯，不正交则单极点。
 
 ---
 
@@ -1423,7 +1638,62 @@ OK
 
 ### 注解
 
-{"annotation_md":"本段开始证明定理 2，即 $\\sum_{n\\le X}\\lambda_{f\\times\\bar f}(n)=a_fX+O(X^{3/5+\\varepsilon})$。由定理 2 推出定理 1 的部分已在前文完成，这里只做两步准备：先用**二分（dyadic）分解**把求和范围缩到 $n\\asymp X$；再把尖锐截断 $\\mathbf 1_{(X/2,X]}(n)$ 换成**光滑权函数**，并控制替换带来的误差。按讲者的说法，这部分只讲思路，不追求最严格的写法。\n\n（字幕中“球核”是“求和”，“f8”是 $\\bar f$，“光网线数”是“光滑函数”，“Python 公式 / Plan 公式”是 Perron 公式，“Running Cyborg / 拉曼努金猜想”是 Ramanujan 猜想，“Dreambound / 德林的磅”是 Deligne bound。）\n\n### 1. 二分区间分解\n\n把 $[1,X]$ 切成二进区间：\n$$\\sum_{n\\le X}\\lambda_{f\\times\\bar f}(n)=\\sum_{j\\ge 0}\\ \\sum_{X/2^{j+1}<n\\le X/2^{j}}\\lambda_{f\\times\\bar f}(n).$$\n当 $X/2^j<1$ 时内层和为空，所以实际上 $j\\le \\log_2 X$。\n\n于是只需证明对任意 $X$ 都有下面的**目标（Aim）**：\n$$\\sum_{X/2<n\\le X}\\lambda_{f\\times\\bar f}(n)=a_f\\,\\frac X2+O\\big(X^{3/5+\\varepsilon}\\big).$$\n\n把 $X$ 换成 $X/2^j$ 代入，再对 $j$ 求和：\n- 主项是 $a_f\\frac X2\\sum_{j\\ge0}2^{-j}=a_fX$；\n- 余项是 $X^{3/5+\\varepsilon}\\sum_{j}2^{-j(3/5+\\varepsilon)}\\ll X^{3/5+\\varepsilon}$。\n\n两个级数都是公比小于 1 的几何级数，绝对收敛，所以余项不会被放大。\n\n**板书（截图 1、2）**：中间板下半部写着 “Pf of Thm 2.”，下面是双重和 $\\sum=\\sum_{j\\ge0}\\sum_{X/2^{j+1}<n\\le X/2^j}$，再下面一行以 “Aim.” 开头，写的就是上面的目标式，板书上主项常数记作 $c$。\n\n### 2. 光滑化（smoothing）\n\n现在 $n$ 都在 $(X/2,X]$ 里，大小相当。下一步是把尖锐截断换成光滑截断：\n$$\\sum_{X/2<n\\le X}\\lambda_{f\\times\\bar f}(n)\\ \\longrightarrow\\ \\sum_{n}\\lambda_{f\\times\\bar f}(n)\\,W\\!\\Big(\\frac nX\\Big).$$\n讲者说这一步本质上和 Perron 公式的作用差不多，只是为了不额外引入 Perron 公式才改用光滑化来讲。\n\n**权函数 $W$ 的取法**：引入参数 $Y$（字幕“仓量”应为“参量”），满足 $1\\le Y\\le X$。要求：\n- 在 $[\\tfrac12,1]$ 上 $W\\equiv1$；\n- $W$ 光滑，支撑在 $[\\tfrac12-\\tfrac YX,\\ 1+\\tfrac YX]$ 内，在两端各用长度约 $Y/X$ 的过渡段光滑地降到 0；\n- 导数不能太大（字幕“太豪放”），典型要求是 $W^{(k)}(u)\\ll_k (X/Y)^k$。这是过渡段长度为 $Y/X$ 时能做到的最佳量级。\n\n也就是说，$W$ 与特征函数 $\\mathbf 1_{[1/2,1]}$ 只在头尾宽度约 $Y/X$ 的地方不同。\n\n具体构造讲者没有写出。参考文献：Iwaniec 的 *Lectures on the Riemann Zeta Function*（AMS，2014）附录；泛函分析教材中也有，字幕说是“张文庆老师”的书，可能指张恭庆《泛函分析》。\n\n**板书（截图 2、3）**：中间板右下写着 “Smoothing”，下面是 $\\sum_{X/2<n\\le X}\\lambda_{f\\times\\bar f}(n)=\\sum\\lambda_{f\\times\\bar f}(n)W(n/X)+O(\\cdots)$，以及 $W(u)$ 与 $\\mathbf 1_{[1/2,1]}$ 的对比。截图 3 中还画了 $W$ 的图像：中间平台为 1，两端光滑下降，端点处标着 $\\tfrac12\\pm\\tfrac YX$、$1\\pm\\tfrac YX$ 一类的刻度。截图 3 时讲者正在右侧板书写新内容（$\\lambda_{f\\times\\bar f}(n)=\\sum\\cdots$ 的展开式），与这里的误差估计对应。\n\n### 3. 控制光滑化误差的两种办法\n\n**办法一：利用非负性两边夹（无条件）。**\n由 $\\lambda_{f\\times\\bar f}(n)=\\sum_{l^2m=n}|\\rho_f(m)|^2\\ge0$ 可知序列非负。再取一个缩小版的权函数 $W_-$：它在 $[\\tfrac12+\\tfrac YX,\\,1-\\tfrac YX]$ 上等于 1，支撑在 $[\\tfrac12,1]$ 内。原来的 $W$ 记为 $W_+$。于是\n$$\\sum_n\\lambda_{f\\times\\bar f}(n)W_-\\!\\Big(\\frac nX\\Big)\\le\\sum_{X/2<n\\le X}\\lambda_{f\\times\\bar f}(n)\\le\\sum_n\\lambda_{f\\times\\bar f}(n)W_+\\!\\Big(\\frac nX\\Big).$$\n讲者在板上用白色、蓝色两条曲线分别画出这两个函数。只要两边的光滑和算出相同的渐近主项，中间的尖锐和就有同一渐近公式，误差是两边余项之差。这个办法不需要关于单个系数大小的任何信息。\n\n**办法二：利用 Ramanujan–Petersson 猜想 / Deligne 界。**\n若有 $\\rho_f(n)\\ll n^{\\varepsilon}$，则\n$$\\lambda_{f\\times\\bar f}(n)=\\sum_{l^2m=n}|\\rho_f(m)|^2\\ll n^{\\varepsilon}.$$\n这里因
+本段开始证明定理 2：
+$$\sum_{n\le X}\lambda_{f\times\bar f}(n)=a_fX+O(X^{3/5+\varepsilon}).$$
+证明分两步预处理：先用**二分（dyadic）分解**把问题化到 $n\asymp X$ 的单个区间；再用**光滑截断**把区间的示性函数换成光滑权函数 $W(n/X)$，并控制替换带来的误差。这两步之后，问题就变成研究一个光滑和的渐近式。本段只讲证明的思路，不追求最严格的写法。
+
+### 1. 二分区间分解
+
+截图 1 中间一块板书下半部分写着 “Pf of Thm 2”，把求和按二进区间拆开：
+$$\sum_{n\le X}\lambda_{f\times\bar f}(n)=\sum_{j\ge 0}\ \sum_{X/2^{j+1}<n\le X/2^{j}}\lambda_{f\times\bar f}(n).$$
+由于 $n\ge1$，实际上只有 $j\le\log_2X$ 的项非零。下面写着目标（Aim）：
+$$\sum_{X/2<n\le X}\lambda_{f\times\bar f}(n)=c\,X+O(X^{3/5+\varepsilon}),\qquad c=\tfrac{a_f}{2}.$$
+字幕里说的 “$c$ 乘上 $\tfrac{X}{2}$” 指的就是主项 $a_f\cdot\tfrac X2$，即区间长度乘以平均值 $a_f$。
+
+为什么只需证这个单区间版本：把它用于每个 $X/2^j$，
+- 主项相加得 $\sum_j a_f\dfrac{X}{2^{j+1}}=a_fX$；
+- 余项相加得 $\sum_j (X/2^j)^{3/5+\varepsilon}=X^{3/5+\varepsilon}\sum_j 2^{-j(3/5+\varepsilon)}\ll X^{3/5+\varepsilon}$。这是公比小于 $1$ 的几何级数，绝对收敛，所以余项阶不变。
+
+这样，所有 $n$ 都被限制在“基本一样大”的范围 $X/2<n\le X$ 内。
+
+### 2. 光滑化（smoothing）
+
+直接用区间的示性函数截断求和，在后续分析中不方便。这里不引入 Perron 公式（字幕误作“Python公式 / Plan公式”），而是改用光滑截断。两者本质上作用相同。截图 2 中间下块板书标题为 “Smoothing”，写的是
+$$\sum_{X/2<n\le X}\lambda_{f\times\bar f}(n)\ \rightsquigarrow\ \sum_{n}\lambda_{f\times\bar f}(n)\,W\!\left(\frac nX\right).$$
+
+权函数 $W(u)$ 的要求：
+- $W$ 光滑，用来逼近 $\mathbf 1_{[1/2,1]}(u)$；
+- 在 $[1/2,1]$ 上 $W\equiv1$，只在两端各多出长度为 $Y/X$ 的过渡段，从 $1$ 光滑地降到 $0$；
+- 支集在 $[\tfrac12-\tfrac YX,\ 1+\tfrac YX]$ 内，其中 $Y$ 是待定参数（字幕“仓量”应为“参量”），$Y<X$；
+- 导数不能太大，大致满足 $W^{(j)}\ll (X/Y)^j$。这是“最佳逼近”的含义：既贴近示性函数，导数又不过分大。
+
+板书上画出了 $W$ 的梯形状图像，两端标有 $\tfrac12-\tfrac YX$ 与 $1+\tfrac YX$。这类光滑函数的标准构造可参考：Iwaniec 关于 Riemann zeta 函数的小册子（2014）的附录；张恭庆《泛函分析》（字幕作“张文庆老师放行分析书”）中也有。
+
+### 3. 替换的误差控制：两种办法
+
+截图 3 的板书写成
+$$\sum_{X/2<n\le X}\lambda_{f\times\bar f}(n)=\sum_n\lambda_{f\times\bar f}(n)W\!\left(\frac nX\right)+O(\cdots),$$
+下方的图里画了两个光滑函数。
+
+**办法一：非负性夹逼。** 由于
+$$\lambda_{f\times\bar f}(n)=\sum_{l^2m=n}|\rho_f(m)|^2\ge0,$$
+可以取两个光滑权：
+- $W_+$：在 $[\tfrac12,1]$ 上恒为 $1$，向外伸出 $Y/X$；
+- $W_-$：只在缩小的区间 $[\tfrac12+\tfrac YX,\ 1-\tfrac YX]$ 上恒为 $1$，支集含于 $[\tfrac12,1]$。
+
+板书上用蓝、白两种颜色区分这两个函数。由非负性得
+$$\sum_n\lambda(n)W_-(n/X)\ \le\ \sum_{X/2<n\le X}\lambda(n)\ \le\ \sum_n\lambda(n)W_+(n/X).$$
+若上、下两个光滑和有相同的渐近公式，被夹的锐截断和也就有同一渐近公式。
+
+**办法二：Deligne 界（Ramanujan 猜想）。** 截图 3 右侧板书写着 $\lambda_{f\times\bar f}(n)=\sum_{l^2m=n}|\rho_f(m)|^2$。由 Deligne 证明的 Ramanujan 猜想（字幕作“德令的磅 / Dreambound”，即 Deligne bound），$|\rho_f(m)|\ll m^{\varepsilon}$，因此
+$$\lambda_{f\times\bar f}(n)\ll n^{\varepsilon}.$$
+$W(n/X)$ 与示性函数只在 $n$ 落入 $X/2$ 和 $X$ 附近、长度约为 $Y$ 的两段内才不相等。所以任取满足上述条件的一个 $W$，就有
+$$\sum_{X/2<n\le X}\lambda(n)=\sum_n\lambda(n)W\!\left(\frac nX\right)+O\big(YX^{\varepsilon}\big).$$
+字幕“$Y$ 的 $1+\varepsilon$”应理解为误差 $\ll Y^{1+\varepsilon}$ 或 $YX^\varepsilon$；在 $Y\le X$ 时这两种写法同阶意义一致。
+
+### 小结
+
+通过二分分解与光滑截断，定理 2 化为：对光滑和 $\sum_n\lambda_{f\times\bar f}(n)W(n/X)$ 求渐近式，外加一个长度约为 $Y$ 的尾巴误差。参数 $Y$ 留待之后与光滑和的余项平衡选取，这正是指数 $3/5$ 的来源。
 
 ---
 
@@ -1866,7 +2136,53 @@ a是任何大于0的一个数
 
 ### 注解
 
-{"annotation_md":"本段讨论一个带光滑权的 Mellin 型积分：先把权函数 $w$ 的解析性质列清楚，即导数大小和导数的支集；再由反复分部积分得到 Mellin 变换 $\\tilde w(s)$ 在 $|\\operatorname{Im}s|$ 大时的快速衰减；最后据此确定积分里真正起作用的 $t$ 的范围。\n\n### 关于把围道移到哪里的一点说明\n\n讲正题之前先补充一点。处理 $L$ 函数积分，常见做法是把围道移到临界线 $\\operatorname{Re}s=\\tfrac12$，再利用这条线上的特殊性质。本课后面的论证不这样做，而是直接把围道移到 $\\operatorname{Re}s<0$ 的区域，再用函数方程把它变回 $\\operatorname{Re}s>1$ 一侧。字幕中的“二行数亚图解”大概指与此相关的某个课题，原话听不清，这里不展开。\n\n### 要估计的积分\n\n定义\n$$I(x)=\\int_{\\mathbb R} L(\\sigma+it,f\\times\\bar f)\\,x^{\\sigma+it}\\,\\tilde w(\\sigma+it)\\,dt .$$\n\n- 截图 1（00:49:02）中，左下黑板正在写 $I(x)=\\int_{\\mathbb R} L(\\cdots,f\\times\\bar f)\\,x^{it}\\cdots$。\n- 字幕说权函数部分是“$w$ 的负 $y$ 加 $it$”。按前文“移到小于 0 的部分”的说法，实部取在 $\\operatorname{Re}s<0$ 一侧，例如 $\\sigma=-\\varepsilon$。具体实部以板书为准，这里记作 $\\sigma$。\n- 字幕把“绝对值”说成了“绝子值”。目标是给 $|I(x)|$ 一个上界，为此需要两方面的信息：$L(s,f\\times\\bar f)$ 的增长，以及 $\\tilde w$ 的衰减。本段只处理后者。\n\n### 权函数 $w$ 的性质\n\n**Mellin 变换。** 定义\n$$\\tilde w(s)=\\int_0^\\infty w(u)\\,u^{s}\\,\\frac{du}{u}.$$\n这对应截图 2、3 左上黑板上的 $\\tilde W(s)=\\int_0^\\infty w(u)u^s\\frac{du}{u}$。\n\n**参数 $y$ 的取法。** 最终要证的余项是 $x^{3/5+\\varepsilon}$，而截断带来的误差约为 $y^{1}$，所以最后会取 $y\\approx x^{3/5}$。目前只先假设 $y$ 落在大约 $x^{1/2}$ 与 $x^{1-\\varepsilon}$ 之间。原话“$x$ 的一减一平方次方到二分之一次方”听不清，这是按上下文推断的范围。\n\n**$w$ 的形状。** 前面已画过示意图：$w$ 在一个固定区间上恒为 $1$，在两端各用长度约 $y/x$ 的过渡段光滑地降到 $0$，过渡段的斜率约为 $x/y$。本段需要的是下面三条性质，$w$ 的具体形式不需要。\n\n1. **导数界。** 对任意 $j\\ge0$，\n$$w^{(j)}(u)\\ll_j \\Big(\\frac{x}{y}\\Big)^{j}.$$\n 截图 2 中板书写作 $w^{(j)}(u)\\ll(\\tfrac{x}{y})^j$。\n2. **$w$ 的支集。** $\\operatorname{supp}w$ 包含在一个固定区间内（字幕说“$1/3$ 到 $2$”，截图 2 板书第三行为 $\\operatorname{supp}w\\subset(\\cdot,\\cdot)$）。因此在支集上 $u\\asymp1$。\n3. **导数的支集很短。** 当 $j\\ge1$ 时，$w$ 在中间区间上是常数（“它是示性函数”，字幕说成“式性函数中”），所以导数在那里为 $0$。$w^{(j)}$ 只在两个过渡段上非零，例如\n$$\\operatorname{supp}w^{(j)}\\subset\\Big[\\tfrac12-\\tfrac yx,\\ \\tfrac12+\\tfrac yx\\Big]\\cup(\\text{另一端点附近类似的区间}),$$\n 总长度 $\\ll y/x$。截图 3 左下第一行写的是 $\\operatorname{supp}w^{(j)}\\subset[\\cdots-\\tfrac yx,\\cdots+\\tfrac yx]$。端点可以取得略有不同，本质只在于导数支集长度约为 $y/x$。\n\n关于导数界，有一点要注意：过渡段的斜率约为 $x/y$，但不能把 $w$ 当成线性函数。每多求一次导，大小就再乘一个 $x/y$，于是得到 $(x/y)^j$。\n\n### 分部积分得到 $\\tilde w$ 的衰减\n\n把 $u^{s}$ 写成 $d\\big(u^{s}/s\\big)$ 的形式，然后分部积分。每做一次，就把一次导数转移到 $w$ 上，同时分母上多出一个关于 $s$ 的一次因子。做 $m$ 次后得到\n$$\\tilde w(s)=\\frac{(-1)^m}{s(s+1)\\cdots(s+m-1)}\\int_0^\\infty w^{(m)}(u)\\,u^{s+m}\\,\\frac{du}{u}.$$\n\n边界项为零，因为 $w$ 有紧支集。\n\n再代入上面的性质：$w^{(m)}$ 的大小 $\\ll (x/y)^m$，积分区间长度 $\\ll y/x$，且 $u\\asymp1$。于是对 $|s|\\ge1$ 有\n$$\\tilde w(s)\\ll_{m,\\sigma}\\frac{y}{x}\\Big(\\frac{x}{y\\,|s|}\\Big)^{m}\\qquad(m\\ge1).$$\n截图 3 中写作 $\\Rightarrow\\ \\tilde W(s)\\ll\\cdots/|s|^m$。\n\n字幕里说的是“$m-1$ 次 / $m$ 次分部积分”，讲者也表示指数细节可能有出入，但不影响结论。\n\n### 有效积分范围\n\n**推论。** 若\n$$|s|\\ \\ge\\ \\frac{x}{y}\\,x^{\\varepsilon},$$\n则括号中的比值 $\\le x^{-\\varepsilon}$。取 $m$ 足够大，就得到对任意 $A>0$，\n$$\\tilde w(s)\\ll_A x^{-A}.$$\n\n- 字幕里的“$x$ 的 $y$ 次方”应为 $x^{\\varepsilon}$。\n- 截图 3 左下第三行写的是在 $|s|\\
+这一段处理上一段留下的余项积分（Re $s=-\tfrac12$ 线上的积分）。要估计它，需要两方面的信息：$L(s,f\times\bar f)$ 在这条线上的增长，以及光滑权 $W$ 的 Mellin 变换 $\widetilde W(s)$ 在这条线上的衰减。本段只讨论后者，结论是：由于 $W$ 的导数界，积分在 $t$ 方向上实际只需考虑 $|t|\lesssim X^{1+\varepsilon}/Y$ 这一段。
+
+### 为什么移到 Re $s<0$ 而不是 Re $s=1/2$
+
+更常见的做法是把积分线移到临界线 Re $s=\tfrac12$，再利用临界线上 $L$ 函数的特殊性质（例如矩估计、亚凸界）。这里采取另一种做法：直接移到 Re $s<0$ 的区域（取 Re $s=-\tfrac12$），然后用函数方程 $\Lambda(s,f\times g)=\Lambda(1-s,f\times g)$ 把 $L(-\tfrac12+it)$ 转回到 Re $=\tfrac32$ 一侧。在那一侧，Dirichlet 级数绝对收敛。对本课程的目标而言，这样做更直接。$L$ 函数的亚凸性（字幕中的“二行数亚图解”应为“L 函数亚凸界”）课上不展开。
+
+### 余项积分的定义
+
+截图 1（00:49:02）左下方的板书写的是
+$$I(X)=\int_{\mathbb R} L\!\left(-\tfrac12+it,\ f\times\bar f\right)X^{it}\,\widetilde W\!\left(-\tfrac12+it\right)dt .$$
+上一段得到的余项正是 $X^{-1/2}I(X)$（相差常数 $1/2\pi$），字幕中的“$w$ 的负 $y$ 加 $it$”是 $\widetilde W(-\tfrac12+it)$。我们要给 $|I(X)|$ 一个上界。
+
+### 权函数 $W$ 的解析性质
+
+沿用 $\widetilde W(s)=\int_0^\infty W(u)u^s\,\frac{du}{u}$。$W$ 的具体形式不需要，只用到下面三条性质。截图 2（00:51:34）左上方板书列出了前两条，截图 3（00:53:53）补上了第三条。
+
+1. **导数界**：对一切 $j\ge0$，
+$$W^{(j)}(u)\ll_j \left(\frac{X}{Y}\right)^j .$$
+   过渡段的斜率约为 $X/Y$。每求一次导，量级就再乘一个 $X/Y$，不能当作线性函数处理。
+2. **支撑**：$\operatorname{supp}W\subset(\tfrac13,2)$（字幕“1 3 到 2”）。具体常数无关紧要，只要是固定的有界区间、远离 $0$ 即可。
+3. **导数的支撑很短**：对 $j\ge1$，
+$$\operatorname{supp}W^{(j)}\subset\Big[\tfrac12-\tfrac YX,\ \tfrac12\Big]\cup\Big[1,\ 1+\tfrac YX\Big].$$
+   原因是 $W$ 在 $[\tfrac12,1]$ 上恒为 $1$，导数为 $0$；在两段过渡区以外 $W$ 恒为 $0$。口头上一度写成 $[\tfrac12-\tfrac YX,\tfrac12+\tfrac YX]$，随后改写成上式，本质相同。支撑总长度 $\asymp Y/X$（字幕说“$x$ 除以 $y$ 的 size”，应为 $Y/X$）。
+
+**参数范围**：目标余项是 $X^{3/5}$，而光滑化误差为 $O(YX^\varepsilon)$，所以最终会取 $Y\approx X^{3/5}$。目前先只假设 $X^{1/2}\le Y\le X^{1-\varepsilon}$（字幕“$x$ 的一减一平方次方”应为 $X^{1-\varepsilon}$）。
+
+### 反复分部积分：$\widetilde W(s)$ 的衰减
+
+把 $u^{s-1}du$ 写成 $d(u^s/s)$ 后分部积分。$W$ 有紧支撑，边界项为零，于是
+$$\widetilde W(s)=-\frac1s\int_0^\infty W'(u)\,u^{s}\,du .$$
+重复 $m$ 次得到
+$$\widetilde W(s)=\frac{(-1)^m}{s(s+1)\cdots(s+m-1)}\int_0^\infty W^{(m)}(u)\,u^{s+m-1}\,du .$$
+下面估计右边。在 Re $s=-\tfrac12$ 上，$u\in(\tfrac13,2)$ 时 $|u^{s+m-1}|\ll_m1$；同时 $|W^{(m)}|\ll(X/Y)^m$，积分区间长度 $\ll Y/X$。因此对 $|s|\ge1$，
+$$\widetilde W(s)\ll_m \frac{1}{|s|^m}\left(\frac XY\right)^{m-1}=\frac{X}{Y}\left(\frac{X/Y}{|s|}\right)^{m}\cdot\frac{Y}{X}\cdot\frac{1}{1},$$
+即 $\widetilde W(s)\ll_m (X/Y)^{m-1}|s|^{-m}$。截图 3 中部板书的 “$\Rightarrow \widetilde W(s)\ll\cdots$” 就是这个界，老师也表示具体指数可能略有出入，但不影响结论。另外取 $m=0$，可得平凡界 $\widetilde W(s)\ll1$。
+
+### 推论：有效积分范围
+
+若
+$$|s|\ \ge\ \frac XY\,X^{\varepsilon},$$
+则 $\frac{X/Y}{|s|}\le X^{-\varepsilon}$。取 $m$ 足够大，就得到对任意 $A>0$：
+$$\widetilde W(s)\ll_A X^{-A}.$$
+截图 3 板书左下方写的是“若 $|s|\ge \frac XY X^\varepsilon$”这一条件。因此在 $I(X)$ 中，$|t|>X^{1+\varepsilon}/Y$ 的部分可以忽略。这部分里 $L(-\tfrac12+it)$ 至多多项式增长，被 $X^{-A}$ 完全吸收。真正需要估计的只有
+$$\int_{|t|\le X^{1+\varepsilon}/Y}\big|L(-\tfrac12+it,f\times\bar f)\big|\,|\widetilde W(-\tfrac12+it)|\,dt .$$
+这一段长度依赖于 $X$ 和 $Y$。
+
+**小结**：$W$ 的光滑性（导数界加上导数支撑很短）通过反复分部积分，转化为 $\widetilde W$ 在 $|t|\gg X^{1+\varepsilon}/Y$ 处的超多项式衰减。于是余项积分被截断到有限长度。下一步要处理的是 $L(-\tfrac12+it,f\times\bar f)$ 在这一段上的大小，也就是函数方程配合分部积分的部分。
 
 ---
 
@@ -2047,6 +2363,62 @@ OK
 
 ### 注解
 
-{"annotation_md": "本段完成定理2误差项 $O(X^{3/5+\\varepsilon})$ 的论证。沿用前文的光滑化：权函数 $w$ 在 $[1,X]$ 上等于 $1$，在长度为 $Y$ 的过渡区间内降到 $0$；$W(s)$ 是 $w$ 的 Mellin 变换。$I(X)$ 是把积分线移到 $\\operatorname{Re}s=-\\varepsilon$ 之后剩下的积分\n$$I(X)=\\frac{1}{2\\pi i}\\int_{(-\\varepsilon)} L(s,f\\times\\bar f)\\,W(s)\\,X^{s}\\,ds .$$\n左侧板书仍保留着这个积分，以及 $W$ 的衰减估计：当 $|t|\\gg X/Y$ 时 $W$ 迅速衰减。所以积分实际上只需考虑 $|t|\\ll X/Y$ 的部分。剩下的任务是估计 $I(X)$，再与光滑化带来的误差 $\\ll Y X^{\\varepsilon}$ 做平衡。\n\n### 1. 用函数方程把积分线搬到绝对收敛区\n\n在 $\\operatorname{Re}s=-\\varepsilon$ 上，Dirichlet 级数不收敛。字幕中“行数方程”应为“函数方程”。用它把 $s=-\\varepsilon+it$ 换成 $1-s=1+\\varepsilon-it$。截图1中间下方的板书标为 Lemma，写的是\n$$L(-\\varepsilon+it,f\\times\\bar f)=(\\cdots)\\,L(1+\\varepsilon-it,f\\times\\bar f),$$\n括号内的因子没有写出（讲义中有）。这个因子是无穷远处局部因子（Gamma 因子）的比值：\n$$\\frac{L_\\infty(1+\\varepsilon-it,f\\times\\bar f)}{L_\\infty(-\\varepsilon+it,f\\times\\bar f)}.$$\n字幕中“Olafect”应指 local factor。由于函数方程在前文已写清楚，这个比值是完全显式的。\n\n### 2. Stirling 公式：大小 + 振荡\n\n固定 $\\varepsilon$，令 $|t|\\to\\infty$，对 Gamma 函数用 Stirling 公式（字幕中“String 公式”“斯林公式”即 Stirling）。$f\\times\\bar f$ 是 4 次 $L$-函数，所以这个比值本质上是\n$$|t|^{2+4\\varepsilon}\\;\\exp\\!\\Big(i\\cdot 4t\\log\\frac{|t|}{2\\pi e}\\Big)\\quad(\\text{不计常数}).$$\n截图1中，Lemma 下一行正是这种“$\\approx |t|^{2+4\\varepsilon}e^{\\cdots}$”的写法。这里有两部分：\n- **大小**：$|t|^{2+4\\varepsilon}$，粗略看就是 $t^2$。指数 $2+4\\varepsilon=4\\cdot(\\tfrac12+\\varepsilon)$，即次数乘以“越过临界线的距离”。\n- **振荡**：相位约为 $4t\\log t$ 加上 $t$ 的线性项，具体常数（$2\\pi$、$e$ 等）讲义中有，不影响论证。\n\n### 3. 二进分解\n\n对 $t$ 做光滑的二进分解（dyadic partition of unity），把 $|t|$ 限制在 $T/2\\le |t|\\le T$。截图2正在写“$\\Rightarrow I(X)=$”；截图3中已写成\n$$I(X)=\\sum_{T\\ \\text{dyadic}} I(X,T).$$\n把函数方程代入，并展开 $L(1+\\varepsilon-it,f\\times\\bar f)=\\sum_n\\lambda_{f\\times\\bar f}(n)n^{-1-\\varepsilon+it}$（绝对收敛）。把 $|t|^{2+4\\varepsilon}$ 与 $|W|\\approx 1/|t|$ 合并成 $T$-大小的振幅，大致得到\n$$I(X,T)\\ll T\\cdot\\Big|\\sum_{n\\ge1}\\frac{\\lambda_{f\\times\\bar f}(n)}{n^{1+\\varepsilon}}\\int e^{i\\phi(t)}\\,(nX)^{\\pm it}\\,g\\!\\Big(\\frac tT\\Big)\\,dt\\Big|,$$\n其中 $g$ 是二进分解的光滑权，$\\phi(t)\\approx 4t\\log\\frac{t}{2\\pi e}$。字幕把这个振幅说成“$t$ 方”，是把 $W$ 的因子一并算进时的粗略说法。\n\n如果平凡地估计（积分区间长 $T$，振幅 $\\approx T$），得到 $I(X,T)\\ll T^{2}$。\n\n### 4. 交换求和与积分：二阶导数检验\n\n把 $\\sum_n$ 提到外面，对每个 $n$ 单独估计振荡积分。这个积分的相位为\n$$\\Phi_n(t)=t\\log(nX)-4t\\log\\frac{t}{2\\pi e}\\ (\\text{符号视约定}),$$\n于是 $|\\Phi_n''(t)|\\asymp 1/T$，且与 $n$ 无关。由**二阶导数检验**（van der Corput second derivative test：$|\\Phi''|\\ge\\lambda$ 时 $\\int e^{i\\Phi}g\\ll\\lambda^{-1/2}$），积分 $\\ll T^{1/2}$，比平凡界 $T$ 节省了 $\\sqrt T$。这可以看作昨天讲的 Kloosterman 和平方根相消（字幕中“克罗斯曼和的 square root constellation”应为 square root cancellation）在阿基米德位上的类比。\n\n关于 $n$ 的求和由 $n^{-1-\\varepsilon}$ 保证收敛，因此\n$$I(X,T)\\ll T^{3/2+\\varepsilon}.$$\n字幕“二分之三加一不行”应为“二分之三加 epsilon”。\n\n### 5. 平衡参数，得到 $3/5$\n\n- 由 $W$ 的衰减，只需 $T\\ll X/Y$。对二进的 $T$ 求和，得 $I(X)\\ll (X/Y)^{3/2+\\varepsilon}$。\n- 光滑化本身的误差 $\\ll Y X^{\\varepsilon}$。\n\n令两者相等：$(X/Y)^{3/2}=Y$，即 $Y^{5/2}=X^{3/2}$，解得 $Y=X^{3/5}$。于是\n$$\\sum_{n\\le X}
+本段处理上一段留下的余项积分 $I(X)$。思路是：用函数方程把 $L(-\varepsilon+it,f\times\bar f)$ 换成绝对收敛的 Dirichlet 级数；用 Stirling 公式把 Gamma 因子比拆成“大小”和“振荡”两部分；再对 $t$ 做二进分解，对每段振荡积分用二阶导数判别法。最后与光滑化误差 $O(Y)$ 平衡，得到 $Y=X^{3/5}$ 和误差指数 $3/5$。
+
+> 记号说明：上一段把积分线写在 $\operatorname{Re}s=-1/2$，本段口述改用 $\operatorname{Re}s=-\varepsilon$（$\varepsilon>0$ 小）。论证结构相同，下面按 $-\varepsilon$ 写。
+
+### 1. 函数方程：从 $\operatorname{Re}s=-\varepsilon$ 到 $\operatorname{Re}s=1+\varepsilon$
+
+板书（截图 2、3 中间那块，标题 *Lemma*）写的是
+$$L(-\varepsilon+it,f\times\bar f)=(\cdots)\,L(1+\varepsilon-it,f\times\bar f).$$
+括号里的 $(\cdots)$ 来自完备 $L$ 函数 $\Lambda=G\cdot L$ 的函数方程 $\Lambda(s)=\Lambda(1-s)$，其中 $G(s)=(2\pi)^{-2s}\Gamma(s)\Gamma(s+k-1)$。因此
+$$(\cdots)=\frac{G(1-s)}{G(s)},\qquad s=-\varepsilon+it,$$
+即无穷 place 上 Gamma 因子之比。讲义中有完整写法，课上未写出。
+
+右边 $L(1+\varepsilon-it)=\sum_{n\ge1}\lambda_{f\times\bar f}(n)\,n^{-1-\varepsilon+it}$ 绝对收敛，这正是移到负实部的目的。
+
+### 2. Stirling 公式：大小 + 振荡
+
+固定 $\varepsilon$、$|t|$ 充分大时，由 Stirling 公式（截图 1 时刻正在板书这一行）：
+$$\frac{G(1-s)}{G(s)}\;\approx\;|t|^{2+4\varepsilon}\,\exp\!\Big(\pm 4i\,t\log\frac{|t|}{2\pi e}\Big)\cdot(\text{无害常数}).$$
+字幕“2加4Epsilon”“e的 i 4t log(|t|/常数)”即指此式；相位的符号取决于约定。
+
+- **大小**：每个 $\Gamma$ 比贡献 $|t|^{1-2\sigma}$，两个合起来是 $|t|^{2(1-2\sigma)}=|t|^{2+4\varepsilon}$，大致就是 $t^2$。
+- **振荡**：相位约为 $4t\log|t|$，即“$t$ 的线性函数乘 $\log t$”，其二阶导数量级为 $1/|t|$。后面节约的那一部分就来自这个振荡。
+
+### 3. 对 $t$ 做光滑二进分解
+
+与对 $n$ 做二分的方法相同，用光滑单位分解把 $|t|$ 限制在 $T/2\le|t|\le T$。板书（截图 3）写作
+$$I(X)=\sum_{T\ \text{dyadic}} I(X,T).$$
+由上一段，$\widetilde W(s)$ 在 $|s|\gg X^{1+\varepsilon}/Y$ 时可忽略，所以只需 $T\ll X^{1+\varepsilon}/Y$。代入函数方程并展开 Dirichlet 级数：
+$$I(X,T)=\int_{\mathbb R}\Big(\tfrac{G(1-s)}{G(s)}\Big)\sum_{n\ge1}\frac{\lambda_{f\times\bar f}(n)}{n^{1+\varepsilon}}\,n^{it}X^{it}\,\widetilde W(-\varepsilon+it)\,V\!\Big(\frac{t}{T}\Big)\,dt.$$
+这里 $V$ 是支撑在 $[1/2,1]$ 上的光滑函数。字幕把 $n^{1+\varepsilon}$ 听成了“$n$ 的 1 加 y”；$n^{\pm it}$ 的符号随约定而定。
+
+把 $\sum_n$ 提到外面，对每个 $n$ 只需估计振荡积分
+$$J_n(T)=\int A(t)\,e^{i\phi(t)}\,dt,$$
+其中：
+- 相位 $\phi(t)=\pm4t\log\frac{|t|}{2\pi e}+t\log(nX)$，满足 $|\phi''(t)|\asymp 1/T$；
+- 振幅 $A(t)\approx T^{2}\cdot\widetilde W(-\varepsilon+it)V(t/T)$。由上一段 $\widetilde W(s)\ll|s|^{-1}$，得 $A\ll T^{1+O(\varepsilon)}$，且关于 $t$ 光滑（每求一次导多一个 $1/T$ 量级的因子）。
+
+### 4. 二阶导数判别法（Archimedean 的平方根相消）
+
+- 平凡估计：$|J_n|\ll T\cdot T=T^2$。
+- **Second Derivative Test**：若 $|\phi''|\ge\lambda$，则 $J_n\ll \sup|A|\cdot\lambda^{-1/2}$（加上振幅变差项）。取 $\lambda=1/T$，得
+$$J_n(T)\ll T\cdot T^{1/2}=T^{3/2+\varepsilon}.$$
+
+与平凡界相比节约了 $\sqrt T$。这正是昨天 Kloosterman 和（字幕“克罗斯曼和”）平方根相消的 Archimedean 类比：长度为 $T$ 的“和”被压到它的平方根量级。对 $n$ 求和时，因为有 $n^{-1-\varepsilon}$，级数收敛，所以
+$$I(X,T)\ll T^{3/2+\varepsilon},\qquad I(X)\ll\Big(\frac XY\Big)^{3/2+\varepsilon}.$$
+
+### 5. 优化 $Y$：得到指数 $3/5$
+
+两部分误差为：
+- 光滑化误差 $O(YX^{\varepsilon})$；
+- 余项积分 $\ll (X/Y)^{3/2}X^{\varepsilon}$。
+
+令两者相等：$(X/Y)^{3/2}=Y\iff Y^{5/2}=X^{3/2}\iff Y=X^{3/5}$。这个取值落在允许范围 $X^{1/2}\le Y\le X^{1-\varepsilon}$ 内，于是
+$$\sum_{X/2<n\le X}\lambda_{f\times\bar f}(n)=\tfrac{a_f}{2}X+O(X^{3/5+\varepsilon}).$$
+再经前面的二进求和与 Möbius 化归，即得定理 2 和定理 1。
+
+**小结**：函数方程把余项变为“$t^2$ 量级的振幅 × $t\log t$ 型相位”的振荡积分；二阶导数判别法节约 $\sqrt T$，得到 $(X/Y)^{3/2}$；与光滑化误差 $Y$ 平衡，就产生了 Rankin 的 $3/5$ 指数。
 
 ---

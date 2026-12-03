@@ -1,6 +1,6 @@
 # 自守形式的解析理论 第7讲
 
-> 自动生成的课程注解文档（共 10 段，[原始视频](https://www.youtube.com/watch?v=3I9kQKmsijQ)）
+> 自动生成的课程注解文档（共 10 段）
 
 ## 目录
 
@@ -170,7 +170,67 @@ L2 normalization
 
 ### 注解
 
-{"annotation_md": "本节是第四章的总引入：先点明研究对象是 **Maass form**，再交代要处理的 **sup-norm（无穷范数）问题**，以及它在量子混沌中的来历。讲者特别指出，前几讲关心的都是全纯（holomorphic）对象，而 Maass form 是实解析的，所以在技术上有实质区别。\n\n### 三类 $GL(2)$ 自守形式的位置\n\n讨论 $GL(2)$ 上的自守形式（字幕作\"GR2的自主形式\"）时，通常只考虑三类：\n\n1. 全纯模形式（字幕\"全纯的模型式\"）；\n2. Eisenstein 级数（字幕\"爱因斯坦基数\"，上一讲已介绍）；\n3. **Maass form**（字幕反复作\"MathForm/MathFont/Mass form\"，板书写作 *Maass forms*）——即本讲的主角。\n\n板书在 00:01:09 只有一行大标题，与这段口述相配：\n\n> §4  *Maass forms and the sup-norm problem.*\n\n标题下划了一道横线，正文与 §4.1 尚未落笔，三类的分类是纯口述内容。\n\n### 设置：黎曼面上的特征函数列\n\n到 00:02:54，板书补出 §4.1 的四行骨架，正是这一段的形式设置：\n\n> §4.1   $M$  Riemann surface\n> $\\Delta$  Laplacian\n> $\\{u_j\\}_{j\\ge1}$  quantum chaos\n\n逐行对应：设 $M$ 是一张黎曼面（\"我们只考虑二维的\"，即实二维的 Riemann surface）；因为 $M$ 上有黎曼度量（字幕\"离幔距离\"），便有 Laplace–Beltrami 算子（字幕\"拉布拉斯转子\"）$\\Delta$。由椭圆算子/偏微分方程（字幕\"偏温方程\"）的理论，$L^2(M)$ 中可取一组标准正交基（字幕\"正规证教基\"）$\\{u_j\\}_{j\\ge1}$，每个 $u_j$ 都是 $\\Delta$ 的特征函数：\n\n$$\\Delta u_j + \\lambda_j u_j = 0,\\qquad \\lambda_j \\to \\infty .$$\n\n板书只写了 $\\{u_j\\}_{j\\ge1}$ 这个记号和\"quantum chaos\"字样，谱参数 $\\lambda_j$ 与特征方程是讲者口述补足的。所有 $u_j$ 统一作 $L^2$ 归一化：\n\n$$\\|u_j\\|_{L^2}=1 .$$\n\n讲者原话是\"加一个常数，使得这个 $L^2$ norm 等于 1\"，也就是吸收掉规范化常数。此后所谓\"无穷范数\"即\n\n$$\\|u_j\\|_\\infty=\\sup_{z\\in M}|u_j(z)| ,$$\n\n而\"无穷范数问题\"问的是：当 $\\lambda_j\\to\\infty$ 时，$\\|u_j\\|_\\infty$ 有多大、增长多快。\n\n### 概率测度 $|u_j|^2\\,d\\mu$ 与\"集中\"的含义\n\n讲者把问题\"翻译\"成一个测度问题（字幕\"$u_j$ 方乘以 $d\\mu$\"）：\n\n$$\\mu_j := |u_j(z)|^2\\,d\\mu(z),\\qquad \\mu_j(M)=\\|u_j\\|^2_{L^2}=1 ,$$\n\n其中 $d\\mu$ 是 $M$ 上的面积测度。于是 $\\mu_j$ 是概率测度。这一段在 00:04:29 的板书上出现了：右下角\"quantum chaos\"下方写着 $|u_j|^2\\,d\\mu_z$（左端另有一个三角符号，是又一次写的 $\\Delta$）；右上角还画了一个带两个洞的封闭曲面示意图，用来示意 $M$ 作为亏格曲面是什么样子。\n\n物理读法：在经典力学里粒子沿一条轨道走；在量子力学里则只能问\"粒子出现在区域 $\\Omega$ 中的概率\"，而这个概率正是 $\\mu_j(\\Omega)=\\int_\\Omega |u_j|^2\\,d\\mu$；谱参数 $\\lambda_j\\to\\infty$ 对应能量趋于无穷。\n\n于是核心问题可以完全用测度说清楚：**当 $j\\to\\infty$，测度 $\\mu_j$ 是趋于在整个曲面上均匀分布，还是（沿某个子列）挤到一小块区域上？** 讲者强调，即便完全不理会物理，数学上也可以直接问：一个特征函数列的正则化后的模平方（字幕\"摩擦\"应为\"模方\"）$|u_j(z)|^2$ 在 $M$ 上是否有集中现象。\n\n### 背景：量子混沌与 scar\n\n讲者说明这个问题的动机主要来自 **quantum chaos**（字幕\"Condon-Kaos\"，量子混沌）而非经典调和分析。在量子台球（
+本段给出第 4 节 **Maass forms and the sup-norm problem** 的背景。研究对象是 Maass 形式，核心问题是无穷范数（sup-norm）问题。在进入 Maass 形式的定义之前，先在一般黎曼曲面上说明这个问题从哪里来：它与量子混沌中“拉普拉斯特征函数的质量是否集中”这一问题有关。
+
+### 标题与术语说明
+
+截图 1 中板书标题为
+
+> §4. Maass forms and the sup-norm problem
+
+字幕里的“MathFont / MathFoam / MathForm”都是 **Maass form**，“无形范数 / 无穷放数 / Sibnone”指 **sup-norm（无穷范数）**。
+
+拼写上要区分两个词：
+- **mass**（一个 a）：“质量”，如后文可能出现的 mass equidistribution。
+- **Maass**（两个 a）：人名，指数学家 H. Maass。
+
+Maass forms 就是以他命名的。
+
+### 在 $\mathrm{GL}(2)$ 自守形式中的位置
+
+$\mathrm{GL}(2)$ 的自守形式（字幕“GR2 的自主形式”）一般考虑三类：
+1. **全纯模形式**（前几讲的对象）；
+2. **Eisenstein 级数**（上一讲介绍，字幕作“爱因斯坦基数”）；
+3. **Maass 形式**：本讲对象，是实解析而非全纯的函数。
+
+因此本讲的处理方式与前几讲略有不同。Maass 形式的具体定义留到后面。
+
+### 一般背景：黎曼曲面上的拉普拉斯特征函数
+
+截图 2 的板书（§4.1）列出了基本设定：
+- $M$：Riemann surface（只考虑二维）。它带有黎曼度量，因此有距离、体积测度 $d\mu$，以及 $L^2$ 内积。
+- $\Delta$：由度量自然得到的 Laplacian（拉普拉斯算子）。
+- $\{u_j\}_{j\ge 1}$：拉普拉斯算子的特征函数，构成 $L^2(M)$ 的一组**规范正交基**。这一点由偏微分方程的谱理论保证（字幕“偏温方程”即偏微分方程，“正规证教基”即规范正交基）。
+
+具体地，
+$$\Delta u_j + \lambda_j u_j = 0,\qquad \langle u_j,u_k\rangle=\int_M u_j\,\overline{u_k}\,d\mu=\delta_{jk},\qquad \lambda_j\to\infty .$$
+
+板书右侧写着 **quantum chaos**（字幕“Condon-Kaos”）。这个问题的来源就是量子混沌理论。截图 3 右上角还画了一个带洞的曲面示意图，用来表示 $M$。
+
+### 物理图像：概率测度 $|u_j|^2\,d\mu$
+
+- 谱参数 $\lambda_j$ 在物理中对应**能量**。$\lambda_j\to\infty$ 对应高能极限（半经典极限）。
+- 经典力学中考虑的是粒子的轨道。量子力学中考虑的是粒子出现在某个区域内的**概率**，由下面的概率测度给出：
+$$\mu_j := |u_j(z)|^2\, d\mu(z).$$
+由于 $\|u_j\|_2=1$，它确实是概率测度。
+
+截图 3 下方板书写的是 $\int |u_j|^2\, d\mu_z$。积分号左侧的符号被身体部分遮挡，看起来是某个区域的记号。这个积分表示粒子落在该区域内的概率。
+
+### 数学问题：特征函数的值是否集中
+
+抛开物理背景，问题可以纯数学地表述如下。
+
+**设定。** 取一列 $L^2$ 归一化的特征函数，即乘以适当常数使 $\|u_j\|_{2}=1$（字幕“加一个常数”应为“乘一个常数”）。
+
+**问题。** 当 $j\to\infty$ 时，$|u_j(z)|$（或 $|u_j(z)|^2$，字幕“摩擦”应为“模平方”）在 $M$ 上如何分布？
+- 是在整个曲面上比较**均匀地分布**，
+- 还是存在一个子列，**集中**在某一小块区域上？
+
+**类比。** 在量子台球（字幕“billions”应为 billiards）中，这种集中现象称为 **scar**（字幕“三八样”即“伤疤样”的东西）：特征函数的质量沿某些经典轨道聚集。
+
+**与无穷范数的联系。** 无穷范数问题考察的是：在 $\|u_j\|_2=1$ 的前提下 $\|u_j\|_\infty$ 的大小。这是在逐点的层面衡量 $|u_j|$ 能否在某处异常地大，也就是能否高度集中。讲者特别说明，严格来说“值的分布”比单纯的“无穷范数”更宽泛，但两者都属于同一类问题：特征函数是否集中。
+
+**小结。** 本段把 sup-norm 问题放进量子混沌的框架：在黎曼曲面上取 $L^2$ 归一化的拉普拉斯特征函数列 $u_j$，考察高能极限 $\lambda_j\to\infty$ 下测度 $|u_j|^2 d\mu$ 与 $|u_j|$ 的大小是否会集中（scar）还是均匀分布。接下来将在 Maass 形式这一具体的算术情形中讨论这个问题。
 
 ---
 
@@ -1096,7 +1156,66 @@ OK
 
 ### 注解
 
-{"annotation_md":"前一节已经给出 Maass 形式的定义（$\\Delta f=\\lambda_f f$ 的 $L^2$ 自守函数）以及尖点条件。本段做两件事：一是把 Maass 形式与 Eisenstein 级数并排放在一起，说明前者也有一个结构几乎相同的 Fourier 展开、因而有一套 Fourier 系数；二是借这套系数陈述模形式理论中至今未决的两个最大猜想。讲者明确交代：这里只是把后面证明 sup-norm 估计时可能用到的背景先摆出来，细节“遇到再说”。\n\n### 回顾 Eisenstein 级数：类比的出发点\n\n板书（截图 1，00:24:12）开头写的是 “Recall” 之后的两个式子：\n\n$$E(z,s)=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}(\\operatorname{Im}\\gamma z)^s,\\qquad \\operatorname{Re}(s)>1,$$\n\n$$E(z,\\tfrac12+it),\\qquad t\\in\\mathbb R .$$\n\n即 Eisenstein 级数起初只在 $\\operatorname{Re}s>1$ 由这个和定义；但因为它有解析延拓（字幕“解析n拓”），至少可以谈 $s=\\tfrac12+it$ 这条临界线上的取值。讲者强调两点：这个级数与 Maass 形式“非常接近”，但**它不是 $L^2$ 可积的**（字幕“它不是二维图可及的”当为“不是 $L^2$ 可积的”），所以不能算作 $L^2(\\Gamma\\backslash\\mathbb H)$ 里的特征函数——这正是需要我们另外引入 Maass 形式的原因。又因为求和不能用来定义临界线上的 $E$，一种可行的定义方式就是改用它的 **Fourier 展开**。\n\n### Maass 形式的 Fourier 展开\n\n对 Maass 形式 $f$（讲者交替使用 $u_j$ 与 $f$）完全平行地有一个 Fourier 展开。先约定内积：沿上一段的 $d\\mu(z)=dx\\,dy/y^2$，\n\n$$\\langle f,g\\rangle=\\int_{\\Gamma\\backslash\\mathbb H}f(z)\\,\\overline{g(z)}\\,d\\mu(z),$$\n\n这就是权 $0$ 的 Petersson 内积；我们总把 $f$ 取成 $L^2$ 归一（$\\langle f,f\\rangle=1$）。展开式前面一般还带一个归一化常数（讲者：“一般加一个常数”），为省事可以整体丢掉，于是写成\n\n$$f(z)\\;=\\;\\sum_{n\\neq 0}\\rho_f(n)\\,\\sqrt{y}\\,K_{it}\\bigl(2\\pi|n|y\\bigr)\\,e^{2\\pi i n x},$$\n\n其中 $K_{it}$ 是 $K$-Bessel 函数（字幕“kbci函数”＝$K$-Bessel function），$e^{2\\pi i n x}$ 是沿 $x$ 方向的 Fourier 因子，$t$ 是谱参数，与特征值的关系是 $\\lambda_f=\\tfrac14+t^2$。求和跑遍所有非零整数 $n$；系数 $\\rho_f(n)$ 就是 $f$ 的第 $n$ 个 **Fourier 系数**，归一化后记\n\n$$\\lambda_f(n):=\\rho_f(n)/\\rho_f(1).$$\n\n这个式子的形状与 Eisenstein 级数的 Fourier 展开“非常非常像”，差别只在 Eisenstein 级数多出一个不衰减的常数项，因而不在 $L^2$ 中。\n\n截图 2（00:26:23）时黑板上排还留着这个展开的残迹：可以辨认出 $\\sum_{n\\neq0}$、$K_{it}$、$e^{2\\pi i(\\cdot)}$ 这些片段；中间那块黑板正被擦掉，讲者开始写 “Ram…” 开头的一行。右侧副板上另有一段以 “For $\\mathrm{M}$…”、“$\\mathrm{fu}$…” 起头的字迹，属于别处的板书，与本段内容无关。\n\n### 蕴含的算术结构：Hecke–Maass 形式\n\n有了 $\\lambda_f(n)$ 才谈得上猜想。讲者的铺垫是：$\\mathrm{SL}_2(\\mathbb Z)$ 上的 Maass 形式被预期**全都是 Hecke 的**，即每一个都类似于前文讲过的 Hecke 特征形式，可以当作 primitive（本原）的 Hecke 特征形式来处理；这时 $\\lambda_f(n)$ 是乘性函数、满足 Hecke 关系，行为就像除数函数。下面的两个猜想正是对这一点的定量刻画。\n\n### 猜想一：Ramanujan–Petersson 猜想\n\n截图 3（00:28:21）上半块黑板写的是：\n\n$$\\text{Ramanujan--Petersson Conj:}\\qquad |\\lambda_f(n)|\\;\\le\\;d(n)=\\sum_{d\\mid n}1\\;\\ll\\;n^{\\varepsilon}.$$\n
+本段把 Maass 形式的“具体长相”补齐：先回顾 Eisenstein 级数作为类比的母本，写出 Maass 尖点形式的 Fourier–Bessel 展开，再由展开系数引出 Maass 形式理论中两个至今未决的大猜想。
+
+### 一、Eisenstein 级数：类比的母本
+
+截图 1（00:24:12）板上写的是回顾内容：
+
+$$E(z,s)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(\operatorname{Im}\gamma z)^s,\qquad \operatorname{Re}s>1,$$
+
+$\Gamma_\infty$ 是由平移 $z\mapsto z+1$ 生成的抛物子群，求和对 $\Gamma_\infty\backslash\Gamma$ 的代表元取。$\operatorname{Re}s>1$ 时绝对收敛，有解析延拓与函数方程，因此可以在临界线上取值——板书第二行正是它：
+
+$$E\big(z,\tfrac12+it\big),\qquad t\in\mathbb R.$$
+
+它“跟 Maass 形式非常接近”却不是 Maass 形式：它不属于 $L^2$（字幕作“不是二维图可及的”，应是“不是 $L^2$ 可积的”），在尖点处有增长，对应 $\Delta$ 的**连续谱**。由 $\Delta E(z,s)=s(1-s)E(z,s)$ 得临界线上的特征值 $s(1-s)=\tfrac14+t^2$，故连续谱为 $[\tfrac14,\infty)$。这个 $\tfrac14$ 就是本节末 Selberg 猜想里的那个 $\tfrac14$。
+
+（此字幕已说到“对 $u_j$ 我们也有一个 Fourier 展开”，但板上仍是 Eisenstein 级数的回顾，左侧他刚起笔写 $f(z)=\cdots$，即“类比”那句尚未落到板上。）
+
+### 二、Maass 形式的 Fourier 展开
+
+先统一记号：此后把单个 Maass 形式写作 $f$（与前面的基函数 $u_j$ 混用），其特征值写 $\lambda_f$；板书上一度写成 $\lambda_k$，当场改口统一为 $\lambda_f$（截图 3 上已是 $\lambda_f$）。
+
+内积仍取 weight $0$ 的 Petersson 内积
+
+$$\langle f,g\rangle=\int_{\Gamma\backslash\mathbb H}f\,\overline{g}\;d\mu(z),\qquad d\mu(z)=\frac{dx\,dy}{y^2},$$
+
+不带全纯情形的 $y^k$ 因子；要求 $\|f\|_2=1$，为此在展开式前乘一个归一化常数。展开式为
+
+$$f(z)=\sum_{n\neq0}\rho_f(n)\,\sqrt y\,K_{it_f}(2\pi n y)\,e^{2\pi inx},\qquad \lambda_f=\tfrac14+t_f^2,\quad z=x+iy,$$
+
+$K_{it_f}$ 是 $K$-Bessel（Whittaker）函数（字幕“kbci 函数”/“vtec function”即指此），$\rho_f(n)$ 即 Fourier 系数。它与 Eisenstein 级数尖点处的 Fourier 展开形状完全一致，差别只在系数：那边是 $\sigma_{2s-1}(n)$ 这类显式除子和，这里是不明系数。求和从 $n\neq0$ 起跳，正是因为 $f$ 是尖点形式——常数项 $\int_0^1 f(z)\,dx\equiv0$，也就是上一段尖点形式定义里被拿掉的那一项。
+
+若 $f$ 还是 Hecke 特征函数，系数可整理成乘性形式
+
+$$\rho_f(n)=\frac{\rho_f(1)\,\lambda_f(n)}{\sqrt{|n|}},\qquad \lambda_f(1)=1,\quad \lambda_f(-n)=\lambda_f(n),$$
+
+于是全部信息压缩到素数的 $\lambda_f(p)$ 上。
+
+### 三、板上写下的两个大猜想
+
+截图 2（00:26:23）时板上刚写出 “Ram…”，其余仍是上一节残留；到截图 3（00:28:21）两条猜想已完整落在板上。
+
+**Ramanujan–Petersson 猜想**
+
+$$\lambda_f(n)\le d(n)=\sum_{d\mid n}1\ \ll\ n^{\varepsilon}$$
+
+（板上未写绝对值，实为 $|\lambda_f(n)|\le d(n)$。）其前提是他强调的那句话：$\mathrm{SL}_2(\mathbb Z)$ 上大家猜测**每个** Maass 形式都是 Hecke–Maass 形式，即同时是所有 Hecke 算子的特征函数，于是 $\lambda_f(n)$ 由 $\lambda_f(p)$ 乘性决定，“相当于用一个除子函数 $d(n)$ 来控制它的大小”；对素数这等价于 $|\lambda_f(p)|\le2$，即局部 Satake 参数落在单位圆上。
+
+- 全纯（Hecke 本征形式）的情形这是定理：Deligne 由 Weil 猜想证得，即字幕“对 holomorphic 的版本我们是有的”；
+- Maass 情形至今未证明。
+
+**Selberg 特征值猜想**
+
+$$\lambda_f\ge\tfrac14,\qquad f\neq0.$$
+
+理由：特征值 $0$ 只对应常数函数，所以非零的 Maass 形式不可能有 $\lambda=0$，它与 $0$ 之间必有间隙；Selberg 猜这个间隙恰在 $\tfrac14$，即 $\lambda_f=\tfrac14+t_f^2$ 中的 $t_f$ 应为实数。这与连续谱从 $\tfrac14$ 起步正好吻合：猜想是说离散的尖点谱也压在 $\tfrac14$ 之上。顺带提到，$\mathrm{SL}_2(\mathbb Z)$ 这个特例是比较简单、已知的；真正有内容的形式是对 Hecke 同余子群 $\Gamma_0(q)$（字幕“Gamut $q$”、“Hack 同一子群”）乃至更一般的情形，此处只作科普性说明。
+
+**两条猜想的对应**：Ramanujan 猜想是 non-archimedean place 上的陈述（局部参数有界），Selberg 的 $\tfrac14$ 是它在 archimedean place 上的对应物——同一件事的两面。这也是二者被他称为 Maass 形式中“最重要的两个猜想”的原因。
+
+### 小结
+
+母本是 Eisenstein 级数：$\sqrt y\,K_{it}(2\pi ny)$ 型 Fourier 展开，谱参数取 $s=\tfrac12+it$，连续谱自 $\tfrac14$ 起。Maass 形式照抄这个形状，只把显式系数换成未知系数 $\rho_f(n)$；而全部算术信息（Ramanujan–Petersson）与谱信息（Selberg 的 $\tfrac14$）都压在这批系数与 $t_f$ 上。这一段之后暂时不再需要新工具。
 
 ---
 
@@ -1355,7 +1474,78 @@ TF啊相当于是这个TJ吧
 
 ### 注解
 
-{"annotation_md": "本段暂时放下 sup-norm（字幕音近“Ship-none/SybNone/CybNone”）问题本身，先把两件“只引用、不证明”的工具搬出来：**Selberg 谱分解定理**与 **Weyl 律**。前者给出 $L^2(\\Gamma\\backslash\\mathbb H)$ 的一组“广义 Fourier 基”，后者给出 Maass 尖点形式特征值的计数渐近。讲者的说法是：这两条来自 Iwaniec《Spectral Methods of Automorphic Forms》（字幕“Special Method 那本书”）最后一章的简化处理，而本课程前七章式的铺垫正是为它们服务；真正的新意在于后面用**算术**（离散的对象）去解**分析/数学物理**（量子混沌）的问题——理由很朴素：谱是离散的，而数论天生研究离散（整数）结构。\n\n### 一、Selberg 谱分解定理（Selberg spectral decomposition）\n\n板书（截图 1，00:31:31）写的是：\n\n> **Thm. (Selberg spectral decomp.)** — *Let* $\\{u_j\\}_{j\\ge 1}$ *be an orthog. basis ... of ...*（板书尚未写完，右侧已开始起另一块 **Thm.** 的位置）\n\n字幕里“spatial decomposition / special decomposition”都是 **spectral decomposition（谱分解）**，“正规正交机”是**正交归一基**（orthonormal basis），“mass form”是 **Maass form**。\n\n在执行展开之前必须先说清一件事：$\\{u_j\\}$ **不是整个 $L^2$ 的基**（讲者当场自我更正：“这句说得其实不太对”），而只是**尖点形式空间的基**。因此第一步是空间分解\n\n$$\nL^2(\\Gamma\\backslash\\mathbb H)\\;=\\;\\mathbb C\\!\\cdot\\!\\mathbf 1\\;\\oplus\\;L^2_{\\mathrm{cusp}}(\\Gamma\\backslash\\mathbb H)\\;\\oplus\\;L^2_{\\mathrm{Eis}}(\\Gamma\\backslash\\mathbb H),\n$$\n\n三块两两正交：(i) 常值函数（字幕“长值函数/长矩函数”＝**常值函数**）张成的一维空间；(ii) Maass 尖点形式（**Maass cusp form**，字幕“cost form/CostFone”）构成的空间；(iii) 由 Eisenstein 级数“做积分”生成的空间（字幕“N 算级数 / N4-2 级数”＝**Eisenstein 级数**；黑板截图 3 左侧写作 $L^2_{\\mathrm{cusp}}(\\Gamma\\backslash\\mathbb H)$、$L^2_{\\mathrm{Eis}}(\\Gamma\\backslash\\mathbb H)$）。讲者对第三条特意迟疑了一下（“这个说得也不是很对”）——严格说连续谱那块不是可数直和，而是**直积分**。\n\n**为什么要单独拆出常值函数**：常值函数的特征值是 $\\lambda=0$，若不分出来，就不能断言“所有 $\\lambda_f\\ge 1$”（或 $\\lambda>1/4$）。所以常值函数单独记作 $j=0$ 这一项，$u_0$ 即归一化常数 $|D|^{-1/2}$，$\\lambda_0=0$；尖点形式从 $j\\ge1$ 起编号。\n\n有了
+为了研究 sup-norm 问题，需要两条背景定理：一是 $L^2(\Gamma\backslash\mathbb H)$ 的 **Selberg 谱分解**（任意平方可积自守函数如何用 Maass 形式和 Eisenstein 级数展开），二是 **Weyl 律**（谱参数 $t_j\le T$ 的 Maass 尖点形式有多少个）。这两条在课上都不证明。整套方法是 Iwaniec–Sarnak 结果（原话“SERP和Evanis”）的简化版，收录在 Iwaniec《Spectral Methods of Automorphic Forms》的最后一章；这里介绍的相当于该书前七章中后面要用到的公式。后面真正关心的是证明背后的算术部分。数论之所以适合处理量子混沌这类数学物理问题，按讲者的说法，是因为两者处理的对象本质上都是离散的。
+
+### 1. $L^2$ 空间的分解
+
+**截图 3** 左侧板书写着 $L^2_{\mathrm{cusp}}(\Gamma\backslash\mathbb H)$ 与 $L^2_{\mathrm{Eis}}(\Gamma\backslash\mathbb H)$ 两个子空间。对 $\Gamma=\mathrm{SL}_2(\mathbb Z)$，有正交分解
+$$
+L^2(\Gamma\backslash\mathbb H)=\mathbb C\cdot 1\;\oplus\; L^2_{\mathrm{cusp}}(\Gamma\backslash\mathbb H)\;\oplus\; L^2_{\mathrm{Eis}}(\Gamma\backslash\mathbb H).
+$$
+三个子空间的含义如下：
+- **常数函数**：对应特征值 $\lambda=0$。
+- **$L^2_{\mathrm{cusp}}$**：由 Maass 尖点形式张成的闭包，即离散谱的非平凡部分。
+- **$L^2_{\mathrm{Eis}}$**：由 Eisenstein 级数 $E(z,\tfrac12+it)$ 对 $t$ 积分（作波包）得到的函数构成，即连续谱。
+
+讲者当场修正了说法：$L^2_{\mathrm{Eis}}$ 不是“Eisenstein 级数张成的空间”，因为 $E(z,\tfrac12+it)$ 本身不在 $L^2$ 中。
+
+### 2. Selberg 谱分解定理
+
+**截图 1** 的板书是：
+
+> Thm (Selberg spectral decomp.) Let $\{u_j\}_{j\ge1}$ be an orthog. basis of …
+
+**截图 2** 中，前一句接着写 “which are Maass …”，然后是 “then $\forall f\in L^2(\Gamma\backslash\mathbb H)$”，右边开始写 $f(z)=\sum_{j\ge\cdots}$。
+
+**修正。** 讲者先说 $\{u_j\}$ 是整个 $L^2$ 空间的规范正交基，随即改正：这种说法不对。正确的表述是，$\{u_j\}_{j\ge1}$ 取为 **$L^2_{\mathrm{cusp}}$ 中由 Maass 尖点形式构成的规范正交基**。常数函数单独记为 $u_0$，归一化后为
+$$u_0=\mathrm{vol}(\Gamma\backslash\mathbb H)^{-1/2}=\sqrt{3/\pi}.$$
+
+**为什么把常数单列为 $j=0$。** 常数的特征值是 $\lambda_0=0$，所以不能说所有 $\lambda\ge\tfrac14$。Selberg 特征值猜想 $\lambda\ge\tfrac14$ 针对的是尖点形式。
+
+**定理。** 对任意 $f\in L^2(\Gamma\backslash\mathbb H)$，有（在 $L^2$ 意义下收敛）
+$$
+f(z)=\sum_{j\ge0}\langle f,u_j\rangle\,u_j(z)\;+\;\frac{1}{4\pi}\int_{\mathbb R}\big\langle f,E(\cdot,\tfrac12+it)\big\rangle\,E(z,\tfrac12+it)\,dt .
+$$
+各部分的说明：
+- $j=0$ 这一项是常数项。
+- $j\ge1$ 的和是离散谱（尖点谱）。
+- 积分是连续谱。前面的常数 $\tfrac1{4\pi}$ 是 $\mathrm{SL}_2(\mathbb Z)$ 在 $d\mu=dx\,dy/y^2$ 下的标准归一化，板书与口述没有写出它。
+
+**类比。** 这可以看成更复杂版本的 Fourier 分析，类似圆周或环面上的 Fourier 级数展开：用一组规范正交的特征函数作基底，再加上系数线性组合，得到任意函数。不同之处在于这里多出连续谱，证明需要建立新的泛函分析工具。
+
+### 3. Weyl 律
+
+**记号。** 记 $u_j$ 的特征值为
+$$\lambda_j=\tfrac14+t_j^2 .$$
+这与之前的参数化一致：$E(z,s)$ 的特征值是 $s(1-s)$，取 $s=\tfrac12+it_j$，就得到 $s(1-s)=\tfrac14+t_j^2$。
+
+记号约定：单个形式记作 $f$ 时，特征值写 $\lambda_f$、谱参数写 $t_f$；用基 $u_j$ 时写 $\lambda_j$、$t_j$。
+
+**截图 3** 的板书是：
+
+> Thm (Weyl's law) $N(T):=\{t_j\le T\}=\dfrac{|D|}{4\pi}T^2+O(\cdots)$, where $\lambda_j=\tfrac14+t_j^2$。
+
+其中 $|D|$ 是基本区域的面积。板书省略了计数符号，应理解为计重数的个数。完整写法是
+$$
+N(T):=\#\{j\ge1:\ t_j\le T\}=\frac{\mathrm{vol}(\Gamma\backslash\mathbb H)}{4\pi}\,T^2+(\text{低阶项}).
+$$
+
+**关于余项。** 讲者提到讲义中余项“有点错”，并说还可以再除一个 $\log T$，但没有细讲。供参考，Selberg 关于 $\mathrm{SL}_2(\mathbb Z)$ 尖点谱的精确渐近是
+$$N(T)=\frac{\mathrm{vol}}{4\pi}T^2-\frac{2}{\pi}T\log T+cT+O\!\left(\frac{T}{\log T}\right).$$
+后面只用到主项 $\asymp T^2$，以及余项比主项低一个量级。
+
+**主项和次项的来源：**
+- **$T^2$**：因为曲面是二维的。对 $\lambda$ 计数，个数约为 $\frac{\text{面积}}{4\pi}\lambda$，而 $\lambda\approx T^2$。
+- **系数 $\text{面积}/4\pi$**：对一般紧二维曲面都成立。
+- **次项**：在一般带边曲面上，下一项是 $T$ 的量级，常数与边界长度有关。
+
+**为什么这很重要。** 主项是 $T^2$、次项是 $T$。这意味着在单位长窗口 $[T,T+1]$ 中，大约有 $T$ 个谱参数。稍后看一般上界里的指数 $\tfrac14$（即 $\|u_j\|_\infty\ll\lambda_j^{1/4}$）从何而来时，这个数量级会立刻起作用。
+
+### 小结
+
+- $L^2(\Gamma\backslash\mathbb H)$ 分解为常数、尖点形式和 Eisenstein 连续谱三部分。
+- 任意 $f$ 都可以按 $\{u_j\}$ 与 $E(z,\tfrac12+it)$ 作谱展开。
+- Weyl 律给出 $\#\{t_j\le T\}\sim\frac{\mathrm{vol}}{4\pi}T^2$，这是后面推导 sup-norm 上界的基本输入。
 
 ---
 
@@ -1833,8 +2023,63 @@ TJ的二分之一次方
 
 ### 注解
 
-{
-  "annotation_md": "本段把镜头从「猜想是什么」转到「$1/4$ 上界凭什么成立」：先给出一个能大体跑通的证明骨架，说明 $\\|u_j\\|_\\infty\\ll\\lambda_j^{1/4}$ 的证明核心其实就是一条**局部 Weyl 律**；细节（讲义/书上都有）不展开，重点留给后面「在 $1/4$ 之上叠加数论方法」的部分。\n\n### 定理与证明纲领\n\n板书（截图 1，00:49:50）新开一节：\n\n$$\\S\\,4.4\\quad\\text{The sup-norm problem},\\qquad \\mathrm{Thm.}\\ \\ |u_j(z)|\\ll \\lambda_j^{\\frac14}.$$\n\n黑板最上沿残留着上一节的字迹 $\\lambda_f\\ge\\tfrac14$、\"$f$ is not a constant (…)\"，与本段无关。到截图 2（00:51:22），定理下方补上了关键的注解 **$(\\text{local Weyl law})$**，并开始写 \"Pf: Aim:\" —— 即整个证明的靶子是把定理归约为一条带点局部化的计数陈述。\n\n要强调适用范围：这个 $\\lambda^{1/4}$ 对**一般的曲面**（事实上一般 $n$ 维紧流形给 $\\lambda^{(n-1)/4}$）都成立，用不到负曲率、秩 $1$ 这些特殊结构。凡是需要几何/算术输入的地方，都是在 $1/4$ 之上再往前推。\n\n### 「local」的两重含义\n\nWeyl 律只说计数：把特征值按重数数进来，\n$$N(\\lambda)=\\#\\{j:\\lambda_j\\le\\lambda\\}\\ \\asymp\\ \\lambda ,$$\n它完全不知道特征函数长什么样。**局部 Weyl 律**则是在每个固定点 $z$ 上带权计数：数的是被 $|u_j(z)|^2$ 加权之后的特征值个数。这里 \"local\" 有三层（字幕里反复说「更 local 一点」）：\n\n1. **谱方向要局部**：不能数 $0<t\\le T$ 这种长区间，必须把窗口压成长度 $O(1)$ 的短区间，比如 $t\\in[T,T+1]$；\n2. **空间方向要局部**：必须在**固定点 $z$** 上带权 $|u_j(z)|^2$ 去数，才有可能把某**一个**特征函数的点态大小读出来；\n3. 只有同时做到这两点，得到的上界才反映 sup-norm 的信息（否则只是平均意义下的信息）。\n\n### 从局部计数到 $1/4$：丢掉除一项以外的所有项\n\n目标因此是证明\n$$\\sum_{|t_j-T|\\le 1}|u_j(z)|^2\\ \\ll\\ T .$$\n\n一旦有了它，把和式里除目标那一项之外的所有项都扔掉（注意这里讨论的是重数为 $1$ 的情形，$\\lambda_j=\\tfrac14+t_j^2$ 且 $t_j\\asymp T$）：\n$$|u_j(z)|^2\\ \\le\\ \\sum_{|t_k-T|\\le1}|u_k(z)|^2\\ \\ll\\ T\\ \\asymp\\ t_j\\ \\asymp\\ \\lambda_j^{1/2},$$\n开方即得 $|u_j(z)|\\ll\\lambda_j^{1/4}$。\n\n这解释了为什么「核」（字幕作「核四」「圈」，指权重/核函数）不能简单地抛掉：正是靠它把平均信息挤到单点上。\n\n### 为什么这条局部 Weyl 律能成立：余项恰好是 $O(T)$\n\n这是全段的技术要害。板书的计数函数（截图 3，00:52:46，写的是前文已建立的 Weyl 律，右板正在写 \"Define (pre-trace formula)\"、\"Thm:\"）：\n$$N(T)=\\#\\{t_j\\le T\\}=\\frac{|D|}{4\\pi}\\,T^2+O(T),\\qquad \\lambda_j=\\tfrac14+t_j^2 ,$$\n其中 $|D|$ 是曲面的面积（字幕「这个 $y$ 这边这个余项」应指这一项）。现在取长度 $1$ 的窗口做差：\n$$N(T+1)-N(T)=\\frac{|D|}{4\\pi}\\big[(T+1)^2-T^2\\big]+O(T)=O(T),$$\n主项增量是 $2T+1\\asymp T$，而**余项本身就是 $O(T)$** —— 二者同阶，所以窗口虽然短到 $O(1)$，计数仍然稳定地是 $\\asymp T$，误差不会把主项吃掉。字幕里「$t$ 的平方减掉 $t$ 的平方」就是指 $(T+1)^2-T^2$ 这一步。\n\n换句话说：$1/4$ 之所以能证出来，唯一的原因是 Weyl 律的余项能做到 $T$ 这个级别（「这是所有成功的关键」）。若余项更差，短窗口计数就失控，$1/4$ 也就拿不到。\n\n### 剩下要做的事\n\n把这个计数陈述真正落实，就要动用 Selberg 变换对：挑一个在 $|t-T|\\le1$ 之外衰减的 $h$（偶、在带形内解析），取其 Selberg 变换
+本段进入 sup-norm 问题（板书标题 **§4.4 The sup-norm problem**）。先对一般曲面都成立的上界 $\lambda_j^{1/4}$ 给出证明思路，把它化为一个“局部 Weyl 律”型的计数估计。在这个上界的基础上用数论方法加以改进，是后面的主题。
+
+（字幕中的 “Syptome Problem / Sibendone 问题 / supernone” 均指 sup-norm；“wire law / wire load” 指 Weyl law；“steelberg / Cyborg” 指 Selberg；“正一遍 / 挣出来” 指“证一遍 / 证出来”。）
+
+### 定理：一般上界
+
+截图 1、2 的板书写作
+
+$$\textbf{Thm.}\quad |u_j(z)| \ll \lambda_j^{1/4}\qquad(\text{local Weyl law}).$$
+
+- 这里 $u_j$ 是沿用前文的 $L^2$ 归一化 Maass 尖点形式，$\lambda_j=\tfrac14+t_j^2$。
+- 这个指数 $\tfrac14$ 对一般曲面都能得到，不依赖算术结构。
+- 板书括号里注明，它在数学物理中对应的说法叫**局部 Weyl 律**（local Weyl law）。
+- 讲解中未明说的一点：隐含常数允许依赖 $z$。实际上取 $z$ 在一个固定紧集中，常数关于 $z$ 一致即可。
+
+### 什么是“局部”Weyl 律
+
+截图 3 仍保留着前面 Selberg 的 Weyl 律：
+
+$$N(T):=\#\{t_j\le T\}=\frac{|D|}{4\pi}T^2+O(T),\qquad \lambda_j=\tfrac14+t_j^2 .$$
+
+其中 $|D|$ 是基本区域的体积。板书上集合前省略了 “$\#$”。
+
+Weyl 律只按重数数特征值的个数。局部 Weyl 律在两个意义上更“局部”：
+
+1. **谱的局部**：不数 $[0,T]$，只数长度为 1 的短窗口 $[T,T+1]$。
+2. **空间的局部**：在固定点 $z$ 上数，每个特征值带权 $|u_j(z)|^2$。只有这样，计数才能反映 $u_j$ 在该点的大小，也就是 sup-norm 的信息。
+
+证明的目标（截图 2 板书 “Pf: AIM:” 后正在书写）是
+
+$$\sum_{T\le t_j\le T+1}|u_j(z)|^2\ \ll\ T .$$
+
+### 由目标推出定理
+
+若上式成立，取 $T=t_j$（或与 $t_j$ 同阶的 $T$，使 $t_j$ 落在窗口内）。由于每一项都非负，可以丢掉其余所有项，只保留第 $j$ 项：
+
+$$|u_j(z)|^2\le\sum_{T\le t_k\le T+1}|u_k(z)|^2\ll T\asymp t_j .$$
+
+两边开方得
+
+$$|u_j(z)|\ll t_j^{1/2}\asymp \lambda_j^{1/4}.$$
+
+### 为什么 $T$ 是合理的量级
+
+不带权时，用 Weyl 律作差：
+
+$$N(T+1)-N(T)=\frac{|D|}{4\pi}\big((T+1)^2-T^2\big)+O(T)=O(T).$$
+
+这一步能成立，关键在于 Selberg 证明的 Weyl 律余项达到了 $O(T)$，与主项之差同阶。若余项更大，短窗口计数就无法控制。讲解称这是“所有成功的关键”。
+
+补充一个直观理解：由 $\|u_j\|_2=1$，把带权和对 $z$ 积分，恰好得到不带权的计数 $N(T+1)-N(T)\asymp T$。因此局部版本断言的是：逐点的带权计数不超过它的平均量级。
+
+### 接下来的工具
+
+要证明这个目标，需要处理权函数，即 Selberg 变换对 $h\leftrightarrow k$。截图 3 右侧板书已出现 “Define (pre-trace) … Thm: $K(z,w)$ …”，也就是要借助前文的预迹公式来实现。
+
+**小结**：sup-norm 的一般上界 $\lambda_j^{1/4}$ 等价于短窗口、逐点加权的特征值计数 $\sum_{T\le t_j\le T+1}|u_j(z)|^2\ll T$。它的可行性来自 Weyl 律余项 $O(T)$，下一步将通过预迹公式中试验函数的选取来证明。
 
 ---
 
@@ -2196,70 +2441,56 @@ T的二分之一
 
 ### 要解决的问题
 
-前文已经构造了检验函数（点对不变核 $k$ 及其 Selberg 变换 $h$），并写出了预迹公式。本段用这两样东西完成一般上界
-$$\|u_j\|_\infty\ll\lambda_j^{1/4}$$
-在 $\Gamma\backslash\mathbb H$ 上的证明。思路分三步：
+前面已经构造了点对不变核 $k$，并得到它的两条信息：Selberg 变换 $h$ 的性质，以及 $k(u)$ 的大小估计。本段把它们代入预迹公式，再配合格点计数，证明短窗口估计
+$$\sum_{T\le t_j\le T+1}|u_j(z)|^2\ll T,$$
+从而得到一般上界 $\|u_j\|_\infty\ll\lambda_j^{1/4}$。
 
-1. 利用 $h$ 的正性，把预迹公式的谱端截成一个窗口 $T<t_j<T+1$；
-2. 几何端按 $\gamma z=z$ 与 $\gamma z\neq z$ 拆开，并对 $k$ 做逐点估计；
-3. 用格点计数加分部求和，控制 $\gamma z\ne z$ 那部分的和。
+### 检验函数 $h$ 的两条补充性质
 
-### 1. 检验函数 $h$ 的两个性质
-
-截图 1 的板书写的是：
+截图 1 的板书写着：
 $$h(t)\ge 0\quad\text{for } t\in\mathbb R,\qquad h(t)\asymp 1\quad\text{if } t=T+O(1).$$
 
-- **非负性**：所有谱参数 $t_j$ 处都有 $h(t_j)\ge 0$。Eisenstein 级数贡献的连续谱积分中，$t\in\mathbb R$，同样有 $h(t)\ge0$。（字幕里的 "stj / st" 应为 $h(t_j)$、$h(t)$。）对 $\mathrm{SL}_2(\mathbb Z)$ 而言，谱隙保证 $\lambda_j\ge 1/4$，所以 $t_j$ 都是实数，没有例外情形。
-- **局部化**：当 $t$ 落在 $T$ 附近、距离为 $O(1)$ 的窗口内时，$h(t)\asymp 1$。
+- **非负性。** 取定参数 $s$ 之后，在预迹公式谱侧出现的所有点上，$h(t_j)$ 和连续谱中的 $h(t)$ 都非负。字幕里的“s t_j、s t”应为 $h(t_j)$、$h(t)$。
+- **窗口内取值约为 1。** 当 $t$ 落在长度为 $O(1)$ 的窗口 $[T,T+O(1)]$ 中时，$h(t)\asymp1$。
 
-这两点都可以从 $h$ 的显式表达式直接看出。
+两条性质都能从 $h$ 的显式表达式直接看出。
 
-### 2. 由预迹公式得到的基本不等式
+### 由预迹公式得到不等式
 
-在预迹公式
-$$\sum_j h(t_j)\,u_j(z)\overline{u_j(w)}+(\text{连续谱})=\sum_{\gamma\in\Gamma}k\big(u(z,\gamma w)\big)$$
-中取 $w=z$，左边变成 $\sum_j h(t_j)|u_j(z)|^2$ 加上连续谱项 $\frac1{4\pi}\int h(t)|E(z,\tfrac12+it)|^2dt$。
+在预迹公式中取 $w=z$。谱侧变为
+$$\sum_j h(t_j)|u_j(z)|^2+\frac1{4\pi}\int_{\mathbb R}h(t)\,|E(z,\tfrac12+it)|^2\,dt.$$
 
-由于每一项都非负，可以只保留 $T<t_j<T+1$ 的离散项，其余全部丢掉；而在这个窗口里 $h(t_j)\asymp1$。于是得到截图 2 上方板书的不等式：
-$$\sum_{T<t_j<T+1}|u_j(z)|^2\ \ll\ \sum_{\gamma\in\Gamma}k\big(u(\gamma z,z)\big).$$
+由于每一项都非负，可以丢掉窗口外的离散项和全部连续谱，只保留 $T\le t_j\le T+1$ 的项。在这些项上 $h(t_j)\asymp1$，于是
+$$\sum_{T\le t_j\le T+1}|u_j(z)|^2\ll\sum_{\gamma\in\Gamma}\big|k\big(u(\gamma z,z)\big)\big|.$$
 
-### 3. 几何端的估计
+截图 2 上方边缘还能看到这个不等式的残迹（$T<t_j<T+1$ 与 $\gamma\in\Gamma$）。截图 2 的主体是之前写的 Weyl 律定理 $N(T)=\frac{|D|}{4\pi}T^2+O(T)$，与此处推导无直接关系。
 
-前面引理（字幕"第一个引力"即"第一个引理"）给出了核 $k$（字幕"全行数"即"权函数"）的逐点上界：
-$$k(u)\ll T\ \ (\text{特别地 } k(0)\asymp T),\qquad k(u)\ll T^{1/2}\,u^{-1/4}(u+1)^{-5/4}.$$
+### 估计几何侧
 
-把 $\gamma$ 按是否固定 $z$ 分成两类，得到截图 3 的板书：
-$$\sum_{\gamma\in\Gamma}k(u(\gamma z,z))\ll \#\{\gamma\in\Gamma:\gamma z=z\}\cdot T+\sum_{\substack{\gamma\in\Gamma\\ \gamma z\neq z}}T^{1/2}\,u(\gamma z,z)^{-1/4}\big(u(\gamma z,z)+1\big)^{-5/4}.$$
+字幕中的“第一个引力”应为“第一个引理”。它提供了权函数（字幕：“全行数”）的信息：$k(0)\asymp T$，以及当 $u>0$ 时
+$$k(u)\ll T^{1/2}\,u^{-1/4}(u+1)^{-5/4}.$$
 
-**第一项。** 稳定子 $\{\gamma:\gamma z=z\}$ 是有限群，其阶记为常数 $\nu$（字幕 "new"）。这一项为 $\nu T$。
+接下来的任务是“数点”，也就是控制对 $\gamma$ 的求和。按 $\gamma z=z$ 与否把求和拆成两部分（截图 3 的板书）：
+$$\ll\#\{\gamma\in\Gamma:\gamma z=z\}\cdot T\;+\;\sum_{\substack{\gamma\in\Gamma\\ \gamma z\ne z}}T^{1/2}\,u(\gamma z,z)^{-1/4}\big(u(\gamma z,z)+1\big)^{-5/4}.$$
 
-**第二项。** 这里需要格点计数。前文（截图 1 左侧残留板书 $\#\{\dots\le X\}$）给出
-$$\#\{\gamma\in\Gamma: u(\gamma z,z)\le X\}\ll X .$$
-对 $\sum u^{-1/4}(u+1)^{-5/4}$ 做分部求和（字幕"分布积分"即"分部积分/分部求和"），把计数函数代入，得到的积分在无穷远处的被积函数约为 $X\cdot X^{-1/4-5/4-1}$，因此可积。
-- 在 $u=0$ 附近：$\gamma z\ne z$ 的点满足 $u(\gamma z,z)$ 远离 $0$（离散性），所以没有奇性问题。
+**第一项。** 稳定子 $\{\gamma:\gamma z=z\}$ 是有限群。把它的阶记为常数 $\nu$（字幕中的“new”），第一项就是 $\nu T$。对 $\mathrm{SL}_2(\mathbb Z)$，一般点处只有 $\pm I$，椭圆点处稍多一些。
 
-因此这个级数**绝对收敛**，其值是只依赖于 $z$ 和格 $\Gamma$ 的常数，第二项为 $O(T^{1/2})$。
+**第二项。** 用分部求和（字幕：“分布积分”）处理，依据是前面关于 $\#\{\gamma:u(\gamma z,z)\le X\}$ 的格点计数上界（截图 1 左侧残留的 $\{\cdots u(\gamma z,z)<X\}$）。由此可以甩掉权函数，看出
+$$\sum_{\gamma z\neq z}u(\gamma z,z)^{-1/4}\big(u(\gamma z,z)+1\big)^{-5/4}$$
+绝对收敛：
+- **小 $u$ 处：** 轨道离散，除去 $u=0$ 的项后只有有限个点靠近 $z$。
+- **大 $u$ 处：** 计数函数线性增长，求和类似 $\int^{\infty}X^{-3/2}\,dX<\infty$。
 
-合起来（截图 3 最后一行）：
-$$\sum_{T<t_j<T+1}|u_j(z)|^2\ll \nu T+O(T^{1/2})\ll T .$$
+这个和依赖于 $z$、群 $\Gamma$（也就是这个“格”）以及具体的点，但对 $T$ 而言是常数。因此第二项是 $O(T^{1/2})$，合起来
+$$\sum_{T\le t_j\le T+1}|u_j(z)|^2\ll \nu T+O(T^{1/2})\ll T.$$
 
-### 4. 结论
+### 结论
 
-右边每一项都非负，所以可以只取窗口中的单个 $u_j$（取 $T=t_j-\tfrac12$）：
-$$|u_j(z)|^2\ll t_j\asymp\lambda_j^{1/2}\quad\Longrightarrow\quad |u_j(z)|\ll\lambda_j^{1/4}.$$
-这正是前面断言（字幕 "Clang" 应为 "claim"）的一般上界。
+这正是前面的 claim（字幕：“Clang”），即局部 Weyl 律估计。在和式中只保留一项，并利用 $T\asymp t_j\asymp\lambda_j^{1/2}$，得到
+$$|u_j(z)|^2\ll\lambda_j^{1/2},\qquad\text{即}\qquad |u_j(z)|\ll\lambda_j^{1/4}.$$
 
-注意隐含常数依赖于 $z$（经由 $\nu$ 和格点计数）。在紧集上它是一致的；对非紧的模曲面，要得到 sup-norm 需另外处理尖点附近的情形。
+注意这里的隐含常数依赖于点 $z$。
 
-截图 2 右侧写有 Weyl 律，作为下一部分的准备：
-$$N(T):=\#\{t_j\le T\}=\frac{|D|}{4\pi}T^2+O(T),\qquad \lambda_j=\tfrac14+t_j^2 .$$
-由它可知窗口 $[T,T+1]$ 内约有 $\asymp T$ 个特征值。因此 $\sum_{T<t_j<T+1}|u_j(z)|^2\ll T$ 在平均意义下是最优的，但把它用在单个函数上时损失很大。这正是后续改进的出发点。
-
-### 小结
-
-正性加局部化的检验函数，把预迹公式变成"窗口内 $\sum|u_j(z)|^2\le\sum_\gamma k(u(\gamma z,z))$"。几何端由稳定子贡献主项 $T$，其余项借助格点计数 $\ll X$ 的分部求和只贡献 $O(T^{1/2})$。由此得到 $\|u_j\|_\infty\ll\lambda_j^{1/4}$。
-
-```json
-{"annotation_md": "### 要解决的问题\n\n前文已经构造了检验函数（点对不变核 $k$ 及其 Selberg 变换 $h$），并写出了预迹公式。本段用这两样东西完成一般上界\n$$\\|u_j\\|_\\infty\\ll\\lambda_j^{1/4}$$\n在 $\\Gamma\\backslash\\mathbb H$ 上的证明。思路分三步：\n\n1. 利用 $h$ 的正性，把预迹公式的谱端截成一个窗口 $T<t_j<T+1$；\n2. 几何端按 $\\gamma z=z$ 与 $\\gamma z\\neq z$ 拆开，并对 $k$ 做逐点估计；\n3. 用格点计数加分部求和，控制 $\\gamma z\\ne z$ 那部分的和。\n\n### 1. 检验函数 $h$ 的两个性质\n\n截图 1 的板书写的是：\n$$h(t)\\ge 0\\quad\\text{for } t\\in\\mathbb R,\\qquad h(t)\\asymp 1\\quad\\text{if } t=T+O(1).$$\n\n- **非负性**：所有谱参数 $t_j$ 处都有 $
+**小结：** 证明的关键有两点。一是 $h\ge0$ 允许在谱侧丢掉其余项；二是几何侧中，恒等元（稳定子）贡献主项 $T$，其余格点经分部求和只贡献 $T^{1/2}$。
 
 ---

@@ -278,6 +278,56 @@ $$f(z)=\sum_{n\ge 0} a_n\, e(nz),\qquad e(z):=e^{2\pi i z}\ (\text{字幕“E的
 
 **小结**：变换律中取 $\gamma=T$ 给出 $f(z+1)=f(z)$；通过 $q=e^{2\pi iz}$ 把带状区域映为去心单位圆盘，无穷远点对应 $q=0$。“在无穷远点全纯”就是 $\tilde f(q)$ 在 $q=0$ 全纯，等价于 $f$ 有只含非负幂次的 Fourier 展开 $f(z)=\sum_{n\ge0}a_n e^{2\pi i n z}$。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：坚持复变量的回报**
+
+老师提醒不要只把 $f$ 看成“对 $x$ 周期为 $1$ 的函数”。下面说明坚持复变量能多得到什么。先只用实变量的看法，对固定的 $y$ 按 $x$ 作 Fourier 展开：
+
+$$f(x+iy)=\sum_{n\in\mathbb Z}a_n(y)\,e^{2\pi i n x},$$
+
+这里每个系数 $a_n(y)$ 都是 $y$ 的未知函数。再用全纯性 $\partial_{\bar z}f=\tfrac12(\partial_x+i\partial_y)f=0$，逐项比较得 $a_n'(y)=-2\pi n\,a_n(y)$，于是 $a_n(y)=a_n e^{-2\pi n y}$，从而
+
+$$a_n(y)e^{2\pi i n x}=a_n e^{2\pi i n z}.$$
+
+所以全纯性自动把每个 Fourier 系数对 $y$ 的依赖锁死成指数函数，这正是 $q$-展开的来源。
+
+此时 $n<0$ 的项随 $y\to\infty$ 以 $e^{2\pi|n|y}$ 的速度爆炸。“在无穷远点全纯”恰好就是砍掉这些项。若换成实解析的 Maass 形式，$a_n(y)$ 满足的是 Laplace 方程给出的二阶 ODE，解为 $K$-Bessel 函数，见第1讲段落3的补充。
+
+几何上，$z\mapsto q$ 是商映射 $\Gamma_\infty\backslash\mathbb H\to\{0<|q|<1\}$，其中 $\Gamma_\infty=\{\pm T^m\}$ 是 $\infty$ 的稳定子群。$q$ 是尖点 $\infty$ 附近的局部坐标。添上 $q=0$ 这一点，就把 $\Gamma\backslash\mathbb H$ 紧化为紧 Riemann 面 $X(1)$。
+
+**例子：这个条件不是多余的**
+
+下面三个函数在 $\mathbb H$ 上全纯，也满足相应的变换律，但都不是模形式：
+- $j(z)=q^{-1}+744+\cdots$：权 $0$，在 $q=0$ 有一阶极点。
+- $1/\Delta$：权 $-12$。$\Delta$ 在 $\mathbb H$ 上无零点，所以它在 $\mathbb H$ 上全纯；但在 $q=0$ 有极点。$\Delta$ 的构造见后文段落 8。
+- $e^{j(z)}$：权 $0$，在 $q=0$ 是本性奇点。
+
+如果去掉“在无穷远点全纯”，权 $0$ 的空间就包含 $1,j,j^2,\dots$，变成无穷维。后文段落 10 的维数定理依赖这个条件；零点计数公式也需要把 $q=0$ 处的阶算进去。
+
+**例子：$q$-展开收敛有多快**
+
+- 在 $z=i$：$|q|=e^{-2\pi}\approx 0.0019$。
+- 在基本域内 $y\ge\sqrt3/2$：$|q|\le e^{-\pi\sqrt3}\approx 0.0043$。
+
+因此在基本域上取 $q$-展开的前几项，数值上已经非常精确。
+
+**易错点**
+
+- **等价判据要一致有界**：“$\tilde f$ 在 $0$ 全纯”等价于 $f$ 在 $\operatorname{Im}z\ge 1$ 上有界。由于周期性，只需在带子内一致有界即可，单看沿虚轴一条线是不够的。
+- **周期 $1$ 依赖于 $T\in\Gamma$**：对同余子群，$\infty$ 处的宽度可能不是 $1$，此时要用 $q_h=e^{2\pi i z/h}$。
+- **多尖点要逐个检查**：同余子群有多个尖点，每个尖点都要验证全纯性，做法是用 $f|_k\sigma$ 把该尖点搬到 $\infty$。$\mathrm{SL}_2(\mathbb Z)$ 只有一个尖点，所以一个条件就够了。
+
+**延伸：$a_0$ 与尖形式、紧化**
+
+$a_0=\tilde f(0)=\lim_{y\to\infty}f(iy)$，即 $f$ 在尖点处的值。$a_0=0$ 就是尖形式的条件，后文段落 9 会正式定义。
+
+系数可以写成积分 $a_n=\int_0^1 f(x+iy)e^{-2\pi i n(x+iy)}\,dx$，与 $y$ 无关；它的应用见第1讲段落3的补充。
+
+把 $X(1)$ 作为 Riemann 面、以 $q$ 为尖点处的坐标卡来系统处理，可参考 Diamond–Shurman 第 2 章 “Modular Curves as Riemann Surfaces”；Serre《A Course in Arithmetic》第 VII 章有 $\mathrm{SL}_2(\mathbb Z)$ 情形的简洁版本。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 2：模形式自守性的生成元判定与证明 { #段落-2 .tutor-section }
@@ -471,6 +521,36 @@ $$
 其中第一条周期性加上在无穷远点全纯，等价于存在沿用前文的 Fourier（$q$-）展开 $f(z)=\sum_{n\ge0}a_n e(nz)$（字幕 “Free” 即 Fourier）。因此实际操作就是：有 $q$-展开，再验证 $f(-1/z)=z^k f(z)$。
 
 **小结：** 借助自守因子 $j(\gamma,z)$ 的上链条件，自守性对群乘法封闭；再由 $\Gamma=\langle S,T\rangle$，验证模形式只需检查 $T$ 和 $S$ 两条变换律。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么两条就够**
+
+把满足变换律的元素收集成 $\Gamma_f=\{\gamma:\ f(\gamma z)=j(\gamma,z)^kf(z)\}$。上链恒等式使 $\Gamma_f$ 对乘法封闭，于是一旦 $S,T\in\Gamma_f$ 便有 $\Gamma_f=\Gamma$。整段论证没有解析内容。
+
+对比之下：若要求 $f(\gamma z)=\chi(\gamma)j(\gamma,z)^kf(z)$，乘子 $\chi j^k$ 的上链性仍由“$\chi$ 是同态”与“$j^k$ 满足上链”自动给出，所以封闭性照样免费。真正需要另外检查的只有一件事：当 $\chi$ 起初只定义在生成元上、要靠乘法延拓成同态时，得确认它在群关系上不矛盾。$\mathrm{SL}_2(\mathbb Z)$ 的关系是 $S^4=I$、$S^2=(ST)^3=-I$，故要 $\chi(S)^4=1$、$\chi(S)^2=(\chi(S)\chi(T))^3$；若进一步要求 $\chi$ 透过中心下降为 $\mathrm{PSL}_2(\mathbb Z)$ 的特征标，才需 $\chi(S^2)=\chi((ST)^3)$，即 $\chi(-I)=1$。而 $\chi$ 若已被假定为同态，它自动尊重关系，这条检查就不存在了——两条生成元律对 $f$ 之所以够，恰恰因为 $f$ 是截面而不是特征标。
+
+几何上对得上：基本区域的三段边界配成两对，竖边由 $T$、两段圆弧由 $S$；$\rho$ 处的三阶椭圆元素 $ST$ 只是二者的乘积，不产生新的独立条件。
+
+**例子：两条律互不蕴含，以及不动点处的乘子**
+
+$f(z)=z-\frac1z$ 在 $\mathbb C^\times$ 上全纯，满足 $S$ 律 $f(-1/z)=f(z)$，却不满足 $T$ 律，且沿虚轴 $f(iy)=i(y+1/y)$ 无界。可见单独的 $S$ 律什么都保证不了。
+
+易错处：只在 $z=i$ 处检验。那里 $j(S,i)=i$，条件退化成 $f(i)=i^kf(i)$，$4\mid k$ 时是恒等式，什么都没验证。真实约束要看不动点：$(ST)\rho=\rho$ 而 $j(ST,\rho)=\rho+1=e^{i\pi/3}$，故
+$$f(\rho)=(e^{i\pi/3})^k f(\rho),$$
+$6\nmid k$ 时强制 $f(\rho)=0$；同理 $z=i$ 给 $4\nmid k$ 时 $f(i)=0$。这与 $E_4$（$k=4$）只在 $\rho$ 为零、$E_6$（$k=6$）只在 $i$ 为零吻合。注意这只是必要条件，乘子等于 $1$ 并不反过来强制 $f$ 非零。
+
+前面漏说的一句：$-I\in\Gamma$ 给出 $f(z)=(-1)^kf(z)$，所以**只有对不恒为零的 $f$** 才推出 $k$ 为偶；零函数满足任意奇数权的两条变换律。
+
+**延伸：「两条律」之外还缺什么，以及有限生成**
+
+两条生成元律只保证自守性。$j$ 在 $\mathbb H$ 上全纯、满足权 $0$ 的 $S,T$ 两条律，却在 $\infty$ 有极点，不是模形式——因此验证模形式时仍须单独检查 $\mathbb H$ 上全纯与尖点全纯。这正是“Hecke 算子保持 $M_k$”的正确论证所需：对 $T_nf$ 只验两条律不够，还得验全纯性（第3讲段落1 会这样用）。
+
+一般格方面：有限共面积的 Fuchsian 群确实有限生成，这由有限面积双曲曲面（轨形）的有限型性质推出，不能援引 Minkowski–Siegel 约化理论，后者处理的是算术情形；若把“任何格”推广到任意局部紧群，有限生成的断言本身也不成立。$\Gamma_0(N)$ **未必**能由两个元素生成，但有时可以，例如
+$$\Gamma_0(2)=\left\langle \begin{pmatrix}1&1\\0&1\end{pmatrix},\ \begin{pmatrix}1&0\\2&1\end{pmatrix}\right\rangle .$$
+$\mathrm{SL}_2(\mathbb Z)$ 的基本区域与生成元见 Serre《A Course in Arithmetic》第 VII 章 §1，$\Gamma_0(N)$ 的情形见 Diamond–Shurman 第 2 章。线丛的说法：$f(\gamma z)=j(\gamma,z)^kf(z)$ 表示 $f$ 是 $L_k$ 的 $\Gamma$-不变截面，检验生成元即检验边配对的粘合（第3讲段落3 有度量版本）。
+<!-- enrich:end -->
 
 ---
 
@@ -710,6 +790,59 @@ $$a_0=2\zeta(k),\qquad a_n=2\,\frac{(2\pi i)^k}{(k-1)!}\,\sigma_{k-1}(n)\quad(n\
 ### 小结
 
 由 $-I\in\mathrm{SL}_2(\mathbb Z)$ 平凡作用在 $\mathbb H$ 上，可知奇数权模形式必为零。对偶数 $k\ge4$，Eisenstein 级数 $G_k$ 给出了权 $k$ 模形式的第一批具体例子，说明模形式空间不是空的；其 Fourier 系数由 $\zeta(k)$ 和除数函数 $\sigma_{k-1}(n)$ 显式给出。接下来将逐条证明这三条性质，先从收敛性开始。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：$G_k$ 是格上的函数，模性就是“换基不变”**
+
+记 $\Lambda_z=\mathbb Z z+\mathbb Z$。定义可以改写为
+$$G_k(z)=\sum_{0\ne\omega\in\Lambda_z}\omega^{-k}.$$
+对任意格 $\Lambda$，记 $G_k(\Lambda)=\sum_{0\ne\omega\in\Lambda}\omega^{-k}$。它满足齐次性 $G_k(\lambda\Lambda)=\lambda^{-k}G_k(\Lambda)$。
+
+取 $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathrm{SL}_2(\mathbb Z)$。$(az+b,\,cz+d)$ 是同一个格 $\Lambda_z$ 的另一组基。把第二个基向量缩放成 $1$，得到
+$$\Lambda_{\gamma z}=(cz+d)^{-1}\Lambda_z,$$
+因此 $G_k(\gamma z)=(cz+d)^kG_k(z)$。
+
+可见权 $k$ 就是齐次次数，自守因子 $cz+d$ 就是缩放系数。奇数权为零也有同样的解释：$\Lambda=-\Lambda$，与 $-I$ 平凡作用是一回事。
+
+**直觉：为什么是“对 $\Gamma$ 求平均”**
+
+按 $d=\gcd(m,n)$ 提取公因子：
+$$G_k=2\zeta(k)E_k,\qquad E_k(z)=\tfrac12\sum_{\gcd(c,d)=1}(cz+d)^{-k}=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}j(\gamma,z)^{-k},$$
+其中 $\Gamma_\infty$ 包含 $\pm I$，与 $\pm(c,d)$ 的配对相应。
+
+$E_k$ 是把最简单的 $\Gamma_\infty$-不变函数 $1$ 在 $\Gamma_\infty\backslash\Gamma$ 上平均，从而强行造出对整个 $\Gamma$ 的不变性。这正是第1讲段落8中 $E(z,s)$ 的全纯版本。平均能做下去的代价是收敛性，所以需要 $k\ge4$。
+
+常数项 $2\zeta(k)$ 也有直观来源：$y\to\infty$ 时，$m\neq0$ 的项都趋于 $0$，只剩 $m=0$ 的项 $\sum_{n\ne0}n^{-k}=2\zeta(k)$。
+
+**例子：手算前两个归一化系数**
+
+- $k=4$：$\zeta(4)=\pi^4/90$，$(2\pi i)^4/3!=8\pi^4/3$，比值为 $240$。故 $G_4=\frac{\pi^4}{45}\big(1+240\sum\sigma_3(n)q^n\big)$。
+- $k=6$：$\zeta(6)=\pi^6/945$，$(2\pi i)^6/5!=-8\pi^6/15$，比值为 $-504$。故 $E_6=1-504\sum\sigma_5(n)q^n$。
+
+一般地，比值为 $-2k/B_k$。可以验证：$B_4=-1/30$，$B_6=1/42$。
+
+**例子：从格的对称性看出特殊零点**
+
+- $\Lambda_i$ 满足 $i\Lambda_i=\Lambda_i$，故 $G_k(i)=i^{-k}G_k(i)$。当 $k\equiv2\pmod4$ 时 $G_k(i)=0$，例如 $G_6(i)=0$。
+- 设 $\rho=e^{2\pi i/3}$。由 $\rho^2=-1-\rho$ 得 $\rho\Lambda_\rho=\Lambda_\rho$。故当 $3\nmid k$ 时 $G_k(\rho)=0$，例如 $G_4(\rho)=0$。
+
+这些零点是段落 10 零点计数公式中 $\tfrac12,\tfrac13$ 权重的具体体现。
+
+**延伸：与椭圆曲线的联系**
+
+Weierstrass 函数有 Laurent 展开
+$$\wp(u;\Lambda)=u^{-2}+\sum_{j\ge2}(2j-1)G_{2j}(\Lambda)u^{2j-2}.$$
+记 $g_2=60G_4$，$g_3=140G_6$，则 $\mathbb C/\Lambda$ 对应曲线 $y^2=4x^3-g_2x-g_3$。其判别式 $g_2^3-27g_3^2$ 就是段落 8 要构造的 $\Delta$。参见 Serre《A Course in Arithmetic》第 VII 章。
+
+**延伸：$k=2$ 坏在哪里**
+
+此时级数只条件收敛，结果依赖求和顺序。若先对 $n$ 求和、再对 $m$ 求和，得到的 $G_2$ 仍有 $q$-展开 $\frac{\pi^2}{3}\big(1-24\sum\sigma_1(n)q^n\big)$，但只是拟模的：
+$$G_2(-1/z)=z^2G_2(z)-2\pi i z.$$
+
+一种修正是 Hecke 技巧：考虑 $\sum (mz+n)^{-2}|mz+n|^{-2s}$，令 $s\to0$。这样得到 $G_2(z)-\pi/y$，它是非全纯但满足模变换律的函数。参见 Diamond–Shurman 第 1 章关于 $G_2$ 的习题。
+<!-- enrich:end -->
 
 ---
 
@@ -1115,6 +1248,51 @@ $$N_\varepsilon(t)\le C_\varepsilon\, t^2,\qquad C_\varepsilon \text{ 只依赖�
 
 下一步把格点按 $|mz+n|$ 的大小分层求和：每层格点数是多项式增长，而 $k\ge4>2$，由此即可得到 $G_k$ 的一致绝对收敛。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：$|mz+n|$ 是格向量的长度**
+
+把 $mz+n$ 看成格 $\Lambda_z=\mathbb Z z+\mathbb Z$ 中的一个向量，$G_k(z)$ 就是对这个格的全部非零向量 $\omega$ 求 $\omega^{-k}$ 之和。本段的两个量都有直接的几何意义：
+
+- $\lambda_\varepsilon$ 是格的最短向量长度（再对 $z\in D_\varepsilon$ 取下确界）。
+- $N_\varepsilon(t)$ 是半径为 $t$ 的圆盘里的格点数。
+
+$\Lambda_z$ 的基本平行四边形面积为 $y$，所以真实的增长是 $N(t)\sim \pi t^2/y$。板书得到的 $C\varepsilon^{-3}t^2$，是用一个长方形 $|m|\le t/y$、$|n|\le |m||x|+t$ 罩住这个圆盘得到的。这个界对 $\varepsilon$ 的依赖很粗糙，因为 $x$ 造成的格的“倾斜”被白白放大了。但这不影响结论：一致收敛只要求隐含常数对 $z\in D_\varepsilon$ 一致，真正关键的是 $t$ 的指数 $2$。
+
+**直觉：为什么门槛是 $k>2$ 而不是 $k>1$**
+
+按 $|\omega|$ 做二进分层。$|\omega|\in[T,2T)$ 的格点约有 $T^2$ 个，每个贡献约 $T^{-k}$，所以这一层的总贡献约为 $T^{2-k}$。对 $T=2^j\lambda$ 求和，可知收敛当且仅当 $k>2$。一维时的门槛 $1$，在这里被“维数 $2$”替代。
+
+$k=2$ 时每一层都贡献一个常数，绝对值级数对数发散。
+
+下界 $\lambda_\varepsilon\ge\varepsilon$ 的作用是给分层一个起点：$t<\lambda_\varepsilon$ 时 $N(t)=0$，最内层不会出现无穷大。有两点细节：
+
+- 这一下界用到 $\varepsilon<1$，以保证 $m=0$ 的情形满足 $|n|\ge1\ge\varepsilon$。
+- 它只用到 $y\ge\varepsilon$，没有用到 $|x|$ 有界；条件 $|x|\le 1/\varepsilon$ 只在计数上界中用到。
+
+**例子：$z=i$**
+
+此时 $|mi+n|^2=m^2+n^2$，$N(t)$ 就是圆内的整点数（不含原点）。手算：
+
+- $N(1)=4$：点 $(\pm1,0),(0,\pm1)$。
+- $N(\sqrt2)=8$：再加上 4 个点 $(\pm1,\pm1)$。
+
+一般有 $N(t)=\pi t^2+O(t^{2/3})$，这是 Gauss 圆问题的经典界。本段只需要粗糙的 $O(t^2)$，不需要任何精细的误差项。
+
+**延伸：另一种标准写法与 $k=2$ 的病态**
+
+Serre《A Course in Arithmetic》第 VII 章 §2 中以 Eisenstein 级数为模函数例子的那一小节，走的是另一条路。他先证明格的级数 $\sum'|\omega|^{-\sigma}$ 在 $\sigma>2$ 时收敛，证明同样靠“半径 $\sim r$ 的环上约有 $r$ 个点”。然后利用紧集上 $|mz+n|^2\ge c\,(m^2+n^2)$（$c>0$ 一致）得到一致收敛。两种做法的本质相同。
+
+$k=2$ 时绝对收敛失效，求和顺序就有影响了。按“先对 $n$ 求和、再对 $m$ 求和”定义
+$$G_2(z)=\sum_m\sum_{n}{}'(mz+n)^{-2},$$
+这个级数是收敛的，但它满足
+$$G_2(-1/z)=z^2G_2(z)-2\pi i z,$$
+所以它不是模形式，只是“拟模形式”。这说明本段估计中 $k\ge4$ 的条件不是技术性的，去掉它结论就会失效。
+
+$|\omega|^{-2s}$ 型和（即 $E(z,s)$）在 $\mathrm{Re}\,s>1$ 的收敛，以及本原格点的精确计数，见第1讲段落8的补充。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 5：艾森斯坦级数的一致绝对收敛与自守性 { #段落-5 .tutor-section }
@@ -1342,6 +1520,55 @@ $$G_k(z+1)=G_k(z),\qquad G_k\!\left(-\frac1z\right)=z^kG_k(z).$$
 
 **小结**：分层计数加上 $k\ge4$，给出了 $G_k$ 的一致绝对收敛；自守性归结为两个格点双射下的重排。下一步转入 $G_k$ 的 Fourier 展开。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么只要求“紧集上一致”，而不是整个 $\mathbb H$ 上一致**
+
+上界 $\frac{8}{\varepsilon^{3+k}}+\frac{8}{\varepsilon^3}\sum_{d\ge1}\frac{(d+1)^2}{d^k}$ 只依赖于 $\varepsilon$。区域贴近实轴时 $\varepsilon\to0$，这个界随之爆炸。原因不在估计粗糙，而是 $G_k$ 本身在实轴附近确实无界（见下面的例子）。
+
+证明全纯只需要局部一致收敛。Weierstrass 定理是逐点局部的：一致收敛的极限保持全纯，而且可以逐项求导。所以“紧集上一致”恰好是构造全纯函数所需的强度。
+
+**例子：$z=iy$，$y\to0$ 时的手算**
+
+由 $S$ 变换律，
+$$G_k(iy)=(iy)^{-k}\,G_k(i/y).$$
+下面说明 $y'\to\infty$ 时 $G_k(iy')\to2\zeta(k)$：
+- $m=0$ 的项给出 $\sum_{n\ne0}n^{-k}=2\zeta(k)$。
+- $m\ne0$ 的项满足 $|miy'+n|\ge |m|y'\to\infty$，所以每项都趋于 $0$。
+- 当 $y'\ge1$ 时有 $|miy'+n|^2=m^2y'^2+n^2\ge m^2+n^2$，因此 $\sum'|m+ni|^{-k}$ 是与 $y'$ 无关的可和控制函数。由控制收敛定理，这些项的总和也趋于 $0$。
+
+于是
+$$|G_k(iy)|\sim 2\zeta(k)\,y^{-k}\qquad (y\to0).$$
+单是 $(m,n)=(1,0)$ 这一项 $z^{-k}$ 就有这个量级。$y^{k/2}|G_k|$ 无界正是由此而来（见第3讲段落5的补充）。
+
+**易错点：无穷远处的全纯性其实现在就能证**
+
+已有注解说要等 Fourier 展开，但 Serre 的路线更直接。对标准基本域 $D$ 中的 $z=x+iy$，有 $|z|\ge1$ 且 $|x|\le\tfrac12$，所以
+$$|mz+n|^2=m^2|z|^2+2mnx+n^2\ge m^2-|mn|+n^2\ge \tfrac12(m^2+n^2).$$
+因此 $\sum'(m^2+n^2)^{-k/2}$ 在 $D$ 上是统一的可和控制函数。
+
+同上，$m\ne0$ 的项在 $\operatorname{Im}z\to\infty$ 时逐项趋于 $0$，由控制收敛得 $\lim_{\operatorname{Im}z\to\infty}G_k(z)=2\zeta(k)$。再结合周期性，$G_k$ 作为 $q$ 的函数在 $q=0$ 附近有界。由 Riemann 可去奇点定理，它在 $q=0$ 处全纯。见 Serre《A Course in Arithmetic》第 VII 章 §2.3 关于 Eisenstein 级数的命题。Fourier 展开的作用是进一步给出全部系数。
+
+**延伸：写成关于 $\Gamma_\infty\backslash\Gamma$ 的求和（后文段落 8 正式讲）**
+
+记 $\Gamma_\infty=\{\pm T^n\}$。$\Gamma_\infty\backslash\Gamma$ 与互素底行 $(c,d)$ 模 $\pm$ 一一对应。按 $\gcd(m,n)$ 分组，并利用 $k$ 为偶数时的 $\pm$ 对称，得到
+$$G_k(z)=2\zeta(k)E_k(z),\qquad E_k(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma} j(\gamma,z)^{-k}.$$
+
+必须先模掉 $\Gamma_\infty$。因为 $j(T^n\gamma,z)=j(\gamma,z)$，若对整个 $\Gamma$ 求和，同一项会重复无穷多次，级数发散。
+
+在这个形式下，自守性不必再逐个验证 $T,S$。由上闭链关系 $j(\gamma\delta,z)=j(\gamma,\delta z)\,j(\delta,z)$，以及右乘 $\gamma\mapsto\gamma\delta$ 是陪集之间的双射，直接得到
+$$E_k(\delta z)=j(\delta,z)^kE_k(z).$$
+
+这正是 Poincaré 级数的模板。对偶整数 $k>2$ 和正整数 $m\ge1$，定义
+$$P_m(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}e(m\gamma z)\,j(\gamma,z)^{-k}.$$
+这些级数属于 $S_k(\Gamma)$，并且张成 $S_k(\Gamma)$。原因是 Petersson 内积 $\langle f,P_m\rangle$ 正比于 $f$ 的第 $m$ 个 Fourier 系数，与所有 $P_m$ 都正交的尖形式只能为零。
+
+必须要求 $m\ge1$：$m=0$ 时得到的正是 $E_k$，它不是尖形式；$m<0$ 时则不能作上述尖形式断言。
+
+参见 Iwaniec《Topics in Classical Automorphic Forms》中 Poincaré 级数与 Eisenstein 级数的章节。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 6：傅里叶展开的求和分解与泊松求和公式 { #段落-6 .tutor-section }
@@ -1548,6 +1775,50 @@ $$\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}=\sum_{n\in\mathbb Z}\int_{\mathbb R}\frac
 ### 小结
 
 $G_k(z)=2\zeta(k)+2\sum_{m\ge1}\sum_{n\in\mathbb Z}(mz+n)^{-k}$：常数项已经得到，剩下的问题是把内层的“平移格点和”转换成 $e(\cdot)$ 的级数。练习用 $\sin\pi z$ 的乘积公式完成这一转换；正文则用 Poisson 求和公式，把问题化为计算积分 $\int_{\mathbb R}(mz+v)^{-k}e^{-2\pi i n v}\,dv$。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么按“行”求和，又只对 $n$ 做 Poisson**
+
+格 $\mathbb Z z+\mathbb Z$ 按 $m$ 分成一条条水平的“行”$mz+\mathbb Z$。每一行的和
+$$F(w)=\sum_{n\in\mathbb Z}(w+n)^{-k},\qquad w=mz$$
+只依赖于 $w$，并且在平移 $w\mapsto w+1$ 下显然不变。$F$ 在 $\mathbb H$ 上全纯且以 $1$ 为周期，所以它天然有关于 $e(w)$ 的展开 $F(w)=\sum_r c_r e(rw)$。外层再代入 $w=mz$，就得到关于 $e(z)$ 的级数。
+
+这解释了为什么 Poisson 只对 $n$ 做，而不对 $m$ 做。对 $n$ 求和正好对应周期 $z\mapsto z+1$，Fourier 对偶变量自然就是 $q$ 展开的指标。$m$ 方向则没有这样的平移结构：Poisson 要求把被和函数延拓到实数 $m$ 上，而 $m$ 方向的“周期”是 $z$ 本身，不是实数平移。
+
+**直觉：为什么只剩正频率**
+
+不必计算积分，也能预见 $n\le 0$ 的项全部消失。
+- **常数项为零**：当 $\operatorname{Im}w\to\infty$ 时，对 $k\ge2$ 有 $F(w)\to0$。这一点可以由一致收敛得到：每一项都趋于 $0$，且被可和的控制项压住。因此 $c_0=0$。
+- **负频率为零**：若 $r<0$，则 $e(rw)$ 随 $\operatorname{Im}w$ 增大而指数增长，与 $F$ 有界矛盾。
+
+这就是“全纯 + 在尖点有界”迫使展开只含 $r\ge1$ 的机制，和段落 1 中模形式在无穷远点的全纯性是同一个道理。在积分层面，$f(v)=(mz+v)^{-k}$ 唯一的极点 $v=-mz$ 位于下半平面。$n\le0$ 时把积分路径推向上半平面，被积函数趋于零，积分为 $0$。具体的留数计算见后文段落 7。
+
+**例子：从行展开到 $\sigma_{k-1}$**
+
+承认 Lipschitz 公式
+$$\sum_{n\in\mathbb Z}\frac1{(w+n)^k}=\frac{(-2\pi i)^k}{(k-1)!}\sum_{r\ge1}r^{k-1}e(rw)\qquad(k\ge2),$$
+代入 $w=mz$ 并对 $m\ge1$ 求和，得到双重和 $\sum_{m,r\ge1}r^{k-1}q^{mr}$。按 $N=mr$ 归并，$q^N$ 的系数是 $\sum_{r\mid N}r^{k-1}=\sigma_{k-1}(N)$。$k$ 为偶数时 $(-2\pi i)^k=(2\pi i)^k$，这就与课堂注解开头的目标公式一致。
+
+手算核对：取 $N=6$，$k=4$，可得 $\sigma_3(6)=1+8+27+216=252$，它来自 $(m,r)=(6,1),(3,2),(2,3),(1,6)$ 四对。
+
+**易错点**
+
+- **归并需要绝对收敛**：$\sum_{m,r}r^{k-1}|q|^{mr}$ 在 $|q|<1$ 时收敛，可以随意重排。但若只在形式上交换 Poisson 与外层的 $\sum_m$，必须先确认这一点。
+- **Poisson 的适用条件**：$f(v)=(mz+v)^{-k}$ 不是 Schwartz 函数，只是连续且双边按 $|v|^{-k}$ 衰减。这正落在第1讲段落1补充中给出的较弱适用条件内。对应的 $\hat f(n)$ 在 $n\ge1$ 时指数衰减，在 $n\le 0$ 时为零，所以右边绝对收敛。
+- **$k=2$ 的边界情形**：Lipschitz 公式在 $k=2$ 时仍然成立。但外层双重和本身不再绝对收敛（见第2讲段落4关于 $G_2$ 的补充），此时求和顺序会影响结果。
+
+**延伸：Lipschitz 公式与 Bernoulli 数**
+
+课上留作练习的 $\sin$ 乘积路线与 Poisson 路线殊途同归。$\pi\cot\pi w$ 的部分分式展开，本身就是对 $1/(w+n)$ 这个“临界”函数做 Poisson 求和的结果，只是这里的求和需要对称截断。
+
+常数项方面，偶数 $k$ 时有
+$$2\zeta(k)=-\frac{(2\pi i)^kB_k}{k!},$$
+其中 $B_k$ 为 Bernoulli 数，例如 $B_4=-\tfrac1{30}$，$B_6=\tfrac1{42}$。用 $2\zeta(k)$ 除整个展开，得到
+$$\frac{G_k}{2\zeta(k)}=1-\frac{2k}{B_k}\sum_{N\ge1}\sigma_{k-1}(N)q^N .$$
+例如 $k=4$ 时系数为 $-8/(-\tfrac1{30})=240$。这一归一化在后文段落 8 正式给出。参考 Serre《A Course in Arithmetic》第 VII 章 §4 关于 Eisenstein 级数展开的部分。
+<!-- enrich:end -->
 
 ---
 
@@ -1887,6 +2158,63 @@ $$\boxed{G_k(z)=2\zeta(k)+\frac{2(2\pi i)^k}{(k-1)!}\sum_{N\ge1}\sigma_{k-1}(N)\
 
 **小结**：代换 $mz+v=mw$ 把 Fourier 系数化为直线 $\operatorname{Im}w=y$ 上 $w^{-k}e(-Nw)$ 的积分。按 $N$ 的符号把积分线上移（得 $0$）或下移（取 $w=0$ 处的留数），再经 Poisson 求和、按 $N=mn$ 合并，就得到 $G_k$ 的 $q$-展开，系数是除数函数 $\sigma_{k-1}(N)$。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么只剩 $n\ge1$，而且常数项为零**
+
+把 $v\mapsto (mz+v)^{-k}$ 延拓成复变量的函数，它唯一的极点是 $v=-mz$，位于下半平面。因此它在上半平面全纯，并且有 $|v|^{-k}$ 的衰减。这类函数的 Fourier 变换只能支撑在半直线上，属于 Paley–Wiener 型现象：把积分线往没有奇点的方向推，变换就是零。练习中 $n\le0$ 时积分为零，原因正在于此。
+
+由此可以看清两件事。
+
+- 内层和只含 $e(mnz)$（$n\ge1$），不出现负频率。这与 $G_k$ 在尖点处全纯是同一个事实的两面。
+- $n=0$ 的系数是 $\int_{\mathbb R}(mz+v)^{-k}dv$。当 $k\ge2$ 时，原函数在 $\pm\infty$ 处都趋于 $0$，所以这个积分为 $0$。于是 $G_k$ 的常数项 $2\zeta(k)$ 全部来自 $m=0$ 那一行；$m\ge1$ 的各行只贡献 $q^{\ge1}$ 的项，在 $y\to\infty$ 时指数衰减。
+
+**例子：用 $\cot$ 的部分分式手算 $k=2$**
+
+字幕中"用 $\sin$ 的公式"指的是另一条路线。取 $q=e(z)$，有
+$$\pi\cot\pi z=\frac1z+\sum_{n\ne0}\Big(\frac1{z+n}-\frac1n\Big)=\pi i\frac{q+1}{q-1}=-\pi i-2\pi i\sum_{n\ge1}q^n .$$
+两边对 $z$ 求导一次，得到
+$$\sum_{n\in\mathbb Z}\frac1{(z+n)^2}=\frac{\pi^2}{\sin^2\pi z}=(-2\pi i)^2\sum_{n\ge1}nq^n=-4\pi^2\sum_{n\ge1}nq^n .$$
+也可以直接验证：由 $\sin^2\pi z=-(1-q)^2/(4q)$ 得 $\pi^2/\sin^2\pi z=-4\pi^2q/(1-q)^2$，与上式一致。
+
+一般地，对 $\pi\cot\pi z$ 求导 $k-1$ 次，得到 Lipschitz 公式
+$$\sum_{n\in\mathbb Z}(z+n)^{-k}=\frac{(-2\pi i)^k}{(k-1)!}\sum_{n\ge1}n^{k-1}q^n\qquad(k\ge2).$$
+留数法中的 $k-1$ 次导数，在这里就是对 $\cot$ 求导的次数。
+
+再做一个数值核对，取 $k=4$。此时 $2\zeta(4)=\pi^4/45$，非常数项的系数为 $2(2\pi)^4/3!=16\pi^4/3$，两者之比为 $240$。这正是段落 8 中 $E_4=1+240\sum\sigma_3(n)q^n$ 的来源。
+
+**易错点**
+
+- **积分线下移时的负号**：下移跨过极点，围道是顺时针的，所以要带 $-2\pi i$。若只漏掉这个负号，系数会从 $(-2\pi i)^k$ 变成 $-(-2\pi i)^k$，偶数权时同样是错的。例如 $k=4$ 时会得到 $E_4=1-240\sum\sigma_3(n)q^n$。用 $240$ 这个比值的正负号就能查出错误。
+- **$m$ 的幂次**：$dv=m\,dw$ 带出的一个 $m$，正好与 $(mn)^{k-1}$ 中的 $m^{k-1}$ 配平。若漏掉它，结果会残留 $m^{-1}$，合并后就得不到除数函数 $\sigma_{k-1}$。
+
+**延伸：实解析 Eisenstein 级数与 Bessel 函数**
+
+设 $E(z,s)=\sum_{\Gamma_\infty\backslash\Gamma}\operatorname{Im}(\gamma z)^s$，它在 $\operatorname{Re}s>1$ 时绝对收敛。在这个范围内做同样的 Poisson 求和，需要计算
+$$I_n(s)=\int_{\mathbb R}\frac{e(-nx)}{(x^2+y^2)^{s}}\,dx .$$
+被积函数的奇点 $\pm iy$ 分处上下两个半平面。因此无论 $n$ 取什么符号，把积分线推向衰减的方向都会碰到奇点，负频率不会消失。
+
+- 对非整数 $s$，$\pm iy$ 是分支点，不能直接套用只处理极点的留数计算。
+- 对正整数 $s$，$\pm iy$ 是极点，留数法照样可用。例如 $s=1$ 时，$I_n(1)=\pi y^{-1}e^{-2\pi|n|y}$。
+
+在 $\operatorname{Re}s>1/2$ 时（$n=0$ 的积分确实需要这个条件才能按普通积分理解），有
+$$I_n(s)=\frac{2\pi^s}{\Gamma(s)}|n|^{s-1/2}y^{1/2-s}K_{s-1/2}(2\pi|n|y)\ (n\ne0),\qquad I_0(s)=\sqrt\pi\,\frac{\Gamma(s-1/2)}{\Gamma(s)}y^{1-2s}.$$
+记 $\xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$，于是在 $\operatorname{Re}s>1$ 时
+$$E(z,s)=y^s+\frac{\xi(2s-1)}{\xi(2s)}y^{1-s}+\frac{2\sqrt y}{\xi(2s)}\sum_{n\ne0}|n|^{s-1/2}\sigma_{1-2s}(|n|)K_{s-1/2}(2\pi|n|y)\,e(nx).$$
+右端随后给出 $E(z,s)$ 到整个 $s$ 平面的亚纯延拓。
+
+字幕里的"二阶的…方程"指 $\Delta u=s(1-s)u$，其中 $\Delta=-y^2(\partial_x^2+\partial_y^2)$。
+
+- 代入 $u=f(y)e(nx)$，得到 $y^2f''+[s(1-s)-(2\pi ny)^2]f=0$。
+- 当 $n\ne0$ 时，令 $f(y)=\sqrt y\,g(2\pi|n|y)$，$g$ 就满足阶为 $s-1/2$ 的标准修正 Bessel 方程，衰减解为 $\sqrt y\,K_{s-1/2}(2\pi|n|y)$。
+- 当 $n=0$ 时，解为 $y^s$ 与 $y^{1-s}$；$s=1/2$ 时为 $\sqrt y$ 与 $\sqrt y\log y$。
+
+由 $K_{1/2}(t)=\sqrt{\pi/(2t)}\,e^{-t}$，当 $s=1$ 或 $0$ 时，衰减解退化为初等的 $e^{-2\pi|n|y}$，与全纯情形中的指数一致。
+
+Bump《Automorphic Forms and Representations》第 1 章。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 8：归一化艾森斯坦级数与判别式Δ的构造 { #段落-8 .tutor-section }
@@ -2151,6 +2479,57 @@ $\Delta$ 的 Fourier 系数 $\tau(n)$ 称为 **Ramanujan $\tau$ 函数**，例�
 
 **小结**：$E_k$ 把 Eisenstein 级数的常数项归一为 $1$；模形式相乘时权相加；由此在权 $12$ 首次得到常数项为零的非零模形式 $\Delta=(60G_4)^3-27(140G_6)^2$，其系数即 Ramanujan $\tau(n)$。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么第一个尖形式出现在权 12**
+
+模形式在乘法下构成一个分次环。若只用 $E_4,E_6$，权 $k$ 处能写出的单项式是 $E_4^aE_6^b$，其中 $4a+6b=k$。数一下每个权有几个解：
+
+- 权 $8$ 只有 $E_4^2$，权 $10$ 只有 $E_4E_6$。各只有一个单项式，无法组合出两项相消。
+- 权 $12$ 第一次出现两个单项式 $E_4^3$ 和 $E_6^2$，于是可以消去常数项。
+
+课上说“试出来”的结果，本质就是这个计数。后文段落 10 会证明 $\dim M_k$ 恰好等于这个解数，即 $M_*=\mathbb C[E_4,E_6]$。到那时，“权 8、10 的两者相等”就从实验观察变成了定理。
+
+**例子：$E_8=E_4^2$ 给出的除数和恒等式**
+
+已知 $E_8=1+480\sum\sigma_7(n)q^n$，而 $E_4^2$ 展开后除了 $480\sum\sigma_3(n)q^n$ 还多出卷积项。比较两边 $q^n$ 的系数，得到
+$$\sigma_7(n)=\sigma_3(n)+120\sum_{m=1}^{n-1}\sigma_3(m)\sigma_3(n-m).$$
+取 $n=2$ 验证：左边 $\sigma_7(2)=129$，右边 $9+120\cdot1=129$。这类初等恒等式很难直接证明，但用“空间是一维的”一行就能得到。
+
+同样的想法可以用在权 12 上。$M_{12}$ 是二维的，以 $E_4^3,E_6^2$ 为基。可以验证
+$$691E_{12}=441E_4^3+250E_6^2,$$
+两边常数项为 $441+250=691$。把它与 $\Delta$ 的展开比较，就得到 Ramanujan 同余
+$$\tau(n)\equiv\sigma_{11}(n)\pmod{691}.$$
+这里 $B_{12}=-691/2730$，$691$ 是其分子的绝对值。这是 Eisenstein 级数与尖形式之间的同余，也是 Bernoulli 数进入算术的一个入口。
+
+**直觉：系数 $60,140,27$ 不是随便配的**
+
+对格 $\Lambda=\mathbb Zz+\mathbb Z$，Weierstrass 函数满足
+$$(\wp')^2=4\wp^3-g_2\wp-g_3,\qquad g_2=60G_4,\ g_3=140G_6.$$
+右边三次多项式的三个根是 $e_i=\wp(\omega_i/2)$，即 $\wp$ 在三个半周期点处的值。它们两两不同：$\wp-e_i$ 在 $\omega_i/2$ 处有二重零点，而 $\wp$ 是 2 阶椭圆函数，若两个 $e_i$ 相等就会得到过多的零点。于是
+$$g_2^3-27g_3^2=16\prod_{i<j}(e_i-e_j)^2\neq0.$$
+由此得到一个重要推论：**$\Delta$ 在 $H$ 上没有零点**。系数 $27$ 正是三次多项式判别式中的那个比例。换一个比例，常数项消不掉，也就失去了这条非零性。
+
+**深入：$\Delta$ 在后续理论中的结构作用**
+
+$\Delta$ 在 $H$ 上处处非零，在 $\infty$ 处有单零点（因为 $\tau(1)=1$）。所以除以 $\Delta$ 不会引入极点，乘以 $\Delta$ 给出同构
+$$M_{k-12}\xrightarrow{\ \cdot\Delta\ }S_k .$$
+这是段落 9、10 维数定理的核心，尖形式空间 $S_k$ 将在那里正式定义。
+
+另外，$j=1728\,g_2^3/\Delta$ 是权 0 的模函数，分母非零保证它在 $H$ 上全纯。由 $g_2^3=\tfrac{64}{27}\pi^{12}E_4^3$ 与 $\Delta=\tfrac{64}{27}\pi^{12}(E_4^3-E_6^2)$，可得
+$$j=\frac{1728\,E_4^3}{E_4^3-E_6^2}=q^{-1}+744+\cdots.$$
+
+**延伸：Jacobi 乘积公式**
+
+$$\Delta(z)=(2\pi)^{12}\,q\prod_{n\ge1}(1-q^n)^{24},\qquad q=e(z).$$
+这个公式从另一侧直接看出 $\Delta$ 的非零性和单零点。一种证法是利用 $\eta(z)=q^{1/24}\prod(1-q^n)$ 的变换 $\eta(-1/z)=\sqrt{-iz}\,\eta(z)$：它说明 $\eta^{24}$ 是权 12 的尖形式，再结合 $\dim S_{12}=1$ 并比较首项即可。
+
+**易错：归一化**
+
+不同书对 $\Delta$ 的归一化不同。很多书直接取 $\Delta=q\prod(1-q^n)^{24}=\sum\tau(n)q^n$，去掉了因子 $(2\pi)^{12}$。对 $G_k$ 的归一化也可能不同。引用常数前要先核对定义。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 9：尖形式的定义与模形式空间的直和分解 { #段落-9 .tutor-section }
@@ -2317,6 +2696,52 @@ $$M_k=\mathbb{C}G_k\oplus S_k,\qquad \dim M_k=1+\dim S_k\quad(k\ge4\text{ 偶数
 ### 小结
 
 权 $k\ge4$（偶数）的模形式空间等于 $G_k$ 张成的一维空间加上尖形式空间。要确定 $\dim M_k$，只需确定 $\dim S_k$。段末指出，计算维数本质上还需要一个公式，这是接下来的内容。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么用“常数项为零”来切出子空间**
+
+把 $q=e(z)$ 看作紧化 $X(1)=\Gamma\backslash\mathbb H\cup\{\infty\}$ 在尖点处的局部坐标，$a_f(0)=0$ 就是说 $f$ 作为截面在 $\infty$ 处为零。这个条件在解析上很强。下面限定为本段讨论的偶数 $k\ge4$：
+
+- 尖形式满足 $f=O(e^{-2\pi y})$，所以 $y^{k/2}|f|$ 在 $\mathbb H$ 上有界，并且平方可积。
+- 非尖形式满足 $y^{k/2}|f|\sim |a_f(0)|y^{k/2}$，在尖点处增长。此时 $\int_{\Gamma\backslash\mathbb H}|f|^2y^k\,d\mu$ 发散，因为 $\int^\infty y^{k-2}dy=\infty$。
+
+这个发散只在 $k\ge1$ 时成立。$k=0$ 时，非零常数 $c$ 是非尖形式，但 $y^{0}|c|$ 恒定，且 $\int_{\Gamma\backslash\mathbb H}|c|^2d\mu=|c|^2\pi/3<\infty$，因此它属于 $L^2$。在 $L^2(\Gamma\backslash\mathbb H)$ 的谱分解中，常数属于剩余谱，来自 $E(z,s)$ 在 $s=1$ 处的留数。
+
+所以，只有对偶数 $k\ge4$，才能把 $M_k=\mathbb CG_k\oplus S_k$ 读作“$L^2$ 部分加非 $L^2$ 部分”。这可以看作谱理论中“离散谱（尖形式）+ 连续谱（Eisenstein 级数）”的全纯版本。
+
+**直觉：补空间为何选 $G_k$**
+
+只看代数，任何 $h\in M_k\setminus S_k$ 都能充当补空间，例如权 12 时可以用 $E_4^3$。$G_k$ 的特别之处在于它在 Petersson 内积 $\langle f,g\rangle=\int_{\Gamma\backslash\mathbb H}f\bar g\,y^k d\mu$ 下与 $S_k$ 正交。只要其中一个是尖形式，这个积分就收敛。
+
+用 $E_k=\sum_{\Gamma_\infty\backslash\Gamma}j(\gamma,z)^{-k}$ 展开积分区域（$k>2$ 时绝对收敛，且 $g$ 指数衰减，可以交换求和与积分）。对 $g\in S_k$ 有
+$$\langle g,E_k\rangle=\int_0^\infty\!\!\int_0^1 g(x+iy)\,y^{k-2}\,dx\,dy=\int_0^\infty a_g(0)\,y^{k-2}\,dy=0 .$$
+因此 $\mathbb CG_k=S_k^{\perp}$，这个分解是典范的。换成 $E_4^3$ 也能得到直和，但不再正交。
+
+**例子：权 12 的投影**
+
+$M_{12}=\mathbb CE_{12}\oplus\mathbb C\Delta$，其中 $\Delta=q-24q^2+\cdots$，$E_{12}=1+\tfrac{65520}{691}q+\cdots$，$E_4^3=1+720q+\cdots$。比较 $q$ 的系数得
+$$E_4^3=E_{12}+\frac{432000}{691}\,\Delta .$$
+可以用第2讲段落8补充中的两个等式核对：$691E_{12}=441E_4^3+250E_6^2$ 与 $E_4^3-E_6^2=1728\Delta$，而 $250\cdot1728=432000$。
+
+**易错点.** 不要以为 $f$ 的尖形式分量就是 $f-a_f(0)$。常数不是权 $k>0$ 的模形式，所以 $f-a_f(0)$ 也不是模形式。真正减去的是 $cG_k$，它改变了**所有** Fourier 系数：上例中 $q$ 的系数从 $720$ 变成了 $432000/691$。这也说明系数主项为什么来自 Eisenstein 部分：它的量级约为 $n^{k-1}$，尖形式部分则小得多。相关图像见第1讲段落1的补充。
+
+**边界情形.**
+
+- $k$ 为奇数时 $M_k=0$。
+- $k=2$ 时 $M_2=0$（见第2讲段落10的补充）。
+- $k=0$ 时 $M_0=\mathbb C$，$S_0=0$。此时由常数函数代替 $G_k$，仍有 $\dim M_0=1+\dim S_0$。但如上所述，这时没有“非 $L^2$”的解释。
+
+**延伸：多尖点时的余维数**
+
+对同余子群 $\Gamma$，泛函 $f\mapsto a_f(0)$ 推广为“取各尖点处常数项”的映射 $M_k(\Gamma)\to\mathbb C^{\varepsilon_\infty}$，$S_k(\Gamma)$ 是它的核。按 Diamond–Shurman 第 3 章（维数公式）与第 4 章（Eisenstein 级数）：
+
+- 偶数 $k\ge4$ 时该映射满射，$\dim M_k(\Gamma)-\dim S_k(\Gamma)=\varepsilon_\infty$，每个尖点各贡献一个 Eisenstein 级数。
+- $k=2$ 时余维数为 $\varepsilon_\infty-1$。
+
+代入 $\mathrm{SL}_2(\mathbb Z)$（$\varepsilon_\infty=1$），分别得到 1 和 0，与本段结论及 $M_2=0$ 一致。
+<!-- enrich:end -->
 
 ---
 
@@ -2640,4 +3065,43 @@ $$\dim M_k=1+\dim M_{k-12}.$$
 
 **小结**：零点计数公式把模形式的零点总数（按稳定子加权）固定为 $k/12$。由此推出 $\Delta$ 只在尖点有一个单零点，进而 $S_k=\Delta\cdot M_{k-12}$，$M_k$ 的维数与结构全部可以算清。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：$k/12$ 从哪里来。** 零点计数公式的证明见 Serre《A Course in Arithmetic》第 VII 章 §2.3（“Zeros and poles of a modular function”）。做法是在高度 $T$ 处截断基本区域 $D$，沿其边界按正向（逆时针）积分 $\frac{1}{2\pi i}\oint f'/f$，结果等于区域内部的零点数。边界逐段的贡献如下：
+
+- 两条竖边经 $T$ 配对，方向相反，贡献相互抵消。
+- 顶部水平线按正向从右向左走，$q=e^{2\pi iz}$ 绕小圆顺时针一圈，积分趋于 $-m_f(\infty)$。
+- 圆弧两半经 $S$ 配对，但 $f(-1/z)=z^kf(z)$ 多出 $k\,dz/z$ 一项。沿 $\rho\to i$ 一段辐角变化 $\pi/6$，合计贡献 $+k/12$。
+- 在 $i$ 处挖掉小圆弧。该处内角为 $\pi$，贡献 $-\frac12 m_f(i)$。
+- 在 $\rho$ 与 $\rho+1$ 两个角点各挖小圆弧。每个角点的内角都是 $\pi/3$，各贡献 $-\frac16 m_f(\rho)$。两点经 $T$ 识别，合计为 $-\frac13 m_f(\rho)$。
+
+把带负号的项移到等式另一侧，就得到 $+m_f(\infty)$、$\frac12 m_f(i)$、$\frac13 m_f(\rho)$。所以 $1/n(w)$ 不是人为约定：在 $i$、$\rho$ 附近，基本区域只覆盖一个扇形，而这些扇形的角度之和是 $2\pi/n(w)$。
+
+更几何的说法是 Gauss–Bonnet。把 $X(1)=\overline{\Gamma\backslash\mathbb H}$ 看作亏格 0、带一个尖点和阶 2、3 两个锥点的轨形。权 2 形式对应在尖点允许对数极点的微分，其“度数”为
+$$2g-2+\#\text{尖点}+\sum(1-\tfrac1e)=-2+1+\tfrac12+\tfrac23=\tfrac16=\frac{\mathrm{vol}(\Gamma\backslash\mathbb H)}{2\pi},$$
+其中 $\mathrm{vol}=\pi/3$。权 $k$ 相当于取其 $k/2$ 次幂，度数为 $k/12$。零点计数公式就是“线丛度数 = 按轨形权重计的零点个数”。
+
+**例子：用公式直接读出零点。** 对全纯模形式，左边的形式是 $n+\frac a2+\frac b3$，其中 $a,b,n\ge0$ 为整数。
+
+- $k=2$：需要等于 $\frac16$，无解，所以 $M_2=0$。这也说明维数公式中 $k\equiv2\pmod{12}$ 要单独扣掉一维。
+- $k=4$：要凑出 $\frac13$ 只能取 $b=1$，故 $E_4$ 唯一的零点是 $\rho$，且为单零点。
+- $k=6$：要凑出 $\frac12$ 只能取 $a=1$，故 $E_6$ 唯一的零点是 $i$。
+
+由此 $E_4^3$ 在 $\rho$ 处为零而在 $i$ 处不为零，$E_6^2$ 恰好相反，所以两者线性无关。这正是 $\Delta\ne0$ 的另一种看法。
+
+**易错点。**
+
+- $m_f(\infty)$ 是关于 $q$ 的阶，不是关于 $z$ 的阶。
+- 求和中，边界上经 $T$ 或 $S$ 等价的点只能计一次，否则 $k/12$ 会对不上。
+- 维数公式只对偶数 $k\ge0$ 成立：$k\not\equiv2\pmod{12}$ 时 $\dim M_k=\lfloor k/12\rfloor+1$，$k\equiv2\pmod{12}$ 时为 $\lfloor k/12\rfloor$。$k$ 为奇数或负数时 $M_k=0$。
+
+**延伸：Sturm 型判别。** 若 $f\in M_k$ 且 $m_f(\infty)>k/12$，则 $f\equiv0$，因为左边其余项都非负。于是判断两个权 $k$ 模形式是否相等时，只需核对前 $\lfloor k/12\rfloor+1$ 个 Fourier 系数。上一段的除数和恒等式就可以这样严格化。对同余子群 $\Gamma$，相应的界是 $\frac{k}{12}[\mathrm{SL}_2(\mathbb Z):\Gamma]$ 量级（Sturm 界）。
+
+**延伸：一般群的维数公式。** 对 Riemann–Roch 用同样的轨形计数，可得一般群的维数公式（Diamond–Shurman 第 3 章 “Dimension Formulas”）。设 $\Gamma$ 的亏格为 $g$，有 $\varepsilon_2,\varepsilon_3$ 个椭圆点和 $\varepsilon_\infty$ 个尖点，则对偶数 $k\ge2$，
+$$\dim M_k(\Gamma)=(k-1)(g-1)+\lfloor k/4\rfloor\varepsilon_2+\lfloor k/3\rfloor\varepsilon_3+\tfrac k2\varepsilon_\infty .$$
+代入 $\mathrm{SL}_2(\mathbb Z)$ 的数据 $g=0$、$\varepsilon_2=\varepsilon_3=\varepsilon_\infty=1$ 验证：$k=2,4,12,14$ 时分别得 $0,1,2,1$，与上面的公式一致。乘 $\Delta$ 的递推见第2讲段落8的补充。
+<!-- enrich:end -->
+
 ---
+

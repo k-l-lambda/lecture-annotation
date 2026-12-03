@@ -179,6 +179,71 @@ $$\sum_{n\in\mathbb{Z}^m} f(n)=\sum_{n\in\mathbb{Z}^m}\hat f(n),\qquad \hat f(y)
 
 **小结**：泊松求和公式体现了 $\mathbb{Z}$（以及 $\mathbb{Z}^m$）作用下自守函数与傅里叶分析的联系。课程将把这种思想从欧氏情形推广到双曲情形，并以二次型表整数作为应用的动机。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：泊松求和是一个“两边算同一个东西”的公式**
+
+证明提示里的 $F(x)=\sum_n f(x+n)$ 是把 $f$ “折叠”到圆周 $\mathbb{R}/\mathbb{Z}$ 上。同一个值 $F(0)$ 可以用两种方式计算：
+
+- **几何边**：对轨道 $\{x+n\}$ 求和，得到 $\sum f(n)$。
+- **谱边**：按 $\mathbb{R}/\mathbb{Z}$ 上拉普拉斯算子 $-d^2/dx^2$ 的本征函数 $e^{2\pi i kx}$ 展开，得到 $\sum \hat f(k)$。
+
+这正是后来 Selberg 迹公式的原型。到那时，$\mathbb{Z}$ 换成 $\mathrm{SL}_2(\mathbb{Z})$，指数函数换成双曲拉普拉斯算子的本征函数（Maass 形式），轨道求和换成按共轭类求和。
+
+**为什么要商掉 $\mathbb{Z}$**
+
+$\mathbb{R}$ 不紧，所以只有连续的傅里叶积分。$\mathbb{R}/\mathbb{Z}$ 是紧的，谱才变成离散的 $k\in\mathbb{Z}$。
+
+后面的 $\mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H}$ 介于两者之间：它不紧，但体积有限。它的 $L^2$ 谱由两部分组成：
+
+- **离散谱**：常数函数（拉普拉斯本征值为 $0$），以及 Maass 尖形式。
+- **连续谱**：由 Eisenstein 级数描述。
+
+这是段落 3 预告的 Maass 形式理论的核心难点。
+
+**例子：高斯函数给出 $\theta$ 的模变换**
+
+取 $f(x)=e^{-\pi t x^2}$（$t>0$），算得 $\hat f(y)=t^{-1/2}e^{-\pi y^2/t}$。记 $\theta(t)=\sum_{n\in\mathbb{Z}}e^{-\pi n^2 t}$，泊松求和直接给出
+$$\theta(t)=t^{-1/2}\,\theta(1/t).$$
+
+把它写成上半平面上的函数 $\vartheta(z)=\sum_n e^{\pi i n^2 z}$，再解析延拓，就是
+$$\vartheta(-1/z)=\sqrt{-iz}\;\vartheta(z).$$
+
+这是一个“权 $1/2$”的变换律。也就是说，欧氏情形的泊松求和，在 $z\mapsto -1/z$ 下产生了双曲情形的自守性。这条线索把本段和后面的模形式连了起来。Riemann 正是用这个恒等式证明了 $\zeta(s)$ 的函数方程。
+
+**容易出错之处**
+
+- **适用条件**：泊松求和需要适当的衰减和点态正则性。例如可以假设 $f$ 是 Schwartz 函数；或者要求 $f$ 连续，且 $f$ 与 $\hat f$ 都是 $O((1+|x|)^{-1-\delta})$（$\delta>0$）。只有衰减条件是不够的。反例：令 $f(0)=1$，其余点上 $f=0$。这时 $\hat f=0$，两者都满足衰减条件，但公式两边分别为 $1$ 和 $0$。
+- **归一化**：常数依赖于傅里叶变换的归一化。用 $e^{-ixy}$ 约定时，公式里会多出 $2\pi$ 因子。
+- **一般格**：对一般格 $\Lambda\subset\mathbb{R}^m$，公式变为
+$$\sum_{\lambda\in\Lambda}f(\lambda)=\frac{1}{\mathrm{vol}(\mathbb{R}^m/\Lambda)}\sum_{\mu\in\Lambda^*}\hat f(\mu),$$
+其中右边是对**对偶格** $\Lambda^*$ 求和，不是对 $\Lambda$ 本身求和。
+
+**延伸：二次型表整数（Serre 提到的应用）**
+
+设 $\Lambda$ 是 $\mathbb{R}^m$ 中的格，$Q(x)=\langle x,x\rangle$。令
+$$\theta_\Lambda(z)=\sum_{x\in\Lambda}e^{\pi i Q(x)z}.$$
+
+设 $\Lambda$ 是偶幺模格，即 $Q(x)$ 恒为偶数且 $\Lambda=\Lambda^*$。这时有以下结论：
+
+- 必有 $8\mid m$。
+- 格版本的泊松求和给出 $z\mapsto -1/z$ 下的变换律；$Q$ 取偶数值保证了 $z\mapsto z+1$ 下不变。两者合起来说明 $\theta_\Lambda(z)$ 是 $\mathrm{SL}_2(\mathbb{Z})$ 的权 $m/2$ 模形式。
+- 它的 $q$-展开系数（$q=e^{2\pi i z}$）恰好是 $r_\Lambda(n)=\#\{x\in\Lambda:Q(x)=2n\}$。
+
+模形式空间是有限维的，所以 $\theta_\Lambda$ 能用 Eisenstein 级数和尖形式写出来。最干净的例子是 $E_8$ 格：权 4 的模形式空间是一维的，于是 $\theta_{E_8}=E_4$，从而
+$$r_{E_8}(n)=240\,\sigma_3(n).$$
+
+平方和的经典公式也属于同一框架，只是要用同余子群 $\Gamma_0(4)$。例如 Jacobi 四平方定理：
+$$r_4(n)=8\sum_{d\mid n,\ 4\nmid d}d.$$
+
+一般情形中，Eisenstein 部分给出“主项”，尖形式部分给出“误差”。要控制误差，就要估计尖形式的傅里叶系数，这正是段落 3 所说的研究傅里叶系数的动机。
+
+参考：
+- Serre《A Course in Arithmetic》第 VII 章 “Modular Forms” 中关于 theta 函数的一节；
+- Iwaniec《Topics in Classical Automorphic Forms》中关于 theta 函数与二次型表示数的章节。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 2：自守形式的数论应用：整数表示与均匀分布 { #段落-2 .tutor-section }
@@ -388,6 +453,47 @@ $$\frac{\nu}{p}\bmod 1\in[0,1).$$
 - 第一讲是**模形式**及其基本理论。
 
 **小结：** 整数表示、整点在球面上的均匀分布、二次根的均匀分布、$x^2+y^4$ 型素数，最终都依赖自守形式傅里叶系数的精细估计。这也是后续从模形式基本理论讲起的动机。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：均匀分布为什么会落到傅里叶系数上**
+
+判定均匀分布的标准工具是 Weyl 判别法：只需对一组足够丰富的测试函数验证“点集上的平均值趋于积分”。
+
+- 在 $[0,1)$ 上，测试函数取 $e(hx)$（$h\neq0$）。
+- 在 $S^2$ 上，测试函数取 $d\ge1$ 次齐次调和多项式 $P$（球谐函数）。它们在 $S^2$ 上的积分为 $0$。
+
+于是球面问题归结为证明
+$$W_P(n)=\sum_{x^2+y^2+z^2=n}P\Big(\tfrac{(x,y,z)}{\sqrt n}\Big)=o\big(r_3(n)\big).$$
+关键观察是，$n^{d/2}W_P(n)$ 恰好是
+$$\theta_P(z)=\sum_{v\in\mathbb Z^3}P(v)\,e(|v|^2z)$$
+的第 $n$ 个傅里叶系数。当 $d\ge1$ 时，$\theta_P$ 是 $\Gamma_0(4)$ 上权 $3/2+d$ 的**尖形式**。$P$ 调和保证了模性；$P$ 在球面上积分为零，则对应没有 Eisenstein 主项。这样，“均匀分布”就等价于“尖形式系数比主项小”。这正是课堂注解所说框架的一个具体实例。
+
+**深入：难点在于跨过 $1/2$ 这道坎**
+
+按 $W_P$ 的归一化：
+
+- Hecke 的平凡界给出 $W_P(n)\ll n^{3/4}$。
+- 类比 Ramanujan 猜想，期望 $W_P(n)\ll n^{1/4+\varepsilon}$。
+- 而由 Siegel 定理，主项只有 $r_3(n)\gg n^{1/2-\varepsilon}$。
+
+平凡界因此不够用，必须把指数压到 $1/2$ 以下。半整权情形的 Ramanujan 型界至今未知。Iwaniec（1987）对无平方因子的 $n$ 节省了 $1/28$，Duke（1988）据此完成了证明。在此之前，Linnik 的遍历方法需要附加条件：$-n$ 是某个固定素数 $p$ 的平方剩余。这就是“Linnik 问题”这一名称的由来。经 Waldspurger 公式，这类系数的平方与二次扭曲 $L$ 函数在中心点的值相联系，因此这里的节省等价于一种亚凸性界。
+
+**例子：为什么必须加同余条件**
+
+平方数模 $4$ 只取 $0,1$，所以 $x^2+y^2+z^2\equiv0\pmod 4$ 迫使 $x,y,z$ 全为偶数。由此 $r_3(4n)=r_3(n)$。特别地，$r_3(4^a)=6$ 对所有 $a$ 成立：投影后永远只有六个“极点”$(\pm1,0,0)$ 等，根本谈不上均匀分布。只有限制在 $4\nmid n$ 等条件下，点数才会真正随 $n$ 增长。再看一个小例子：$n=3$ 时的 $8$ 个点投影后是正方体的顶点。点数太少时分布必然很“粗”。
+
+**延伸：二次根与上半平面**
+
+- **整数版本。** Hooley（1964）证明：对不可约多项式，取遍所有模数 $m$ 时，根 $\nu/m$ 在 $[0,1)$ 中均匀分布。
+- **素数版本（负判别式）。** 由 Duke–Friedlander–Iwaniec 证明。
+- **素数版本（正判别式）。** 由 Tóth（2000）补上。
+
+素数版本的自守来源在于：$\nu^2\equiv D\pmod p$（$D<0$）的根对应判别式为 $4D$ 的二元二次型，从而对应上半平面中的点 $z=(\nu+i\sqrt{|D|})/p$。$\nu/p$ 正是 $\operatorname{Re}z$。因此 Weyl 和化为 Kloosterman 型和，需要用 $\Gamma_0$ 上的谱理论（Kuznetsov 公式）来估计。素数版本难在：素数只能通过筛法接入，而筛法要求对“第二类”双线性和也有抵消。
+
+**参考**：Iwaniec《Topics in Classical Automorphic Forms》中“Theta functions”与“Representations by quadratic forms”两章；后者讨论三元型与 Duke 定理背景。
+<!-- enrich:end -->
 
 ---
 
@@ -675,6 +781,83 @@ $$\mathbb H=\{\,z=x+iy:\ x\in\mathbb R,\ y\in\mathbb R_{>0}\,\},$$
 
 **小结：** 傅里叶系数是贯穿前三讲的核心对象。在二次型问题中，Eisenstein 部分给主项，尖形式系数的界给余项。第四讲由全纯情形推广到实解析的 Maass 形式。正式内容从上半平面 $\mathbb H$ 开始。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么课程只盯着“系数的上界”**
+
+系数的主项来自 Eisenstein 部分，这一点见第1讲段落1的补充。这里补一个量级比较：上界的好坏决定方法能不能用。
+
+设 $\theta_Q$ 的权为 $k=m/2$，$m$ 是变量个数。Eisenstein 系数粗略是 $n^{k-1}$ 量级，还要乘局部因子。对尖形式 $g$，只用平凡论证就能得到 Hecke 界
+$$|a_g(n)|\ll n^{k/2}.$$
+证明如下：$y^{k/2}|g(z)|$ 在 $\mathbb H$ 上有界。利用
+$$a_g(n)=e^{2\pi ny}\int_0^1 g(x+iy)e^{-2\pi inx}\,dx,$$
+取 $y=1/n$ 即得。
+
+要让余项小于主项，需要 $k-1>k/2$，即 $k>2$，也就是 $m\ge5$。$m=4$ 恰好是临界情形，此时 $k=2$ 为整数权，必须改进 Hecke 界。这就是 §2 引入 Hecke 算子与 $L$ 函数的动机。
+
+对**整数权**的 Hecke 特征形式，若归一化使 $a_g(1)=1$，则对互素的 $m,n$ 有
+$$a_g(mn)=a_g(m)a_g(n).$$
+未归一化时，应写成 $a_g(mn)a_g(1)=a_g(m)a_g(n)$。于是单个系数的问题转化为 Euler 乘积，可以逐个素数处理。
+
+注意：半整数权（$m$ 为奇数）的 Hecke 特征形式，其原始系数一般不具有这种可乘性，也不能直接形成通常的 $GL_2$ Euler 乘积。
+
+**例子：判别式形式 $\Delta$**
+
+$\Delta=q\prod(1-q^n)^{24}=\sum\tau(n)q^n$，权为 $12$，且 $\tau(1)=1$，已经是归一化的。
+
+- 手算前几项：$\tau(2)=-24$，$\tau(3)=252$。
+- 可乘性：$\tau(6)=\tau(2)\tau(3)=-6048$。
+- Deligne 界：$|\tau(n)|\le d(n)\,n^{11/2}$。在 $n=2$ 处右边约为 $90.5$，而 $|\tau(2)|=24$。
+- 相比之下，Hecke 界只给出 $n^{6}$ 量级。
+
+**延伸：Rankin–Selberg 二阶矩**
+
+对权 $k$ 的尖形式，Rankin 与 Selberg 各自独立证明了
+$$\sum_{n\le x}|a_g(n)|^2=c_g\,x^{k}+O\big(x^{k-2/5}\big),\qquad c_g>0.$$
+方法是展开法。取 $E(z,s)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(\operatorname{Im}\gamma z)^s$，则
+$$\int_{\Gamma\backslash\mathbb H}|g(z)|^2y^kE(z,s)\,d\mu(z)=\frac{\Gamma(s+k-1)}{(4\pi)^{s+k-1}}\sum_{n\ge1}\frac{|a_g(n)|^2}{n^{s+k-1}}.$$
+权 $k$ 造成了参数平移。若 Dirichlet 级数 $\sum|a_g(n)|^2n^{-s}$ 的变量记为 $s$，积分中应使用 $E(z,s-k+1)$，并带上相应的 Gamma 因子。这个 Dirichlet 级数的亚纯延拓与极点，都继承自 $E(z,s)$。
+
+由二阶矩公式可以读出两件事：
+
+- 平均意义下 $|a_g(n)|\approx n^{(k-1)/2}$，这正是 Deligne 界的量级。
+- 逐项可推出 $a_g(n)\ll n^{k/2-1/5}$，比 Hecke 界改进了 $n^{1/5}$。
+
+参考：Iwaniec《Topics in Classical Automorphic Forms》中关于 Rankin–Selberg 方法的章节。
+
+**直觉：Maass 形式为什么“只是实解析”**
+
+Maass 形式不要求全纯，而是要求两点：在模群下不变（权 $0$），并且是双曲 Laplace 算子
+$$-y^2(\partial_x^2+\partial_y^2)$$
+的特征函数。这个算子是系数解析的椭圆算子，由椭圆正则性，它的特征函数自动是实解析的。课堂上“对 $x,y$ 都解析”的说法即来源于此。
+
+设特征值为 $\lambda=\tfrac14+t^2$。对 **Maass 尖形式**，常数项为零，非零 Fourier 模式由下式给出：
+$$\sqrt y\,K_{it}(2\pi|n|y)\,e^{2\pi inx}.$$
+增长条件排除了另一个解 $I$-Bessel 函数。
+
+一般（非尖）的 Maass 形式，例如 $E(z,s)$，还可能带常数项
+$$Ay^{1/2+it}+By^{1/2-it}.$$
+当 $t=0$ 时，常数项为 $y^{1/2}(A+B\log y)$。
+
+全纯情形下 $q$ 展开的简洁性，在这里换成了 Bessel 函数。度量与不变测度见后文段落 4、5。
+
+**延伸：sup-norm 问题**
+
+设 $f$ 为 $L^2$ 归一化的 Hecke–Maass 尖形式，特征值为 $\lambda$。问题是：当 $\lambda\to\infty$ 时，$\|f\|_\infty$ 在紧集上如何增长？
+
+- **局部界**：只用局部的谱论证，可得 $\|f\|_\infty\ll\lambda^{1/4}$。这个界对一般黎曼曲面不能改进。例如在球面上，$L^2$ 归一化的纬向（zonal）球谐函数在极点处达到 $\lambda^{1/4}$ 量级。集中在赤道附近的最高权球谐函数只有 $\lambda^{1/8}$ 量级，不能用来说明尖锐性。
+- **算术放大**：Iwaniec–Sarnak（1995）利用 Hecke 算子的算术放大，得到 $\ll\lambda^{5/24+\varepsilon}$。
+- **猜想**：$\ll\lambda^{\varepsilon}$。
+
+“算术改进几何界”这一现象，正是课程结尾所说的算术与几何、分析的碰撞。
+
+**延伸：未覆盖的工具**
+
+- **Voronoi 求和**：把 $\sum a_g(n)w(n)$ 对偶为另一个系数和，其权函数是 $w$ 的 Bessel 变换。可视为泊松求和（第1讲段落1）的 $GL_2$ 版本。
+- **迹公式**：把泊松求和“几何边 = 谱边”的结构推广到 $\Gamma\backslash\mathbb H$。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 4：上半平面、双曲度量与莫比乌斯变换 { #段落-4 .tutor-section }
@@ -887,6 +1070,62 @@ $$
 所以 $ds$ 在 $G$ 的作用下不变，$G$ 中每个元素都是 $\mathbb{H}$ 的等距变换。
 
 **小结：** $(\mathbb{H},\,ds=|dz|/y)$ 是双曲平面。$SL_2(\mathbb{R})$ 通过 Möbius 变换作用其上，关键公式 $\operatorname{Im}(gz)=\operatorname{Im}z/|cz+d|^2$ 同时保证了“映回 $\mathbb{H}$”和“保持度量”。接下来将从 $G$ 中取离散子群 $\Gamma$。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么权重恰好是 $1/y$**
+
+设度量形如 $\rho(x,y)\,|dz|$，并要求它在两类最简单的 Möbius 变换下不变。
+
+- 平移 $z\mapsto z+b$ 不变，迫使 $\rho$ 与 $x$ 无关，即 $\rho=\rho(y)$。
+- 伸缩 $z\mapsto \lambda z$（$\lambda>0$）不变，要求 $\lambda\rho(\lambda y)=\rho(y)$，于是 $\rho(y)=c/y$。
+
+所以只要求对平移和伸缩不变，度量就被确定到只差一个常数。剩下的反演 $z\mapsto -1/z$ 也保持它，这是一个额外的“巧合”。$SL_2(\mathbb{R})$ 由上三角矩阵与 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 生成，所以正是这个巧合使整个 $SL_2(\mathbb{R})$ 都成为等距。
+
+换成欧氏度量会怎样？平移仍然保距，但伸缩已经不保距，因此整个 $PSL_2(\mathbb{R})$ 的 Möbius 作用更不可能保持它。注意，问题不在于“非交换”：欧氏平面本身也有非交换的保向等距群 $\mathbb{R}^2\rtimes SO(2)$。问题在于它不是我们要用的那个群。
+
+**直觉：实轴在“无穷远处”**
+
+沿竖直线，从 $i$ 到 $i\varepsilon$ 的长度为
+$$\int_\varepsilon^1\frac{dy}{y}=\log\frac1\varepsilon\to\infty .$$
+可见实轴（连同 $\infty$）不在 $\mathbb{H}$ 内部，而是它的理想边界。讲者说“$y\to0$ 时质量越来越大”，几何上就是这个意思。后面的尖点 $\infty$ 与 $\mathbb{Q}$ 也都落在这条边界上。
+
+**例子：手算两段距离**
+
+- 从 $i$ 到 $2i$，沿竖直线走，长度为 $\log 2$。
+- 从 $i$ 到 $1+i$，沿水平线段走，长度为 $\int_0^1 dx/1=1$。但水平线段不是最短路。用距离公式
+$$\cosh d(z,w)=1+\frac{|z-w|^2}{2\operatorname{Im}z\operatorname{Im}w}$$
+得 $d=\operatorname{arccosh}(3/2)=\log\frac{3+\sqrt5}{2}\approx0.962<1$。最短路是向上拱起的圆弧，因为越往上走“越便宜”。该公式与测地线的刻画见后文段落 5。
+
+**易错点：为什么取 $\det=1$**
+
+对一般实矩阵，同样的计算给出
+$$\operatorname{Im}(gz)=\frac{(ad-bc)\,y}{|cz+d|^2}.$$
+因此 $\det<0$ 的矩阵把 $\mathbb{H}$ 送到下半平面。$GL_2^+(\mathbb{R})$ 也作用在 $\mathbb{H}$ 上，但模去标量后与 $PSL_2(\mathbb{R})$ 给出同一批变换。所以取 $\det=1$ 只是一种归一化。
+
+**延伸：“自同构群”的两种含义一致**
+
+讲者说 $G$ 是 $\mathbb{H}$ 的“自同构群”。准确的陈述是：$\mathbb{H}$ 的全纯自同构群与保向等距群，都等于 $PSL_2(\mathbb{R})$。
+
+证明思路：用 Cayley 变换 $w=\frac{z-i}{z+i}$ 把 $\mathbb{H}$ 映为单位圆盘，度量变为
+$$\frac{2|dw|}{1-|w|^2}.$$
+圆盘的全纯自同构由 Schwarz 引理确定，再搬回 $\mathbb{H}$ 即可。Schwarz–Pick 引理还说明，任何全纯自映射都不增加这个距离。可见双曲度量是复结构自然附带的，并非人为选定。
+
+这个度量的 Gauss 曲率恒为 $-1$。讲者说“想象成双曲面”，指的是双叶双曲面 $x_1^2+x_2^2-t^2=-1$ 的一叶，它是同一几何的另一个模型。参考 Katok《Fuchsian Groups》第 1 章。
+
+**延伸：因子 $cz+d$ 的后续角色**
+
+导数公式 $\frac{d(gz)}{dz}=(cz+d)^{-2}$ 中出现的因子
+$$j(g,z)=cz+d$$
+由链式法则满足上闭链关系
+$$j(gh,z)=j(g,hz)\,j(h,z).$$
+它在后续理论中有三处作用：
+
+- 权 $k$ 模形式的变换律 $f(gz)=j(g,z)^k f(z)$ 建立在这个关系上（后文段落 10 正式定义）。权 2 的情形正是“$f(z)\,dz$ 不变”。
+- 结合 $\operatorname{Im}(gz)=y/|j|^2$，可知 $y^{k/2}|f(z)|$ 是 $\Gamma$-不变函数。Hecke 界与 sup-norm 问题估计的都是这个量（见第1讲段落3的补充）。
+- 由度量还可导出不变 Laplace 算子 $\Delta=-y^2(\partial_x^2+\partial_y^2)$，它是 Maass 形式的出发点。
+<!-- enrich:end -->
 
 ---
 
@@ -1107,6 +1346,70 @@ $$
 
 **小结**：$SL_2(\mathbb{R})$ 同时保持双曲弧长 $ds$ 和双曲测度 $d\mu z=dx\,dy/y^2$。$\mathbb{H}$ 的测地线是竖直射线和圆心在实轴上的半圆。接下来研究离散子群 $\Gamma=SL_2(\mathbb{Z})$ 在 $\mathbb{H}$ 上的作用及其基本区域。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么测地线是竖线和半圆**
+
+先看竖线。对任意曲线 $\gamma(t)=x(t)+iy(t)$，有
+$$
+ds=\frac{\sqrt{dx^2+dy^2}}{y}\ \ge\ \frac{|dy|}{y}.
+$$
+所以把曲线投影到竖直方向，长度不会增加。连接 $iy_1$ 与 $iy_2$ 的任何路径，长度至少是 $|\log(y_2/y_1)|$，等号只在竖直线段上取到。这说明竖线是测地线。
+
+再看半圆。Möbius 变换是保距的，因此把测地线映成测地线。它又是共形的，并且把圆或直线映成圆或直线。竖线与实轴正交，它的像必然是与 $\mathbb{R}$ 正交的圆或直线，也就是圆心在实轴上的半圆。
+
+最后看唯一性。过 $\mathbb{H}$ 中任意两点，恰好有一条这样的竖线或半圆：圆心取为两点连线的中垂线与实轴的交点。
+
+**例子：$i$ 到 $1+i$ 的测地线**
+
+圆心 $c\in\mathbb{R}$ 要满足 $|i-c|=|1+i-c|$，解得 $c=\tfrac12$，半径 $\tfrac{\sqrt5}{2}$。这条弧向上鼓起，因为越高的地方 $1/y$ 越小，路程越“便宜”。它的长度就是段落 4 补充中算出的 $\operatorname{arccosh}(3/2)$，比水平线段的长度 $1$ 短。
+
+**直觉：不变测度的意义**
+
+$\Gamma$ 是离散群，商空间 $\Gamma\backslash\mathbb{H}$ 上的积分要通过基本域来计算。
+
+- 测度若不是 $\Gamma$ 不变的，换一个基本域积分值就会改变，$L^2(\Gamma\backslash\mathbb{H},d\mu)$ 就无从定义。
+- 后面的 Petersson 内积 $\langle f,g\rangle=\int_{\Gamma\backslash\mathbb{H}} f\bar g\,y^k\,d\mu$ 能良定义，需要两点：一是 $y^k f\bar g$ 的不变性（见段落 4 补充中的自守因子）；二是这里的 $d\mu(\gamma z)=d\mu z$。
+
+**例子：模曲面的面积 $\pi/3$**
+
+先给一个直觉，严格定义见后文段落 7。标准基本域是
+$$
+\mathcal F=\{|x|\le\tfrac12,\ |z|\ge1\}.
+$$
+它的面积为
+$$
+\mu(\mathcal F)=\int_{-1/2}^{1/2}\int_{\sqrt{1-x^2}}^{\infty}\frac{dy}{y^2}\,dx=\int_{-1/2}^{1/2}\frac{dx}{\sqrt{1-x^2}}=2\arcsin\tfrac12=\frac{\pi}{3}.
+$$
+可以用 Gauss–Bonnet 核对这个结果。曲率 $-1$ 时，测地三角形的面积为 $\pi-(\alpha+\beta+\gamma)$。$\mathcal F$ 是一个测地三角形，三个顶点分别是：
+- $e^{2\pi i/3}$，内角 $\pi/3$；
+- $e^{\pi i/3}$，内角 $\pi/3$；
+- $\infty$，内角 $0$。
+
+于是面积为 $\pi-2\pi/3=\pi/3$，与直接积分一致。
+
+**易错点：欧氏无穷与双曲有限**
+
+尖点区域 $\{|x|\le\frac12,\ y>1\}$ 的欧氏面积是无穷大，但双曲面积是 $\int_1^\infty y^{-2}dy=1$。所以 $\Gamma\backslash\mathbb{H}$ 不紧，体积却有限。
+
+这是后面谱理论的关键特征：
+- 有限体积保证常函数属于 $L^2$；
+- 不紧性带来尖点，进而由 Eisenstein 级数贡献连续谱。
+
+**延伸：$-I$ 的作用与奇数权**
+
+$-I\in SL_2(\mathbb{Z})$ 在 $\mathbb{H}$ 上作用平凡，所以真正作用在 $\mathbb{H}$ 上的是 $PSL_2(\mathbb{Z})$。但 $-I$ 并非毫无影响。代入后文段落 10 的权 $k$ 变换律 $f(\gamma z)=(cz+d)^k f(z)$，取 $\gamma=-I$，得到
+$$
+f(z)=(-1)^k f(z).
+$$
+因此 $SL_2(\mathbb{Z})$ 上不存在非零的奇数权模形式。对于不含 $-I$ 的同余子群（如 $\Gamma_1(N)$，$N\ge3$），这一限制就消失了。
+
+**延伸：不变 Laplace 算子**
+
+$\Delta=-y^2(\partial_x^2+\partial_y^2)$ 与 $SL_2(\mathbb{R})$ 的作用交换，并且在 $L^2(d\mu)$ 中对称。正因为 $d\mu$ 是不变测度，Maass 形式的谱理论才能在这个希尔伯特空间里展开。参考 Iwaniec《Spectral Methods of Automorphic Forms》第 1 章（Harmonic analysis on the hyperbolic plane），以及 Katok《Fuchsian Groups》中关于双曲面积与 Gauss–Bonnet 的章节。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 6：模群 SL₂(Z) 及其生成元的辗转相除法证明 { #段落-6 .tutor-section }
@@ -1312,6 +1615,77 @@ $$D=\Big\{z=x+iy\in\mathbb H:\ |z|>1,\ |x|<\tfrac12\Big\}.$$
 截图 3 中，黑板顶部是课程标题“§4. Maass forms and the sup-norm problem”，中间新写了“Thm:”但内容尚空，所以 $D$ 的定义此时还没有写上板。
 
 **小结：** $SL_2(\mathbb Z)$ 由平移 $T$ 和反演 $S$ 生成，证明就是用矩阵乘法重写辗转相除法。这为接下来证明 $D$ 是基本区域做好了准备。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：左乘就是行变换，$S$ 与 $T$ 对应欧氏算法的两个动作**
+
+因为 $\det\gamma=1$，$\gamma$ 的第一列 $(a,c)^{t}$ 必是 $\mathbb Z^{2}$ 的本原向量，即 $\gcd(a,c)=1$。用 $\mathrm{SL}_2(\mathbb Z)$ 中的矩阵左乘，相当于做一次行列式为 $1$ 的换基。所用的两种动作如下：
+
+- $T^{n}$：把第二行的 $n$ 倍加到第一行，第二行不动。
+- $S$：$S\gamma=\begin{pmatrix}-c&-d\\a&b\end{pmatrix}$，交换两行并给其中一行变号，所以右上角的 $b$ 被换成 $-d$。
+
+若还要包含行列式为 $-1$ 的换基，即整个 $\mathrm{GL}_2(\mathbb Z)$，就需另加一个行列式为 $-1$ 的操作，例如 $\mathrm{diag}(1,-1)$。
+
+两个动作缺一不可：
+
+- 只用 $T$，只能得到上单位三角子群 $\{T^{n}:n\in\mathbb Z\}$，左下角的 $c$ 永远不变。
+- 只用 $S$，在 $\mathrm{SL}_2(\mathbb Z)$ 中只生成 4 阶循环群 $\{\pm I,\pm S\}$。$S$ 的阶是 4，它在 $\mathrm{PSL}_2(\mathbb Z)$ 中的像才是 2 阶。
+
+注意，欧氏算法每一步降低的是余数的绝对值。$\gcd(a,c)$ 在两种操作下始终不变，并且等于 $1$，所以算法终止时第一列恰为 $(\pm1,0)^{t}$。
+
+**直觉：$S$、$T$ 正好配对基本域的边**
+
+- $T$ 把左竖边 $\{x=-\tfrac12\}$ 平移到右竖边 $\{x=\tfrac12\}$。
+- $S$ 把单位圆弧的右半送到左半，因为 $S(e^{i\theta})=e^{i(\pi-\theta)}$。
+
+按 Poincaré 多边形定理，配对边的变换生成整个群。所以“$D$ 是基本域”与“$\Gamma=\langle S,T\rangle$”是同一事实的两面。$D$ 的正式处理见后文段落 7–9。
+
+**例子：$\gamma=\begin{pmatrix}7&2\\3&1\end{pmatrix}$**
+
+由 $7=2\cdot3+1$，取 $n=-2$：
+$$T^{-2}\gamma=\begin{pmatrix}1&0\\3&1\end{pmatrix},\qquad S\,T^{-2}\gamma=\begin{pmatrix}-3&-1\\1&0\end{pmatrix}.$$
+再左乘 $T^{3}$ 得 $S$ 本身，再左乘 $S$ 得 $-I$。于是 $ST^{3}ST^{-2}\gamma=-I$。
+
+终点是 $-I$ 而不是 $I$，所以收尾时的 $\pm$ 不能丢（$S^2=-I$）。倒推时乘回的顺序要整体颠倒：
+$$\gamma=-T^{2}S^{-1}T^{-3}S^{-1}.$$
+
+**易错：左乘与右乘的区别**
+
+- 对 $T^{n}$：左乘改第一行，右乘改第二列。
+- 对 $S$：左乘交换两行并给一行变号，右乘交换两列并给一列变号。
+
+**延伸：关系与自由积结构**
+
+记 $ST=\begin{pmatrix}0&-1\\1&1\end{pmatrix}$。直接计算可得 $(ST)^{3}=-I=S^{2}$，并且
+$$\mathrm{PSL}_2(\mathbb Z)\cong C_2*C_3,\qquad \mathrm{SL}_2(\mathbb Z)\cong C_4*_{C_2}C_6.$$
+这里 $S$ 的阶为 4，$ST$ 的阶为 6，二者的公共部分是 $\{\pm I\}$。
+
+这一结构来自两个椭圆点：$i$ 的稳定群由 $S$ 生成，$\rho=e^{2\pi i/3}$ 的稳定群由 $ST$ 生成，且 $ST(\rho)=\rho$。它们给出零点公式中的内角 $\pi$ 与 $\pi/3$（见第2讲段落10的补充）。
+
+几何化应使用模群自身的 Bass–Serre 树：取 $i$ 与 $\rho$ 两类轨道点为顶点，连接它们的弧段为边，这也是 Farey 剖分的对偶树。通常的 $p$ 进 Bruhat–Tits 树在这里不适用：$\mathrm{SL}_2(\mathbb Z)\subset\mathrm{SL}_2(\mathbb Z_p)$ 固定标准顶点，给不出这一分解。参考 Serre《Trees》第 I 章。
+
+**延伸：$\infty$ 的稳定群与 Fourier 展开**
+
+由 $a'd'=1$ 可知 $\Gamma_\infty=\{\pm T^{n}\}$。$T$-不变即周期为 $1$，对应的频率是全体整数 $n$，即 $e^{2\pi inz}$。$q=e^{2\pi iz}$ 只是基本坐标。
+
+$\mathbb H$ 上周期为 1 的全纯函数一般有 $q$ 的 Laurent 展开 $\sum_{n\in\mathbb Z}a_nq^n$。模形式定义中“在尖点全纯”的条件才排除了负指数项，见后文段落 10。
+
+**延伸：华罗庚与“格”**
+
+华罗庚的典型群工作内容广泛，这里只提一个可准确陈述的工具，即华氏恒等式：在含单位的结合环中，若 $a$、$b$、$b^{-1}-a$ 均可逆，则
+$$a-\big(a^{-1}+(b^{-1}-a)^{-1}\big)^{-1}=aba.$$
+它是华氏关于除环半自同构定理的关键。
+
+本段的现象可看作初等生成的最小例子。注意 $S=T^{-1}UT^{-1}$，其中 $U=\begin{pmatrix}1&0\\1&1\end{pmatrix}$，所以 $\mathrm{SL}_2(\mathbb Z)$ 由初等矩阵生成。
+
+术语上，$\Gamma$ 是 $\mathrm{SL}_2(\mathbb R)$ 中的非一致格：它离散，余体积有限（双曲面积 $\pi/3$），但商 $\Gamma\backslash\mathbb H$ 有尖点因而非紧。
+
+由 Selberg 引理，有限生成的线性群含有限指数的无挠子群，例如 $N\ge3$ 时的 $\Gamma(N)$。无挠性去掉的只是非平凡椭圆项。迹公式的几何边仍有恒等元项、双曲项和抛物项，非紧情形还需截断或正则化。
+
+参考：Serre《A Course in Arithmetic》第 VII 章；Iwaniec《Topics in Classical Automorphic Forms》中关于模群的章节；Diamond–Shurman 第 2 章。
+<!-- enrich:end -->
 
 ---
 
@@ -1551,6 +1925,46 @@ $$\Gamma\backslash\mathbb{H}=\{\Gamma z: z\in\mathbb{H}\}\ \cong\ D .$$
 下面验证 $D$ 满足三条。第 1 条显然：$D$ 是两个开集的交，并且连通，所以是区域。接下来要证明第 2 条：每个点都等价于 $\overline D$ 中的某个点（证明在下一段继续）。
 
 **小结：** 基本域是 $\Gamma$ 轨道的“几乎唯一”的代表元集合：闭包覆盖所有轨道，内部不重复。对 $SL_2(\mathbb{Z})$，标准区域 $D$ 给出了商空间 $\Gamma\backslash\mathbb{H}$ 的具体几何模型。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：$D$ 的两个约束分别来自两个生成元**
+
+竖线 $|\operatorname{Re}z|<\tfrac12$ 来自 $T:z\mapsto z+1$。只用 $T$ 时，任何宽度为 $1$ 的竖直带都已经是 $\langle T\rangle$ 的基本域。圆弧 $|z|>1$ 来自 $S:z\mapsto -1/z$：它把单位圆内外交换，而 $\operatorname{Im}(-1/z)=y/|z|^2$，所以留在圆外就是“虚部尽量大”。两种操作交替使用，就能把一个点不断往上推，直到推不动为止。后文段落 8 用“轨道中最大虚部的存在性”把这个想法严格化。
+
+基本域不唯一，$\gamma D$、$TD$ 等都是。对 $SL_2(\mathbb Z)$，以 $ki$（$k>1$）为中心的 Dirichlet 区域
+$$\{z:\ d(z,ki)<d(z,\gamma ki)\ \ \forall\gamma\neq\pm I\}$$
+恰好就是标准的 $D$。这是从度量角度说明它“标准”的理由，见 Katok《Fuchsian Groups》的 Fundamental regions 一章。另外，$-I$ 作用平凡，所以真正作用在 $\mathbb H$ 上的是 $PSL_2(\mathbb Z)$。
+
+**例子：手算一次约化**
+
+取 $z=\frac{2+i}{5}$。它满足 $|z|^2=\tfrac15<1$，在圆内。作用 $S$：
+$$-\frac1z=-\frac{5}{2+i}=-2+i,$$
+虚部从 $\tfrac15$ 升到 $1$。再作用 $T^2$ 得到 $i\in\overline D$。所以 $z\equiv i$，对应 $\gamma=T^2S$。
+
+**例子：$D$ 的面积**
+
+$$\operatorname{vol}(D)=\int_{-1/2}^{1/2}\int_{\sqrt{1-x^2}}^{\infty}\frac{dy\,dx}{y^2}=\int_{-1/2}^{1/2}\frac{dx}{\sqrt{1-x^2}}=2\arcsin\tfrac12=\frac{\pi}{3}.$$
+用 Gauss–Bonnet 可以验算：$D$ 是内角为 $\tfrac\pi3,\tfrac\pi3,0$ 的双曲三角形，面积等于 $\pi-\tfrac{2\pi}{3}=\tfrac\pi3$。这个常数在后面反复出现，例如 Maass 尖形式的 Weyl 律 $N(T)\sim\frac{\operatorname{vol}}{4\pi}T^2=\frac{T^2}{12}$。
+
+**易错点：边界与椭圆点**
+
+- 想把 $\int_{\Gamma\backslash\mathbb H}$ 写成 $\int_D$，还需要 $\partial D$ 的测度为零。有些教材把这一条写进基本域的定义，这里它显然成立。
+- 除了课堂注解提到的边界粘合，还有两个椭圆点。$i$ 被 $S$ 固定，在 $PSL_2(\mathbb Z)$ 中的稳定子阶为 $2$。$\rho=e^{2\pi i/3}$ 被 $ST$ 固定，稳定子阶为 $3$；角点 $\rho$ 与 $\rho+1$ 由 $T$ 等价。
+- 粘合后得到的商空间是一个球面去掉一点（尖点 $i\infty$），并带两个锥点，锥角分别为 $\pi$ 和 $\tfrac{2\pi}{3}$。它们在后面计算模形式空间维数时会出现。
+
+**延伸：基本域在展开技巧中的作用**
+
+$\Gamma_\infty=\{\pm T^n\}$ 的基本域是竖直带 $\{|\operatorname{Re}z|<\tfrac12\}$。$D$ 就是这条带去掉单位圆内的部分，而带本身由 $D$ 的若干平移拼成。“展开法”（unfolding）正是利用这种关系：
+$$\int_{\Gamma\backslash\mathbb H}\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}f(\gamma z)\,d\mu=\int_{\Gamma_\infty\backslash\mathbb H}f\,d\mu .$$
+Rankin–Selberg 方法就建立在这个等式上（见第1讲段落3的补充）。
+
+**延伸：同余子群与“至少八个变量”**
+
+- Hecke 同余子群定义为 $\Gamma_0(N)=\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in SL_2(\mathbb Z):N\mid c\}$，指数为 $N\prod_{p\mid N}(1+\tfrac1p)$。它的基本域可以取为 $D$ 的这么多个平移的并（$\pm I$ 都在 $\Gamma_0(N)$ 中，按 $PSL_2$ 计数）。四平方和问题中的 $\vartheta^4$ 对应 $\Gamma_0(4)$，指数为 $6$。
+- “至少八个变量”的准确原因：正定偶幺模格只在维数 $\equiv0\pmod 8$ 时存在，它的 theta 级数才是整个 $SL_2(\mathbb Z)$ 上的模形式（见第1讲段落1的补充，以及 Serre《A Course in Arithmetic》第 V、VII 章）。
+<!-- enrich:end -->
 
 ---
 
@@ -1871,6 +2285,56 @@ $$
 
 **小结：** 利用 $\operatorname{Im}\gamma z=y/|cz+d|^2$，比 $z$ 高的轨道点对应满足 $|cz+d|\le1$ 的整数对 $(c,d)$，而这样的格点只有有限个，满足 $|c|\le 1/y$，$|d|\le 1+|x|/y$。所以每条轨道都有最高点，这为构造基本域提供了代表元。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：最高点就是格中最短向量**
+
+固定 $z$ 后，第二行 $(c,d)$ 对应格 $\Lambda_z=\mathbb Z z+\mathbb Z$ 中的向量 $cz+d$。由 $\operatorname{Im}\gamma z=y/|cz+d|^2$，把 $z$ 往上推就等于在 $\Lambda_z$ 中找短向量。于是轨道的最大高度是
+$$\max_{\gamma}\operatorname{Im}\gamma z=\frac{y}{\lambda_1(\Lambda_z)^2},$$
+其中 $\lambda_1$ 是最短非零向量的长度。只看本原向量就够了，因为最短非零向量必然是本原的。
+
+最大值能取到，靠的是 $\mathrm{SL}_2(\mathbb Z)$ 的第二行是整数：固定 $z$ 后，满足 $|cz+d|\le1$ 的整数对只有有限多个。单有离散性是不够的。例如 $\mathrm{diag}(2,\tfrac12)$ 生成的循环群是 $\mathrm{SL}_2(\mathbb R)$ 的离散子群，它把虚部变成 $4^ny$，高度没有上界。另一个极端是稠密子群，如 $\mathrm{SL}_2(\mathbb Z[\sqrt2])$：轨道在 $\mathbb H$ 中稠密，max 和 sup 都不存在。
+
+同一论证还给出更强的有限性。$\operatorname{Im}\gamma z\ge\varepsilon$ 等价于 $|cz+d|^2\le y/\varepsilon$，这样的 $(c,d)$ 只有有限个。第二行相同的 $\gamma$ 只相差左乘 $\pm T^n$，所以**模去整数平移后**，高度 $\ge\varepsilon$ 的轨道点只有有限多个。若把高度看作不计重数的数值集合，它唯一的聚点是 $0$。但这不等于说轨道点都沉向实轴：$T^nz=z+n$ 的虚部始终是 $y$。
+
+**直觉：与二元二次型约化的关系**
+
+令 $Q_z(c,d)=|cz+d|^2/y$。它是正定二元二次型，系数矩阵为 $\frac1y\begin{pmatrix}|z|^2&x\\x&1\end{pmatrix}$，行列式为 $1$。求轨道最高点，就是求 $Q_z$ 的极小值。$D'$ 的条件（$|cz+d|\ge1$，$|x|\le\frac12$）本质上就是 Gauss–Lagrange 约化型的条件 $|b|\le a\le c$。所以基本域理论和二次型约化理论是同一件事的两种说法。
+
+**例子：手算 $z=0.3+0.2i$**
+
+课堂给出的界是 $|c|\le 1/y=5$。对 $c\neq0$，逐个求 $|cz+d|^2$ 的最小值：
+
+| $c$ | 最优 $d$ | $\lvert cz+d\rvert^2$ |
+|---|---|---|
+| $1$ | $0$ | $0.13$ |
+| $2$ | $-1$ | $0.32$ |
+| $3$ | $-1$ | $0.37$ |
+| $4$ | $-1$ | $0.68$ |
+| $5$ | $-1$ 或 $-2$ | $>1$ |
+
+最小值在 $(1,0)$ 处取到，对应 $S$。于是 $-1/z\approx-2.308+1.538i$，高度为 $0.2/0.13\approx1.538$。再用 $T^2$ 平移，得 $w\approx-0.308+1.538i$，且 $|w|^2\approx2.46>1$，所以 $w\in D'$。
+
+**易错点**
+
+- **最高点不必唯一。** $Si=i$；$|z|=1$ 上的 $z$ 与 $Sz=-\bar z$ 等高。"取最高点"只给出代表元的存在性，唯一性要靠后面对边界的处理。
+- **$d$ 也可以直接估计。** 由 $\operatorname{Im}\frac{cz+d}{z}=-\frac{dy}{|z|^2}$ 得 $|d|\le|z|/y$，不必先估计 $c$。这与 $\operatorname{Im}(cz+d)=cy$ 给出 $|c|\le1/y$ 完全对称。上例中这个界是 $|d|\le1.80$。
+
+**延伸：Minkowski 定理与 Hermite 常数**
+
+- **Minkowski 凸体定理：** 设 $K\subset\mathbb R^n$ 是关于原点中心对称（$K=-K$）的凸体。若 $\operatorname{vol}K>2^n\operatorname{covol}(\Lambda)$，则 $K$ 含 $\Lambda$ 的非零点。中心必须是原点。例如 $[-10,10]\times[0.1,0.4]$ 面积为 $6>4$，却不含 $\mathbb Z^2$ 的点。
+- **用到 $Q_z$ 上：** 椭圆 $Q_z\le t$ 的面积是 $\pi t$，由定理得 $\min Q_z\le4/\pi$。
+- **最优常数：** 最优值是 Hermite 常数 $\gamma_2=2/\sqrt3$，由六角格取到。
+- **与基本域的对应：** 若 $z$ 已是最高点，则 $\min Q_z=1/y$，从而 $y\ge\sqrt3/2$。这正是角点 $\rho=e^{2\pi i/3}$ 的高度，也就是说极值格对应基本域的角点。
+
+**延伸：本段计数的后续作用**
+
+满足 $|cz+d|^2\le T$ 的本原整点个数渐近于 $\frac{6}{\pi^2}\cdot\frac{\pi T}{y}$。由此可知非全纯 Eisenstein 级数
+$$E(z,s)=\sum_{\Gamma_\infty\backslash\Gamma}(\operatorname{Im}\gamma z)^s$$
+在 $\operatorname{Re}s>1$ 时绝对收敛，本段的有限性可以看作它的"零阶版本"。参见 Iwaniec《Spectral Methods of Automorphic Forms》中关于 Eisenstein 级数的章节。高维的推广是 Borel 等人的约化理论（Siegel 集）。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 9：辅助区域与标准基本域的等价性证明 { #段落-9 .tutor-section }
@@ -2145,6 +2609,28 @@ $$c^2-|cd|+d^2=\Big(|c|-\tfrac{|d|}{2}\Big)^2+\tfrac34 d^2>0,$$
 
 **小结：** 标准基本域的证明分两步。先由“轨道中虚部最大点”导出 $D'$，从而得到覆盖性。再用 $|cz+d|^2>c^2-|cd|+d^2\ge1$ 证明 $D=D'$，同一个不等式也给出内部点不等价。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：$D'$ 是条带挖掉所有等距圆**
+
+$|cz+d|=1$ 就是 $|z+d/c|=1/|c|$，即以 $-d/c$ 为圆心、$1/|c|$ 为半径的圆，称为 $\gamma$ 的等距圆：$\gamma$ 在圆上保持欧氏长度，在圆外则压低高度。这样 $D'$ 的几何图像就很具体：竖直条带减去所有这些圆的内部。$D\subset D'$ 的实际内容在于遮挡关系，放缩代数本身只是手段：一旦要求 $|z|>1$，能切进这一部分的就只剩 $|c|=1$ 的两个圆 $|z\mp1|=1$；$|c|=2$ 的圆是 $|z\mp\tfrac12|=\tfrac12$，整体落在 $|z|\le1$ 里（在 $z=\pm1$ 处与单位圆内切），再往外的圆半径更小而离条带更远。于是“与无穷多个圆比较”被压缩成一个二次型下界 $c^2-|cd|+d^2\ge1$。
+
+**例子：$i$ 与 $\rho$ 是仅有的两个角点**
+
+等号 $|cz+d|=1$ 在 $\overline D$ 上可以直接手算。$z=i$ 时 $|ci+d|^2=c^2+d^2=1$，去掉给出退化圆的 $c=0$，只剩 $(c,d)=(\pm1,0)$，所以过 $i$ 的等距圆只有 $|z|=1$，$i$ 是这段圆弧的顶点，内角 $\pi$。$z=\rho=e^{2\pi i/3}$ 时 $c^2-cd+d^2=1$（即 $\mathbb Z[\rho]$ 的范数）恰有 6 组解，对应 6 个单位；去掉 $c=0$ 后给出两个不同的圆 $|z|=1$ 与 $|z+1|=1$。$\rho$ 同时落在条带边界 $\operatorname{Re}z=-\tfrac12$ 上，所以它是两条圆弧与一条边界直线的三重交汇，内角 $\pi/3$——注意并没有第三个经过 $\rho$ 的等距圆。稳定子在 $SL_2(\mathbb Z)$ 中阶数分别为 4 与 6（$PSL_2$ 中为 2 与 3），正对应零点计数里 $m_f(i)/2$、$m_f(\rho)/3$ 的权重（见第2讲段落10的补充）。
+
+**易错点：边界上的等价主要来自配对**
+
+第三条（内部点两两不等价）依赖严格不等式，在 $\partial D$ 上它退化成等号，需要单独看配对：$T$ 把两条竖边对接，$S$ 把单位圆弧的两半对接。圆弧上除 $i$ 外每一点都满足 $|z|=1$，但 $S$ 一般把它送到弧上的另一点而不是自身；竖边上的点也都不被 $T$ 固定。所以边界的等价绝大部分来自侧边配对变换，只有 $i$、$\rho$（以及尖点处的 $\pm T^n$）真正有非平凡固定群，不能把全部边界等价归结为椭圆点稳定子群。“覆盖”与“内部单射”合起来才给出展开 $\int_{\Gamma\backslash\mathbb H}=\int_D$，Rankin–Selberg 与 Petersson 公式都建立在它上面（第1讲段落3的补充）。
+
+**延伸：$D$ 同时是 Dirichlet 域；$\Gamma_0(N)$ 情形不同**
+
+用 $\cosh d(z,w)=1+\frac{|z-w|^2}{2\operatorname{Im}z\operatorname{Im}w}$，以 $z_0=iy_0$（$y_0>1$）为中心作 Dirichlet 域：与 $T^{\pm1}z_0$ 的分角线是 $\operatorname{Re}z=\pm\tfrac12$（由 $z\mapsto\pm1-\bar z$ 的对称性得到）；与 $Sz_0=i/y_0$ 的分角线恰是 $|z|=1$，因为 $i$ 是 $iy_0$ 与 $i/y_0$ 的中点，而分角线过中点且垂直于连接它们的测地线。所以 $D$ 既是以 $iy_0$ 为中心的 Dirichlet 域，也就是本段的 Ford 域，两种构造在 $SL_2(\mathbb Z)$ 上重合。
+
+对 $\Gamma_0(N)$ 照搬 Ford 构造（$c$ 限制在 $N\mathbb Z$ 中），最小的圆变成 $|z+d/N|=1/N$（$\gcd(d,N)=1$），域会伸到 $|z|<1$，并沿实轴在与其它尖点对应的有理点处接触（$N=2$ 时如 $0$、$\tfrac12$）。因此此时域不再是 $D$，但“轨道有最高点”这一步照旧成立：$\operatorname{Im}(\gamma z)\ge y$ 即 $|cz+d|^2\le1$，只留下有限多个 $(c,d)$。多尖点意味着域在多个有理边界点处形成尖道，并不意味着某些点的轨道没有最大虚部。实用替代是把 $\overline D$ 按 $\Gamma_0(N)\backslash SL_2(\mathbb Z)$ 的代表元平移拼接，指数为 $N\prod_{p\mid N}(1+p^{-1})$。Ford 域与 Dirichlet 域的一般构造见 Katok《Fuchsian Groups》；标准域与维数公式见 Serre《A Course in Arithmetic》第 VII 章、Diamond–Shurman 第 1 章。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 10：模形式的定义：全纯性、自守变换与权重 { #段落-10 .tutor-section }
@@ -2241,4 +2727,41 @@ $$f(z+1)=f(z),\qquad f(-1/z)=z^k f(z).$$
 
 **小结：** 权 $k$ 的模形式 $=$ $\mathbb H$ 上的全纯函数 $+$ 带因子 $(cz+d)^k$ 的变换律 $+$ 在尖点 $\infty$ 处全纯。最后一条的定义留待下一段。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么要乘 $(cz+d)^k$，而不是只要 $\Gamma$-不变**
+
+先看最自然的想法：直接研究 $\Gamma$-不变的全纯函数，并要求它在 $\infty$ 处全纯。这样得到的只有常数。原因是商空间 $\Gamma\backslash\mathbb H$ 补上尖点后是紧黎曼面，紧黎曼面上的全纯函数由最大模原理必为常数。所以要得到非平凡对象，必须放宽“不变”的要求。
+
+放宽的方式由微分形式决定。由 $\frac{d}{dz}(\gamma z)=(cz+d)^{-2}$ 得
+$$f(\gamma z)\,d(\gamma z)^{k/2}=(cz+d)^k f(z)\,(cz+d)^{-k}dz^{k/2}=f(z)\,dz^{k/2}.$$
+因此权 $k$ 模形式就是商空间上的 $k/2$ 次微分 $f(z)\,dz^{k/2}$，例如 $k=2$ 时 $f(z)\,dz$ 是 $\Gamma$-不变的 1-形式。因子 $(cz+d)^k$ 的作用，是抵消坐标变换时 $dz$ 的伸缩。$y^{k/2}|f|$ 的不变性是同一现象在模长上的体现，见第1讲段落4的补充。
+
+**例子：手算 Eisenstein 级数的变换律**
+
+设 $k\ge4$ 为偶数，令
+$$G_k(z)=\sum_{(m,n)\neq(0,0)}(mz+n)^{-k}.$$
+它绝对收敛（格点计数见第1讲段落8的补充），因此可以任意重排求和顺序。下面验证生成元 $S$ 的变换：
+$$G_k(-1/z)=\sum(-m/z+n)^{-k}=z^k\sum(nz-m)^{-k}=z^kG_k(z).$$
+最后一步用的是 $(m,n)\mapsto(n,-m)$ 为非零格点集上的双射。对 $T$ 的验证同理：$(m,n)\mapsto(m,m+n)$ 是双射。
+
+**易错点：$k=2$。** 此时级数只条件收敛，上面的重排不合法。若规定先对 $n$ 求和、再对 $m$ 求和，所得的 $G_2$ 满足
+$$G_2(-1/z)=z^2G_2(z)-2\pi i z,$$
+多出一项，所以 $G_2$ 不是模形式。这说明“绝对收敛”在验证变换律时不可省略。
+
+**易错点：约定。** 许多书使用 slash 算子 $(f|_k\gamma)(z)=(cz+d)^{-k}f(\gamma z)$，自守条件写作 $f|_k\gamma=f$。它定义的是右作用，即 $f|_k(\gamma_1\gamma_2)=(f|_k\gamma_1)|_k\gamma_2$。不同书之间的指数符号要对齐后再比较。
+
+**延伸：“在无穷远点全纯”及其作用（课上留到休息后）**
+
+由 $f(z+1)=f(z)$，可以把 $f$ 展开为 $f=\sum_{n\in\mathbb Z}a_nq^n$，其中 $q=e^{2\pi iz}$。“在 $\infty$ 全纯”指 $a_n=0$ 对一切 $n<0$ 成立，等价于 $f$ 在 $y\to\infty$ 时有界。若进一步 $a_0=0$，则称 $f$ 为尖形式。
+
+这个条件不能省。只保留全纯性与变换律的对象（即讲义中先讲的“弱模形式”），可以在尖点有极点。例如 $j$ 函数是权 0 的弱模形式，在 $\infty$ 有单极点 $q^{-1}$。于是 $E_4j^n$（$n=0,1,2,\dots$）都是权 4 的弱模形式，它们张成无穷维空间。加上尖点条件后，空间 $M_k$ 变为有限维。对 $k\ge0$ 为偶数：
+$$\dim M_k=\begin{cases}\lfloor k/12\rfloor, & k\equiv2\pmod{12},\\ \lfloor k/12\rfloor+1, & \text{其他情形}.\end{cases}$$
+特别地 $M_2=0$，与上面 $G_2$ 失败的现象相符。
+
+此外，$a_n$ 的增长界（第1讲段落3补充中的 Hecke 界）的证明也用到了 $f$ 在尖点有界。这个维数公式由 valence 公式（零点加权计数公式）推出，参考 Serre《A Course in Arithmetic》第 VII 章 “Modular forms” 或 Diamond–Shurman 第 3 章。
+<!-- enrich:end -->
+
 ---
+

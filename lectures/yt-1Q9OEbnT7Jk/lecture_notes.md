@@ -1,6 +1,6 @@
 # 自守形式的解析理论 第5讲
 
-> 自动生成的课程注解文档（共 10 段，[原始视频](https://www.youtube.com/watch?v=1Q9OEbnT7Jk)）
+> 自动生成的课程注解文档（共 10 段）
 
 ## 目录
 
@@ -598,7 +598,52 @@ OK
 
 ### 注解
 
-{"annotation_md": "本段证明上一段给出的命题：当 $\\operatorname{Re}s>1$ 时，\n$$E(\\gamma z,s)=E(z,s)\\quad(\\forall\\gamma\\in\\Gamma,\\ z\\in\\mathbb H),\\qquad \\Delta E(z,s)=s(1-s)E(z,s).$$\n板书右上方是这个命题的陈述（\"Prop: For $\\operatorname{Re}(s)>1$, we have …\"），中间上方是 $\\operatorname{Im}\\gamma z=\\dfrac{\\operatorname{Im}z}{|cz+d|^2}$ 和 $\\Delta=-y^2\\big(\\tfrac{\\partial^2}{\\partial x^2}+\\tfrac{\\partial^2}{\\partial y^2}\\big)$ (\"be the hyperbolic Laplacian\")。截图 1 时刻中间下方只写了 \"Pf: $\\Delta$\"，证明刚开始。\n\n### 1. 自守性：陪集代表元的重排\n\n按定义，\n$$E(\\gamma z,s)=\\sum_{\\delta\\in\\Gamma_\\infty\\backslash\\Gamma}(\\operatorname{Im}\\delta\\gamma z)^s .$$\n右乘固定的 $\\gamma\\in\\Gamma$ 给出右陪集集合 $\\Gamma_\\infty\\backslash\\Gamma$ 到自身的双射 $\\Gamma_\\infty\\delta\\mapsto\\Gamma_\\infty\\delta\\gamma$。所以当 $\\delta$ 跑遍一组陪集代表元时，$\\delta\\gamma$ 也跑遍一组陪集代表元，只是顺序变了。这和初等数论中“完系（缩系）乘上一个与模互素的数仍是完系（缩系）”是同一个道理（字幕“缩系玩系”即缩系、完系）。\n\n级数在 $\\operatorname{Re}s>1$ 时绝对收敛，因此可以任意重排，于是 $E(\\gamma z,s)=E(z,s)$。若写成对互素对 $\\pm(c,d)$ 的和（字幕“二重合”，即二重和），也是同样的论证，与全纯 Eisenstein 级数 $E_k$ 的情形完全一样。\n\n### 2. 特征函数性质\n\n#### 2.1 基本计算：$y^s$ 是 $\\Delta$ 的特征函数\n\n截图 2 中板书写有\n$$\\Delta\\, y^s=-y^2\\Big(\\frac{\\partial^2}{\\partial x^2}+\\frac{\\partial^2}{\\partial y^2}\\Big)y^s=s(1-s)\\,y^s .$$\n推导如下：\n- $y^s$ 与 $x$ 无关，所以 $\\partial_x^2$ 这一项为 $0$；\n- 对 $y$ 求导一次得 $s\\,y^{s-1}$，再求导一次得 $s(s-1)\\,y^{s-2}$；\n- 乘以 $-y^2$，得到 $-s(s-1)y^s=s(1-s)y^s$。\n\n因此 $y^s$ 是 $\\Delta$ 的特征函数，特征值为 $s(1-s)$。\n\n#### 2.2 方法一：$\\Delta$ 与平移算子交换\n\n对 $g\\in SL_2(\\mathbb R)$，定义作用在函数上的算子\n$$(T_g f)(z)=f(gz).$$\n截图 2 板书写为 \"$\\Delta T_g=T_g\\Delta$，$(T_gf)(z)=f(gz)$\"（字幕中的 \"tg\" 即 $T_g$）。\n\n关键事实是 $\\Delta$ 是 $G=SL_2(\\mathbb R)$-不变微分算子：\n$$\\Delta\\circ T_g=T_g\\circ\\Delta,\\qquad\\text{即}\\qquad \\Delta\\big(f(gz)\\big)=(\\Delta f)(gz).$$\n系统的解释要用到李代数（字幕“理代数”）及其泛包络代数（字幕“范波罗代数”）$U(\\mathfrak g)$：$U(\\mathfrak{sl}_2)$ 的中心由 Casimir 元生成，它在 $\\mathbb H=G/K$ 上就给出 $\\Delta$，所以 $\\Delta$ 自然与左平移交换。课上因时间关系没有展开这部分背景。\n\n有了交换性，对每个 $\\gamma\\in\\Gamma$，注意到 $(\\operatorname{Im}\\gamma z)^s=(T_\\gamma y^s)(z)$，于是\n$$\\Delta(\\operatorname{Im}\\gamma z)^s=\\Delta T_\\gamma y^s=T_\\gamma\\Delta y^s=s(1-s)(\\operatorname{Im}\\gamma z)^s .$$\n截图 3 中板书右下写有：\n$$\\forall\\gamma\\in\\Gamma,\\quad \\Delta(\\operatorname{Im}\\gamma z)^s=s(1-s)(\\operatorname{Im}\\gamma z)^s\\ \\Longrightarrow\\ \\Delta E(z,s)=s(1-s)E(z,s).\\ \\square$$\n也就是说，级数的每一项都是特征值为 $s(1-s)$ 的特征函数，逐项求和即得结论。\n\n*补注（课上未细说）*：逐项作用 $\\Delta$ 需要级数及其二阶偏导数在 $\\mathbb H$ 的紧集上一致收敛。在 $\\operatorname{Re}s>1$ 时，这可以由与 $E(z,s)$ 绝对收敛相同的估计得到。\n\n#### 2.3 方法二：直接硬算\n\n如果不想用表示论背景，也可以直接验证。每一项\n$$(\\operatorname{Im}\\gamma z)^s=\\frac{y^s}{\\big((cx+d)^2+c^2y^2\\big)^s}$$\n是 $x,y$ 的显式二元函数（形式像有理函数，但带有 $s$ 次幂，所以不是有理函数）。对它求 $\\partial_x^2,\\partial_y^2$ 后化简，即得 $s(1-s)(\\operatorname{Im}\\gamma z)^s$。建议课后自己动笔算一遍，或借助计算机代数系统。\n\n另一种较省力的办法是：$SL_2(\\mathbb R)$ 由平移 $z\\mapsto z+t$、伸缩 $z\\mapsto\\lambda z$（$\\lambda>0$）和 $z\\mapsto -1/z$ 生成。只需对这三类变换验证 $\\Delta$ 的不变性，前两类是显然的。\n\n### 小结\n\n自守性来自陪集代表元的重排加上绝对收敛；特征方程来自 $\\Delta y^s=s(1-s)y^s$ 与 $\\Delta$ 的 $G$-不变性。下一节主要用到的是关于 $z$ 的自守性。目前 $E(z,s)$ 只在 $\\operatorname{Re}s>1$ 有定义，这还不够用，下一个命题将处理它的延拓。", "concepts": ["平移算子 T_g：(T_g f)(z)=f(gz)", "Δ 是 G-不变微分算子：Δ T_g = T_g Δ", "泛包络代数 U(g) 的中心（Casimir 元）
+本段证明上一段给出的命题：对 $\operatorname{Re}s>1$，
+$$E(\gamma z,s)=E(z,s)\ \ (\forall\gamma\in\Gamma,\ z\in\mathbb H),\qquad \Delta E(z,s)=s(1-s)E(z,s).$$
+板书右上方框写的就是这个命题（Prop. For $\operatorname{Re}s>1$, we have …）。证明分两部分：自守性来自陪集代表元的重排；特征函数性质来自 $\Delta$ 与群作用可交换，以及 $y^s$ 本身是 $\Delta$ 的特征函数。
+
+### 1. 自守性：陪集代表元的重排
+
+截图 1 时刻（00:10:06）板书中间下方只写了“证 $\Delta$”，这部分证明是口述的。
+
+由定义
+$$E(\gamma z,s)=\sum_{\delta\in\Gamma_\infty\backslash\Gamma}\big(\operatorname{Im}\,\delta\gamma z\big)^s .$$
+右乘 $\gamma$ 的映射 $\Gamma_\infty\delta\mapsto\Gamma_\infty\delta\gamma$ 是右陪集集合 $\Gamma_\infty\backslash\Gamma$ 到自身的双射。所以当 $\delta$ 取遍一组陪集代表元时，$\delta\gamma$ 也取遍一组陪集代表元，只是顺序变了（原话“培基代表元”即“陪集代表元”）。这与初等数论中“$a$ 与模数互素时，$ax$ 跑遍一个（简化）剩余系”（原话“缩系、完系”）是同一个论证。
+
+另外，求和项 $(\operatorname{Im}\,\delta z)^s$ 只依赖陪集 $\Gamma_\infty\delta$，与代表元的选取无关。再加上 $\operatorname{Re}s>1$ 时级数绝对收敛，可以任意重排，因此 $E(\gamma z,s)=E(z,s)$。
+
+### 2. 特征函数性质
+
+#### 方法一（结构性的理由，只作提示）
+
+$\Delta$ 是 $G=SL_2(\mathbb R)$ 不变的微分算子。在李代数的语言里，泛包络代数（原话“范波罗代数”）的中心由 Casimir 元生成，它在 $\mathbb H$ 上作用出来的就是 $\Delta$。因此 $\Delta$ 与平移算子交换。截图 2（00:11:39）的板书写作：
+$$\Delta\, T_g = T_g\,\Delta,\qquad (T_g f)(z)=f(gz).$$
+这一事实也可以对 $g\in SL_2(\mathbb R)$ 直接验证。
+
+**基本计算。** $\Delta$ 作用在 $y^s$ 上时，$x$ 方向的导数为零；对 $y$ 求导一次得到因子 $s$，再求一次得到因子 $s-1$；乘上 $-y^2$ 后指数补回到 $s$：
+$$\Delta y^s=-y^2\Big(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\Big)y^s=-y^2\cdot s(s-1)y^{s-2}=s(1-s)\,y^s .$$
+所以 $y^s$ 是 $\Delta$ 的特征函数，特征值为 $s(1-s)$。截图 2 的板书上写着 $\Delta y^s=-y^2\big(\tfrac{\partial^2}{\partial x^2}+\tfrac{\partial^2}{\partial y^2}\big)y^s$，下一行是结果。
+
+**推到每一项。** 由于 $(\operatorname{Im}\gamma z)^s=T_\gamma(y^s)$，有
+$$\Delta(\operatorname{Im}\gamma z)^s=T_\gamma(\Delta y^s)=s(1-s)(\operatorname{Im}\gamma z)^s,\qquad\forall\gamma\in\Gamma.$$
+可见 Eisenstein 级数的每一项都是特征值为 $s(1-s)$ 的特征函数。逐项求和即得
+$$\Delta E(z,s)=s(1-s)E(z,s).$$
+截图 3（00:13:05）第三块板书正是这两行：上一行“$\forall\gamma\in\Gamma$，$\Delta(\operatorname{Im}\gamma z)^s=s(1-s)(\operatorname{Im}\gamma z)^s$”，下一行用 $\Rightarrow$ 推出 $\Delta E(z,s)=s(1-s)E(z,s)$，末尾画了证毕符号。
+
+逐项求导需要级数及其导数在紧集上一致收敛。这在 $\operatorname{Re}s>1$ 时成立，课上没有展开。
+
+#### 方法二（直接硬算）
+
+不借助李代数背景也可以直接验证。每一项
+$$\Big(\frac{y}{(cx+d)^2+c^2y^2}\Big)^s$$
+是 $x,y$ 的显式二元函数：底数是有理函数，外面多了一个 $s$ 次方，所以严格说不是有理函数。对它直接求二阶偏导再化简，即得 $s(1-s)$ 倍的原函数。这个计算留作练习，建议用计算机代数辅助。
+
+### 小结
+
+- 自守性由定义经陪集重排直接得到。
+- 特征函数性质归结为 $\Delta y^s=s(1-s)y^s$ 以及 $\Delta$ 与 $T_g$ 交换。
+- 当前最需要的是自守性；特征函数性质留到下节课使用。
+- 以上结论都只在 $\operatorname{Re}s>1$ 时成立，这对后续应用不够，所以下一个命题要处理 $E(z,s)$ 在更大范围上的情形。
 
 ---
 
@@ -827,7 +872,68 @@ reduce到这个子数函数
 
 ### 注解
 
-{"annotation_md": "沿用前文的实解析 Eisenstein 级数 $E(z,s)$（$\\operatorname{Re}s>1$）。上一部分已经得到它的权 $0$ 自守性和 Laplace 本征方程。这一段要把 $E(z,s)$ 关于 $x$ 的 **Fourier 展开**完整写出来。展开式中会出现三样东西：完备化的 Riemann zeta 函数 $\\xi$、除数函数 $\\sigma_\\nu$、以及 **K-Bessel 函数** $K_\\nu$。写完之后，再把它与全纯情形 $E_k$ 的展开、以及 Kloosterman 和作对照。\n\n### 1. 为什么可以做 Fourier 展开\n\n在 $E(\\gamma z,s)=E(z,s)$ 中取 $\\gamma=T=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$，得到\n$$E(z+1,s)=E(z,s).$$\n因此对 $z=x+iy$，$E(z,s)$ 作为 $x$ 的函数周期为 $1$，可以按 $e(nx):=e^{2\\pi i n x}$（$n\\in\\mathbb Z$）展开。\n\n### 2. 命题（Fourier 展开）\n\n板书右侧写成 \"Prop. We have\"。截图 1 中这条公式正在书写，$|n|^{s-1/2}\\sigma_{1-2s}(|n|)$ 这一段在截图 3 中才补全。完整形式为\n$$\nE(z,s)=y^{s}+\\frac{\\xi(2s-1)}{\\xi(2s)}\\,y^{1-s}+\\frac{2\\sqrt y}{\\xi(2s)}\\sum_{n\\neq 0}|n|^{s-\\frac12}\\,\\sigma_{1-2s}(|n|)\\,K_{s-\\frac12}(2\\pi|n|y)\\,e(nx).\n$$\n\n各部分的含义：\n- **常数项**（$n=0$ 的部分）是 $y^s+\\dfrac{\\xi(2s-1)}{\\xi(2s)}y^{1-s}$。\n  - 字幕中说的是\"$\\xi$ 在 $2(1-s)$ 处的值除以 $\\xi(2s)$\"（原话\"二倍的1-s除上c的2s\"）。\n  - 由函数方程 $\\xi(w)=\\xi(1-w)$ 可得 $\\xi(2-2s)=\\xi(2s-1)$，所以两种写法一致。\n- **非常数项** $n\\neq0$ 中：\n  - $K_{s-1/2}$ 的指标是 $s-\\tfrac12$，自变量是 $2\\pi|n|y$；\n  - 每一项都带有 $e(nx)$。\n\n### 3. 各记号的解释\n\n截图 2 中，板书右上角在公式下方补写了以下定义。\n\n- **完备化 zeta 函数**（字幕中\"c\"\"n3\"均指 $\\xi$）：\n$$\\xi(s)=\\pi^{-s/2}\\,\\Gamma\\!\\left(\\tfrac s2\\right)\\zeta(s),$$\n即给 $\\zeta(s)$ 补上 gamma 因子后的完整 $L$-函数。\n- **除数函数**：\n$$\\sigma_\\nu(n)=\\sum_{d\\mid n,\\ d>0} d^{\\nu}.$$\n- **K-Bessel 函数**（字幕中\"k-base-i\"\"kpsi\"均指它）：\n$$K_s(y)=\\frac12\\int_0^\\infty \\exp\\!\\Big(-\\frac y2\\big(u+u^{-1}\\big)\\Big)\\,u^{s}\\,\\frac{du}{u}\\qquad(y>0).$$\n  - 本质上，它是函数 $u\\mapsto \\exp(-\\tfrac y2(u+u^{-1}))$ 的 **Mellin 变换**。\n  - 前面的常数 $\\tfrac12$、指数中的 $\\tfrac y2$ 都是历史约定。字幕中\"$-2y$\"应是 $-\\tfrac{y}{2}$ 的口误或听错。\n  - 它是 Gauss 超几何函数类的特例，在数学物理（如微分方程的研究）中早已研究透彻。实际使用时，它的性质（如 $K_{-s}=K_s$、$y\\to\\infty$ 时 $K_s(y)\\sim\\sqrt{\\pi/(2y)}\\,e^{-y}$ 的指数衰减等）直接查工具书即可，不必重新推导。\n\n### 4. 证明思路（口头提及）\n\n方法与全纯 $E_k$ 的 Fourier 展开类似，下面补充要点。\n\n1. 用 $\\zeta(2s)E(z,s)=\\tfrac12\\sum_{(m,n)\\neq(0,0)} y^s/|mz+n|^{2s}$ 把求和展开。\n2. 对 $c\\ge1$ 的部分按 $d \\bmod c$ 分组，再作 Poisson 求和。\n3. 问题归结为一个实轴积分（全纯情形对应的是复积分，那里可以移动积分路径用留数计算）：\n$$\\int_{\\mathbb R}\\frac{e(-nt)}{(t^2+y^2)^{s}}\\,dt=\\begin{cases}\\sqrt\\pi\\,\\dfrac{\\Gamma(s-\\frac12)}{\\Gamma(s)}\\,y^{1-2s}, & n=0,\\\\[2mm] \\dfrac{2\\pi^s}{\\Gamma(s)}\\,|n|^{s-\\frac12}y^{\\frac12-s}K_{s-\\frac12}(2\\pi|n|y), & n\\neq0.\\end{cases}$$\n   - $n=0$ 的情形给出常数项中的 $y^{1-s}$ 项；\n   - $n\\neq0$ 的情形正好化成 K-Bessel 积分。\n4. 对 $d$ 的求和产生 Ramanujan 和，进而给出 $\\sigma_{1-2s}(|n|)$。\n\n与全纯情形的区别在于：这里**所有** $n\\in\\mathbb Z$ 的系数都非零。\n\n### 5. 与全纯情形的对照\n\n截图 3 中，讲者指着第 $n$ 项的两部分作说明。\n\n- **算术部分** $|n|^{s-1/2}\\sigma_{1-2s}(|n|)$：这就是\"真正的\" Fourier 系数，本质上是除数函数，对应 $E_k$ 的系数 $\\sigma_{k-1}(n)$。\n- **分析部分** $\\sqrt y\\,K_{s-1/2}(2\\pi|n|y)e(nx)$：用自守表示的语言来说，这就是 **Whittaker 函数**（字幕\
+沿用前文的实解析 Eisenstein 级数 $E(z,s)$（$\operatorname{Re}s>1$）。本段要做的是把它按 $x=\operatorname{Re}z$ 展开成 Fourier 级数，并写出每个系数的显式形式。展开中会出现两样新东西：完备化的 Riemann zeta 函数 $\xi(s)$，以及 $K$-Bessel 函数。
+
+### 为什么可以做 Fourier 展开
+
+由自守性 $E(\gamma z,s)=E(z,s)$，取平移矩阵 $\gamma=T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，得到
+$$E(z+1,s)=E(z,s).$$
+所以 $E(z,s)$ 作为 $x$ 的函数以 $1$ 为周期，可以写成 $\sum_n a_n(y,s)\,e(nx)$，其中 $e(x):=e^{2\pi i x}$。问题归结为算出每个系数 $a_n(y,s)$。
+
+### 定理（$E(z,s)$ 的 Fourier 展开）
+
+板书（截图 1 右侧，标题 "Prop. We have"）写的是
+$$E(z,s)=y^s+\frac{\xi(2s-1)}{\xi(2s)}\,y^{1-s}+\frac{2\sqrt y}{\xi(2s)}\sum_{n\neq 0}|n|^{s-\frac12}\,\sigma_{1-2s}(|n|)\,K_{s-\frac12}(2\pi|n|y)\,e(nx).$$
+
+- 前两项是常数项（$n=0$ 项）。口述中分子听作 "$\xi$ 的二倍的 $1-s$"，即 $\xi(2-2s)$。由函数方程 $\xi(s)=\xi(1-s)$ 可知 $\xi(2-2s)=\xi(2s-1)$，两种写法等价。
+- 其余是 $n\ne0$ 的项，正负 $n$ 都出现。
+
+截图 2、3 中，这些记号的定义写在右上板：
+
+- **完备化 zeta 函数**（口述 "complete 的函数"，即加上 Gamma 因子以后的 zeta）：
+$$\xi(s)=\pi^{-s/2}\,\Gamma\!\left(\tfrac s2\right)\zeta(s).$$
+- **除数函数**：
+$$\sigma_\nu(n)=\sum_{d\mid n,\ d>0} d^{\nu}.$$
+- **$K$-Bessel 函数**（口述 "k-base-i function"）：
+$$K_s(y)=\frac12\int_0^\infty \exp\!\Big(-\frac y2\big(u+u^{-1}\big)\Big)\,u^{s}\,\frac{du}{u},\qquad y>0.$$
+口述听作 "$-2y$"，按标准定义和板书应为 $-\frac y2$。
+
+**关于 $K_s$ 的几点说明：**
+
+- 它就是函数 $\exp(-\tfrac y2(u+u^{-1}))$ 的 Mellin 变换。前面的常数 $\tfrac12$ 只是历史沿用的规范化。
+- $K_s$ 是 Gauss 超几何函数的特例，在数学物理中早有系统研究，与一些微分方程直接相关。
+- 实际使用时，所需的性质都可以直接查文献或工具书，不必重新推导。例如它在 $y\to\infty$ 时指数衰减，大致为 $K_s(y)\sim\sqrt{\pi/(2y)}\,e^{-y}$。
+
+**一个补充观察：** $|n|^{s-1/2}\sigma_{1-2s}(|n|)=\sum_{ab=|n|}(a/b)^{s-1/2}$。这个表达式在 $s\leftrightarrow 1-s$ 下不变。再结合 $K_\nu=K_{-\nu}$，可以看出与 $E(z,s)$ 函数方程的对称性一致。
+
+### 证明思路（只作提示）
+
+方法与全纯情形 $E_k$ 的 Fourier 展开接近：
+
+1. 计算 $a_n(y,s)=\int_0^1E(z,s)e(-nx)\,dx$。
+2. 把求和按 $c\ge1$ 和 $d \bmod c$ 分组，对 $d$ 的求和给出 Ramanujan 和，进而产生 $\sigma_{1-2s}$。
+3. 剩下的是 $\int_{\mathbb R}\big(\tfrac{y}{x^2+y^2}\big)^s e(-nx)\,dx$ 这类积分。
+4. 全纯情形下这一步是复积分，用移动围道处理。这里则把积分化为 $K$-Bessel 的积分表示：$n=0$ 时得到含 $y^{1-s}$ 的项，$n\neq0$ 时得到 $K_{s-\frac12}(2\pi|n|y)$。
+
+### 与 Kloosterman 和的类比
+
+$K$-Bessel 积分中出现 $u+u^{-1}$。Kloosterman 和
+$$S(m,n;c)=\sum_{x\bmod c,\ (x,c)=1}e\!\Big(\frac{mx+n\bar x}{c}\Big)$$
+中出现 $x+\bar x$（即 "$x+x^{-1}$"，口述 "Crossman 和" 即 Kloosterman sum）。
+
+可以这样理解：Kloosterman 和是 Bessel 函数在非阿基米德位上的对应物，Bessel 函数是阿基米德的、分析的一侧，Kloosterman 和是非阿基米德的、算术的一侧。二者不仅形式相像，许多性质也彼此对应。
+
+### 与全纯情形 $E_k(z)$ 的对比
+
+截图 3 中右侧板书正在指向展开式的各个因子。
+
+- **$n$ 的范围：** 全纯的 $E_k$ 展开只有常数项和 $n\ge1$ 的项，这是全纯性的限制。这里所有 $n\in\mathbb Z$ 都出现。
+- **真正的 Fourier 系数** 是算术部分 $|n|^{s-\frac12}\sigma_{1-2s}(|n|)$，它对应全纯情形中的 $\sigma_{k-1}(n)$，本质上都是除数函数。
+- **剩余因子** $\sqrt y\,K_{s-\frac12}(2\pi|n|y)\,e(nx)$ 在自守表示的语言里就是 **Whittaker 函数**（口述 "VTEC function"）。在全纯权 $k$ 的版本中，它退化为指数函数 $e^{2\pi i n z}=e(nx)e^{-2\pi ny}$。
+
+所以两种情形的结构完全对应，只是实解析情形中的 Whittaker 函数形式更复杂。
+
+**小结：** $E(z,s)$ 的 Fourier 展开由三部分组成：常数项 $y^s+\frac{\xi(2s-1)}{\xi(2s)}y^{1-s}$；以除数函数为核心的算术系数；由 $K$-Bessel 函数给出的 Whittaker 函数。后面会利用这个展开。
 
 ---
 
@@ -1011,7 +1117,47 @@ Z2S乘过来
 
 ### 注解
 
-{"annotation_md": "上一段得到了 $E(z,s)$ 关于 $x$ 的 Fourier 展开。本段从这个展开出发，说明 $E(z,s)$ 可以从 $\\operatorname{Re}s>1$ 亚纯延拓到整个复平面，满足 $s\\leftrightarrow 1-s$ 的函数方程，并给出它在 $s=1$ 处的留数。\n\n### 回顾：板书上的 Fourier 展开\n\n截图 1（00:21:58）右侧板书是上一段写下的公式。整理后为\n$$\nE(z,s)=y^s+\\frac{\\xi(2s-1)}{\\xi(2s)}\\,y^{1-s}+\\frac{2}{\\xi(2s)}\\sum_{n\\neq 0}|n|^{s-\\frac12}\\,\\sigma_{1-2s}(|n|)\\,\\sqrt{y}\\,K_{s-\\frac12}(2\\pi|n|y)\\,e(nx),\n$$\n其中各记号为：\n- $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$ 是完备化的 Riemann zeta 函数；\n- $\\sigma_s(n)=\\sum_{d\\mid n}d^s$ 是除数函数；\n- $K_s(y)=\\tfrac12\\int_0^\\infty e^{-\\frac y2(u+u^{-1})}u^s\\,\\tfrac{du}{u}$ 是 K-Bessel 函数（字幕中的“KBZ阳数”“K被带行数”）。\n\n### 优势一：非常数项对所有 $s$ 都收敛\n\n1. **$y$ 方向指数衰减。** 从积分表示可以看出，$K_\\nu(y)$ 与指数函数同阶：当 $y\\to\\infty$ 时，$K_\\nu(y)\\ll e^{-cy}$。\n2. **$n$ 方向至多多项式增长。** 系数 $|n|^{s-1/2}\\sigma_{1-2s}(|n|)$ 关于 $n$ 只有多项式增长。\n3. **结论。** 因此 $n\\neq0$ 的那部分级数，对任意 $s$ 都绝对收敛，并且在 $s$ 的紧集上一致收敛，给出 $s$ 的整函数。\n\n这样，$E(z,s)$ 的奇性只可能来自常数项 $y^s+\\frac{\\xi(2s-1)}{\\xi(2s)}y^{1-s}$，以及因子 $1/\\xi(2s)$。\n\n### 优势二：$s$ 与 $1-s$ 成对出现\n\n两边同乘 $\\xi(2s)$，令\n$$E^*(z,s):=\\xi(2s)\\,E(z,s).$$\n展开式中的每一项在 $s\\mapsto 1-s$ 下都保持不变。课上把这一点留作练习，下面逐项验证。\n\n- **常数项。** $E^*$ 的常数项是 $\\xi(2s)y^s+\\xi(2s-1)y^{1-s}$。把 $s$ 换成 $1-s$ 得 $\\xi(2-2s)y^{1-s}+\\xi(1-2s)y^{s}$。由 $\\xi(w)=\\xi(1-w)$，有 $\\xi(2-2s)=\\xi(2s-1)$，$\\xi(1-2s)=\\xi(2s)$，所以两者相同。\n- **算术系数。** 计算\n$$|n|^{s-\\frac12}\\sigma_{1-2s}(|n|)=\\sum_{d\\mid n}\\Big(\\tfrac{|n|}{d^2}\\Big)^{s-\\frac12}.$$\n作 $d\\mapsto |n|/d$ 后，它在 $s\\mapsto1-s$ 下不变。\n- **Bessel 部分。** $K_{s-1/2}$ 与 $K_{1/2-s}$ 相等，即 $K_\\nu=K_{-\\nu}$。只需在积分中作代换 $u\\mapsto u^{-1}$：指数部分 $u+u^{-1}$ 对 $u$ 与 $1/u$ 对称，而 $u^{\\nu}$ 变成 $u^{-\\nu}$。\n\n### 定理（截图 2、3 的板书）\n\n截图 2（00:24:06）中，老师开始在左侧写 “Thm. $E(z,s)$ has meromorphic continuation to the whole complex plane”。截图 3（00:26:02）是完整板书：\n\n**Thm.** 固定 $z\\in\\mathbb H$。\n1. $E(z,s)$ 可亚纯延拓到整个复平面。记 $E^*(z,s)=\\xi(2s)E(z,s)$，则它只在 $s=0,1$ 处有单极点。（板书写作 “with simple poles at $s=0,1$”，口头说法是“$\\zeta(2s)$ 乘过来、稍微 normalize 一下”。这里的极点是对 $E^*$ 而言。）\n2. **函数方程：** $E^*(z,s)=E^*(z,1-s)$。\n3. **留数：** $\\operatorname{Res}_{s=1}E(z,s)=\\dfrac{3}{\\pi}$（字幕“3%”应为 $3/\\pi$），且与 $z\\in\\mathbb H$ 无关。\n\n### 证明要点\n\n- **延拓。** 非常数项是整函数；常数项由 $\\xi$ 构成，而 $\\xi$ 本身亚纯。所以上面的展开式给出了 $E^*$ 在全平面的亚纯延拓。除极点外，展开式处处绝对收敛。\n- **极点。** $\\xi(w)$ 只在 $w=0,1$ 有单极点，且 $\\xi(w)\\sim -1/w\\ (w\\to0)$，$\\xi(w)\\sim 1/(w-1)\\ (w\\to1)$。\n  - $\\xi(2s)$ 在 $s=0,\\tfrac12$ 有极点，$\\xi(2s-1)$ 在 $s=\\tfrac12,1$ 有极点。\n  - 在 $s=\\tfrac12$ 处，两者的主部分别是 $\\frac{y^{1/2}}{2s-1}$ 和 $-\\frac{y^{1/2}}{2s-1}$，恰好相消。\n  - 因此 $E^*$ 只在 $s=0,1$ 有单极点。\n- **函数方程。** 即上面逐项验证的对称性。\n- **留数。** 在 $s=1$ 附近，$\\xi(2s-1)\\sim\\frac{1}{2(s-1)}$，而 $\\xi(2)=\\pi^{
+上一段已把 Eisenstein 级数展开为 Fourier 级数
+$$E(z,s)=y^s+\frac{\xi(2s-1)}{\xi(2s)}\,y^{1-s}+\sum_{n\neq0}\frac{2\pi^{s}|n|^{s-\frac12}\sigma_{1-2s}(|n|)}{\Gamma(s)\zeta(2s)}\,\sqrt{y}\,K_{s-\frac12}(2\pi|n|y)\,e(nx).$$
+本段把这串公式真正用起来，得到三件事：非零项的收敛性（亚纯延拓能够成立的技术前提）、$s\leftrightarrow 1-s$ 的对称（函数方程）、以及延拓后的极点与留数。
+
+### 一、$n\neq0$ 的项衰减极快
+
+$K$-Bessel 函数与指数函数同阶：
+$$K_{\nu}(y)=\int_0^{\infty}e^{-y\cosh t}\cosh(\nu t)\,dt,$$
+故 $\sqrt{y}\,K_{s-\frac12}(2\pi|n|y)\ll_{\sigma}e^{-2\pi|n|y}$——对 $y\to\infty$（即走向尖点）是指数下降；而对 $|n|$ 只有多项式增长（固定 $s$ 时 $\sigma_{1-2s}(|n|)\ll|n|^{\varepsilon}$）。两个方向都被压住，于是 $\sum_{n\neq0}$ 在 $s$ 的紧集上一致绝对收敛，可以逐项操作。
+
+系数的 $s$-依赖只可能出问题的地方是 $1/\bigl[\Gamma(s)\zeta(2s)\bigr]$：$\Gamma$ 在非正整数处有极点，$\zeta(2s)$ 在 $\rho/2$（$\rho$ 为 zeta 的非平凡零点）处为零，这些是这一项唯一可能的极点来源。
+
+### 二、乘上 $\xi(2s)$：$s\to1-s$ 的对称
+
+凑上 $\xi(2s)=\pi^{-s}\Gamma(s)\zeta(2s)$ 正好把这个因子清掉：
+$$E^{*}(z,s):=\xi(2s)E(z,s)=\xi(2s)y^{s}+\xi(2s-1)y^{1-s}+2\sqrt{y}\sum_{n\neq0}|n|^{s-\frac12}\sigma_{1-2s}(|n|)\,K_{s-\frac12}(2\pi|n|y)\,e(nx),$$
+此时非主项成为 $s$ 的整函数。板书就把它记作 $E^{*}(z,s)=\xi(2s)E(z,s)$（截图 3 第二行）。接下来逐项验证 $s\to 1-s$ 不变（课上留作练习）：
+
+1. **Bessel 因子**：$K_{\nu}=K_{-\nu}$。定义积分在 $t\mapsto 1/t$ 下变为
+$$K_{\nu}(y)=\tfrac12\int_0^{\infty}e^{-\frac{y}{2}(t+1/t)}t^{\nu-1}dt\;\longrightarrow\;\tfrac12\int_0^{\infty}e^{-\frac{y}{2}(u+1/u)}u^{-\nu-1}du=K_{-\nu}(y),$$
+所以 $K_{s-\frac12}=K_{\frac12-s}$。这正是字幕里“$e^{-y(u+1/u)/2}$ 中 $u$ 与 $1/u$ 地位相同”那句话的含义。
+2. **除数因子**：用 $\sigma_{\nu}(n)=n^{\nu}\sigma_{-\nu}(n)$，得 $|n|^{s-\frac12}\sigma_{1-2s}(|n|)=|n|^{\frac12-s}\sigma_{2s-1}(|n|)$；把同一个数写成两种形式后，就看出 $s\to1-s$ 只是把两个表达式互换。
+3. **常数项**：$\xi(2s)y^{s}+\xi(2s-1)y^{1-s}$ 在 $s\to1-s$ 下变成 $\xi(2-2s)y^{1-s}+\xi(1-2s)y^{s}$，再用 Riemann 的 $\xi(u)=\xi(1-u)$ 就回到原式（字幕“这个是来源于这个林曼 Z 档”指的就是 Riemann zeta 方程的这一步）。
+
+三项合起来即
+$$E^{*}(z,s)=E^{*}(z,1-s).$$
+注意对称属于 $E^{*}$ 而非 $E$：对 $E$ 而言，$s\to1-s$ 会让常数项两项互换位置、系数 $\xi(2s-1)/\xi(2s)$ 也变，看不出对称；只有写成“$\xi(2s)$ 配 $y^{s}$、$\xi(2s-1)$ 配 $y^{1-s}$”的成对形式，逐项不变性才是显然的。
+
+### 三、亚纯延拓、$0$ 与 $1$ 处的极点、留数
+
+$\xi$ 只有 $u=0,1$ 两个单极点（留数分别为 $-1$ 与 $+1$），故 $\xi(2s)$ 在 $s=0,\tfrac12$ 单极点，$\xi(2s-1)$ 在 $s=1,\tfrac12$ 单极点。在 $s=\tfrac12$ 处两项都带因子 $y^{1/2}$，留数 $\tfrac12$ 与 $-\tfrac12$ 恰好相消，所以
+
+$E^{*}(z,s)$ 在 $\mathbb{C}$ 上亚纯，极点只有 $s=0$ 与 $s=1$，都是单极点，留数分别为 $-\tfrac12$ 与 $+\tfrac12$——两者反号，正是 $E^{*}(z,s)=E^{*}(z,1-s)$ 的必然推论，可作自检。
+
+于是 $E(z,s)=E^{*}(z,s)/\xi(2s)$ 也亚纯延拓到全平面，其 $s=1$ 的留数只可能来自 $\dfrac{\xi(2s-1)}{\xi(2s)}y^{1-s}$ 这一项（$y^{1-s}\to y^{0}=1$）：
+$$\operatorname{Res}_{s=1}E(z,s)=\frac{\operatorname{Res}_{s=1}\xi(2s-1)}{\xi(2)}=\frac{\tfrac12}{\pi^{-1}\zeta(2)}=\frac{\pi}{2}\cdot\frac{6}{\pi^{2}}=\frac{3}{\pi},$$
+与 $z$ 无关。这与 $s\to1^{+}$ 时 $E(z,s)\to 3/\pi$（常数函数）相符，且 $3/\pi=1/\operatorname{vol}\bigl(\mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H}\bigr)$，因为 $\operatorname{vol}=\pi/3$。
+
+**板书对照**：截图 1（00:21:58）时黑板仍是上一节的内容（左上为 $\Gamma$ 的定义、$j(\gamma,z)=cz+d$ 与 $E(z,s)=\sum(\operatorname{Im}\gamma z)^{s}$；中列为 $\Delta T_g=T_g\Delta$、$\Gamma_\infty=\{\pm(1\ m;0\ 1)\}$ 与稳定化子；右列为 $y^{s}$ 是特征函数、$K$-Bessel 的定义、$E(\gamma z,s)=E(z,s)$ 与 $\Delta E=s(1-s)E$ 及 Fourier 展开），本段的新结论尚未落笔。截图 2（00:24:06）他正把左上角擦掉重写，可辨认出 “Then $E(z,s)$ has meromorphic continuation to the whole complex plane, with simple pole…” 和 $E^{*}(z,s)=\xi(2s)E(z,s)$ 的开头，对应字幕里犹豫“要不要加这个、怎么 normalize”。截图 3（00:26:02）四行已完整：亚纯延拓与 $s=0,1$ 处的单极点；$E^{*}(z,s)=\xi(2s)E(z,s)$；函数方程 $E^{*}(z,s)=E^{*}(z,1-s)$；以及 $\operatorname{Res}_{s=1}E(z,s)=\frac{3}{\pi}$。
+
+**小结**：本段的产出是“亚纯延拓 + 函数方程 + 留数”三件套，技术上全靠两个事实——$K$-Bessel 的指数衰减（保证逐项收敛、可逐项延拓）与 $K_{\nu}=K_{-\nu}$、$\xi(u)=\xi(1-u)$（保证 $s\leftrightarrow1-s$ 对称）。
 
 ---
 
@@ -1124,7 +1270,71 @@ s等于1数
 
 ### 注解
 
-{"annotation_md": "本段计算实解析 Eisenstein 级数 $E(z,s)$ 在 $s=1$ 处的留数，这是板书上定理的最后一条结论：\n\n$$\\operatorname*{Res}_{s=1}E(z,s)=\\frac{3}{\\pi}.$$\n\n截图中左侧板书是完整的定理：$E(z,s)$ 可亚纯延拓到整个复平面，在 $s=1$ 处有单极点；记 $E^*(z,s)=\\xi(2s)E(z,s)$，它满足函数方程 $E^*(z,1-s)=E^*(z,s)$；并且 $\\operatorname{Res}_{s=1}E(z,s)=\\tfrac{3}{\\pi}$。右侧板书是所用的工具：\n\n- 完备化 zeta 函数 $\\xi(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)$，满足 $\\xi(s)=\\xi(1-s)$；\n- $K$-Bessel 函数 $K_\\nu(y)=\\tfrac12\\int_0^\\infty e^{-y(u+u^{-1})/2}u^{\\nu}\\,\\tfrac{du}{u}$；\n- $E(z,s)$ 的 Fourier 展开：\n\n$$E(z,s)=y^s+\\frac{\\xi(2s-1)}{\\xi(2s)}\\,y^{1-s}+\\frac{2\\sqrt y}{\\xi(2s)}\\sum_{n\\neq0}|n|^{s-\\frac12}\\sigma_{1-2s}(|n|)\\,K_{s-\\frac12}(2\\pi|n|y)\\,e(nx).$$\n\n### 第一步：只有常数项的第二项贡献极点\n\n在 $s=1$ 附近 Fourier 展开绝对收敛，可以逐项看各项的奇异性：\n\n- $y^s$ 对 $s$ 是整函数；\n- 非常数项中，$K_{s-1/2}$ 对 $s$ 整，$\\sigma_{1-2s}(|n|)$ 是有限和，$1/\\xi(2s)$ 在 $s=1$ 处全纯（$\\xi(2)=\\pi^{-1}\\Gamma(1)\\zeta(2)\\neq0$），因此整个非常数部分在 $s=1$ 附近全纯，没有留数。\n\n于是\n\n$$\\operatorname*{Res}_{s=1}E(z,s)=\\operatorname*{Res}_{s=1}\\frac{\\xi(2s-1)}{\\xi(2s)}\\,y^{1-s}.$$\n\n口述中这一项先写成 $\\xi(2-2s)/\\xi(2s)\\cdot y^{1-s}$（原话“c 相当于是 2-2s”，“c”即 $\\xi$）。讲者习惯先用函数方程 $\\xi(w)=\\xi(1-w)$ 把变量中 $s$ 的符号变为正号：$\\xi(2-2s)=\\xi(2s-1)$。\n\n### 第二步：展开 $\\xi(2s-1)$，找出极点来源\n\n$$\\xi(2s-1)=\\pi^{-\\frac{2s-1}{2}}\\,\\Gamma\\!\\left(s-\\tfrac12\\right)\\zeta(2s-1).$$\n\n在 $s=1$ 附近，$\\pi^{-(2s-1)/2}$ 与 $\\Gamma(s-\\tfrac12)$ 全纯，取值分别为 $\\pi^{-1/2}$ 和 $\\Gamma(\\tfrac12)$。极点只来自 $\\zeta(2s-1)$：$\\zeta(w)$ 在 $w=1$ 处有留数为 $1$ 的单极点，令 $w=2s-1$，得\n\n$$\\zeta(2s-1)=\\frac{1}{2s-2}+(\\text{全纯部分})=\\frac{1/2}{s-1}+(\\text{全纯部分}).$$\n\n（原话“2 的 s-2 分之一”即 $\\frac{1}{2s-2}$。）因此在 $s=1$ 处的留数带一个因子 $\\tfrac12$。\n\n分母和 $y$ 的幂直接代入 $s=1$：\n\n- $\\xi(2)=\\pi^{-1}\\Gamma(1)\\zeta(2)$；\n- $y^{1-s}\\big|_{s=1}=y^0=1$（原话“外的 0 次方”即 $y^0$），所以留数与 $z$ 无关。\n\n### 第三步：代入数值\n\n截图 3 中，中间上方的板书正是这串等式：\n\n$$\\operatorname*{Res}_{s=1}E(z,s)=\\operatorname*{Res}_{s=1}\\frac{\\xi(2s-1)}{\\xi(2s)}\n=\\frac{\\pi^{-1/2}\\,\\Gamma(\\tfrac12)\\cdot\\tfrac12}{\\pi^{-1}\\Gamma(1)\\zeta(2)}.$$\n\n代入 $\\Gamma(\\tfrac12)=\\sqrt\\pi$（原话“高好 π”应为“根号 π”）、$\\Gamma(1)=1$、$\\zeta(2)=\\tfrac{\\pi^2}{6}$（原话“这点 2…等于 6π”应为“$\\zeta(2)=\\pi^2/6$”）：\n\n- 分子为 $\\pi^{-1/2}\\cdot\\sqrt\\pi\\cdot\\tfrac12=\\tfrac12$；\n- 分母为 $\\pi^{-1}\\cdot\\tfrac{\\pi^2}{6}=\\tfrac{\\pi}{6}$。\n\n故\n\n$$\\operatorname*{Res}_{s=1}E(z,s)=\\frac{1/2}{\\pi/6}=\\frac{3}{\\pi}.$$\n\n板书末尾写作 $\\frac{\\frac12}{\\frac{\\pi}{6}}=\\frac{3}{\\pi}\\ \\square$。\n\n### 小结\n\n关于 $E(z,s)$，不必记住 Fourier 展开的每个细节，知道它的形状即可。真正要掌握的是三点：\n\n1. 它有到全平面的亚纯延拓；\n2. 极点位置：在 $\\operatorname{Re}s\\ge\\tfrac12$ 范围内只有 $s=1$ 一个单极点；\n3. 留数是常数 $\\tfrac{3}{\\pi}$，与 $z$ 无关。\n\n后面的 Rankin–Selberg 方法正是基于这几点：把 $E(z,s)$ 与 $y^k|f|^2$ 配对积分后，取 $s=1$ 处的留数，就能得到 Fourier 系数二次均值的主项。", "concepts": ["E(z,s) 的亚纯延拓与 s=1 处单极点", "完备化 zeta 函数 ξ(s)=π^{-s/2}Γ(s/2)ζ(s) 及其函数方程 ξ(s)=ξ(1-s)", "E^*(z,s)=ξ(2s)E(z,s) 与函数方程 E^*(z,1-s)=E^*(z,s)", "K-Bessel 函数 K_ν(y)", "E(z,s) 的 Four
+本段只做一件事：把上一段已经宣布过的结论 $\operatorname{Res}_{s=1}E(z,s)=3/\pi$ 真正算出来。思路是「逐项链式」——先用绝对收敛性说明 Fourier 展开里除常数项外每一项在 $s=1$ 附近都全纯，于是留数只能来自常数项中那个带 $\xi(2s-1)$ 的因子。字幕中的「流数/流速」是留数、「行字方程」是函数方程、「port」是 pole、「horomorphic」是 holomorphic、「ζ2」是 $\xi(2)$ 的误听。
+
+### 1. 只有常数项能贡献极点
+
+沿用 Fourier 展开（右栏 Prop 那一行）
+
+$$E(z,s)=y^{s}+\frac{\xi(2s-1)}{\xi(2s)}\,y^{1-s}+\sum_{n\neq0}\frac{2\,\sigma_{1-2s}(|n|)}{\xi(2s)}\,\sqrt{y}\,K_{s-1/2}(2\pi|n|y)\,e(nx).$$
+
+在 $s=1$ 附近逐项看：
+
+- $y^{s}$ 对 $s$ 全纯，在 $s=1$ 没有极点；
+- $n\neq0$ 的每一项：$|n|^{s-1/2}$ 与 $\sigma_{1-2s}(|n|)=\sum_{d\mid n}d^{\,1-2s}$ 都是有限和，显然全纯；$\sqrt{y}K_{s-1/2}(2\pi|n|y)$ 作为 $s$ 的函数是整的（$K_{\nu}$ 对阶 $\nu$ 整、且偶）；分母 $\xi(2s)$ 在 $s=1$ 解析且非零。所以整项全纯；
+- 只剩 $\dfrac{\xi(2s-1)}{\xi(2s)}y^{1-s}$。
+
+这正是所说的「都绝对收敛，这些项都可以扔掉，只剩下这一项」。也正因为留数只可能从这里来，最后的结果才与 $z$ 无关（$y^{1-s}\to y^0=1$，$z$ 完全消失）。
+
+### 2. 先把极点挪到显眼处
+
+$\xi$ 的函数方程 $\xi(s)=\xi(1-s)$ 给出 $\xi(2-2s)=\xi(2s-1)$，这就是「我先把 $s$ 变成正号」。写成 $\xi(2s-1)$ 的好处是极点位置一眼可见：$2s-1\in\{0,1\}$，即 $s=\tfrac12$ 与 $s=1$；而分母 $\xi(2s)$ 在 $s=1$ 处解析且非零，只需把 $s=1$ 代进去即可，不必算它的留数。于是
+
+$$\operatorname{Res}_{s=1}E(z,s)=\frac{1}{\xi(2)}\cdot\operatorname{Res}_{s=1}\big(\xi(2s-1)y^{1-s}\big)=\frac{1}{\xi(2)}\cdot\operatorname{Res}_{s=1}\xi(2s-1).$$
+
+### 3. 两个因子分别算
+
+**分子。** $\zeta(u)$ 在 $u=1$ 有单极点、留数 $1$，取 $u=2s-1$：
+
+$$\zeta(2s-1)=\frac{1}{2s-2}+O(1)=\frac{1}{2(s-1)}+O(1),$$
+
+这里出现的因子 $1/2$ 来自链式关系 $u=2s-1$（$du=2\,ds$），也就是讲者反复写、反复圈出的那个 $\tfrac12$。于是
+
+$$\xi(2s-1)=\pi^{-\frac{2s-1}{2}}\Gamma\!\Big(\frac{2s-1}{2}\Big)\zeta(2s-1)$$
+
+$$\Longrightarrow\quad \operatorname{Res}_{s=1}\xi(2s-1)=\pi^{-1/2}\Gamma\!\Big(\tfrac12\Big)\cdot\frac12=\pi^{-1/2}\sqrt{\pi}\cdot\frac12=\frac12 .$$
+
+字幕「这两样一搞，$\pi$ 的负二分之一次方、$\Gamma$ 在 $\tfrac12$ 处的值，然后再乘上 $\tfrac12$」说的就是这一步：两个常数先乘成 $1$，再乘上来自 $\zeta$ 的 $\tfrac12$。
+
+**分母。** $\xi(2s)$ 在 $s=1$ 处取值为
+
+$$\xi(2)=\pi^{-1}\Gamma(1)\zeta(2)=\pi^{-1}\cdot 1\cdot\frac{\pi^{2}}{6}=\frac{\pi}{6},$$
+
+对应字幕「$\pi$ 的负一次方，然后是 $\Gamma$ 在 $1$ 处的值，然后是 $\xi(2)$」。
+
+**合并。** 以 $y^{1-s}\to1$（「$y$ 的 $0$ 次方我们不需要了」）：
+
+$$\boxed{\ \operatorname{Res}_{s=1}E(z,s)=\frac{1}{\pi/6}\cdot\frac12=\frac{6}{\pi}\cdot\frac12=\frac{3}{\pi}\ }$$
+
+与左栏底部早已写下的 $\operatorname{Res}_{s=1}E(z,s)=\frac{3}{\pi}=\frac{1}{\operatorname{vol}}$ 相符（$\operatorname{vol}(\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H)=\pi/3$）。
+
+### 4. 归一化版本与自洽性
+
+对 $E^{*}(z,s)=\xi(2s)E(z,s)$，因为 $\xi(2s)$ 在 $s=1$ 无极点，
+
+$$\operatorname{Res}_{s=1}E^{*}(z,s)=\xi(2)\cdot\frac{3}{\pi}=\frac12,$$
+
+这与直接读 $E^{*}$ 的常数项 $\xi(2s)y^{s}+\xi(2s-1)y^{1-s}+\cdots$ 得到的留数一致，也让函数方程 $E^{*}(z,s)=E^{*}(z,1-s)$ 的两端留数互为相反数：$\operatorname{Res}_{s=0}E^{*}=-\tfrac12=-\operatorname{Res}_{s=1}E^{*}$。
+
+### 板书说明
+
+- **截图 1（00:27:43）**：四栏板面仍是上一节的成品。左栏为定理（$E(z,s)$ 有亚纯延拓、只在 $s=0,1$ 有单极点）与函数方程 $E^{*}(z,s)=E^{*}(z,1-s)$，栏底已写着 $\operatorname{Res}_{s=1}E(z,s)=\frac{3}{\pi}=\frac{1}{\operatorname{vol}}$；中栏是定义与收敛域；中右栏是 Laplace 特征函数的命题 $\Delta E(z,s)=s(1-s)E(z,s)$；右栏是「Prop: The Fourier expansion」，即上面引用的那个展开。也就是说此刻没有新板书，本段要用的原料就是右栏常数项里的 $\dfrac{\xi(2s-1)}{\xi(2s)}y^{1-s}$。
+- **截图 2（00:28:46）**：与截图 1 相同，讲者站在板前，四栏未动，这一分钟主要是口头上完成「把 $s$ 变成正号」的改写。
+- **截图 3（00:29:44）**：中间那块黑板上出现了本段新写的短计算：可辨认出 $\tfrac12$、旁边圈起的「$\times\tfrac12$」，以及最后的 $\frac{3}{\pi}$，正对应「这两样一搞……再乘上 $\tfrac12$……除上 $\xi(2)=\frac{\pi}{6}$……所以是 $\frac{3}{\pi}$」；左栏的函数方程与底部那条留数结论保持原样，用来对答案。
+
+### 小结
+
+$E(z,s)$ 在 $s=1$ 的留数完全由常数项决定：$\operatorname{Res}_{s=1}\xi(2s-1)=\tfrac12$、$\xi(2)=\frac{\pi}{6}$，故 $\operatorname{Res}_{s=1}E=\frac{3}{\pi}=\frac{1}{\operatorname{vol}}$，归一化后为 $\tfrac12$。这半小时真正要带走的是三件事：亚纯延拓存在、极点位置、留数数值——Rankin–Selberg 方法后面全靠这些；Fourier 展开的具体形状记不住也无妨，知道 $y^{s}$、$y^{1-s}$ 两项加 Bessel 级数这一形式即可。
 
 ---
 
@@ -1834,7 +2044,74 @@ OK
 
 ### 注解
 
-{"annotation_md": "本段在上一段定义的 $\\Lambda(s)=\\xi(2s)\\,\\tilde\\varphi(s-1)$（$\\operatorname{Re}s>1$）基础上，给出它的另一个积分表达式：$\\varphi$ 与实解析 Eisenstein 级数在基本区域上的积分。由此把 Eisenstein 级数的解析性质（亚纯延拓、极点与留数、函数方程）直接转移给 $\\Lambda(s)$，构成 Rankin–Selberg 方法的主定理。证明（unfolding）放在下一段。\n\n### 1. 主定理：$\\Lambda(s)$ 的积分表达式\n\n截图 1 中板书中间一块标题为 **§3.2 The Rankin–Selberg method**，写着：\n\n> **Thm.** We have\n> $$\\Lambda(s)=\\xi(2s)\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)\\,E(z,s)\\,\\frac{dx\\,dy}{y^2}.$$\n\n与上一段的定义 $\\Lambda(s)=\\xi(2s)\\tilde\\varphi(s-1)$ 合起来，就是同一个量的两种表达：\n$$\\xi(2s)\\,\\tilde\\varphi(s-1)\\;=\\;\\xi(2s)\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E(z,s)\\,\\frac{dx\\,dy}{y^2},\\qquad \\operatorname{Re}s>1 .$$\n去掉公共因子，实质是 $\\tilde\\varphi(s-1)=\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E(z,s)\\,d\\mu(z)$。证明的思路是常见的“从同一个积分出发，用两种方法计算，再架起桥梁得到等号”。\n\n**为什么要乘 $\\xi(2s)$？** 这个因子在上一段是“强行”放进去的。原因在于：完备化 Eisenstein 级数\n$$E^*(z,s)=\\xi(2s)\\,E(z,s)$$\n才有干净的解析性质（截图 1、2 左侧板书）：\n- **Thm.** $E^*(z,s)$ 在整个复平面上有亚纯延拓，只在 $s=0,1$ 处有单极点；\n- 函数方程 $E^*(z,s)=E^*(z,1-s)$；\n- $\\operatorname{Res}_{s=1}E(z,s)=\\dfrac{3}{\\pi}$，对一切 $z\\in\\mathbb H$。\n\n于是 $\\Lambda(s)=\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E^*(z,s)\\,d\\mu$，$\\Lambda$ 的解析性质全部来自 $E^*$。\n\n### 2. $\\Lambda(s)$ 的解析性质\n\n截图 2、3 中间偏右的板书：\n\n> Here $\\Lambda(s)$ is defined for $\\operatorname{Re}(s)>1$. $\\Lambda(s)$ has meromorphic continuation to the whole $s$-plane, with (at most) simple poles at $s=0,1$, and\n> $$\\operatorname*{Res}_{s=1}\\Lambda(s)=\\frac12\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)\\,\\frac{dx\\,dy}{y^2}.$$\n\n留数的计算：$\\operatorname{Res}_{s=1}E^*(z,s)=\\xi(2)\\cdot\\frac{3}{\\pi}$，而 $\\xi(2)=\\pi^{-1}\\Gamma(1)\\zeta(2)=\\frac{\\pi}{6}$，所以 $\\operatorname{Res}_{s=1}E^*(z,s)=\\frac12$，与 $z$ 无关。把它代入积分即得上式。由函数方程还可推出 $s=0$ 处的留数为 $-\\frac12\\int_{\\Gamma\\backslash\\mathbb H}\\varphi\\,d\\mu$（板书未写）。\n\n随后补写（截图 3 之后）：\n\n> **we have the functional equation** $\\Lambda(s,\\varphi)=\\Lambda(1-s,\\varphi)$，\n\n它完全来自 $E^*(z,s)=E^*(z,1-s)$。\n\n### 3. 关键补充：Eisenstein 级数在尖点处的增长\n\n为了让积分对所有 $s$（极点除外）收敛，左下角板书补了一条估计（截图 2、3 左下）：固定 $s=\\sigma+it$，当 $y\\to\\infty$ 时\n$$E(z,s)\\ll_s y^{\\max(\\sigma,\\,1-\\sigma)}.$$\n即 $E(z,s)$ 在尖点处至多多项式增长。理由来自 $E(z,s)$ 的 Fourier 展开：\n- 非常数项含 $K$-Bessel 函数 $K_{s-1/2}(2\\pi|n|y)$（原话“Kp再长”），它随 $y\\to\\infty$ 指数下降，求和收敛很快，整体是 $O(1)$（原话“大卧一”），可以忽略；\n- 剩下两个常数项 $y^s$ 与 $c(s)\\,y^{1-s}$，其系数只依赖 $s$、不依赖 $z$，故上界为 $y^{\\max(\\sigma,1-\\sigma)}$。\n\n### 4. 为什么基本区域上的表达式“更好”\n\n两个基本表达式：\n1. Mellin 变换型：$\\tilde\\varphi(s-1)=\\int_0^\\infty\\varphi_0(y)\\,y^{s-1}\\,\\frac{dy}{y}$，需要同时控制 $y\\to\\infty$ 与 $y\\to0$；\n2. 基本区域型：$\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E(z,s)\\,d\\mu$。\n\n取标准基本区域 $\\mathcal F=\\{|x|\\le\\frac12,\\ |z|\\ge1\\}$，其上 $y\\ge\\frac{\\sqrt3}{2}$。所以收敛性只需看 $y\\to\\infty$（靠近尖点）的情形：$\\varphi\\ll y^{-N}$ 速降，$E(z,s)$ 至多多项式增长，乘积对任意 $s$（避开极点）绝对可积；中间的紧部分没有问题。这样完全避开了 $y\\to0$ 时的复杂行为，并直接得到 $\\Lambda$ 的亚纯延拓。这正是 Rankin–Selberg 方法的优越性：只需考虑接近 cusp 处的行为。\n\n### 5. 展望\n\n后面取 $\\varphi$ 为特殊函数（例如由模形式构造的 $\\varphi$，如 $y^k|f(z)|^2$），积分 $\\int\\varphi\\,E(\\cdot,s)\\,d\\mu$ 可以看作 $\\varphi$ 与 Eisenstein 级数的内积，对应的 $\\Lambda(s)$ 就是 Rankin–Selberg $L$-函数，上述定理给出它的积分表达式。\n\n**小结**：$\\Lambda(s)=\\xi(2s)\\tilde\\varphi(s-1)=\\int
+本段给出 Rankin–Selberg 方法的主定理：把上一段定义的 $\Lambda(s)=\xi(2s)\tilde\varphi(s-1)$ 改写成 $\varphi$ 与实解析 Eisenstein 级数在基本区域上的积分。借助 $E^*(z,s)$ 已知的解析性质，可以推出 $\Lambda(s)$ 的亚纯延拓、极点与留数，以及函数方程。定理的证明从下一段开始。
+
+### 定理（§3.2 The Rankin–Selberg method）
+
+沿用上一段对 $\varphi$ 的假设：光滑、$\Gamma$-不变、在尖点处速降。板书（截图 1 中间下方）写的是：
+
+$$
+\textbf{Thm.}\quad \Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi(z)\,E(z,s)\,\frac{dx\,dy}{y^2}.
+$$
+
+截图 1 拍下时，右侧正在写 “Here $\Lambda(s)$ is defined for …”。到截图 2，右侧中间一块已补全：
+
+- $\Lambda(s)$ 原本只在 $\operatorname{Re}s>1$ 有定义，即 $\Lambda(s)=\xi(2s)\tilde\varphi(s-1)$。
+- $\Lambda(s)$ 可亚纯延拓到整个复平面，至多在 $s=0,1$ 处有单极点。
+- 留数为
+$$
+\operatorname{Res}_{s=1}\Lambda(s)=\frac12\int_{\Gamma\backslash\mathbb H}\varphi(z)\,\frac{dx\,dy}{y^2}.
+$$
+- 函数方程（课上经学生提醒后补写）：
+$$
+\Lambda(s)=\Lambda(1-s).
+$$
+
+这些结论都来自 $E^*(z,s)=\xi(2s)E(z,s)$ 的性质。积分表达式中的 $\xi(2s)E(z,s)$ 恰好就是 $E^*(z,s)$，所以：
+
+- 延拓和极点位置沿用 $E^*$ 的亚纯延拓，以及它在 $s=0,1$ 处的单极点。
+- $s=1$ 处的留数：由 $\operatorname{Res}_{s=1}E^*=\tfrac12$，且它与 $z$ 无关，可提到积分号外，得到 $\tfrac12\int\varphi$。
+- 函数方程直接继承 $E^*(z,s)=E^*(z,1-s)$。
+- 补注（课上未写）：由函数方程，或由 $\operatorname{Res}_{s=0}E^*=-\tfrac12$，可得 $\operatorname{Res}_{s=0}\Lambda=-\tfrac12\int_{\Gamma\backslash\mathbb H}\varphi\,\frac{dx\,dy}{y^2}$。
+
+$\xi(2s)$ 这个因子在定义 $\Lambda$ 时是“强行乘进去”的。原因是 Eisenstein 级数只有配上完备化 zeta 函数之后，才有干净的亚纯延拓和对称的函数方程。
+
+证明的思路是标准的“两种算法”：对同一个积分 $\int_{\Gamma\backslash\mathbb H}\varphi E\,d\mu$ 用两种方式计算，一边得到 Mellin 变换，一边保留 Eisenstein 级数，二者用等号连起来。
+
+### 补充引理：$E(z,s)$ 在尖点处的增长
+
+左侧板书在 $E^*$ 的函数方程和留数 $3/\pi$ 之后，追加了一条（截图 2、3 左下）：对固定的 $s$（不在极点处），当 $y\to\infty$ 时，
+
+$$
+E(z,s)\ll y^{C},\qquad C=\max(\operatorname{Re}s,\;1-\operatorname{Re}s).
+$$
+
+这条由 Fourier 展开得到：
+
+- 非常数项含 $K_{s-1/2}(2\pi|n|y)$，随 $y$ 指数衰减，总和为 $O(1)$，可以直接扔掉（原话“大卧一”即“大 O 一”）。
+- 常数项为 $y^s+\frac{\xi(2s-1)}{\xi(2s)}y^{1-s}$，系数只依赖 $s$、不依赖 $z$。
+- 因此 $E(z,s)$ 至多多项式增长。
+
+### 为什么积分表达式“更好”
+
+积分在 $\Gamma\backslash\mathbb H$ 上进行，可取标准基本区域，其中 $y\ge\sqrt3/2$。于是收敛性只需检查 $y\to\infty$（靠近尖点）的情形：
+
+- $\varphi\ll y^{-N}$ 对所有 $N$ 成立；
+- $E(z,s)\ll y^{C}$；
+- 两者相乘后，积分在任何不在极点处的 $s$ 都绝对收敛。
+
+基本区域中间的紧部分自然没有问题。相比之下，Mellin 变换 $\int_0^\infty\varphi_0(y)y^{s}\frac{dy}{y}$ 还要处理 $y\to0$ 的情形，而那里的行为很复杂。积分表达式恰好避开了 $y\to 0$。
+
+因此，对 $\Lambda(s)$ 有两个基本表达式：
+
+1. Mellin 变换形式：$\xi(2s)\tilde\varphi(s-1)$；
+2. 基本区域上与 Eisenstein 级数的积分（可看成“内积”）形式。
+
+### 预告
+
+后面会取 $\varphi$ 为由尖点形式构造的特殊函数（如 $y^k|f|^2$ 一类）。那时 $\Lambda(s)$ 就是 Rankin–Selberg $L$-函数，上述积分即它的积分表示。
+
+**小结**：Rankin–Selberg 定理把 $\Lambda(s)$ 写成 $\int_{\Gamma\backslash\mathbb H}\varphi\,E^*(z,s)\,d\mu$。于是 $E^*$ 的亚纯延拓、单极点、留数 $\tfrac12$ 与函数方程都直接转移给 $\Lambda(s)$。收敛性只需在尖点处由“速降 × 多项式增长”来保证。
 
 ---
 
@@ -2136,6 +2413,101 @@ data这个东西
 
 ### 注解
 
-{"annotation_md":"本段先说明：一旦有了积分表示\n$$\\Lambda(s)=\\xi(2s)\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E(z,s)\\,\\frac{dx\\,dy}{y^2},$$\n$\\Lambda(s)$ 的亚纯延拓、极点、留数和函数方程都可以从 Eisenstein 级数的相应性质直接读出。然后用**展开法（unfolding）**证明这个积分表示本身。\n\n### 1. 板书上的定理与所用的 Eisenstein 级数性质\n\n截图 1 中，中间下方黑板写着 **§3.2 The Rankin–Selberg method**，定理为\n$$\\Lambda(s)=\\xi(2s)\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E(z,s)\\,\\frac{dx\\,dy}{y^2}.$$\n右侧黑板写着：$\\Lambda(s)$ 原本只在 $\\operatorname{Re}s>1$ 定义；它有到整个复平面的亚纯延拓，至多在 $s=0,1$ 处有单极点，且\n$$\\operatorname{Res}_{s=1}\\Lambda(s)=\\frac12\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)\\,\\frac{dx\\,dy}{y^2},$$\n另有函数方程 $\\Lambda(s)=\\Lambda(1-s)$。\n\n左侧黑板是这里用到、但不在此证明的 Eisenstein 级数事实（\"我们先假设有这些东西\"）：\n- 完备化 $E^*(z,s)=\\xi(2s)E(z,s)$ 亚纯延拓到整个 $s$-平面，至多在 $s=0,1$ 有单极点；\n- $\\operatorname{Res}_{s=1}E(z,s)=\\dfrac{3}{\\pi}$，对所有 $z\\in\\mathbb H$ 成立（字幕\"3%\"即 $3/\\pi$）；\n- 增长估计：在基本区域中 $y\\to\\infty$ 时，$E(z,s)\\ll y^{\\sigma}+y^{1-\\sigma}$，其中 $\\sigma=\\operatorname{Re}s$；对 $s$ 在远离极点的紧集上一致成立。\n\n### 2. 由积分表示推出各性质\n\n**亚纯延拓。** 实际使用时只在 $s$ 的紧集上讨论。$E^*(z,s)$ 至多是多项式增长 $y^{\\max(\\sigma,1-\\sigma)}$（字幕\"y 的 1 到 1S\"），而 $\\varphi\\ll y^{-N}$ 对任意 $N$ 速降。因此对任何 $s\\neq0,1$，\n$$\\int_{\\Gamma\\backslash\\mathbb H}\\varphi(z)E^*(z,s)\\,d\\mu(z)$$\n绝对收敛，且在紧集上一致收敛。估计时把基本区域换成更大的区域（如整条带域的上部）也不影响收敛。于是该积分在 $s\\ne0,1$ 处全纯，它给出 $\\Lambda(s)$ 的亚纯延拓，极点至多是 $s=0,1$ 处的单极点。若算出的留数为 $0$，则该处并无极点。\n\n**函数方程。** 由 $E^*(z,s)=E^*(z,1-s)$ 立得 $\\Lambda(s)=\\Lambda(1-s)$。\n\n**$s=1$ 处的留数。** $\\xi(2s)$ 在 $s=1$ 全纯，且\n$$\\xi(2)=\\pi^{-1}\\Gamma(1)\\zeta(2)=\\frac{\\pi}{6}.$$\n$E(z,s)$ 在 $s=1$ 的留数为 $3/\\pi$。两者相乘得 $\\dfrac{\\pi}{6}\\cdot\\dfrac{3}{\\pi}=\\dfrac12$，所以\n$$\\operatorname{Res}_{s=1}\\Lambda(s)=\\frac12\\int_{\\Gamma\\backslash\\mathbb H}\\varphi\\,d\\mu .$$\n\n可见核心只是积分表示，下面证明它。\n\n### 3. 展开法证明积分表示\n\n先在 $\\operatorname{Re}s>1$ 中工作，此时级数与积分都绝对收敛，求和与积分可以交换；最后再解析延拓回来。记基本区域为 $\\mathcal F$（板书也记作 $D$），$d\\mu(z)=\\dfrac{dx\\,dy}{y^2}$。截图 2、3 右侧黑板依次写出：\n\n$$\n\\begin{aligned}\n\\int_{\\mathcal F}\\varphi(z)E(z,s)\\,d\\mu(z)\n&=\\int_{\\mathcal F}\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}(\\operatorname{Im}\\gamma z)^s\\,\\varphi(z)\\,d\\mu(z)\\\\\n&=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\int_{\\mathcal F}(\\operatorname{Im}\\gamma z)^s\\,\\varphi(\\gamma z)\\,d\\mu(z)\\\\\n&=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\int_{\\gamma\\mathcal F}y^s\\,\\varphi(x+iy)\\,\\frac{dx\\,dy}{y^2}\\\\\n&=\\int_{\\Gamma_\\infty\\backslash\\mathbb H}y^s\\,\\varphi(x+iy)\\,\\frac{dx\\,dy}{y^2}.\n\\end{aligned}\n$$\n\n各步依据如下：\n- 第二个等号交换了求和与积分，并利用 $\\varphi$ 是 $\\Gamma$-不变的，把 $\\varphi(z)$ 写成 $\\varphi(\\gamma z)$。课上板书一开始写错，经学生提醒后改正。\n- 第三个等号作变量替换 $z\\mapsto\\gamma z
+## 本段要解决的问题
+
+上一段末尾已经列出了 Rankin–Selberg 定理的两种基本表达式：
+
+$$\Lambda(s)=\xi(2s)\,\tilde\varphi(s-1)\qquad\text{与}\qquad \Lambda(s)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi(z)\,E(z,s)\,d\mu z .$$
+
+本段要做的事就是把这两个表达式连接起来，即证明
+
+$$\tilde\varphi(s-1)=\int_{\Gamma\backslash\mathbb H}\varphi(z)\,E(z,s)\,\frac{dx\,dy}{y^{2}} ,$$
+
+具体做法是把基本区域上的积分“展开”成一条竖条上的积分，这一步称为**展开法**（unfolding）。定理中剩余的性质（亚纯延拓、极点位置、留数、函数方程）都是 Eisenstein 级数已知性质的直接推论，因此只需口头说明即可。
+
+### 一、先说明可以沿用的性质
+
+**(i) 增长性。** 关于实部 $\sigma=\operatorname{Re}s$ 的紧集，$E(z,s)$ 关于 $y$ 至多呈幂次增长：
+
+$$E(z,s)\ll y^{C},\qquad C=\max(\sigma,\,1-\sigma)\quad (y\to\infty).$$
+
+因此在标准基本区域里，除了尖点 $\infty$ 处，其余部分的被积函数都受控（基本区域中 $y\ge\sqrt3/2$，有下界，所以只需考察 $y\to\infty$）。
+
+**(ii) 可积性。** $\varphi(z)\ll 1$，并且常数项速降 $\varphi_{0}(y)\ll y^{-N}$（对一切 $N$）。幂次增长与速降一旦相遇，就能得到可积性。于是对任何固定的 $s$（只要避开 $\xi$ 的极点），积分
+
+$$\int_{\Gamma\backslash\mathbb H}\varphi(z)E(z,s)\,d\mu z$$
+
+在紧集上一致绝对收敛，而它所定义的函数自然就是原来那个函数的亚纯延拓；这个延拓至多在 $s=0,1$ 处有单极点，也可能不出现（留数算出来是 $0$ 就不出现）。上面这几条属于补充说明性质的内容，真正需要写下来的是函数方程与下面这一个积分表达式。（严格地说，绝对收敛只在 $\operatorname{Re}s>1$ 时由级数得到，其余情形靠亚纯延拓与函数方程搬过去；课上把这一步按“对每个固定的 $s$”一句话带过了。）
+
+### 二、留数：只有常数项参与计算
+
+$E(z,s)$ 在 $s=1$ 有单极点、留数 $3/\pi$，而非常数项对 $s$ 全纯，所以
+
+$$\operatorname{Res}_{s=1}\Lambda(s)=\xi(2)\cdot\frac{3}{\pi}\cdot\int_{\Gamma\backslash\mathbb H}\varphi\,d\mu .$$
+
+其中 $\xi(s)$ 在全平面全纯，直接在 $s=1$ 处取值：$\xi(2)=\pi^{-1}\Gamma(1)\zeta(2)=\pi/6$。于是
+
+$$\xi(2)\cdot\frac{3}{\pi}=\frac{\pi}{6}\cdot\frac{3}{\pi}=\frac12 ,\qquad \operatorname{Res}_{s=1}\Lambda(s)=\frac12\int_{\Gamma\backslash\mathbb H}\varphi(z)\,d\mu z .$$
+
+再借 $\Lambda(s)=\Lambda(1-s)$，得 $\operatorname{Res}_{s=0}\Lambda=-\frac12\int_{\Gamma\backslash\mathbb H}\varphi\,d\mu$。
+
+> **板书（截图 1，00:52:27）**：此时黑板左上方是定理叙述 “Thm: $E(z,s)$ has meromorphic continuation to the whole complex plane, with simple poles at $s=0,1$”，下面一行给出归一化 $E^{*}(z,s)=\xi(2s)E(z,s)$；左下方是 “We have the functional equation $E^{*}(z,s)=E^{*}(z,1-s)$”，紧接着一行是 $\operatorname{Res}_{s=1}E(z,s)=3/\pi=1/\operatorname{vol}(\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H)$，再往下是 Fourier 展开式的回顾（常数项 $\xi(2s-1)/\xi(2s)\cdot y^{s}$ 加上含 $\sigma_{2s-1}(n)\sqrt y\,K_{s-1/2}(2\pi|n|y)$ 的项）。中下方已写出新标题 “§3.2 The Rankin–Selberg method” 与 $\Lambda(s)=\int_{0}^{\infty}\varphi_{0}(y)y^{s-1}\frac{dy}{y}=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi(z)E(z,s)\,d\mu z$；右上方是 $\Lambda(s)=\Lambda(1-s)$ 与 $\Lambda(s)=\xi(2s)\tilde\varphi(s-1)$。老师此时讲的“$3/\pi$ 和这边一配配完得到二分之一”，对应的正是上面这个乘法。
+
+### 三、展开法的三步
+
+要计算的是
+
+$$I(s)=\int_{\Gamma\backslash\mathbb H}\varphi(z)\Big(\sum_{\gamma\in\Gamma_{\infty}\backslash\Gamma}(\operatorname{Im}\gamma z)^{s}\Big)d\mu z .$$
+
+**第一步：交换求和与积分。** 在 $\operatorname{Re}s$ 充分大时，级数绝对收敛，所以可以逐项积分：
+
+$$I(s)=\sum_{\gamma\in\Gamma_{\infty}\backslash\Gamma}\int_{\Gamma\backslash\mathbb H}\varphi(z)\,(\operatorname{Im}\gamma z)^{s}\,d\mu z .$$
+
+**第二步：变量代换 $z\mapsto \gamma z$。** 这正是 $E(z,s)$ 的定义（$\sum_{\gamma}(\operatorname{Im}\gamma z)^s$）与“$\varphi$ 是权 $0$ 自守函数、$d\mu z=dx\,dy/y^{2}$ 是 $G$-不变测度”这两件事派上用场之处：被积的 $\varphi(z)$ 在把 $z$ 换成 $\gamma z$ 后保持不变，而 $d\mu(\gamma z)=d\mu z$。取 $w=\gamma z$，得
+
+$$\int_{\Gamma\backslash\mathbb H}\varphi(z)(\operatorname{Im}\gamma z)^{s}d\mu z=\int_{\gamma(\Gamma\backslash\mathbb H)}\varphi(w)(\operatorname{Im}w)^{s}\,d\mu w .$$
+
+也就是说，原来的积分区域（整个基本区域）被 $\gamma$ 作用后整体平移或翻转；而积分区域之外多出的 $\gamma$ 因子被“吸收”掉了，积分只剩 $\varphi(w)(\operatorname{Im}w)^s$。
+
+**第三步：把各块拼起来。** $\{\gamma D\}_{\gamma\in\Gamma_{\infty}\backslash\Gamma}$ 恰是 $\Gamma_{\infty}\backslash\mathbb H$ 的一个剖分（tiling），于是求和与积分合并得到
+
+$$I(s)=\int_{\Gamma_{\infty}\backslash\mathbb H}\varphi(z)\,y^{s}\,d\mu z .$$
+
+这一步的做法和一维中的
+
+$$\sum_{n\in\mathbb Z}\int_{n}^{n+1}f(x)\,dx=\int_{\mathbb R}f(x)\,dx$$
+
+完全一样：都是先让 $z$ 跑遍一个基本区域再求和，然后靠“拼块覆盖整个空间”把它并成一个积分。Poisson 求和公式中用到的也是同一套机制。
+
+> **板书（截图 2，00:55:18）**：黑板右栏在此刻写下这一串等式，思路清晰：
+> $$\int_{\Gamma\backslash\mathbb H}\varphi(z)E(z,s)\,d\mu z=\sum_{\gamma\in\Gamma_{\infty}\backslash\Gamma}\int_{\Gamma\backslash\mathbb H}\varphi(\gamma z)(\operatorname{Im}\gamma z)^{s}\,d\mu z$$
+> $$=\sum_{\gamma\in\Gamma_{\infty}\backslash\Gamma}\int_{\gamma^{-1}(\Gamma\backslash\mathbb H)}\varphi(z)(\operatorname{Im}z)^{s}\,d\mu z=\int_{\Gamma_{\infty}\backslash\mathbb H}\varphi(z)\,y^{s}\,\frac{dx\,dy}{y^{2}} .$$
+> 注意第二行积分区域写的是 $\gamma^{-1}$ 作用在原来的基本区域上，这是变量代换 $z\mapsto\gamma z$ 后区域反过来作用的写法，与上面第二步是同一件事。
+
+### 四、$\Gamma_{\infty}$ 的基本区域是一条竖条
+
+$\Gamma_{\infty}=\{\pm\begin{pmatrix}1&m\\0&1\end{pmatrix}\}$，其作用就是 $z\mapsto z+m$（$m\in\mathbb Z$）。因此
+
+$$\Gamma_{\infty}\backslash\mathbb H=\{x+iy:\ 0\le x\le 1,\ y>0\},$$
+
+也就是宽为 $1$ 的竖条，两条竖边只保留其中之一（凡是写成闭区间，都需要按等价关系把重复的一条边去掉，否则边界会被算两次）。
+
+> **板书（截图 3，00:57:53）**：黑板左下角此时画了这条竖条的示意图：纵轴是 $y$ 轴，横轴在 $0$ 到 $1$ 之间。老师一边画，一边说“取一半，取一条边”，这里“取一半”说的是把两条竖边只留一条；因为 $0$ 与 $1$ 表示同一条边。
+
+### 五、算出 $\tilde\varphi(s-1)$
+
+把竖条上的积分写成累次积分：
+
+$$I(s)=\int_{0}^{\infty}\!\!\int_{0}^{1}\varphi(x+iy)\,y^{s}\,\frac{dx\,dy}{y^{2}}=\int_{0}^{\infty}\varphi_{0}(y)\,y^{s-2}\,dy=\int_{0}^{\infty}\varphi_{0}(y)\,y^{s-1}\,\frac{dy}{y}.$$
+
+（内层 $\int_{0}^{1}\varphi(x+iy)dx$ 就是常数项 $\varphi_{0}(y)$；$y^{s}/y^{2}=y^{s-2}$ 正好是 Mellin 变换的核 $y^{s-1}\frac{dy}{y}$，即把 $s$ 换成 $s-1$。）于是
+
+$$\Lambda(s)=\xi(2s)\,\tilde\varphi(s-1)=\xi(2s)\int_{\Gamma\backslash\mathbb H}\varphi(z)E(z,s)\,d\mu z .$$
+
+收敛范围的检查：$y\to 0$ 时用 $\varphi\ll 1$，所以 $\int_{0}^{1}y^{\sigma-2}dy<\infty$ 当且仅当 $\sigma>1$；$y\to\infty$ 时用 $\varphi_{0}(y)\ll y^{-N}$，于是对一切 $\sigma$ 都收敛。所以这个等式先对 $\operatorname{Re}s>1$ 成立，两个表达式各自提供的亚纯延拓再把该等式延伸到全平面。正因为 $\xi(2s)$ 与 $\tilde\varphi(s-1)$ 各自的全纯性都不完整（前者在 $2s=0,1$ 的对应点处有极点，后者失真在 $s\le1$），必须把这两部分合起来才能得到“至多在 $s=0,1$ 有单极点、留数 $\pm\frac12\int\varphi\,d\mu$、满足 $\Lambda(s)=\Lambda(1-s)$”的完备对象；这正是把 $\Lambda$ 定义成完备 $L$ 函数的意义。
+
+### 小结
+
+展开法的关键在于一次变量代换：$\Gamma$-不变性把 $\gamma$ 从被积函数移到积分区域上，$\gamma D$ 的拼贴又把求和并成 $\Gamma_{\infty}\backslash\mathbb H$ 上的单个积分，竖条上算完恰好是 $\varphi$ 的 Mellin 变换平移一位。级数一边的 $\xi(2s)$ 因子与积分一边的 $E(z,s)$ 从此合并成一个整体，Rankin–Selberg 方法与 Eisenstein 级数的理论在这里连通了。
 
 ---

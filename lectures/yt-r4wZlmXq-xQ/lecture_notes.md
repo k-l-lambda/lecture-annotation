@@ -252,6 +252,90 @@ $$
 
 **小结**：$\Delta\in S_{12}$ 的 Fourier 系数 $\tau(n)$ 满足 Hecke 型可乘关系 $\tau(m)\tau(n)=\sum_{d\mid(m,n)}d^{11}\tau(mn/d^2)$ 以及界 $|\tau(p)|\le 2p^{11/2}$。前者将通过 Hecke 算子来理解，后者是 Deligne 的深刻结果。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：Hecke 关系本质上是一个 Euler 乘积**
+
+素数幂处的递推 $\tau(p^{j+1})=\tau(p)\tau(p^j)-p^{11}\tau(p^{j-1})$ 是一个二阶线性递推，它等价于生成函数恒等式
+$$
+\sum_{j\ge0}\tau(p^j)X^j=\frac{1}{1-\tau(p)X+p^{11}X^2}.
+$$
+再结合互素情形的可乘性，令 $X=p^{-s}$，得到
+$$
+\sum_{n\ge1}\frac{\tau(n)}{n^s}=\prod_p\bigl(1-\tau(p)p^{-s}+p^{11-2s}\bigr)^{-1}.
+$$
+与 $\zeta(s)=\prod_p(1-p^{-s})^{-1}$ 对比：$\zeta$ 的局部因子的**分母**是 $p^{-s}$ 的一次式，这里局部因子的分母是二次式。因此 Ramanujan 的第一条猜想可以理解为：$\Delta$ 的 $L$ 函数有一个“2 次”的 Euler 乘积。
+
+**直觉：为什么偏偏 $\Delta$ 满足可乘性**
+
+Mordell 证明的核心在于 $\dim S_{12}=1$。Hecke 算子 $T_p$ 把 $S_{12}$ 映到自身，作用在 Fourier 系数上为
+$$
+T_p f=\sum_n\bigl(a(pn)+p^{11}a(n/p)\bigr)q^n,
+$$
+其中 $p\nmid n$ 时约定 $a(n/p)=0$。
+
+空间只有一维，所以 $\Delta$ 必然是 $T_p$ 的特征向量。比较 $q^1$ 的系数，可知特征值就是 $\tau(p)$，于是
+$$
+\tau(p)\tau(n)=\tau(pn)+p^{11}\tau(n/p),
+$$
+这正是递推式。
+
+合并后的公式 $\tau(m)\tau(n)=\sum_{d\mid(m,n)}d^{11}\tau(mn/d^2)$ 来源相同：它与 Hecke 代数的乘法律 $T_mT_n=\sum_{d\mid(m,n)}d^{11}T_{mn/d^2}$ 形式完全一致。
+
+若空间维数大于 1，一般的 $f$ 不再是特征向量，可乘性就会失效，这时需要取特征形式作基（见第1讲段落3的补充）。讲者说本讲最后会介绍 Hecke 算子；参考 Serre《A Course in Arithmetic》第 VII 章 §5（Hecke 算子），或 Diamond–Shurman 的 Hecke Operators 一章。
+
+**直觉：增长界 = Satake 参数落在同一个圆上**
+
+设 $\alpha_p,\beta_p$ 是方程 $t^2-\tau(p)t+p^{11}=0$ 的两根，称为 **Satake 参数**。于是
+$$
+1-\tau(p)X+p^{11}X^2=(1-\alpha_pX)(1-\beta_pX),
+$$
+局部多项式的根是 $\alpha_p^{-1},\beta_p^{-1}$，且 $\alpha_p\beta_p=p^{11}$，$\alpha_p+\beta_p=\tau(p)$。
+
+- 判别式条件 $\tau(p)^2-4p^{11}\le0$ 恰好等价于 $|\tau(p)|\le2p^{11/2}$。
+- 这又等价于 $\alpha_p,\beta_p$ 互为共轭，且 $|\alpha_p|=|\beta_p|=p^{11/2}$。
+
+所以界中的常数 “2” 并非随手取的：它就是两个模长为 $p^{11/2}$ 的复数之和的最大可能值。
+
+**例子：$p=2$**
+
+判别式为 $24^2-4\cdot2^{11}=576-8192<0$。
+
+- Satake 参数：$\alpha_2,\beta_2=-12\pm i\sqrt{1904}$，且 $144+1904=2048=2^{11}$。
+- 局部多项式 $1+24X+2^{11}X^2$ 的根：$(-12\pm i\sqrt{1904})/2048$，模长为 $2^{-11/2}$。
+
+由递推，
+$$
+\tau(8)=\tau(2)\tau(4)-2^{11}\tau(2)=35328+49152=84480.
+$$
+
+**易错点：对合数不能照搬 $2p^{11/2}$**
+
+由 $\tau(p^j)=\sum_{i=0}^{j}\alpha_p^i\beta_p^{j-i}$ 得 $|\tau(p^j)|\le(j+1)p^{11j/2}$。再由可乘性得到一般的界
+$$
+|\tau(n)|\le d(n)\,n^{11/2}.
+$$
+这里的常数是除数函数 $d(n)$，而不是 2。
+
+**延伸：Weil 猜想（字幕“way conductor”）与 Deligne 的证明**
+
+上面的图像与有限域上曲线的 Riemann 假设完全平行。对 $\mathbb F_p$ 上的椭圆曲线 $E$，令 $a_p=p+1-\#E(\mathbb F_p)$，Hasse 定理给出 $|a_p|\le2\sqrt p$。这里 $a_p$ 是 Frobenius 在一维上同调（权 1）上的迹。
+
+Deligne 的证明分两步：
+
+1. 他把 $\tau(p)$ 几何化（Kuga–Sato 簇的思路源自 Kuga、Sato、Shimura 与 Ihara），即表为 Frobenius 在 Kuga–Sato 簇（万有椭圆曲线的 10 次纤维积）某个权 11 的 étale 上同调块上的迹。
+2. 他在 1974 年证明了 Weil 猜想中的 Riemann 假设部分，由此推出 $|\alpha_p|=p^{11/2}$。
+
+**延伸：之后的问题**
+
+- **Sato–Tate 分布**：写 $\tau(p)/p^{11/2}=2\cos\theta_p$，Sato–Tate 猜想断言 $\theta_p$ 按测度 $\frac{2}{\pi}\sin^2\theta\,d\theta$ 分布。对 $\Delta$，这已由 Barnet-Lamb–Geraghty–Harris–Taylor（2011）证明；他们的结果覆盖**权至少为 2** 的无 CM 全纯新形式。有两点需要注意：
+  - 权 1 的新形式对应有限像的 Artin 表示，不服从这种连续的半圆型分布；
+  - 带非平凡 nebentypus 时，$a_p/p^{(k-1)/2}$ 一般不是实数，不能直接写成 $2\cos\theta_p$，须先处理中心特征带来的相位。
+- **Lehmer 猜想**：断言 $\tau(n)\ne0$ 对所有 $n$ 成立，至今未解决。
+- **Maass 形式**：对应的 Ramanujan 猜想仍然开放。后文段落 6 会讨论 Ramanujan 猜想方向的改进。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 2：除数函数、Eisenstein级数与尖形式研究 { #段落-2 .tutor-section }
@@ -582,6 +666,77 @@ $$
 $\mathbb{C}G_k$ 这一维的系数已完全清楚。于是理解一般模形式系数的问题，等价于理解：对 $f\in S_k$，其系数 $a_f(n)$ 有什么性质。这既包括 Ramanujan $\tau$（即 $\Delta$ 的系数）这一具体例子，也包括一般尖形式。此后的讨论都以尖形式为主。
 
 **小结**：除数函数提供了“逐点上界 + 均值渐近”的对照模板。Eisenstein 部分的系数 $c_k\sigma_{k-1}(n)$ 大小恰为 $n^{k-1}$，所以剩下真正要研究的只有尖形式的 Fourier 系数。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么 $d(n)\ll n^{\varepsilon}$，却不能被 $\log$ 的幂控制**
+
+两条事实都来自可乘性，可以用同一个分解看清。写 $n=\prod p^{a}$，则
+$$
+\frac{d(n)}{n^{\varepsilon}}=\prod_{p^a\,\|\,n}\frac{a+1}{p^{a\varepsilon}} .
+$$
+- 当 $p\ge 2^{1/\varepsilon}$ 时，$p^{a\varepsilon}\ge 2^a\ge a+1$，这些因子都 $\le1$。
+- 剩下的小素数只有有限多个，每个对应的因子关于 $a$ 有界。
+
+因此整个乘积被一个只依赖 $\varepsilon$ 的常数控制。这个证明也说明了 $d(n)$ 什么时候会变大：大值完全来自“堆满小素数”的 $n$。注解里取前 $r$ 个素数之积，就是这个原因。精确结论是 Wigert 定理：
+$$
+\limsup_{n\to\infty}\frac{\log d(n)\,\log\log n}{\log n}=\log 2 .
+$$
+
+要记住的是逐点与平均之间的落差：$d(n)$ 平均只有 $\log n$，最大值却接近 $n^{c/\log\log n}$。尖形式也有同样的分工：
+- **逐点界**：Ramanujan 猜想（Deligne 定理）给出 $|\tau(n)|\le d(n)\,n^{11/2}$。其中的 $d(n)$ 因子正好带着这种“偶尔偏大”的行为（见第3讲段落1的补充）。
+- **均值**：后文段落 7–9 的二次均值会把这种偶发的大值平均掉。
+
+**例子：$s>1$ 这个条件为什么必要**
+
+练习 1 中 $\sigma_s(n)\ll n^s$ 依赖于 $\sum_d d^{-s}$ 收敛。$s=1$ 时这个界不成立。Gronwall 定理给出
+$$
+\limsup_{n\to\infty}\frac{\sigma(n)}{n\log\log n}=e^{\gamma}.
+$$
+手算检验比值 $\sigma(n)/n$：
+- $n=2$ 时为 $1.5$；
+- $n=6$ 时为 $2$；
+- $n=12$ 时为 $28/12\approx2.33$；
+- $n=60$ 时为 $168/60=2.8$。
+
+沿这类高度合数，比值会无界地缓慢增长。
+
+这恰好对应 $G_2$ 的系数 $\sigma_1(n)$。权 2 时 $G_2$ 不是模形式（见第2讲段落4的补充），其系数的大小也不再是干净的 $n^{k-1}$。只有 $k\ge4$ 时 $k-1>1$，上下界才同阶。
+
+**直觉：主项从哪里来——Dirichlet 级数的极点**
+
+恒等式
+$$
+\sum_{n\ge1}\frac{\sigma_a(n)}{n^{s}}=\zeta(s)\zeta(s-a)
+$$
+把两类均值问题放进同一个框架：
+- **$a=0$**：得到 $\zeta(s)^2$，它在 $s=1$ 有二阶极点。用 Perron 公式对 $\zeta(s)^2N^s/s$ 在 $s=1$ 取留数，恰好得到 $N\log N+(2\gamma-1)N$。两个主项都来自这个二阶极点。
+- **Eisenstein 级数**：系数和对应 $\zeta(s)\zeta(s-k+1)$，它在 $s=k$ 有单极点，给出 $\sum_{n\le N}\sigma_{k-1}(n)\sim\zeta(k)N^k/k$。
+- **尖形式**：$L(f,s)$ 是整函数（见第3讲段落5的补充），所以 $\sum_{n\le N}a_f(n)$ **没有主项**，只剩余项。问题于是变成“和式里有多少相消”。
+
+这就是问题归结到 $S_k$ 之后，均值问题性质发生变化的原因。
+
+**延伸：Dirichlet 除数问题与尖形式的平行**
+
+记 $\Delta(N)=\sum_{n\le N}d(n)-N\log N-(2\gamma-1)N$。关于它的已知结果：
+- Hardy 证明了 $\Delta(N)=\Omega(N^{1/4})$；
+- 猜想是 $\Delta(N)\ll N^{1/4+\varepsilon}$；
+- 课上所说“比 $1/3$ 再小一点”，代表性结果是 Huxley 的指数 $131/416\approx0.315$，用的是指数和方法。
+
+对归一化系数 $\lambda_f(n)=a_f(n)n^{-(k-1)/2}$，类似方法给出
+$$
+\sum_{n\le N}\lambda_f(n)\ll N^{1/3+\varepsilon},
+$$
+猜想的指数同样是 $1/4$。
+
+两者平行的原因是：$\zeta(s)^2$ 与 $L(f,s)$ 都满足次数为 2 的函数方程，因而各有一个 Voronoi 求和公式（见第1讲段落3的补充）。但这两个公式**并不相同**，差别也不只在主项：
+- **无穷处 Gamma 因子不同**：$\zeta(s)^2$ 是两个 $\Gamma(s/2)$ 型因子，$L(f,s)$ 是 $\Gamma(s+\tfrac{k-1}{2})$ 型因子。
+- **变换核随之不同**：除数函数的变换核由 $Y_0(4\pi\sqrt{nx})$ 与 $K_0(4\pi\sqrt{nx})$ 组合而成；权 $k$ 尖形式的变换核是 $J_{k-1}(4\pi\sqrt{nx})$，并带有与权相关的常数（含 $i^k$）。
+- **振荡结构相近**：大自变量时，$K_0$ 指数衰减；$Y_0$ 与 $J_{k-1}$ 都像 $(nx)^{-1/4}\cos(4\pi\sqrt{nx}+\text{相位})$ 那样振荡。截断后的 Voronoi 公式因此有同样的长度与振幅结构。
+
+误差项指数 $1/3$ 与猜想 $1/4$ 的平行，正是由这一点解释的。此外，除数问题还多出由极点产生的主项。参考 Iwaniec–Kowalski《Analytic Number Theory》第 4 章（Voronoi 求和）。
+<!-- enrich:end -->
 
 ---
 
@@ -971,6 +1126,58 @@ $$F(z)=y^{k/2}|f(z)|\ll y^{k/2}e^{-2\pi y}\ll 1 .$$
 
 **小结.** 尖形式满足 $f(z)\ll e^{-2\pi y}$，且 $y^{k/2}|f(z)|$ 是 $\Gamma$-不变的、在 $\mathbb{H}$ 上一致有界。下一步将用这个简单事实推出 Fourier 系数 $a_f(n)$ 的估计。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么偏偏是 $y^{k/2}|f|$**
+
+$|f|$ 本身不是 $\Gamma$-不变的，所以“只看基本区域”这一步对它不成立。权 $k$ 的模形式应看成一个线丛的截面，而不是普通函数。在以 $f$ 表示截面的局部平凡化中，这个线丛上的 $\Gamma$-不变 Hermite 度量是
+$$h_z(v,w)=y^k\,v\overline{w}.$$
+相应的长度因子是 $y^{k/2}$，所以截面的逐点长度正是 $F=\sqrt{h_z(f,f)}=y^{k/2}|f(z)|$。自守因子的相消机制见第1讲段落4的补充。
+
+有了不变性，证明分两步：
+
+- 先用群作用把任意点移进 $D$；
+- 在 $D$ 里唯一可能“跑掉”的方向是尖点 $y\to\infty$，而尖形式在那里指数衰减，多项式权 $y^{k/2}$ 压不过它。
+
+所以“不变量 + 基本区域只有一个尖点”是整个论证的骨架。
+
+**易错点：(i) 只是尖点处的局部陈述**
+
+$f(z)\ll e^{-2\pi y}$ 只在 $y\ge y_0$ 上一致成立，不能当成全平面的估计。否则它会推出 $|f|$ 在整个 $\mathbb H$ 上有界，而这是错的。
+
+(ii) 在 $\mathbb H$ 上的真实含义是
+$$|f(x+iy)|\ll y^{-k/2},$$
+即 $f$ 在实轴附近可以以 $y^{-k/2}$ 的速度变大。这个速度不能改进。对固定的 $y$，由 Parseval 等式，
+$$\int_0^1|f(x+iy)|^2dx=\sum_{n\ge1}|a(n)|^2e^{-4\pi ny}.$$
+若已知 Rankin–Selberg 渐近 $\sum_{n\le X}|a(n)|^2\sim cX^k$（第1讲段落3的补充），分部求和得右边 $\sim c\,\Gamma(k+1)(4\pi y)^{-k}$。因此 $\sup_x|f(x+iy)|\gg y^{-k/2}$，引理给出的阶在 $y\to0$ 时是精确的。这类二次均值后文段落7–9会正式处理。
+
+**例子：对 $\Delta$ 显式算出界**
+
+取 $\Delta=q\prod_{n\ge1}(1-q^n)^{24}$，$k=12$。
+
+第一步，估计乘积因子。在 $D$ 上 $|q|\le e^{-\pi\sqrt3}\approx0.00433$，所以
+$$\Big|\prod(1-q^n)^{24}\Big|\le\exp\Big(\tfrac{24|q|}{1-|q|}\Big)\approx1.1101\le 1.111 .$$
+于是在 $D$ 上 $|\Delta(z)|\le1.111\,e^{-2\pi y}$。
+
+第二步，找 $y^6e^{-2\pi y}$ 的最大值。它在 $y=3/\pi\approx0.955$ 处取到。这个点满足 $y\ge\sqrt3/2\approx0.866$，所以最大值确实能在 $D$ 上取到。最大值为
+$$(3/\pi)^6e^{-6}\approx0.00188 .$$
+
+结论：$1.111\,(3/\pi)^6e^{-6}<0.0021$，因此在整个 $\mathbb H$ 上
+$$y^6|\Delta(z)|\le 0.0021 .$$
+这说明“隐含常数依赖于 $f$”可以完全具体化。
+
+**延伸：后续作用**
+
+- **Petersson 内积**：$F$ 有界，且 $D$ 的双曲面积有限，因此 $\int_D y^k|f|^2\,d\mu$ 收敛。更一般地，只要 $f,g$ 中有一个是尖形式，$\langle f,g\rangle$ 就收敛。后文段落4会正式定义。
+- **Hecke 界**：把 $|f|\ll y^{-k/2}$ 代入系数积分公式，并取 $y=1/n$，得到 $a(n)\ll n^{k/2}$。后文段落5会正式证明，思路见第1讲段落3的补充。
+- **$\sup F$ 的大小**：$\sup F$ 关于权或特征值如何增长，就是 sup-norm 问题，见第1讲段落3的补充。
+
+**延伸：同余子群**
+
+对 $\Gamma_0(N)$，基本区域有多个尖点。要使同样的论证成立，$f$ 必须在每个尖点处都指数衰减。这正是 $S_k(\Gamma_0(N))$ 要求“在所有尖点为零”的原因：只在 $\infty$ 处常数项为零是不够的。参考 Diamond–Shurman 第1章关于尖点与尖形式的定义，以及 Iwaniec《Topics in Classical Automorphic Forms》中关于尖形式与 Petersson 内积的章节。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 4：Petersson内积与尖形式的Hilbert空间结构 { #段落-4 .tutor-section }
@@ -1127,6 +1334,65 @@ Petersson 内积 $\langle f,g\rangle=\int_{\Gamma\backslash\mathbb H}y^kf\bar g\
 - 正定性使它成为真正的内积。
 
 由此 $S_k$ 成为有限维 Hilbert 空间，可以取正交规范基。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么偏偏是 $y^k$ 与 $dx\,dy/y^2$**
+
+可以把 $\langle f,g\rangle$ 看成"把逐点 Hermite 内积沿商空间积分"（逐点长度 $y^{k/2}|f|$ 的解释见第3讲段落3的补充）。两个因子各管一件事，缺一个都不行：
+
+- 去掉 $y^k$，$f\bar g$ 在 $\gamma$ 下多出 $|j|^{2k}$，在不同基本区域上积分会得到不同的数。
+- 把 $d\mu$ 换成欧氏面积 $dx\,dy$，同样多出 $|j|^{-4}$。
+
+所以这套定义并不是凑出来的。在"被积式 $\Gamma$-不变"这个要求下，$y$ 的幂次被唯一确定为 $k$。
+
+还有一个细节：收敛只需要 $f,g$ 中**一个**是尖形式。在尖点附近 $f\bar g$ 仍然指数衰减，所以 $\langle f,E_k\rangle$ 有定义，这正是第2讲段落9里正交性 $\langle g,E_k\rangle=0$ 能够成立的前提。若两者都不是尖形式，$\int^\infty y^{k-2}dy$ 发散。
+
+**例子：用 Fourier 系数夹住 $\langle f,f\rangle$**
+
+对 $f=\sum_{n\ge1}a(n)q^n$，在一条水平线上做 Parseval：
+$$\int_{-1/2}^{1/2}|f(x+iy)|^2dx=\sum_{n\ge1}|a(n)|^2e^{-4\pi ny}.$$
+基本区域 $D$ 满足两条包含关系：
+
+- 它包含半带 $\{|x|\le\tfrac12,\ y\ge1\}$；
+- 它含于 $\{|x|\le\tfrac12,\ y\ge\sqrt3/2\}$。
+
+因为被积函数非负，由此得到
+$$\sum_n|a(n)|^2\!\int_1^\infty\! y^{k-2}e^{-4\pi ny}dy\ \le\ \langle f,f\rangle\ \le\ \sum_n|a(n)|^2\!\int_{\sqrt3/2}^\infty\! y^{k-2}e^{-4\pi ny}dy .$$
+
+对 $\Delta$，下界的第一项就是 $\int_1^\infty y^{10}e^{-4\pi y}dy>0$。这说明：
+
+- 范数主要由前几个系数决定，与 $f$ 在 $y\approx1$ 处的取值相关；
+- 两个形式按相同常数 $a(1)=1$ 归一化，并不意味着它们的 Petersson 范数可比。
+
+后者在后续把系数"按范数归一"与"按 $a(1)=1$ 归一"区分时很重要。
+
+**易错点：归一化约定**
+
+- 内积对 $f$ 线性、对 $g$ 共轭线性，被积式是 $f\bar g$，不是 $|f||g|$。
+- 换到同余子群 $\Gamma_0(N)$ 时，同一个 $f$ 在更小群的基本区域上积分，会放大一个指标 $[\Gamma:\Gamma_0(N)]$ 倍。因此许多文献把内积除以 $\mathrm{vol}(\Gamma\backslash\mathbb H)$，使它与所取的群无关。比较不同书的公式时，要先核对这一点。
+
+**延伸：Hecke 算子与正交特征基（字幕"亥格算子"）**
+
+课堂只预告了"要选一组基"。准确的说法如下：
+
+- 对 $SL_2(\mathbb Z)$，Hecke 算子 $T_n$ 关于 Petersson 内积自伴，$\langle T_nf,g\rangle=\langle f,T_ng\rangle$，并且两两交换。
+- 有限维内积空间上一族交换的自伴算子可以同时酉对角化。因此 $S_k$ 有一组由同时特征形式组成的正交基；每个特征形式可归一为 $a(1)=1$，此时它的系数就是 Hecke 特征值（可乘性见第1讲段落3的补充）。
+- 特征值是实数：由 $\lambda\langle f,f\rangle=\langle T f,f\rangle=\langle f,Tf\rangle=\bar\lambda\langle f,f\rangle$ 立得。
+
+内积在这里起的作用是：只有交换性，只能保证存在公共特征向量；有了自伴性，才能把整个空间分解成特征形式的正交直和。
+
+参考 Diamond–Shurman 第5章 *Hecke Operators* 中关于 Petersson 内积与 Hecke 算子伴随的小节，以及 Iwaniec《Topics》中 Hecke 算子一章。
+
+**延伸：与基的选取无关的量**
+
+取任意正交规范基 $\{f_j\}$，函数
+$$B(z)=\sum_j y^k|f_j(z)|^2$$
+与基的选取无关。它是 $S_k$ 的再生核在对角线上的值，并且 $\int_{\Gamma\backslash\mathbb H}B\,d\mu=\dim S_k$。
+
+Petersson 公式就是把这个核的 Fourier 系数用两种方式计算（见第3讲段落5的补充）。这正是"取一组正规正交基"在后续解析理论中的典型用法。
+<!-- enrich:end -->
 
 ---
 
@@ -1484,6 +1750,52 @@ $$a_f(n)\ll_f n^{k/2}.$$
 
 Hecke 界的证明只用了两样东西：Fourier 系数对任意高度 $y$ 都成立的积分表示，以及 $y^{k/2}|f|$ 的一致有界性。取 $y=1/n$ 平衡两个因子，就得到 $a_f(n)\ll_f n^{k/2}$。这已经比 Eisenstein 系数的 $n^{k-1}$ 好得多；与归一化 $\tau(n)/n^{11/2}$ 对照，Hecke 界离 Ramanujan–Deligne 的最优界只差 $n^{1/2}$ 左右。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：取 $y=1/n$ 等于在第 $n$ 个频率“刚好看得见”的高度上做测量**
+
+第 $m$ 个 Fourier 模 $a_f(m)e(mz)$ 的模长含因子 $e^{-2\pi my}$。在高度 $y$ 上，频率 $m\gg 1/y$ 的模被指数压低，而 $m\lesssim 1/y$ 的模没有被压低。要从 $f$ 中读出 $a_f(n)$，就必须走到第 $n$ 个模还没被压掉的高度，即 $y\approx 1/n$。再往上，$a_f(n)$ 被 $e^{2\pi ny}$ 指数地放大误差；再往下，$y^{-k/2}$ 变大。这就是证明中两个因子此消彼长的来源。
+
+几何上，水平线段 $\{x+i/n:0\le x\le1\}$ 的双曲长度为 $n$，在 $\Gamma\backslash\mathbb H$ 上是一条长度为 $n$ 的闭极限环（horocycle），会深入地绕过基本区域许多次。所以这里用的必须是 $y^{k/2}|f|$ 在**整个** $\mathbb H$ 上的一致有界性，而不只是 $f$ 在基本区域内有界。
+
+**直觉：Hecke 界恰好是“一项不超过整个和”**
+
+同一高度上用 Parseval 而不是逐点估计：
+
+$$\sum_{m\ge1}|a_f(m)|^2e^{-4\pi my}=\int_0^1|f(x+iy)|^2\,dx\ll y^{-k}.$$
+
+取 $y=1/n$。对 $m\le n$，有 $e^{-4\pi m/n}\ge e^{-4\pi}$，于是
+
+$$\sum_{m\le n}|a_f(m)|^2\ll_f n^k.$$
+
+只保留 $m=n$ 一项，又重新得到 $|a_f(n)|\ll n^{k/2}$。也就是说，Hecke 界相当于假设 $n$ 项的总量全部集中在某一项上。
+
+若这 $n$ 项大小相当，每项应为 $|a_f(m)|^2\approx n^{k-1}$，即 $|a_f(m)|\approx m^{(k-1)/2}$，这正是 Ramanujan–Deligne 的量级。所以 Hecke 界与最优界相差的 $n^{1/2}$，正是“单项界”与“平均界”之间的差距。后文段落 7、8 会正式证明这个二次均值上界。
+
+**例子/易错点：对 Eisenstein 级数，论证在哪一步失效**
+
+系数积分表示对 $G_k$ 同样成立，失效的是一致有界性。$G_k(z)\to 2\zeta(k)\neq0$（$y\to\infty$），所以 $y^{k/2}|G_k|$ 在尖点处无界。
+
+在低处，点 $x+i/n$ 若靠近分母较小的有理数，经模变换会被送到很高的位置，$|G_k|$ 可大到约 $y^{-k}$。此时同样的论证只能给出 $n^{k}$ 量级的界。这与 $\sigma_{k-1}(n)\ge n^{k-1}$ 相符：尖形式条件（在尖点消没）正是“$k/2$ 对 $k-1$”这一差距的来源。
+
+**延伸：Hecke 界的第一个用途——定义 $L$ 函数**
+
+由 $a_f(n)\ll n^{k/2}$ 可知，
+
+$$L(f,s)=\sum_{n\ge1}a_f(n)n^{-s}$$
+
+在 $\operatorname{Re}s>k/2+1$ 绝对收敛。在该区域内，Mellin 变换给出
+
+$$(2\pi)^{-s}\Gamma(s)L(f,s)=\int_0^\infty f(iy)\,y^{s-1}\,dy.$$
+
+再利用 $f(i/y)=(iy)^kf(iy)$ 以及 $f$ 在 $y\to0,\infty$ 两端的快速衰减，可得到整函数延拓，以及 $s\leftrightarrow k-s$ 的函数方程。这是 Hecke 理论的出发点：Hecke 界在这里只用来保证有一个收敛的起点，不需要更强的界。参考 Iwaniec《Topics in Classical Automorphic Forms》中关于 Hecke $L$ 函数的章节，以及 Diamond–Shurman 第 5 章（Hecke Operators）中关于 $L$ 函数的部分。
+
+**延伸：越过 $k/2$ 的经典途径**
+
+本段方法只用到 $|f|$ 的大小，完全没有利用相位的抵消，所以停在 $k/2$。要改进，需要 Poincaré 级数与 Petersson 公式：把 $a_f(n)$ 表成含 Kloosterman 和 $S(m,n;c)$ 的级数，再用 Weil 界 $|S(m,n;c)|\le\tau(c)(m,n,c)^{1/2}c^{1/2}$，得到 $a_f(n)\ll_{f,\varepsilon} n^{k/2-1/4+\varepsilon}$。Rankin–Selberg 给出的 $k/2-1/5$ 见第1讲段落3的补充；Deligne 的最优界将在后文段落 6 讨论。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 6：Hecke界的几何解释与Ramanujan猜想的改进 { #段落-6 .tutor-section }
@@ -1802,6 +2114,47 @@ $$a_f(n)\ll_{f,\varepsilon} n^{\frac{k-1}{2}+\varepsilon}.$$
 
 **小结**：Hecke 界的证明本质上是在一条越来越长、在模曲面上等分布的闭 horocycle 上积分，因此必须使用 $F$ 的全局一致界。这个界只比 Ramanujan–Petersson（Deligne）的最优界多出 $n^{1/2}$。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么是 horocycle 而不是测地线**
+
+积分 $\int_0^1 f(x+iy)e(-nx)\,dx$ 能直接取出 Fourier 系数，原因如下。高度 $y$ 处的水平线段是连续平移群 $\{n(t)\}_{t\in\mathbb R}$ 的轨道。由于 $f$ 的周期为 1，这条轨道在商空间中闭合成圆周 $\mathbb R/\mathbb Z$。连续平移在这个闭 horocycle 上的作用，就是圆周群 $\mathbb R/\mathbb Z$ 的作用，而 Fourier 展开正是按这个圆周群的特征标 $e(nx)$ 做的分解。离散的尖点稳定子 $\Gamma_\infty=\{\pm T^m\}$ 在周期函数上的整数平移作用是平凡的，它只负责让轨道闭合，本身产生不了这里的分解。因此 Fourier 系数是**闭 horocycle 上带特征标 $e(-nx)$ 的周期**。
+
+如果改沿测地线积分，例如沿虚轴计算 $\int_0^\infty f(iy)y^{s-1}dy$，得到的是 Mellin 变换，即 $L(f,s)$ 的积分表示（见第3讲段落5的补充）。于是有一个粗略的对照：horocycle 周期对应 Fourier 系数，测地线周期对应 L 值。
+
+动力学上，两种流的差别很大。测地流虽然遍历，却有大量闭测地线和其他不变测度，一条长测地线段不一定等分布。幂幺流则"刚性"得多：
+- Furstenberg（1973）对紧商证明了 horocycle 流唯一遍历。
+- Dani 对 $SL_2(\mathbb Z)\backslash SL_2(\mathbb R)$ 这类有限体积非紧商，分类了全部遍历不变测度：只有 Haar 测度和闭 horocycle 上的测度两种。
+
+再加上质量不会逃逸到尖点，$y\to0$ 时闭 horocycle 的极限只能是 Haar 测度。换成测地线段就没有这种保证。
+
+**例子：用等分布"看出"二次均值**
+
+取 $F^2=y^k|f|^2$。在高度 $y$ 的闭 horocycle 上平均，由 Parseval 得
+$$\int_0^1 y^k|f(x+iy)|^2dx=y^k\sum_{n\ge1}|a_f(n)|^2e^{-4\pi ny}.$$
+设 $f$ 是全模群上的全纯尖形式。此时 $F^2$ 连续、有界，并在尖点趋于 0，因此 $F^2\in C_0(\Gamma\backslash\mathbb H)$。论证分三步：
+
+1. **从紧支函数推广到 $F^2$。** 取紧支连续函数 $\psi$，使 $\sup|F^2-\psi|<\delta$。对单位长度的闭 horocycle 平均和对概率测度 $\frac{3}{\pi}d\mu$ 积分（因为 $\mathrm{vol}=\pi/3$），两者因替换而产生的误差都不超过 $\delta$。所以对紧支函数成立的等分布结论直接推广到 $F^2$：当 $y\to0$ 时，左边趋于 $\frac{3}{\pi}\|f\|^2$，其中 $\|f\|^2=\int_D y^k|f|^2d\mu$。非紧支并不构成障碍。
+2. **Tauber 定理。** 级数各项系数非负，可以用 Hardy–Littlewood–Karamata Tauber 定理，得到
+$$\sum_{n\le N}|a_f(n)|^2\sim\frac{3}{\pi}\frac{(4\pi)^k}{\Gamma(k+1)}\|f\|^2N^k.$$
+3. **核对常数。** 用 $\sum c\,n^{k-1}e^{-4\pi ny}\approx c\,\Gamma(k)(4\pi y)^{-k}$ 即可核对上式的常数。
+
+这正是 Rankin 的渐近式。Rankin–Selberg 方法的额外收获是误差项（见第1讲段落3的补充），但求主项并不需要它。后文段落 7–9 会正式处理二次均值。
+
+**易错点**
+
+Hecke 界只用到 $F$ 的一致上界，并不需要等分布。等分布解释的是另一件事：为什么任何局部信息（例如尖点处的指数衰减）都不够用。它也说明，平均意义下 $|a_f(n)|^2$ 的量级是 $n^{k-1}$，比 Hecke 界的平方 $n^k$ 小一个因子 $n$。这与"一项 $\le$ 总和"的损失一致。
+
+**延伸：等分布的速率与 RH**
+
+设 $\varphi$ 在 $\Gamma\backslash\mathbb H$ 上光滑且紧支。Sarnak 与 Zagier 证明：
+$$\int_0^1\varphi(x+iy)\,dx=\frac{3}{\pi}\int\varphi\,d\mu+o(y^{1/2}),\qquad y\to0.$$
+Zagier 进一步指出，"误差对所有这类 $\varphi$ 都能取到 $O(y^{3/4-\varepsilon})$"这一命题等价于 Riemann 假设。原因是误差中的 Eisenstein 级数贡献含有 $\zeta$ 的零点信息。这与"黄文老师"课程中的动力系统内容直接相关。
+
+参考：Einsiedler–Ward《Ergodic Theory with a view towards Number Theory》中关于 horocycle 流唯一遍历与等分布的章节。
+<!-- enrich:end -->
+
 ---
 
 ## 段落 7：傅里叶系数归一化与二次均值估计 { #段落-7 .tutor-section }
@@ -2031,6 +2384,49 @@ $$\sum_{n\le N}d(n)^2\asymp N(\log N)^3,$$
 ### 小结
 
 引入归一化系数 $\rho_f(n)=a_f(n)/n^{(k-1)/2}$，使 Hecke 界变为 $\rho_f(n)\ll n^{1/2}$，并让一切估计与权 $k$ 无关。在此基础上陈述了第一个均值结果 $\sum_{n\le N}|\rho_f(n)|^2\ll_f N$：平均而言 $\rho_f(n)$ 是有界的，这一行为可与除数函数的均值类比。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么除以 $n^{(k-1)/2}$ 而不是别的幂**
+
+这个指数是“酉归一化”。以下设 $f$ 是 $\mathrm{SL}_2(\mathbb Z)$ 上归一化（$a_f(1)=1$）的**全纯尖点** Hecke 特征形式，记 $\lambda_f(n)=\rho_f(n)$。在这个前提下，归一化之后有三件事同时成立：
+
+- Satake 参数落在单位圆上（Deligne），即 $|\lambda_f(p)|\le 2$。
+- $L(f,s)=\sum\lambda_f(n)n^{-s}$ 是整函数，函数方程为 $s\leftrightarrow 1-s$，临界线是 $\mathrm{Re}\,s=1/2$，与 $\zeta$ 一致。
+- Hecke 关系不再含 $k$。未归一化时是 $a(m)a(n)=\sum_{d\mid(m,n)}d^{k-1}a(mn/d^2)$，归一化后为
+$$\lambda_f(m)\lambda_f(n)=\sum_{d\mid (m,n)}\lambda_f\!\left(\frac{mn}{d^2}\right).$$
+
+这些结论都依赖“尖点”这一条件。Eisenstein 特征形式（系数为 $\sigma_{k-1}(n)$）既不满足上述 Deligne 界，其 $L$ 函数 $\zeta(s)\zeta(s-k+1)$ 也有极点。对一般层数 $N$、特征 $\chi$ 的新形式，Hecke 关系应写成 $\lambda_f(m)\lambda_f(n)=\sum_{d\mid(m,n)}\chi(d)\lambda_f(mn/d^2)$，单位圆上的 Satake 参数也只对 $p\nmid N$ 成立。
+
+如果改除 $n^{k/2}$，Hecke 界会变成 $O(1)$，但二次均值只剩 $\ll\log N$，Ramanujan 界也变成 $n^{-1/2+\varepsilon}$，都不反映系数的典型大小。只有 $(k-1)/2$ 能让逐点猜想与均方同时落在常数量级（逐点允许 $n^\varepsilon$）。
+
+**直觉：二次矩为什么最先做**
+
+$L^2$ 是唯一“免费”的矩：水平线上的 Parseval 恒等式把 $\int_0^1|f|^2dx$ 直接写成 $\sum|a(n)|^2e^{-4\pi ny}$。由此可得 $\sum_{m\le N}|a(m)|^2\ll N^k$，见第3讲段落5的补充，换成 $\rho_f$ 的写法后文段落 8 会正式证明。Hecke 界和本段定理来自同一个等式，前者只取其中一项，后者用的是总和。
+
+**例子：$\Delta$ 的归一化系数**
+
+$$\rho(2)\approx-0.530,\quad \rho(3)\approx0.599,\quad \rho(4)=\frac{-1472}{2^{11}}\approx-0.719,\quad \rho(5)\approx0.691.$$
+
+可以验证 $\rho(4)=\rho(2)^2-1\approx-0.719$。前五项的平方和约为 $2.63$，与 $N=5$ 同量级。
+
+**易错点**
+
+由 $\sum_{n\le N}|\rho_f(n)|^2\ll N$ 推不出 $\rho_f(n)\ll1$。仅知道 $\lambda_f(p)$ 不趋于 0 还不够。要证明 $\lambda_f(n)$ 无界，可以取无穷多个满足 $|\lambda_f(p)|\ge1+\delta$ 的素数，在它们的乘积上利用互素乘法性：$|\lambda_f(p_1\cdots p_r)|\ge(1+\delta)^r$。若进一步选取 $|\lambda_f(p)|$ 足够接近 2 的素数（对 $\mathrm{SL}_2(\mathbb Z)$ 由 Sato–Tate 知这样的素数有正密度），平方自由数上的乘积就能与 $d(n)=2^r$ 相比。第3讲段落2补充中的 Wigert 定理只描述 $d(n)$ 的最大阶，本身不给出 $\lambda_f(n)$ 的下界。均方控制的是大值出现的频率。
+
+**延伸：带绝对值的一次矩**
+
+不带绝对值时，尖形式 $L$ 函数是整函数，所以没有主项，见第3讲段落2的补充。带绝对值时，Cauchy–Schwarz 给出 $\ll N$，但真实量级更小。
+
+对非 CM 形式（$\mathrm{SL}_2(\mathbb Z)$ 上的全纯尖点特征形式自动满足），Sato–Tate 分布为 $\frac{2}{\pi}\sin^2\theta\,d\theta$，于是
+$$\mathbb E|2\cos\theta|=\frac{8}{3\pi}\approx0.849.$$
+由可乘函数均值的启发式，可期望 $\sum_{n\le N}|\lambda_f(n)|\asymp N(\log N)^{\frac{8}{3\pi}-1}$，严格证明需要带误差项的 Sato–Tate。
+
+CM 新形式的情况不同：一半素数上 $\lambda_f(p)=0$，另一半上角度均匀分布，所以 $|\lambda_f(p)|$ 的平均是 $2/\pi$，对数指数相应为 $\frac{2}{\pi}-1$。
+
+对 $\tau$ 函数，Rankin 和 Elliott–Moreno–Shahidi 无条件地证明了这个和至少节省一个 $\log N$ 的负幂。相比之下，二次矩在两种情形下平均都恰为 $\mathbb E|2\cos\theta|^2=1$，不丢对数，这是 $\sum|\rho_f|^2\asymp N$ 的局部解释。带常数的渐近公式见后文段落 9。
+<!-- enrich:end -->
 
 ---
 
@@ -2284,6 +2680,27 @@ $$|a_f(n)|^2e^{-4\pi}\ll n^k,$$
 - 平均意义下 $\frac1N\sum_{n\le N}|\rho_f(n)|^2\ll1$，即 $\rho_f(n)$ 在均方意义下有界，大致像常数。
 
 **小结**：沿高度 $y$ 的闭 horocycle 对 $|f|^2$ 积分，由 Parseval 恒等式得到 $\sum|a_f(n)|^2e^{-4\pi ny}$。再结合 $y^{k/2}|f|\ll1$，取 $y=1/N$ 并做分部求和，即得二次均值上界；它同时蕴含 Hecke 界。
+
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：正性允许直接丢项**
+
+Hecke 界的证明是对 $f(z)e(-nz)$ 积分，被积函数是复数，丢掉任何部分都要另作估计。这里换成 $|f|^2$，Parseval 给出的右端每一项 $|a_f(n)|^2e^{-4\pi ny}$ 都非负，于是可以随意丢掉 $n>N$ 的尾部，甚至只留一项，不等号方向都不变。
+
+权 $e^{-4\pi ny}$ 是一个光滑截断：$y$ 越小，被看见的频率越多。要把 $\sum_{n\le N}$ 从 $\sum_{n\ge1}$ 里剥出来，只需要它在 $1\le n\le N$ 上有一致正下界。整个论证真正吃进的只有两件事：函数（乘 $y^{k/2}$ 后）一致有界，以及权非负且在所需区间上有正下界。下面 Maass 的情形会说明两者缺一不可。
+
+**例子：$y$ 的常数怎样取最优**
+
+取 $y=c/N$，则
+$$\sum_{n\le N}|a_f(n)|^2\le e^{4\pi c}\sum_{n\ge1}|a_f(n)|^2e^{-4\pi nc/N}\ll e^{4\pi c}c^{-k}N^k .$$
+$e^{4\pi c}c^{-k}$ 在 $c=k/(4\pi)$ 处取最小，所以课上取 $c=1$ 只是图方便；阶 $N^k$ 与 $c$ 无关，只有隐含常数受影响。权 $k$ 越大，最优的 horocycle 越高一点。
+
+**深入：二次均值比逐点界多给了什么**
+
+1. *大值稀疏*。由 Chebyshev 型计数，
+$$\#\
+<!-- enrich:end -->
 
 ---
 
@@ -2552,4 +2969,42 @@ $$r_s(n)=\underbrace{(\text{Eisenstein 部分的系数})}_{\text{主项}}+\under
 
 第一，Rankin–Selberg 方法将给出 $\sum_{n\le N}|\rho_f(n)|^2\sim c_fN$，说明上一段的二次均值上界阶最优。第二，对 $f\in M_k$ 作分解 $f=aG_k+g$，在 $k\ge3$ 时得到渐近公式 $a_f(n)=c\,\sigma_{k-1}(n)+O(n^{k/2})$，其中主项来自 Eisenstein 级数，余项来自尖形式。把这一模式用于 $\theta^s$，就得到平方和表示数 $r_s(n)$ 的渐近公式。
 
+<!-- enrich:begin -->
+### 直觉与延伸（课外补充）
+
+**直觉：为什么主项来自 Eisenstein、余项来自尖形式**
+
+取 $y\asymp1/n$，则 $a_f(n)=e^{2\pi ny}\int_0^1f(x+iy)e(-nx)\,dx$：$f$ 在一条水平线上的值就决定了系数。沿这条水平线，$f$ 真正"变大"的地方是 $x$ 靠近有理数 $a/q$ 的邻域；而按模变换，靠近 $a/q$ 就是靠近某个尖点。谁在那里大、谁在那里小，用一个事实就能判定：$y^{k/2}|f(z)|$ 在 $\Gamma$ 下不变，所以它的大小恰好是 $f$ 在基本域中的通常大小。
+
+- 尖形式：$y^{k/2}|g(z)|\ll_g1$ 在 $\mathbb H$ 上一致成立，归一化后在 $a/q$ 附近仍只是 $O(1)$ 的噪声。
+- Eisenstein 级数：取 $\gamma=\begin{pmatrix}a&b\\q&d\end{pmatrix}\in\mathrm{SL}_2(\mathbb Z)$，则 $w=\gamma z$ 的虚部是 $y/|qz-a|^2$。若变换后的常数项 $c_0\ne0$，则 $w\to\infty$ 时 $f(\gamma^{-1}w)\to c_0$，于是
+$$|f(z)|\sim|c_0|\,|qz-a|^{-k},\qquad\text{在 }x=\tfrac aq\text{ 处}\ |f|\sim|c_0|\,q^{-k}y^{-k},$$
+  归一化后 $y^{k/2}|f|\sim|c_0|q^{-k}y^{-k/2}\to\infty$。注意 $y/|qz-a|^2$ 是变换后的虚部，不能拿它的 $-k$ 次幂当作增长率；增长来自自守因子 $|j(\gamma,z)|^k=|qz-a|^k$ 的分母。
+
+把各个 $a/q$ 的贡献按 $q\lesssim1/y$ 相加，得到 $\asymp n^{k-1}$ 的主项（常数由各尖点的常数项与相应的 Gauss 和组合而成），剩下的就是 $n^{k/2}$ 量级的涨落。这就是"主项＝Eisenstein、余项＝尖形式"的机制。
+
+**别把它同圆法的主弧/次弧等同。** 主弧、次弧划分的是积分区域，Eisenstein 部分、尖形式部分划分的是函数空间；一般情形下两类形式在两类区域上都有贡献，两种划分并不对应。唯一能说的弱化版本是：主弧上的分析通常给出与 Eisenstein 系数相匹配的奇异级数主项，但次弧积分本身并不"等于"尖形式系数。
+
+**例子：权 12 时主项压倒余项的速度**
+
+取 $f=E_4^3$，其分解为 $E_4^3=E_{12}+\frac{432000}{691}\Delta$，其中 $E_{12}=1+\frac{65520}{691}\sum\sigma_{11}(n)q^n$。直接展开 $(1+240q+2160q^2+6720q^3+\cdots)^3$ 可以核对：
+
+- $n=2$：系数 $179280$；主项 $\frac{65520\cdot2049}{691}\approx194284.3$，尖形式项 $\frac{432000\cdot(-24)}{691}\approx-15004.3$，后者约为主项的 $7.7\%$。
+- $n=3$：系数 $16954560$；主项 $\approx16797014.4$，尖形式项 $\frac{432000\cdot252}{691}\approx157545.6$，已降到约 $0.94\%$。
+
+用 Hecke 界估余项，相对误差量级是 $n^{k/2}/n^{k-1}=n^{-k/2}$，此处即 $n^{-5}$，与上面两个数值大致相符。若改用 Deligne 界 $|\tau(n)|\le d(n)\,n^{11/2}$，相对误差变为 $O\!\left(d(n)\,n^{-11/2}\right)=O_\varepsilon(n^{-11/2+\varepsilon})$；这是上界而非渐近等式，且只有当限制 $n$ 为素数时才能把 $d(n)$ 去掉写成统一的 $O(n^{-11/2})$。
+
+**易错点："$k\ge3$"与"$k=2$ 失效"的真实含义**
+
+在 $\mathrm{SL}_2(\mathbb Z)$ 上 $k$ 只能取偶数且 $M_2=0$，所以 $k\ge3$ 实际上就是 $k\ge4$，"$k=2$ 失效"在全模群上是空话。这一失效真正出现在同余子群或半整权的情形。典型例子是 $\Gamma_0(11)$ 的权 $2$：其中有一个系数在 $p\ne11$ 处为 $p+1$ 的 Eisenstein 级数，以及与椭圆曲线 $E=X_0(11)$ 对应的新形式，满足 $a_p=p+1-\#E(\mathbb F_p)$。仅用 Hecke 界时主项 $p$ 与余项同阶，什么也得不到；而 Hasse 界 $|a_p|\le2\sqrt p$（即权 2 的 Ramanujan 猜想）立刻给出 $\#E(\mathbb F_p)=p+1+O(\sqrt p)$。也就是说，"$k=2$ 无效"只是 Hecke 界的局限，不是这套分解方法的局限。
+
+**延伸：奇异级数与 Rankin–Selberg 常数**
+
+- **圆法与奇异级数。** 对 $s$ 个平方和，圆法期望的结论是
+$$r_s(n)=\mathfrak S_s(n)\,\frac{\pi^{s/2}}{\Gamma(s/2)}\,n^{s/2-1}+(\text{误差}),$$
+  其中 $\mathfrak S_s(n)$ 是奇异级数，即各素数处局部密度的乘积，$s\ge5$ 时它可被无条件证明。圆法与模形式方法分工不同：圆法不需要模性，故能处理 Waring 问题一类没有模形式结构的问题；而模形式方法的"余项"是有限维空间中的具体对象，小权时甚至可能整体消失。参考 Vaughan《The Hardy–Littlewood Method》中论述圆法与奇异级数的章节。
+- **常数 $c_f$ 为什么"可以算出来"。** 这正是下一讲 Rankin–Selberg 方法的内容：Dirichlet 级数 $\sum_n|\rho_f(n)|^2n^{-s}$ 本质上等于 Rankin–Selberg 卷积 $L(s,f\times\bar f)$ 乘上一个 $\zeta$ 因子与 Archimedes 因子，其在 $s=1$ 的留数由 $L(1,f\times\bar f)$ 给出，因而 $c_f$ 是显式的。见 Iwaniec《Topics in Classical Automorphic Forms》中 Rankin–Selberg 卷积的一节，或 Bump《Automorphic Forms and Representations》中同名的一章。
+<!-- enrich:end -->
+
 ---
+
