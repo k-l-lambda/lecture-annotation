@@ -1,6 +1,6 @@
 # 自守形式的解析理论 第2讲
 
-> 自动生成的课程注解文档（共 10 段，[原始视频](https://www.youtube.com/watch?v=538ao8W4wNo)）
+> 自动生成的课程注解文档（共 10 段）
 
 ## 目录
 
@@ -1027,7 +1027,93 @@ OK 没什么问题吧
 
 ### 注解
 
-{"annotation_md": "要证明的是 Eisenstein 级数 $G_k(z)=\\sum_{(m,n)\\neq(0,0)}(mz+n)^{-k}$（$k\\ge 4$）在 $\\mathbb H$ 的任意紧子集上**一致绝对收敛**。一维情形下 $\\sum n^{-k}$ 在 $k>1$ 时就收敛；现在求和指标跑遍二维格点 $(m,n)$，所以要先**数点**：估计“分母不超过 $t$ 的格点有多少个”。本段做两项准备：分母 $|mz+n|$ 的一致下界 $\\lambda_\\varepsilon$，以及格点计数函数 $N_\\varepsilon(t)$ 的上界。下一段用这两项估计证明绝对收敛。\n\n### 1. 紧区域 $D_\\varepsilon$\n\n截图 1 的板书写着待证定理：1) $G_k(z)$ 的级数在任意紧区域上一致绝对收敛；2) $G_k$ 是权 $k$ 的模形式；3) Fourier 展开。下方 “Pf. 1)” 开始定义区域 $D_\\varepsilon$，旁边画了一个上半平面中的矩形示意图。对 $0<\\varepsilon<1$，取\n$$D_\\varepsilon=\\Big\\{z=x+iy\\in\\mathbb H:\\ |x|\\le \\tfrac1\\varepsilon,\\ \\ \\varepsilon\\le y\\le \\tfrac1\\varepsilon\\Big\\}.$$\n字幕里先说成 $y$ 的最小值是 $1/\\varepsilon$，随即更正为 $\\varepsilon\\le y\\le 1/\\varepsilon$。\n\n$D_\\varepsilon$ 是 $\\mathbb H$ 中的闭矩形，因此是紧集。$\\varepsilon\\to0$ 时这些矩形覆盖整个上半平面。$\\mathbb H$ 的任一紧子集 $K$ 都满足：$|x|$ 有界，且 $y$ 有正的下界和有限的上界。所以 $K$ 必含于某个 $D_\\varepsilon$ 中。这样，只需证明级数在每个 $D_\\varepsilon$ 上一致绝对收敛即可。\n\n### 2. 引入两个量\n\n**(i) 分母的最小值**\n$$\\lambda_\\varepsilon=\\min_{z\\in D_\\varepsilon}\\ \\min_{\\substack{(m,n)\\in\\mathbb Z^2\\\\(m,n)\\neq(0,0)}}|mz+n|.$$\n字幕说“考虑这个双重和（原话“双重核”）的上界”。这里取的就是被求和项分母的最小值。\n\n**(ii) 格点计数函数**，对 $t>0$：\n$$N_\\varepsilon(t)=\\#\\big\\{(m,n)\\in\\mathbb Z^2:\\ (m,n)\\neq(0,0),\\ |mz+n|\\le t\\big\\}.$$\n字幕中记号先后听成 “NT”“NYT”，按上下文应为 $N_\\varepsilon(t)$；口误 “$cz+d$” 应为 $mz+n$。截图 2 左侧可以看到这两条定义的残留板书：上面是 $|mz+n|$，条件为 $(m,n)\\neq(0,0)$、$\\in\\mathbb Z$；下面是集合 $\\{(m,n)\\in\\mathbb Z^2:\\ (m,n)\\neq(0,0),\\ |mz+n|\\le t\\}$。要求 $(m,n)\\ne(0,0)$ 与否无关紧要，至多差一个点。\n\n### 3. 下界：$\\lambda_\\varepsilon\\ge\\varepsilon$\n\n截图 2 右侧板书：“For $z\\in D_\\varepsilon$, we have $|mz+n|=|mx+n+imy|\\ge y$”。写成实部、虚部：\n$$|mz+n|=|(mx+n)+i\\,my|\\ \\ge\\ \\max\\big(|mx+n|,\\ |m|y\\big).$$\n分两种情况：\n- **$m\\neq0$**：看虚部，$|mz+n|\\ge |m|y\\ge y\\ge\\varepsilon$。\n- **$m=0$**：此时 $n\\neq0$，于是 $|mz+n|=|n|\\ge1$。\n\n两种情况合起来，$|mz+n|\\ge\\min(\\varepsilon,1)=\\varepsilon$（因为 $\\varepsilon<1$）。所以\n$$\\lambda_\\varepsilon\\ge\\varepsilon,$$\n即截图 3 顶部的 “$\\Rightarrow \\lambda_\\varepsilon\\ge\\varepsilon$”。字幕中的“1不行”“大于1.1 Epsilon”是 $\\varepsilon$、$\\ge\\varepsilon$ 的误识别。结论是：被求和项的分母在 $D_\\varepsilon$ 上一致地不小于 $\\varepsilon$。\n\n### 4. 上界：$N_\\varepsilon(t)\\ll t^2$\n\n截图 3 板书：\n$$\\text{By } |mz+n|=|mx+n+imy|\\le t\\ \\Rightarrow\\ |m|\\le\\frac ty\\le\\frac t\\varepsilon,\\qquad |n|\\le|mx|+t\\ll t.$$\n推导如下：\n- 由虚部 $|m|y\\le|mz+n|\\le t$，得 $|m|\\le t/y\\le t/\\varepsilon$。\n- 由实部 $|mx+n|\\le t$，得 $|n|\\le|m||x|+t\\le \\dfrac{t}{\\varepsilon}\\cdot\\dfrac1\\varepsilon+t$。这里 $\\varepsilon$ 固定，所以 $|n|\\ll t$，隐含常数只依赖 $\\varepsilon$。这一步和上节课的估计相同。\n\n于是 $m$ 的取值有 $O(t/\\varepsilon)$ 个，$n$ 的取值有 $O(t/\\varepsilon^2)$ 个，相乘得\n$$N_\\varepsilon(t)\\ \\le\\ \\frac{C}{\\varepsilon^{3}}\\,t^{2}.$$\n板书举例写成类似 $\\frac{8}{\\varepsilon^3}t^2$，常数取多少无关紧要。字幕里“8 乘以 $y$ 平方分之 1”“$y$ 的三次方”中的 $y$ 应理解为 $\\varepsilon$。\n\n关于 $t$ 很小的情形：$t<\\lambda_\\varepsilon$ 时 $N_\\varepsilon(t)=0$。$t\\ge\\varepsilon$ 时，$t/\\varepsilon\\ge1$，各个“$+1$”都能被主项吸收，上式对所有 $t$ 成立。要点是：$N_\\varepsilon(t)$ 关于 $t$ 的增长阶为 $t^2$，与 $z\\in D_\\varepsilon$ 无关，这正是二维格点计数应有的增长阶。\n\n### 小结\n在紧矩形 $D_\\varepsilon$ 上得到两个一致估计：分母下界 $|mz+n|\\ge\\lambda_\\varepsilon\\ge\\varepsilon$，以及计数上界 $N_\\varepsilon(t)\\ll_\\varepsilon t^2$。下一段按 $|mz+n|$ 的大小把格点分层求和，$k\\ge4>2$ 就足以压过 $t^2$ 的点数增长，由此得到一致绝对收敛。", "concepts": ["紧区域 D_ε={z: |x|≤1/ε, ε≤y≤1/ε}（0<ε<1），可覆盖 H 的任意紧子集", "λ_ε：z∈D_ε、(m,n)≠(0,0) 时 |mz+n| 的最小值，满足 λ_ε≥ε", "格点计数函数 N_ε(t)=#{(m,n)≠(0,0): |mz+n|≤t}", "计数上界 N_ε(t) ≤ C ε^{-3
+## 收敛性证明准备：分母下界与格点计数
+
+这一段开始证明 Eisenstein 级数 $G_k(z)=\sum_{(m,n)\neq(0,0)}(mz+n)^{-k}$ 在 $\mathbb H$ 的任意紧子集上一致绝对收敛（$k\ge 4$）。
+
+一维情形是熟悉的：$\sum_{n\ge1} n^{-k}$ 在 $k>1$ 时收敛。现在求和指标 $(m,n)$ 跑遍二维格点，要先**数一数**分母 $|mz+n|$ 不超过给定大小的格点有多少个，再判断绝对收敛。为此需要做三件准备工作：
+
+1. 取一族覆盖 $\mathbb H$ 的紧集 $D_\varepsilon$；
+2. 给出分母在 $D_\varepsilon$ 上的一致下界；
+3. 给出格点个数关于 $t$ 的上界。
+
+### 1. 紧集 $D_\varepsilon$
+
+对任意 $0<\varepsilon<1$，令（记 $z=x+iy$）
+$$D_\varepsilon=\Big\{z\in\mathbb H:\ |x|\le \tfrac1\varepsilon,\ \ \varepsilon\le y\le \tfrac1\varepsilon\Big\}.$$
+
+讲课时一度把 $y$ 的范围说成“最小是 $1/\varepsilon$”，随即更正为 $\varepsilon\le y\le 1/\varepsilon$。
+
+- $D_\varepsilon$ 是上半平面中的闭矩形，因此是紧集。
+- 当 $\varepsilon\to0$ 时，$D_\varepsilon$ 逐渐涵盖整个 $\mathbb H$。
+- $\mathbb H$ 的任一紧子集都包含在某个 $D_\varepsilon$ 中，所以只需证明级数在每个 $D_\varepsilon$ 上一致绝对收敛。
+
+板书见截图 1 中间黑板下方：先写 “Pf. (1) Let $D_\varepsilon=\{\dots\}$ for any $0<\varepsilon<1$”，旁边画了一个小示意图。同一块黑板上方是待证定理：(1) $G_k$ 在紧集上一致绝对收敛；(2) $G_k$ 是权 $k$ 的模形式；(3) Fourier 展开。
+
+### 2. 两个辅助量
+
+下面字幕中的 “Dy”“NYT” 都应是 $D_\varepsilon$、$N_\varepsilon(t)$ 的误听。
+
+**分母的最小值：**
+$$\lambda_\varepsilon=\min_{\substack{z\in D_\varepsilon\\ (m,n)\in\mathbb Z^2,\ (m,n)\neq(0,0)}}|mz+n|.$$
+
+**格点计数函数：** 对 $t>0$，令
+$$N_\varepsilon(t)=\#\Big\{(m,n)\in\mathbb Z^2:\ (m,n)\neq(0,0),\ |mz+n|\le t\Big\}\qquad(z\in D_\varepsilon).$$
+
+- 这里要的是对 $z\in D_\varepsilon$ 一致成立的上界。
+- 把 $(0,0)$ 也算进去对上界没有影响。
+
+截图 2 左侧黑板残留了这两个定义：一处是 “$|mz+n|$… $\neq(0,0)$ … $\in\mathbb Z$”，即 $\lambda_\varepsilon$；另一处是 “$(m,n)\in\mathbb Z^2$: $(m,n)\neq(0,0)$, $|mz+n|\le t$ }”，即 $N_\varepsilon(t)$。
+
+### 3. 下界：$\lambda_\varepsilon\ge\varepsilon$
+
+对 $z\in D_\varepsilon$，有
+$$|mz+n|=|mx+n+imy|.$$
+复数的模不小于其实部或虚部的绝对值，分两种情况：
+
+- **$m\neq0$：** 看虚部，$|mz+n|\ge |m|y\ge y\ge\varepsilon$。
+- **$m=0$：** 由 $(m,n)\ne(0,0)$ 得 $n\neq0$，看实部，$|mz+n|=|n|\ge 1>\varepsilon$。
+
+两种情况合起来得到
+$$\lambda_\varepsilon\ge\varepsilon .$$
+
+字幕中“1不行”“1.1 Epsilon”应为“$\varepsilon$”“$\ge\varepsilon$”的误听。截图 2 的板书是 “For $z\in D_\varepsilon$, we have $|mz+n|=|mx+n+im y|\ge y$”，对应 $m\ne0$ 的情形；截图 3 顶部是结论 “$\Rightarrow \lambda_\varepsilon\ge\varepsilon$”。
+
+含义：求和对象 $|mz+n|^{-k}$ 中，分母在 $D_\varepsilon$ 上一致地远离 $0$。
+
+### 4. 上界：$N_\varepsilon(t)\ll_\varepsilon t^2$
+
+设 $|mz+n|=|mx+n+imy|\le t$。模是实部与虚部平方和的平方根，所以实部、虚部的绝对值各自不超过 $t$。
+
+- **虚部给出 $m$ 的范围：**
+$$|m|\le \frac{t}{y}\le\frac{t}{\varepsilon}.$$
+- **实部给出 $n$ 的范围：** 由 $|mx+n|\le t$ 得
+$$|n|\le |mx|+t\le \frac{t}{\varepsilon}\cdot\frac1\varepsilon+t\ll t .$$
+这一步与上节课的估计相同。
+
+截图 3 的板书写作 “By $|mz+n|=|mx+n+imy|\le t$ $\Rightarrow |m|\le \frac ty\le\frac t\varepsilon$，$|n|\le|mx|+t\ll t$”，讲解时手指着 $|mx|$，说明 $|x|\le 1/\varepsilon$ 也是有界量。
+
+这里 $\ll$ 是 Vinogradov 记号，隐含常数允许依赖 $\varepsilon$。$\varepsilon$ 固定，所以不必担心。
+
+**计数。** 满足条件的 $m$ 至多 $2t/\varepsilon+1$ 个，$n$ 至多 $2t/\varepsilon^2+2t+1$ 个，所以
+$$N_\varepsilon(t)\le\Big(\tfrac{2t}{\varepsilon}+1\Big)\Big(\tfrac{2t}{\varepsilon^2}+2t+1\Big).$$
+
+- 当 $t<\varepsilon$ 时，由第 3 节知 $N_\varepsilon(t)=0$。
+- 当 $t\ge\varepsilon$ 时，用 $1\le t/\varepsilon$ 把常数项吸收进去，可得 $N_\varepsilon(t)\le 15\,t^2/\varepsilon^3$。
+
+课上随手写的是 $N_\varepsilon(t)\le \frac{8}{\varepsilon^3}t^2$ 一类的界（字幕“8乘以y平方分之1”中的 y 实为 $\varepsilon$）。具体常数无关紧要，关键是
+$$N_\varepsilon(t)\le C_\varepsilon\, t^2,\qquad C_\varepsilon \text{ 只依赖于 } \varepsilon,\ \text{与 } z\in D_\varepsilon \text{ 无关}.$$
+
+这与二维格点“半径 $t$ 内约有 $t^2$ 个点”的直观一致。
+
+### 小结
+
+在紧集 $D_\varepsilon$ 上得到两个一致的估计：
+
+- 分母下界 $\lambda_\varepsilon\ge\varepsilon$；
+- 格点计数 $N_\varepsilon(t)\ll_\varepsilon t^2$。
+
+下一步把格点按 $|mz+n|$ 的大小分层求和：每层格点数是多项式增长，而 $k\ge4>2$，由此即可得到 $G_k$ 的一致绝对收敛。
 
 ---
 
@@ -1202,7 +1288,59 @@ OK 没问题吧
 
 ### 注解
 
-{"annotation_md":"本段完成 $G_k$ 两条基本性质的证明：一是级数 $\\sum_{(m,n)\\neq(0,0)}(mz+n)^{-k}$ 绝对收敛，并且在紧子集上一致收敛；二是 $G_k$ 满足权 $k$ 的自守性。自守性只需验证生成元 $T,S$，沿用前面补充的生成元判定定理即可。\n\n### 1. 绝对收敛与一致收敛：分块估计\n\n考虑绝对值级数\n$$\\sum_{\\substack{(m,n)\\in\\mathbb Z^2\\\\ (m,n)\\neq(0,0)}}\\frac{1}{|mz+n|^k}.$$\n截图 1（00:26:55）的板书左上方就是这个和式，下方正在写拆分后的第一块，求和条件同样是 $(m,n)\\in\\mathbb Z^2,\\ (m,n)\\neq(0,0)$。\n\n**拆分（解析数论常用技巧）。** 按 $|mz+n|$ 的大小分块：\n$$\\sum_{(m,n)\\neq(0,0)}\\frac{1}{|mz+n|^k}=\\sum_{\\substack{(m,n)\\neq(0,0)\\\\ |mz+n|\\le 1}}\\frac{1}{|mz+n|^k}+\\sum_{d\\ge 1}\\ \\sum_{\\substack{m,n\\\\ d<|mz+n|\\le d+1}}\\frac{1}{|mz+n|^k}.$$\n截图 2、3 顶部残留的两个求和条件正是 $|mz+n|\\le 1$ 和 $d<|mz+n|\\le d+1$。这一步只是把各项重新分组，各区间 $(d,d+1]$ 与 $|mz+n|\\le1$ 恰好覆盖全部项，所以实际是等号。板书写成 $\\le$ 也不会错。\n\n**放大。** 这一步用到前面已经算好的两个估计。设 $z$ 落在给定的紧集（区域）内，则：\n- 存在常数 $\\varepsilon>0$（只依赖于该区域），使得对 $(m,n)\\neq(0,0)$ 总有 $|mz+n|\\ge\\varepsilon$。字幕里的“下界是一个 $y$”“它的 $j$”都是 $\\varepsilon$ 的误识别，板书写的是 $\\varepsilon$。\n- 满足 $|mz+n|\\le t$ 的 $(m,n)$ 个数不超过 $\\dfrac{8}{\\varepsilon^3}t^2$。\n\n于是两块分别这样处理：\n- 第一块：每项 $\\le 1/\\varepsilon^k$，项数取 $t=1$，不超过 $8/\\varepsilon^3$。\n- 第二块：在 $d<|mz+n|\\le d+1$ 上有 $\\dfrac1{|mz+n|^k}\\le\\dfrac1{d^k}$。这里 $d$ 必须从 $1$ 开始，不能从 $0$ 开始。项数取 $t=d+1$，不超过 $\\dfrac{8}{\\varepsilon^3}(d+1)^2$。\n\n截图 3 上的完整板书为\n$$\\le \\frac{1}{\\varepsilon^k}\\cdot\\frac{8}{\\varepsilon^3}+\\sum_{d\\ge1}\\frac{1}{d^k}\\cdot\\frac{8}{\\varepsilon^3}(d+1)^2\\ \\ll_\\varepsilon 1\\qquad \\text{if } k\\ge 4.$$\n截图 2 拍摄时第二项只写到 $\\sum_{d\\ge1}\\frac1{d^k}\\cdot$，后面的因子还没写出。\n\n**为什么 $k\\ge4$ 就收敛。** 第二项的通项量级是 $d^{2}/d^{k}=d^{2-k}$，所以当且仅当 $k-2>1$ 时收敛。$k\\ge 4$ 时通项本质上是 $d^2/d^4=1/d^2$，级数收敛。字幕“k 大于 1.4”应为 “$k\\ge4$”。\n\n**一致性。** 上界只依赖于 $\\varepsilon$，而 $\\varepsilon$ 由所取的区域决定，与区域内具体的点 $z=x+iy$ 无关。因此级数在该区域上一致绝对收敛。由 Weierstrass 定理，$G_k$ 在 $\\mathbb H$ 上全纯。\n\n### 2. 自守性：只需验证 $T$ 与 $S$\n\n由前面的生成元判定定理，只需检查截图 3 下方板书的两条：\n$$G_k(z+1)=G_k(z),\\qquad G_k\\!\\left(-\\frac1z\\right)=z^kG_k(z).$$\n课上把它留作练习，理由是代入定义后本质上只是重排 $(m,n)$ 的求和顺序。重排之所以合法，是因为上一部分已经证明了绝对收敛。具体验证如下：\n- **$T$：** $m(z+1)+n=mz+(m+n)$。映射 $(m,n)\\mapsto(m,m+n)$ 是 $\\mathbb Z^2\\setminus\\{0\\}$ 上的双射，所以和不变。\n- **$S$：** $m\\cdot\\left(-\\frac1z\\right)+n=\\dfrac{nz-m}{z}$，因此 $\\left(m(-1/z)+n\\right)^{-k}=z^k(nz-m)^{-k}$。映射 $(m,n)\\mapsto(n,-m)$ 也是 $\\mathbb Z^2\\setminus\\{0\\}$ 上的双射，求和后即得 $z^kG_k(z)$。\n\n在无穷远点的全纯性，要等到后面的 Fourier 展开才能读出。\n\n另外课上预告：$G_k$ 也可以写成关于 $\\Gamma$ 的陪集的求和，后面讲正规化的 Eisenstein 级数时会看到这一形式。\n\n### 小结\n按 $|mz+n|$ 分层，再结合下界 $\\varepsilon$ 与格点计数 $8t^2/\\varepsilon^3$，可以得到一个只依赖于 $\\varepsilon$ 的上界。由此 $G_k$（$k\\ge4$）在紧子集上一致绝对收敛。自守性则归结为对 $T,S$ 重排求和指标。接下来重点推导 $G_k$ 的 Fourier 展开。","concepts":["按 |mz+n| 分层拆分：|mz+n|≤1 与 d<|mz+n|≤d+1 (d≥1)","下界常数 ε：区域内 |mz+n|≥ε 对所有 (m,n)≠(0,0)","格点计数估
+本段完成 Eisenstein 级数 $G_k$ 两条基本性质的证明：
+
+1. 级数 $\sum_{(m,n)\neq(0,0)}|mz+n|^{-k}$ 在 $\mathbb H$ 的紧子集上一致收敛；
+2. $G_k$ 满足权 $k$ 的自守性。
+
+### 1. 绝对收敛：按 $|mz+n|$ 的大小分层
+
+截图 1 的板书先写出要估计的量：
+$$\sum_{\substack{(m,n)\in\mathbb Z^2\\(m,n)\neq(0,0)}}\frac{1}{|mz+n|^k}.$$
+
+这里沿用前面得到的两个估计。$z$ 限制在一个固定的紧子集里，$\varepsilon$ 是只依赖于该紧集的常数。
+
+- **下界**：对所有 $(m,n)\neq(0,0)$，有 $|mz+n|\ge \varepsilon$。
+- **计数**：对 $t\ge 1$，满足 $|mz+n|\le t$ 的格点 $(m,n)$ 至多有 $\dfrac{8t^2}{\varepsilon^3}$ 个。
+
+字幕中说下界“是一个 $y$”，从板书看应为 $\varepsilon$，是语音识别把 $\varepsilon$ 听成了 $y$。
+
+接着用解析数论里常用的分块技巧，把和式拆开：一块是 $|mz+n|\le 1$ 的部分，其余部分再按环带 $d<|mz+n|\le d+1$（$d\ge1$ 为整数）逐层切开。截图 2、3 顶部残留的板书正是这两个求和范围：
+$$\sum_{\substack{(m,n)\neq(0,0)\\|mz+n|\le1}}\frac{1}{|mz+n|^k}\;+\;\sum_{d\ge1}\ \sum_{\substack{m,n\\ d<|mz+n|\le d+1}}\frac{1}{|mz+n|^k}.$$
+
+这一步只是把求和重新分组，并没有放大。板书上写“$\le$”当然也不错。
+
+### 2. 逐块放大
+
+- **第一块**：每一项满足 $|mz+n|^{-k}\le \varepsilon^{-k}$。取 $t=1$，项数不超过 $8/\varepsilon^3$。
+- **第 $d$ 层**：每一项满足 $|mz+n|^{-k}\le d^{-k}$。取 $t=d+1$，项数不超过 $\dfrac{8}{\varepsilon^3}(d+1)^2$。注意 $d$ 从 $1$ 开始，不能从 $0$ 开始。
+
+截图 2 只写到了第一项和 $\sum_{d\ge1}\frac1{d^k}$，截图 3 是补全后的板书：
+$$\le \frac{1}{\varepsilon^k}\cdot\frac{8}{\varepsilon^3}+\sum_{d\ge1}\frac{1}{d^k}\cdot\frac{8}{\varepsilon^3}(d+1)^2\ \ll_\varepsilon\ 1\qquad\text{if } k\ge4.$$
+
+第二项的一般项约为 $d^{2-k}$。当 $k\ge4$ 时它不超过 $d^{-2}$，所以级数收敛（字幕“k 大于 1.4”应为 “$k\ge4$”）。
+
+结论：
+
+- 整个上界只依赖于 $\varepsilon$，即只依赖于所取的紧集，而不依赖于 $z=x+iy$ 在其中的具体位置。
+- 同样的估计限制在 $d\ge D$ 的各层上，给出与 $z$ 无关、且随 $D\to\infty$ 趋于 $0$ 的尾项上界。
+- 因此 $G_k$ 在紧子集上绝对且一致收敛，从而在 $\mathbb H$ 上全纯。
+
+### 3. 自守性：只需验证 $T$ 与 $S$
+
+由前文的生成元判定定理，只需验证截图 3 板书中的两式（板书编号为 2)）：
+$$G_k(z+1)=G_k(z),\qquad G_k\!\left(-\frac1z\right)=z^kG_k(z).$$
+
+课上只说“代入表达式、交换 $m,n$ 的求和顺序即可”，留作练习。具体验证如下：
+
+- **平移**：$m(z+1)+n=mz+(m+n)$。而 $(m,n)\mapsto(m,m+n)$ 是 $\mathbb Z^2\setminus\{0\}$ 到自身的双射，所以和不变。
+- **反演**：$m\cdot(-1/z)+n=\dfrac{nz-m}{z}$，于是 $\left(\dfrac{nz-m}{z}\right)^{-k}=z^k(nz-m)^{-k}$。而 $(m,n)\mapsto(n,-m)$ 也是 $\mathbb Z^2\setminus\{0\}$ 到自身的双射，所以和等于 $z^kG_k(z)$。
+
+两处重排求和次序都要用到第 1 部分的绝对收敛。
+
+课上还预告：$G_k$ 也可以写成对陪集 $\Gamma_\infty\backslash\Gamma$ 的求和，即后面要讲的“正规化的 Eisenstein 级数”，那种写法下自守性一目了然。
+
+**小结**：分层计数加上 $k\ge4$，给出了 $G_k$ 的一致绝对收敛；自守性归结为两个格点双射下的重排。下一步转入 $G_k$ 的 Fourier 展开。
 
 ---
 
@@ -1354,7 +1492,62 @@ e的nz在哪
 
 ### 注解
 
-{"annotation_md":"本段开始计算 Eisenstein 级数 $G_k$ 的 Fourier 展开，目标是推出前文给出的结果 $2\\zeta(k)+\\frac{2(2\\pi i)^k}{(k-1)!}\\sum\\sigma_{k-1}(n)e(nz)$。思路分两步。第一步把双重和按 $m=0$ 与 $m\\neq0$ 拆开，常数项 $2\\zeta(k)$ 直接得到。第二步把剩下的内层和 $\\sum_{n\\in\\mathbb Z}(mz+n)^{-k}$ 改写成关于 $e(mz)$ 的幂级数。第二步可以用 $\\sin$ 的乘积公式（留作练习），也可以用 Poisson 求和公式（课上采用的方法）。\n\n### 1. 按 $m=0$ 与 $m\\ne 0$ 分解求和\n\n截图 1 中，板书刚写下第 3 条标号“3)”和 $G_k(z)=\\sum_{n\\neq0}\\frac{1}{n^k}$。截图 2 中，整个分解已经写完：\n$$\nG_k(z)=\\sum_{n\\neq 0}\\frac{1}{n^k}+2\\sum_{m\\ge1}\\sum_{n\\in\\mathbb Z}\\frac{1}{(mz+n)^k}\n=2\\zeta(k)+2\\sum_{m\\ge1}\\Big(\\sum_{n\\in\\mathbb Z}\\frac{1}{(mz+n)^k}\\Big).\n$$\n\n各项的来源如下：\n- **$m=0$ 的部分**：此时 $(m,n)\\neq(0,0)$ 意味着 $n\\neq0$，这部分就是 $\\sum_{n\\ne0}n^{-k}$。因为 $k$ 是偶数，$n$ 与 $-n$ 的贡献相同，所以它等于 $2\\sum_{n\\ge1}n^{-k}=2\\zeta(k)$。这就是常数项。\n- **$m\\neq0$ 的部分**：把 $m$ 换成 $-m$，有 $(-mz+n)^{-k}=(-1)^{-k}(mz-n)^{-k}=(mz-n)^{-k}$，这里用到 $k$ 为偶数。再把 $n$ 重新记为 $-n$（$n$ 跑遍整个 $\\mathbb Z$，求和不变），可见 $m<0$ 与 $m>0$ 的贡献相同。于是只需对 $m\\ge1$ 求和，再乘以 $2$。（字幕中“$m$ 我可以限制到大于 1”应理解为 $m\\ge1$。“C 自己加”是口误，板书写的是 $mz+n$。）\n\n第二行在板书上用一个大括号把内层和 $\\sum_{n\\in\\mathbb Z}\\frac{1}{(mz+n)^k}$ 框出。接下来的任务就是：把这个内层和写成形如 $\\sum_{r\\ge1}(\\cdots)\\,e(rmz)$ 的“类 Fourier 展开”。外层的 $\\sum_{m\\ge1}$ 已经很像 Fourier 展开里的指标，但内层和还不是那个形状。\n\n### 2. 方法一（练习）：$\\sin$ 的无穷乘积\n\n考虑\n$$\n\\sin\\pi z=\\pi z\\prod_{n\\ge1}\\Big(1-\\frac{z}{n}\\Big)\\Big(1+\\frac{z}{n}\\Big)=\\pi z\\prod_{n\\ge1}\\Big(1-\\frac{z^2}{n^2}\\Big).\n$$\n字幕中“1gm”是“1 减”的误识别。截图 3 左侧还能看到这一乘积的因子 $\\big(1-\\frac{z}{n}\\big)\\big(1+\\frac{z}{n}\\big)$。\n\n做法分三步：\n1. 先取对数导数，得到\n$$\\pi\\cot\\pi z=\\frac1z+\\sum_{n\\ge1}\\Big(\\frac1{z+n}+\\frac1{z-n}\\Big)。$$\n2. 在 $\\operatorname{Im}z>0$ 时，记 $q=e(z)$，有\n$$\\pi\\cot\\pi z=-\\pi i\\,\\frac{1+q}{1-q}=-\\pi i-2\\pi i\\sum_{r\\ge1}q^r。$$\n3. 两边再对 $z$ 求 $k-1$ 次导（字幕“k.1 次”即 $k-1$ 次），得到\n$$\n\\sum_{n\\in\\mathbb Z}\\frac{1}{(z+n)^k}=\\frac{(-2\\pi i)^k}{(k-1)!}\\sum_{r\\ge1}r^{k-1}e(rz).\n$$\n\n把 $z$ 换成 $mz$，就得到内层和的展开。课上只布置了这一练习、留待课后验证，并未展开推导；以上中间步骤是为方便自查补出的。\n\n### 3. 方法二：Poisson 求和公式\n\n截图 3 中，板书标题为 “The Poisson Summation,”，下面开始写这个等式。\n\nPoisson 求和公式说：对足够好的函数 $f$，有 $\\sum_{n\\in\\mathbb Z}f(n)=\\sum_{n\\in\\mathbb Z}\\hat f(n)$，其中 Fourier 变换为 $\\hat f(\\xi)=\\int_{\\mathbb R}f(v)e^{-2\\pi i\\xi v}\\,dv$。\n\n取 $f(v)=(mz+v)^{-k}$。由于 $m\\ge1$ 且 $z\\in\\mathbb H$，有 $\\operatorname{Im}(mz)>0$，所以 $f$ 在实轴上没有奇点。又因为 $k\\ge4$，$|f(v)|$ 随 $|v|\\to\\infty$ 像 $|v|^{-k}$ 衰减，可积性没有问题。于是\n$$\n\\sum_{n\\in\\mathbb Z}\\frac{1}{(mz+n)^k}=\\sum_{n\\in\\mathbb Z}\\int_{\\mathbb R}\\frac{1}{(mz+v)^k}\\,e^{-2\\pi i n v}\\,dv .\n$$\n积分变量课上临时取作 $v$。字幕中“波松/波动求和”均指 Poisson 求和。\n\n此时等式两边仍都是对 $n\\in\\mathbb Z$ 的求和，还看不出 $e(nz)$ 这样的项。下一步要显式计算这个积分：预期它在 $n\\le0$ 时为 $0$，在 $n\\ge1$ 时正比于 $n^{k-1}e(nmz)$。\n\n### 小结\n\n- $G_k(z)=2\\zeta(k)+2\\sum_{m\\ge1}\\sum_{n\\in\\mathbb Z}(mz+n)^{-k}$，其中常数项 $2\\zeta(k)$ 来自 $m=0$。\n- 剩下的内层和要化成关于 $e(mz)$ 的级数，课上用 Poisson 求和把它转化为 Fourier 积分，下一步计算这些积分。","concepts":["G_k 按 m=0 与 m≠0 的分解：G_k(z)=2ζ(k)+2Σ_{m≥1}Σ_{n∈Z}(mz+n)^{-k}","利用 k 偶将 m
+本段开始计算 Eisenstein 级数 $G_k$ 的 Fourier 展开（字幕中的“伏列/弗里耶/弗列”均指 Fourier）。思路是先按格点的第一个坐标 $m$ 是否为 $0$ 把 $G_k$ 拆成两部分：$m=0$ 的部分给出常数项 $2\zeta(k)$；$m\neq 0$ 的部分归结为对每个 $m\ge1$ 计算内层和 $\sum_{n\in\mathbb Z}(mz+n)^{-k}$。内层和有两种处理方法：一种是本段留作练习的正弦乘积公式，另一种是本段开始使用的 Poisson 求和公式。
+
+### 1. 按 $m=0$ 与 $m\neq0$ 拆分
+
+沿用前文定义 $G_k(z)=\sum_{(m,n)\neq(0,0)}(mz+n)^{-k}$，其中 $k\ge4$ 为偶数。
+
+- **$m=0$ 的项**：此时必须 $n\neq0$，这部分是 $\sum_{n\neq0} n^{-k}$。
+- **$m\neq0$ 的项**：$m<0$ 与 $-m>0$ 的贡献相同。原因是
+$$\big((-m)z+n\big)^{-k}=\big(-(mz-n)\big)^{-k}=(mz-n)^{-k},$$
+这里用到了 $k$ 为偶数。再把 $n$ 换成 $-n$，$n$ 仍然取遍 $\mathbb Z$。因此只需对 $m\ge1$ 求和，再乘以 $2$。
+
+于是得到
+$$G_k(z)=\sum_{n\neq0}\frac1{n^k}+2\sum_{m\ge1}\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}.$$
+
+第一项同理按 $\pm n$ 配对（$k$ 为偶数），等于 $2\sum_{n\ge1}n^{-k}=2\zeta(k)$。这就是 Fourier 展开的常数项（字幕“常数下”即“常数项”）。所以
+$$G_k(z)=2\zeta(k)+2\sum_{m\ge1}\Big(\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}\Big).$$
+
+（字幕“C自己加”是口误，老师随即改正为 $mz+n$。）
+
+板书对应：截图 1（00:31:40）时板书刚写出第一项 $G_k(z)=\sum_{n\neq0}\frac1{n^k}$。截图 2（00:33:01）上两行已写全：第一行是 $\sum_{n\ne0}\frac1{n^k}+2\sum_{m\ge1}\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}$；第二行是 $=2\zeta(k)+2\sum_{m\ge1}\big(\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}\big)$，其中内层和用大括号单独框出，表示接下来要单独处理它。
+
+**目标**：外层对 $m\ge1$ 求和，形式上已经接近 Fourier 展开，但还不是。需要把括号内的和改写成 $\sum_{r\ge1}(\cdots)\,e(rmz)$ 的形式，这样合并后才能出现 $e(nz)$。
+
+### 2. 方法一（练习）：正弦的乘积公式
+
+从 Euler 乘积公式出发：
+$$\sin\pi z=\pi z\prod_{n\ge1}\Big(1-\frac zn\Big)\Big(1+\frac zn\Big)=\pi z\prod_{n\ge1}\Big(1-\frac{z^2}{n^2}\Big).$$
+
+字幕“1gm / 1加z除以n”是对乘积符号以及因子 $1\mp\frac zn$ 的误识别。截图 3 板书左下角还残留着 $\big(1-\frac zn\big)\big(1+\frac zn\big)$。
+
+练习的做法分两步：
+
+1. 取对数导数，得到
+$$\pi\cot\pi z=\frac1z+\sum_{n\ge1}\Big(\frac1{z-n}+\frac1{z+n}\Big).$$
+2. 再对 $z$ 求 $k-1$ 次导数。右边变成 $\sum_{n\in\mathbb Z}(z+n)^{-k}$ 的常数倍。左边把 $\pi\cot\pi z$ 写成 $q=e(z)$ 的几何级数后再求导，即可得到
+$$\sum_{n\in\mathbb Z}\frac1{(z+n)^k}=\frac{(-2\pi i)^k}{(k-1)!}\sum_{r\ge1}r^{k-1}e(rz).$$
+
+这一步留给读者自行验证。
+
+### 3. 方法二：Poisson 求和公式
+
+正式采用的是 Poisson 求和公式（字幕“波松/波动求和公式”）。截图 3 板书标题为 **The Poisson Summation**。
+
+对足够好的函数 $f$，有
+$$\sum_{n\in\mathbb Z}f(n)=\sum_{n\in\mathbb Z}\hat f(n),\qquad \hat f(\xi)=\int_{\mathbb R}f(v)e^{-2\pi i\xi v}\,dv.$$
+
+取 $f(v)=(mz+v)^{-k}$。因为 $\operatorname{Im}(mz)=m\operatorname{Im}z>0$，$f$ 在实轴上没有奇点，并且按 $|v|^{-k}$ 衰减（$k\ge4$），所以可以应用该公式，得到
+$$\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}=\sum_{n\in\mathbb Z}\int_{\mathbb R}\frac{e^{-2\pi i n v}}{(mz+v)^k}\,dv.$$
+
+截图 3 中板书左边正在写 $\sum_{n\in\mathbb Z}\frac1{(mz+n)^k}=$，右边的 $\sum_{n\in\mathbb Z}$ 和积分刚开始书写。
+
+此时两边仍然都是对 $n\in\mathbb Z$ 的和，还看不出 $e(nz)$ 从哪里来。下一步需要具体计算这个 Fourier 积分，预期用留数计算。
+
+### 小结
+
+$G_k(z)=2\zeta(k)+2\sum_{m\ge1}\sum_{n\in\mathbb Z}(mz+n)^{-k}$：常数项已经得到，剩下的问题是把内层的“平移格点和”转换成 $e(\cdot)$ 的级数。练习用 $\sin\pi z$ 的乘积公式完成这一转换；正文则用 Poisson 求和公式，把问题化为计算积分 $\int_{\mathbb R}(mz+v)^{-k}e^{-2\pi i n v}\,dv$。
 
 ---
 
@@ -1642,7 +1835,57 @@ OK
 
 ### 注解
 
-{"annotation_md":"本段计算 Eisenstein 级数 $G_k$ 的 Fourier 展开（前文已给出结果，这里给出推导）。由于 $k$ 为偶数，$m$ 与 $-m$ 的项相等，$m=0$ 的项给出 $2\\zeta(k)$，所以\n$$G_k(z)=2\\zeta(k)+2\\sum_{m\\ge1}\\sum_{n\\in\\mathbb Z}\\frac{1}{(mz+n)^k}.$$\n关键是算出内层的\"直线上的求和\" $\\sum_{n\\in\\mathbb Z}(mz+n)^{-k}$。思路是用 Poisson 求和公式（字幕\"波中气候公式\"）把它化为 Fourier 变换，再用复分析（字幕\"负分析\"）中的 Cauchy 定理/留数定理（字幕\"科系定理\"\"流数定理\"）计算积分。\n\n### 1. 化为直线上的积分\n\n固定 $z=x+iy\\in\\mathbb H$ 和 $m\\ge1$，令 $f(v)=(mz+v)^{-k}$。由 Poisson 求和，\n$$\\sum_{n\\in\\mathbb Z}f(n)=\\sum_{n\\in\\mathbb Z}\\hat f(n),\\qquad \\hat f(n)=\\int_{\\mathbb R}\\frac{e^{-2\\pi i n v}}{(mz+v)^k}\\,dv .$$\n分母上直接出现 $mz+v$ 不便处理，而 $w^{-k}$ 型的被积函数可以直接用留数定理，所以作代换\n$$mz+v=mw,\\qquad w=z+\\frac vm=\\Big(x+\\frac vm\\Big)+iy .$$\n于是 $dv=m\\,dw$，并且 $e(-nv)=e(-n(mw-mz))=e(mnz)\\,e(-mnw)$。当 $v$ 跑遍 $\\mathbb R$ 时，$w$ 跑遍水平直线 $\\operatorname{Im}w=y>0$。因此\n$$\\hat f(n)=\\frac{m}{m^k}\\,e(mnz)\\int_{-\\infty+iy}^{+\\infty+iy}\\frac{e(-mnw)}{w^k}\\,dw .$$\n与 $w$ 无关的因子 $e(mnz)$ 和 $m^{1-k}$ 已提到积分外。\n\n截图 1 的板书上半部分是 $\\int_{\\mathbb R}\\frac{e^{-2\\pi i n v}}{(\\cdots)^k}dv$，下一行写成 $\\frac{e(mz\\cdots)}{m^k\\,w^k}$ 的形式。这里有两处口头更正：\n- 讲解时先指出 $dv=m\\,dw$ 还要多出一个 $m$，所以总的幂次是 $m^{1-k}$；\n- 随后发现指数里漏了 $n$（字幕\"拉了一个n\"即\"落了一个 $n$\"）。$n$ 跑遍 $\\mathbb Z$，正是 Poisson 求和中的对偶变量。\n\n### 2. 练习：直线积分的计算\n\n截图 2 板书（标为 Ex）：设 $y>0$，则\n$$\\int_{-\\infty+iy}^{+\\infty+iy}\\frac{e(-nw)}{w^k}\\,dw=\\begin{cases}\\dfrac{(-2\\pi i n)^{k-1}(-2\\pi i)}{(k-1)!}=\\dfrac{(-2\\pi i)^k n^{k-1}}{(k-1)!}, & n\\ge1,\\\\[2mm] 0, & n\\le0.\\end{cases}$$\n（字幕中的\"$n$ 大于 1\"\"小一点点\"应为 $n\\ge1$、$n\\le0$。）\n\n**提示（证明思路）**：写 $w=u+it$，则 $|e(-nw)|=e^{2\\pi n t}$。被积函数唯一的奇点是 $w=0$ 处的 $k$ 阶极点。\n\n- **$n\\le0$：积分线往上推。** 此时 $|e(-nw)|\\le1$，而 $|w|^{-k}$ 在 $k\\ge2$ 时可积且衰减。把积分线 $\\operatorname{Im}w=y$ 向上平移到 $\\operatorname{Im}w=T\\to+\\infty$，途中不经过任何极点（因为 $y>0$，极点 $w=0$ 在线的下方），积分值不变；而 $T\\to\\infty$ 时积分趋于 $0$，所以积分为 $0$。\n- **$n\\ge1$：积分线往下推。** 此时 $e(-nw)$ 在下半平面指数衰减。把积分线下移到 $\\operatorname{Im}w\\to-\\infty$，途中跨过 $w=0$，于是积分等于该点留数的贡献。方向是顺时针，因此得到 $-2\\pi i\\cdot\\operatorname{Res}$。展开 $e^{-2\\pi i n w}=\\sum_j\\frac{(-2\\pi i n w)^j}{j!}$，$w^{-1}$ 的系数是\n$$\\operatorname{Res}_{w=0}\\frac{e^{-2\\pi i n w}}{w^k}=\\frac{(-2\\pi i n)^{k-1}}{(k-1)!}.$$\n这相当于对指数函数求 $k-1$ 次导数，因而得到上式。\n\n讲解中还提到另一种算法：与用 $\\sin$ 的公式（即 $\\pi\\cot\\pi z=\\sum_n \\frac1{z+n}$ 一类部分分式展开）逐次求导的方法类似，两种算法结果一致。\n\n### 3. 代回：内层和的 Fourier 展开\n\n把练习结果（以 $mn$ 代替 $n$）代入第 1 节的式子，只有 $n\\ge1$ 的项存活：\n$$\\hat f(n)=m^{1-k}e(mnz)\\frac{(-2\\pi i)^k (mn)^{k-1}}{(k-1)!}=\\frac{(-2\\pi i)^k}{(k-1)!}\\,n^{k-1}e(mnz).$$\n因子 $m$ 恰好全部消掉。于是\n$$\\sum_{n\\in\\mathbb Z}\\frac{1}{(mz+n)^k}=\\frac{(-2\\pi i)^k}{(k-1)!}\\sum_{n\\ge1}n^{k-1}e(mnz).$$\n截图 3 第一行即此式，板书右端省略了 $\\sum_{n\\ge1}$。\n\n### 4. 得到 $G_k$ 的 Fourier 展开\n\n$k$ 为偶数，所以 $(-2\\pi i)
+本段计算上一段留下的积分
+$$\int_{\mathbb R}\frac{e^{-2\pi i n v}}{(mz+v)^k}\,dv\qquad(m\ge 1,\ n\in\mathbb Z,\ z=x+iy\in\mathbb H),$$
+用的是复分析中的围道平移和留数定理（字幕中的“负分析”“科系定理”“流数定理”分别指**复分析**、**Cauchy 定理**、**留数定理**）。把结果代回 Poisson 求和公式，就完成 $G_k$ 的 Fourier 展开。
+
+### 1. 变量代换：把分母化成 $w^k$
+
+分母 $(mz+v)^k$ 不便直接处理，而 $w^{-k}$ 这种单极点形式可以用留数定理。因此令
+$$mz+v = mw,\qquad\text{即}\quad w = z+\frac{v}{m} = \Big(x+\frac vm\Big)+iy .$$
+于是 $v = m(w-z)$，$dv = m\,dw$。当 $v$ 跑遍 $\mathbb R$ 时，$w$ 跑遍水平直线 $\operatorname{Im} w = y>0$。指数因子分解为
+$$e(-nv)=e(-mnw)\,e(mnz).$$
+其中 $e(mnz)$ 与 $w$ 无关，可以提到积分号外。由此得到
+$$\int_{\mathbb R}\frac{e(-nv)}{(mz+v)^k}\,dv=\frac{m\,e(mnz)}{m^k}\int_{-\infty+iy}^{+\infty+iy}\frac{e(-mnw)}{w^k}\,dw .$$
+
+截图 1（00:36:48）的板书：第一行是 $\int_{\mathbb R}\frac{e^{-2\pi i n v}}{(\cdots)^k}dv$，第二行正在写分子含 $e(mz\cdots)$、分母为 $m^k w^k$ 的式子。讲者随后补上了漏掉的 $n$，并指出 $dv=m\,dw$ 还会多出一个因子 $m$。他也把积分限从 $\mathbb R$ 改写为复积分 $\int_{-\infty+iy}^{+\infty+iy}$。
+
+### 2. 练习：直线上的复积分
+
+截图 2（00:39:44）的板书是一道练习（Ex）：当 $y>0$ 时，
+$$\int_{-\infty+iy}^{+\infty+iy}\frac{e(-nw)}{w^k}\,dw=\begin{cases}\dfrac{(-2\pi i n)^{k-1}\,(-2\pi i)}{(k-1)!}=\dfrac{(-2\pi i)^k n^{k-1}}{(k-1)!}, & n\ge 1,\\[2mm] 0, & n\le 0.\end{cases}$$
+板书第二个因子看起来写作 $(2\pi i)$，字幕说的是“负的 $2\pi i$”。按下面的计算，正确的是 $-2\pi i$。注意这里 $n$ 取遍全体整数，因为 Poisson 求和公式（原话“波中气候公式”）对所有 $n\in\mathbb Z$ 求和，所以必须分两类讨论。
+
+**提示（hint）**：$|e(-nw)| = e^{2\pi n\operatorname{Im}w}$。
+
+- **$n\le 0$：积分线往上移。** 此时 $|e(-nw)|\le 1$，且 $k\ge 4$ 保证 $w^{-k}$ 可积并趋于 $0$。被积函数在 $\operatorname{Im}w>0$ 内没有极点（唯一的极点 $w=0$ 在实轴上，而 $y>0$）。由 Cauchy 定理，可以把积分线移到 $\operatorname{Im}w=Y\to+\infty$，积分趋于 $0$，故积分为 $0$。
+- **$n\ge 1$：积分线往下移。** 此时 $e(-nw)$ 在 $\operatorname{Im}w\to-\infty$ 时指数衰减，所以往下推到无穷远，积分同样趋于 $0$。但下移时会越过 $k$ 阶极点 $w=0$，差额就是这一点的留数。原积分线从左到右，下移后围道绕 $0$ 是顺时针的，所以
+$$\int = -2\pi i\,\operatorname*{Res}_{w=0}\frac{e^{-2\pi i n w}}{w^k}=-2\pi i\cdot\frac{(-2\pi i n)^{k-1}}{(k-1)!}.$$
+这里的留数就是 $e^{-2\pi i n w}$ 的 Taylor 展开中 $w^{k-1}$ 项的系数，相当于求 $k-1$ 阶导数。这和上一段用正弦乘积公式时对 $\pi\cot\pi z$ 反复求导的思路相同。
+
+### 3. 代回：内层和的 $q$-展开
+
+在练习中把 $n$ 换成 $mn$，再乘上前面的系数 $m^{1-k}e(mnz)$。其中 $m^{1-k}\cdot(mn)^{k-1}=n^{k-1}$，$m$ 恰好全部消掉（对应字幕“再除掉一个 $m$”）。因此第 $n$ 个 Fourier 系数为
+$$\int_{\mathbb R}\frac{e(-nv)}{(mz+v)^k}dv=\begin{cases}\dfrac{(-2\pi i)^k}{(k-1)!}\,n^{k-1}e(mnz),&n\ge1,\\ 0,&n\le0.\end{cases}$$
+由 Poisson 求和公式，
+$$\sum_{n\in\mathbb Z}\frac{1}{(mz+n)^k}=\frac{(-2\pi i)^k}{(k-1)!}\sum_{n\ge1}n^{k-1}e(mnz).$$
+截图 3（00:42:24）第一行就是这个式子，板书省略了右边的 $\sum_{n\ge1}$。
+
+### 4. $G_k$ 的 Fourier 展开
+
+沿用上一段的分解 $G_k=2\zeta(k)+2\sum_{m\ge1}\sum_{n\in\mathbb Z}(mz+n)^{-k}$。因为 $k$ 是偶数，$(-2\pi i)^k=(2\pi i)^k$，所以
+$$G_k(z)=2\zeta(k)+2\sum_{m\ge1}\sum_{n\ge1}\frac{(2\pi i)^k}{(k-1)!}n^{k-1}e(mnz).$$
+双重和绝对收敛：$|e(Nz)|=e^{-2\pi Ny}$。因此可以按 $N=mn$ 重新分组，得到 $\sum_{n\mid N}n^{k-1}=\sigma_{k-1}(N)$，于是
+$$\boxed{G_k(z)=2\zeta(k)+\frac{2(2\pi i)^k}{(k-1)!}\sum_{N\ge1}\sigma_{k-1}(N)\,e(Nz)}$$
+这正是此前预告的公式。截图 3 第二、三行即这两步，末尾画了证毕符号。
+
+### 5. 附注：实解析情形
+
+全纯 Eisenstein 级数的展开只需要一点复分析。以后讨论**实解析（real analytic）Eisenstein 级数**时，只陈述结果、不给证明。原因是那里要解二阶微分方程（原话“二阶的无人方程”），需要用到 Bessel 函数等特殊函数（原话“突出函数”）的性质。
+
+基本原则是：Eisenstein 级数是一种对群作用的平均（求和），这种求和总能写成 Fourier 展开的形式。具体的细节计算可以查书或借助 Mathematica。
+
+**小结**：代换 $mz+v=mw$ 把 Fourier 系数化为直线 $\operatorname{Im}w=y$ 上 $w^{-k}e(-Nw)$ 的积分。按 $N$ 的符号把积分线上移（得 $0$）或下移（取 $w=0$ 处的留数），再经 Poisson 求和、按 $N=mn$ 合并，就得到 $G_k$ 的 $q$-展开，系数是除数函数 $\sigma_{k-1}(N)$。
 
 ---
 
@@ -1834,7 +2077,79 @@ Ramanujan套函数
 
 ### 注解
 
-{"annotation_md":"前面已经得到了权 $k\\ge 4$（偶数）的模形式 $G_k$。这一段做三件事：把 $G_k$ 归一化成常数项为 $1$ 的 $E_k$；指出模形式的乘积仍是模形式，权相加；用 $G_4,G_6$ 拼出常数项为 $0$ 的权 $12$ 模形式 $\\Delta$，并由此引出 Ramanujan $\\tau$ 函数。\n\n### 1. 归一化 Eisenstein 级数 $E_k$\n\n$G_k$ 的常数项是 $2\\zeta(k)$（字幕中的“θk”即 $\\zeta(k)$）。除掉它，得到\n\n$$E_k(z)=\\frac{1}{2\\zeta(k)}\\,G_k(z),$$\n\n称为**归一化的 Eisenstein 级数**（normalized Eisenstein series）。截图 1 的板书写的是 $E_k(z)=\\dfrac{1}{2\\zeta(k)}G_k(z)$，下方注明 “is the normalized ES.”（ES 即 Eisenstein series；字幕里的“n3 级数”“暗示状极数”都是 Eisenstein 级数的误识别）。\n\n代入上一段 $G_k$ 的 Fourier 展开，可得\n\n$$E_k(z)=1+\\frac{(2\\pi i)^k}{(k-1)!\\,\\zeta(k)}\\sum_{n\\ge1}\\sigma_{k-1}(n)\\,e(nz).$$\n\n对偶数 $k$，$\\zeta(k)$ 可以用 Bernoulli 数表示：$\\zeta(k)=-\\dfrac{(2\\pi i)^k B_k}{2\\,k!}$。于是上式的系数化为 $-2k/B_k$，是有理数。例如\n\n$$E_4=1+240\\sum_{n\\ge1}\\sigma_3(n)q^n,\\qquad E_6=1-504\\sum_{n\\ge1}\\sigma_5(n)q^n.$$\n\n课上没有展开这些特殊值的内容，只强调归一化的目的：让常数项变成 $1$。\n\n### 2. 模形式的乘积\n\n**命题.** 设 $f$ 是权 $k$ 的模形式，$g$ 是权 $l$ 的模形式，则 $fg$ 是权 $k+l$ 的模形式。\n\n- **自守性**：对任意 $\\gamma\\in\\Gamma$，有\n$$(fg)(\\gamma z)=(cz+d)^k f(z)\\,(cz+d)^l g(z)=(cz+d)^{k+l}(fg)(z).$$\n- **全纯性**：$fg$ 在 $H$ 上全纯。\n- **在无穷远点全纯**：$\\widetilde f(q)$ 与 $\\widetilde g(q)$ 都在 $q=0$ 全纯，所以乘积 $\\widetilde f(q)\\,\\widetilde g(q)$ 也在 $q=0$ 全纯。\n\n截图 2 的上方残留着这条命题的结论，写作 “then $f\\,g$ ____ $l+k$”。这说明不同权的模形式并非彼此孤立，通过相乘可以不断提高权。\n\n### 3. 构造 $\\Delta$：消去常数项\n\n**动机。** 所有 Eisenstein 级数的常数项都不为 $0$。想得到常数项为 $0$ 的模形式，就要在同一个权下取两个不同的乘积作线性组合，让常数项抵消。\n\n**为什么最小是权 12。** 目前手上最基本的是权 $4$ 和权 $6$ 的 $G_4,G_6$。\n\n- **权 8**：比较 $E_4^2$ 与 $E_8$。只算常数项和一次项就会发现两者完全相同，相减得到 $0$，没有意义。\n- **权 10**：$E_4E_6$ 与 $E_{10}$ 同样相等。\n- **权 12**：用 $E_4^3$ 和 $E_6^2$ 抵消常数项，得到的不再是零。\n\n这几个函数都是显式的，只需比较前两项即可验证上述结论。（权 8、10 的两者恰好相等，其原因要等后面讲清模形式空间的维数才能真正解释。）因此第一个有意义的例子出现在权 12。\n\n**定义**（截图 3 的板书）：\n\n$$\\Delta(z)=\\big(60\\,G_4(z)\\big)^3-27\\big(140\\,G_6(z)\\big)^2 .$$\n\n截图 2 的时刻板书只写到 “Def: $\\Delta(z)=$”，截图 3 已写完整。字幕“gz 的三次方”指的是 $(60G_4)^3$。\n\n**系数 $60$、$140$、$27$ 的来源。** $g_2=60G_4$、$g_3=140G_6$ 正是 Weierstrass $\\wp$ 函数理论中的不变量（字幕中“VS他压斯”即 Weierstrass），$\\Delta=g_2^3-27g_3^2$ 是椭圆曲线的判别式。课上不讲这层背景，只强调：整体常数不重要，两项之间的比例才关键。\n\n**验证常数项为零。** 利用 $\\zeta(4)=\\pi^4/90$、$\\zeta(6)=\\pi^6/945$，可得\n\n$$60G_4=\\tfrac43\\pi^4E_4,\\qquad 140G_6=\\tfrac{8}{27}\\pi^6E_6,$$\n\n因此\n\n$$\\Delta=\\tfrac{64}{27}\\pi^{12}\\,(E_4^3-E_6^2).$$\n\n- 常数项：$1-1=0$。\n- $q$ 的系数：$3\\cdot240+2\\cdot504=1728$。\n\n又因为 $\\tfrac{64}{27}\\cdot1728=2^{12}$，最终得到板书上的展开：\n\n$$\\Delta(z)=(2\\pi)^{12}\\sum_{n\\ge1}\\tau(n)\\,e(nz),\\qquad \\tau(1)=1.$$\n\n每个 $\\tau(n)$ 都可以由 $\\sigma_3$ 与 $\\sigma_5$ 的组合显式算出（字幕“θ3 跟 θ5”即 $\\sigma_3,\\sigma_5$）。前几项为 $\\tau(2)=-24$，$\\tau(3)=252$。截图 3 中板书左下方正在写 “call”，即给 $\\tau(n)$ 命名。\n\n### 4. Ramanujan $\\tau$ 函数与记号约定\n\n$\\tau(n)$ 称为 **Ramanujan $\\tau$ 函数**。很多书也用 $\\tau(n)$ 表示除数个数函数，为避免冲突，讲义中把除数函数记为 $d(n)$，$\\tau$ 专指 Ramanujan $\\tau$ 函数。\n\n末尾提到还没有定义尖形式（字幕“cast form”即 cusp form）。$\\Delta$ 常数项为零，正是这类对象的第一个例子，留待后面讨论。\n\n**小结**：$E_k$ 把 Eisenstein 级数的常数项归一为 $1$。乘法使模形式的权可以相加。在权 12 处，$(60G_4)^3-27(140G_6)^2$ 首次消去了常数项，得到 $\\Delta=(2\\pi)^{12}\\sum_{n\\ge1}\\tau(n)q^n$。","concepts":["归一化 Eisenstein 级数 E_k = G_k/(2ζ(k))","E_k 与 Bernoulli 数的关系（系数 -2k/B_k）","模形式乘积：权 k 与权 l 相乘得权 k+l","判别式 Δ(z) = (60G_4)^3 - 27(140G_6)^2（权 12，常数
+前面已经构造了权 $k\ge 4$（$k$ 偶）的 Eisenstein 级数 $G_k$，但其他权的模形式还一无所知。本段先把 $G_k$ 归一化，再用“乘积提升权”的观察，由 $G_4,G_6$ 拼出一个常数项为 $0$ 的权 $12$ 模形式：判别式 $\Delta$。它的 Fourier 系数就是 Ramanujan $\tau$ 函数。这为下一步讨论模形式空间的结构做准备。
+
+### 1. 归一化 Eisenstein 级数
+
+沿用前文 $G_k$ 的 Fourier 展开，其常数项是 $2\zeta(k)$。把它除掉，使常数项变为 $1$：
+
+$$E_k(z)=\frac{1}{2\zeta(k)}\,G_k(z),$$
+
+称为 **normalized Eisenstein series**（截图 1 的板书：$E_k(z)=\frac{1}{2\zeta(k)}G_k(z)$ is the normalized ES.）。代入 $G_k$ 的展开，得
+
+$$E_k(z)=1+\frac{(2\pi i)^k}{(k-1)!\,\zeta(k)}\sum_{n\ge1}\sigma_{k-1}(n)e(nz).$$
+
+对偶数 $k$，$\zeta(k)$ 是 $\pi^k$ 的有理倍数，可用 Bernoulli 数表示。因此 $E_k$ 的系数全是有理数，例如：
+
+- $E_4=1+240\sum\sigma_3(n)q^n$；
+- $E_6=1-504\sum\sigma_5(n)q^n$。
+
+课上没有展开这些特殊值的内容。
+
+### 2. 模形式的乘积
+
+**Remark.** 设 $f$ 是权 $k$ 的模形式，$g$ 是权 $l$ 的模形式，则 $fg$ 是权 $k+l$ 的模形式。
+
+- **自守性**：
+$$(fg)(\gamma z)=(cz+d)^k f(z)\,(cz+d)^l g(z)=(cz+d)^{k+l}(fg)(z).$$
+- **全纯性**：在 $\mathbb H$ 上，全纯函数之积仍全纯。
+- **无穷远点**：$\tilde f(q)\tilde g(q)$ 在 $q=0$ 处仍全纯，即两个只含 $n\ge0$ 项的 $q$-展开相乘，仍只含 $n\ge0$ 的项。
+
+截图 2、3 顶部的残留板书 “then $f g$ ___ $l+k$” 记的就是这条结论。
+
+所以不同权的模形式并非彼此孤立：通过相乘，可以把权不断提高。
+
+### 3. 构造常数项为零的模形式：$\Delta$
+
+Eisenstein 级数的常数项都不为零。想得到常数项为零的模形式，可以用 $G_4,G_6$ 的乘积作线性组合，把常数项消掉。逐个权尝试：
+
+- **权 8**：$G_4^2$ 与 $G_8$ 消去常数项后得到 $0$（事实上 $E_4^2=E_8$），没有新东西。
+- **权 10**：只有 $G_4G_6$ 一个乘积，无从相消。
+- **权 12**：$G_4^3$ 与 $G_6^2$ 都是权 12 的模形式，消去常数项后得到第一个非平凡的结果。
+
+判断时只需算出常数项和 $q^1$ 项的系数即可，因为所有函数都是显式的。
+
+**定义**（截图 2 写下 “Def: $\Delta(z)=$”，截图 3 补全）：
+
+$$\Delta(z)=\big(60\,G_4(z)\big)^3-27\big(140\,G_6(z)\big)^2=(2\pi)^{12}\sum_{n\ge1}\tau(n)\,e(nz).$$
+
+**系数的来历。** 字幕中“VS他压斯”应为 Weierstrass，“腿上数”推测为“椭圆曲线”。系数 $60,140$ 来自 Weierstrass 理论：$g_2=60G_4$，$g_3=140G_6$，而 $\Delta=g_2^3-27g_3^2$ 是椭圆曲线的判别式。课上不深究其含义，并强调：常数本身不重要，比例才重要。
+
+**验证常数项相消**（$G_4$ 的常数项为 $2\zeta(4)=\pi^4/45$，$G_6$ 的为 $2\zeta(6)=2\pi^6/945$）：
+
+$$(60\cdot\tfrac{\pi^4}{45})^3=\tfrac{64\pi^{12}}{27},\qquad 27\,(140\cdot\tfrac{2\pi^6}{945})^2=27\cdot\tfrac{64\pi^{12}}{729}=\tfrac{64\pi^{12}}{27}.$$
+
+两者相等，常数项为 $0$，求和从 $n\ge1$ 开始。
+
+**提出公因子 $(2\pi)^{12}$ 后的系数。** 剩下的系数 $\tau(n)$ 可由 $G_4,G_6$ 的展开显式算出，本质上是 $\sigma_3$ 与 $\sigma_5$ 的组合（字幕中“θ3跟θ5”应为 $\sigma_3,\sigma_5$）。
+
+用归一化写法检验：
+
+$$\Delta=(2\pi)^{12}\frac{E_4^3-E_6^2}{1728}.$$
+
+由 $E_4=1+240q+\cdots$，$E_6=1-504q+\cdots$，得 $E_4^3-E_6^2=(720+1008)q+\cdots=1728q+\cdots$。因此 $\tau(1)=1$，这说明 $\Delta\not\equiv0$。
+
+### 4. Ramanujan $\tau$ 函数与记号说明
+
+$\Delta$ 的 Fourier 系数 $\tau(n)$ 称为 **Ramanujan $\tau$ 函数**，例如 $\tau(1)=1$，$\tau(2)=-24$。
+
+注意它不是除数函数。不少书用 $\tau(n)$ 表示正因子个数，本讲义改记除数个数为 $d(n)$，而 $\tau$ 专指 Ramanujan $\tau$ 函数。
+
+截图 3 中黑板左下方开始写 “call”，正是在给 $\tau(n)$ 命名。
+
+本段末尾提到，还需要引入尖点形式（cusp form，字幕 “cast form”）的概念，并在剩余时间讨论模形式空间的结构。
+
+**小结**：$E_k$ 把 Eisenstein 级数的常数项归一为 $1$；模形式相乘时权相加；由此在权 $12$ 首次得到常数项为零的非零模形式 $\Delta=(60G_4)^3-27(140G_6)^2$，其系数即 Ramanujan $\tau(n)$。
 
 ---
 
@@ -2240,6 +2555,89 @@ OK
 
 ### 注解
 
-{"annotation_md": "本段给出 $SL_2(\\mathbb Z)$ 模形式理论中的核心工具**零点计数公式**（valence formula，即 \"$k/12$ 公式\"）。字幕中的 Seller、Ivanis Topics 应为 Serre《A Course in Arithmetic》和 Iwaniec《Topics in Classical Automorphic Forms》，两书第一章都以它为中心。由这个公式可以推出 $\\Delta$ 的零点结构，再由 $\\Delta$ 得到 $\\dim M_k$ 的完整公式。公式本身的证明课上没有时间给出。\n\n### 1. 记号：阶 $m_f(w)$ 与稳定子大小 $n(w)$\n\n**阶（order）。** 设 $f$ 在 $w\\in\\mathbb H$ 附近亚纯且不恒为零。若\n$$f(z)=(z-w)^{m_f(w)}\\,g(z),\\qquad g(w)\\neq 0,\\infty,$$\n则称整数 $m_f(w)$ 为 $f$ 在 $w$ 处的阶。这是复变（字幕“辅辩”）中零点或极点阶数的标准定义。\n\n截图 1 的板书写法为：\n> **Thm:** Let $m_f(w)$ be the order of $f$ at $w$ (i.e. $f(z)=(z-w)^{m_f(w)}g(z)$, $g(w)\\neq 0,\\infty$)\n\n**无穷远点处的阶。** $m_f(\\infty)$ 定义为 $\\tilde f(q)$ 在 $q=0$ 处的阶。换句话说，若 $q$-展开从 $a_f(n_0)e(n_0z)$ 开始（$a_f(n_0)\\ne0$），则 $m_f(\\infty)=n_0$。例如尖形式满足 $m_f(\\infty)\\ge 1$。\n\n**稳定子大小。** 定义\n$$n(w)=\\#\\{\\gamma\\in \\overline\\Gamma:\\ \\gamma w=w\\},\\qquad n(\\infty)=1 .$$\n这里 $\\overline\\Gamma=\\Gamma/\\{\\pm I\\}$。字幕中“应该要磨掉一个”指“模掉 $\\pm I$”，因为 $-I$ 平凡作用，不模掉的话每个稳定子都会多一倍。具体取值为：\n- $n(i)=2$，稳定子由 $S$ 生成；\n- $n(\\rho)=3$，其中 $\\rho=e^{2\\pi i/3}$，是基本区域的左下角点，稳定子由 $ST$ 生成；\n- 其余点 $n(w)=1$（模 $\\Gamma$ 意义下）。\n\n截图 2 中间板书可见 $n(w)=\\#\\{\\cdots\\}$ 与 $n(\\infty)=1$ 的写法。\n\n### 2. 零点计数公式\n\n**定理（valence formula）。** 设 $f\\not\\equiv0$ 是权 $k$ 的模形式。对亚纯的自守函数也成立，全纯情形只是更简单。则\n$$\\sum_{w\\in \\Gamma\\backslash\\mathbb H}\\frac{m_f(w)}{n(w)}\\;+\\;m_f(\\infty)\\;=\\;\\frac{k}{12}.$$\n\n把 $n(w)$ 的取值代入，得到显式形式：\n$$m_f(\\infty)+\\frac12\\,m_f(i)+\\frac13\\,m_f(\\rho)+\\sum_{\\substack{w\\in\\Gamma\\backslash\\mathbb H\\\\ w\\neq i,\\rho}} m_f(w)=\\frac{k}{12}.$$\n\n截图 2 中间板书 \"Thm\" 下方写的正是这两行：先写带 $n(w)$ 的形式，再写拆出 $\\tfrac12 m_f(i)$ 与 $\\tfrac13 m_f(\\rho)$ 的形式，右端均为 $\\frac{k}{12}$。对全纯模形式，左边每一项都 $\\ge0$，这是后面所有论证的关键。\n\n### 3. 更正：$\\Gamma\\backslash\\mathbb H$ 并不等于闭区域 $D$\n\n设 $D=\\{|\\operatorname{Re}z|\\le\\tfrac12,\\ |z|\\ge1\\}$ 是基本区域。$D$ 的边界上有点被重复计数：\n- 两条竖直边 $\\operatorname{Re}z=-\\tfrac12$ 与 $\\operatorname{Re}z=\\tfrac12$ 通过 $T$ 等价；\n- 单位圆弧上，$\\rho\\to i$ 一段与 $i\\to\\rho+1$ 一段通过 $S$ 等价，$i$ 是 $S$ 的不动点，也是两段的分界点。\n\n因此 $\\Gamma\\backslash\\mathbb H$ 的一组真正代表元是：$D$ 的内部，并上一条竖直边，再并上半段圆弧。板书用蓝、红两色标出所保留的两段。截图 3 右侧板书画有这一示意图，形如“$D^{\\circ}\\cup(\\text{一条竖边})\\cup(\\text{半段圆弧})$”。公式中的求和 $w\\in\\Gamma\\backslash\\m
+本段给出模形式零点的“计数公式”（valence formula），再由它得到 $\dim M_k$ 的公式。核心推论是：判别式 $\Delta$ 在 $\mathbb H$ 上处处不为零，只在无穷远点有一个单零点。因此乘以 $\Delta$ 给出同构 $M_{k-12}\cong S_k$，于是所有维数都可以递推算出。（讲者提到这一结果可参见 Serre《A Course in Arithmetic》（原话“Seller的书”）以及 Iwaniec《Topics in Classical Automorphic Forms》（原话“Ivanis Topics”）的第一章。）
+
+### 1. 零点的阶 $m_f(w)$
+
+截图 1 的板书为：
+
+> **Thm**: Let $m_f(w)$ be the order of $f$ at $w$ (i.e. $f(z)=(z-w)^{m_f(w)}g(z)$, $g(w)\neq 0,\infty$)
+
+即对 $w\in\mathbb H$，把 $f$ 在 $w$ 附近写成
+$$f(z)=(z-w)^{m_f(w)}\,g(z),\qquad g(w)\neq 0,\ \infty .$$
+这里的 $m_f(w)\in\mathbb Z$ 就是复分析中通常的阶：零点处为正，极点处为负。
+
+在无穷远点，$m_f(\infty)$ 定义为 $\tilde f(q)$ 在 $q=0$ 处的阶，也就是 $q$-展开中第一个非零系数的下标：展开从 $q^1$ 开始，阶就是 $1$；从 $q^n$ 开始，阶就是 $n$。
+
+由于 $f(\gamma z)=(cz+d)^k f(z)$，且 $cz+d$ 在 $\mathbb H$ 上无零点，$m_f(w)$ 只依赖于 $w$ 所在的 $\Gamma$-轨道。所以对 $w\in\Gamma\backslash\mathbb H$ 求和是有意义的。
+
+### 2. 稳定子的阶 $m(w)$
+
+板书（截图 2 中间那块）定义
+$$m(w)=\#\{\gamma\in\bar\Gamma:\ \gamma w=w\},\qquad m(\infty)=1,$$
+即 $w$ 的稳定子（stabilizer）的元素个数。
+
+讲者口头犹豫过要不要“模掉一个”。实际上应当在 $\bar\Gamma=\Gamma/\{\pm I\}$ 中计数，因为 $-I$ 在 $\mathbb H$ 上平凡作用。这样得到：
+- 一般点 $m(w)=1$；
+- $m(i)=2$（稳定子由 $S$ 生成）；
+- $m(\rho)=3$，其中 $\rho=e^{2\pi i/3}$（或等价的 $e^{\pi i/3}$）。
+
+### 3. 零点计数公式（valence formula）
+
+设 $f\not\equiv 0$ 是权 $k$ 的自守亚纯函数（原话“自首的亚传函数”），对全纯的模形式当然也成立。则
+$$\sum_{w\in\Gamma\backslash\mathbb H}\frac{m_f(w)}{m(w)}+m_f(\infty)=\frac{k}{12}.$$
+
+代入上面的 $m(w)$，即板书第二行的写法：
+$$m_f(\infty)+\frac12 m_f(i)+\frac13 m_f(\rho)+\sum_{\substack{w\in\Gamma\backslash\mathbb H\\ w\neq i,\rho}} m_f(w)=\frac{k}{12}.$$
+
+证明课上未给出。标准证法是沿基本区域的边界对 $f'/f$ 做围道积分。
+
+### 4. 基本区域与 $\Gamma\backslash\mathbb H$ 的代表元
+
+讲者更正了前面“$\Gamma\backslash\mathbb H=D$”的说法。这里 $D=\{|z|\ge 1,\ |\mathrm{Re}\,z|\le 1/2\}$ 是闭的基本区域，它的边界上有点被重复计入：
+- 左右两条竖直边由 $T:z\mapsto z+1$ 等同；
+- 单位圆弧以 $i$ 为分点，左右两半由 $S:z\mapsto -1/z$ 等同。
+
+因此 $\Gamma\backslash\mathbb H$ 的一组恰好的代表元是：$D$ 的内部，并上一条竖边和半段圆弧（板书上分别用红、蓝色标出）。截图 3 右上方的板书 $\Gamma\backslash\mathbb H = D^{\circ}\cup\cdots\cup\cdots$ 及示意图即指此。
+
+### 5. 维数定理
+
+对偶数 $k\ge 0$，截图 3 右下的板书为
+$$\dim M_k=\begin{cases}\left\lfloor \dfrac{k}{12}\right\rfloor+1, & k\not\equiv 2 \pmod{12},\\[2mm] \left\lfloor \dfrac{k}{12}\right\rfloor, & k\equiv 2\pmod{12}.\end{cases}$$
+
+结合前文的 $M_k=\mathbb C G_k\oplus S_k$（$k\ge4$），尖形式空间恰好少一维：$\dim S_k=\dim M_k-1$。
+
+### 6. 例子：$\Delta$ 的零点
+
+取 $k=12$，右边为 $\frac{12}{12}=1$。
+
+- $\Delta$ 的常数项为 $0$，所以 $m_\Delta(\infty)\ge 1$。
+- 又 $\tau(1)=1\neq 0$，所以 $\Delta\not\equiv 0$，计数公式适用。
+- 左边各项都是非负数，其中 $m_\Delta(\infty)\ge 1$，而总和等于 $1$。
+
+因此只能是 $m_\Delta(\infty)=1$，其余所有项为 $0$。也就是说：
+
+> $\Delta$ 在无穷远点有单零点，在 $\mathbb H$ 上处处不为零。
+
+### 7. 乘以 $\Delta$：维数的递推
+
+考虑映射（原话“Beta”应为 $\Delta$）
+$$M_{k-12}\longrightarrow S_k,\qquad f\longmapsto f\Delta .$$
+
+- **良定义**：$f\Delta$ 的权为 $k$；它的常数项为 $0$，因为 $\Delta$ 的常数项为 $0$。
+- **单射**：显然。
+- **满射**：对 $g\in S_k$，$g/\Delta$ 在 $\mathbb H$ 上全纯，因为 $\Delta$ 无零点。它在无穷远点也全纯，因为 $g$ 在 $q=0$ 至少有单零点，抵消了 $\Delta$ 的单零点。
+
+于是 $S_k\cong M_{k-12}$，从而对 $k\ge 4$ 有
+$$\dim M_k=1+\dim M_{k-12}.$$
+
+初值 $k<12$ 由计数公式直接得到：
+- $\dim M_0=1$（常数）；
+- $\dim M_2=0$，因为 $\frac16$ 无法写成 $n+\frac a2+\frac b3$（$n,a,b\ge0$ 为整数）；
+- $\dim M_4=\dim M_6=\dim M_8=\dim M_{10}=1$。
+
+由此递推即得上面的维数公式，空间的结构（由 $G_k$ 和 $\Delta$ 的倍数张成）也随之完全确定。
+
+**小结**：零点计数公式把模形式的零点总数（按稳定子加权）固定为 $k/12$。由此推出 $\Delta$ 只在尖点有一个单零点，进而 $S_k=\Delta\cdot M_{k-12}$，$M_k$ 的维数与结构全部可以算清。
 
 ---
